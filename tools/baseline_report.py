@@ -122,6 +122,10 @@ def report(root, suites, ui, backend="source"):
     }
     if "chain_network" in suites:
         result["matched_files"] = receipt(root / "chain_network/receipt.json")
+    if not complete and "network/browser/managed.json" in groups:
+        from tools import verify_dr
+
+        verify_dr.ui(root / "network")
     if complete:
         from tools import verify_warehouse
 

@@ -131,3 +131,29 @@ def test_diagnostic_summary_only():
         )
     )
     assert output == ["FAILED tests/example.py::test_one", "E   ValueError: no storage"]
+
+
+@pytest.mark.parametrize("terminal", ["BLOCKED", "INTERRUPTED"])
+def test_network_terminal_fails_promptly(terminal):
+    from types import SimpleNamespace
+
+    from tests.chain_network import wait
+
+    class Lock:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def wait_for(self, condition, timeout):
+            if not condition():
+                pytest.fail("A stopped station must not wait until the 240-second timeout")
+            return True
+
+    def rows(station):
+        return [{"state": terminal, "issue": "BIND_FAILED"}]
+
+    repo = SimpleNamespace(node_station="RC-02", chain=SimpleNamespace(lock=Lock(), rows=rows))
+    with pytest.raises(AssertionError, match="BIND_FAILED"):
+        wait(repo, "CAPTURED")

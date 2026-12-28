@@ -50,11 +50,19 @@ def wait(repo, state, issue=None):
     def row():
         return q.rows(repo.node_station)[0]
 
+    def reached():
+        current = row()
+        if current["state"] == state and (issue is None or current["issue"] == issue):
+            return current
+        # These states require human action. A longer wait cannot recover them.
+        if current["state"] in chain_queue.BAD:
+            raise AssertionError((repo.node_station, state, current["state"], current["issue"]))
+        return None
+
     with q.lock:
-        assert q.lock.wait_for(
-            lambda: row()["state"] == state and (issue is None or row()["issue"] == issue), timeout=240
-        ), (row()["state"], row()["issue"])
-        return row()
+        result = q.lock.wait_for(reached, timeout=240)
+        assert result, (repo.node_station, state, row()["state"], row()["issue"])
+        return result
 
 
 def test_two_workstations_real_tls_and_restart(tmp_path):
