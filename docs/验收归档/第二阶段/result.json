@@ -1,0 +1,156 @@
+{
+  "version": "1.3.0",
+  "source_commit": "70c00f042a6ecc65c6a2d90435c60865b4431cb6",
+  "simulated": true,
+  "hardware_connected": false,
+  "field_signed": false,
+  "production_open": false,
+  "collection": "Windows, isolated suite runs, identity and rig rerun, full source browser pass",
+  "baseline": {
+    "baseline": "1.2.0",
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false,
+    "complete": true,
+    "suites": {
+      "appeal": 149,
+      "continuity": 149,
+      "delivery": 159,
+      "dr": 212,
+      "endurance": 133,
+      "extra30": 4,
+      "fault": 119,
+      "field": 185,
+      "fleet": 204,
+      "identity": 130,
+      "live": 137,
+      "network": 213,
+      "p2": 56,
+      "p3": 36,
+      "pair": 90,
+      "pilot": 47,
+      "rc": 243,
+      "readiness": 58,
+      "rig": 103,
+      "shift": 49,
+      "storage": 152,
+      "switch": 152,
+      "trial": 106,
+      "v30": 184,
+      "warehouse": 48,
+      "workbench": 65,
+      "chain_network": 1,
+      "chain": 132
+    },
+    "tests": 3316,
+    "browsers": {
+      "network/browser/managed.json": 19,
+      "network/browser/result.json": 58,
+      "legacy/browser/cases/result.json": 16,
+      "legacy/browser/floor/result.json": 11,
+      "legacy/browser/handoff/result.json": 27,
+      "legacy/browser/identity/result.json": 129,
+      "legacy/browser/layout/result.json": 25,
+      "legacy/browser/manage/result.json": 12,
+      "walk/browser/cases/result.json": 18,
+      "walk/browser/control/result.json": 22,
+      "walk/browser/floor/result.json": 18,
+      "walk/browser/login/result.json": 12,
+      "walk/browser/manifest/result.json": 23,
+      "browser/chain-ui/checks.json": 63,
+      "browser/chain-ui-fixture/checks.json": 66
+    },
+    "previous_ui": 390,
+    "chain_backend": "source",
+    "chain_ui": 63,
+    "mock_ui": 66,
+    "matched_files": 39
+  },
+  "orders": {
+    "version": "1.3.0",
+    "source": "Windows loopback",
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false,
+    "tests": 63,
+    "browser": 63,
+    "layouts": 20,
+    "metrics": {
+      "orders": 100000,
+      "claims": 10000,
+      "stores": 5,
+      "staff": 30,
+      "buyers": 30000,
+      "days": 180,
+      "skus": 200,
+      "batches": 1400,
+      "seconds": 10.243,
+      "search_ms": [
+        84.3,
+        80.1,
+        74.7,
+        82.6
+      ]
+    }
+  },
+  "totals": {
+    "automated": 3379,
+    "browser": 582,
+    "gate_self_tests": 36,
+    "rows": 3997
+  },
+  "checks_sha256": "251da549eac9b4a53924222d0665c9b77f32cecb9e8b796f9b782aee427797d5",
+  "additional_checks": {
+    "installer": {
+      "version": "1.2.0",
+      "sha256": "92f7af9093f4fa3a710242e7c07e238b33127df5feee03147329994b41a69724",
+      "verified": true,
+      "chain_ui": 63,
+      "fixture_ui": 66
+    },
+    "joint_recovery": {
+      "simulated": true,
+      "original_orders": 1,
+      "tables": {
+        "trade_config": 1,
+        "trade_shop": 5,
+        "trade_sku": 200,
+        "trade_buyer": 30000,
+        "trade_staff": 30,
+        "trade_order": 100001,
+        "trade_line": 138462,
+        "trade_shipment": 96902,
+        "trade_case": 10001,
+        "trade_intake": 4001,
+        "trade_event": 7
+      },
+      "recovered": true,
+      "pending_blocked": true,
+      "duplicate_replayed": true
+    },
+    "central_diagnostics": {
+      "count": 20,
+      "hub_scm": "WARN",
+      "business": "SKIP",
+      "node": "SKIP"
+    },
+    "simulated_calendar": {
+      "snapshots": 672,
+      "failures_recovered": 7
+    }
+  },
+  "github_develop": {
+    "run_id": 52242012655,
+    "hash": "sha256:fec0e922719cd12d865a3335cbf9baa4a3c9cd4494a04226c04a3ae3247ca968",
+    "baseline_fast": {
+      "tests": 271,
+      "chain_ui": 63,
+      "mock_ui": 66
+    },
+    "orders": {
+      "tests": 63,
+      "browser": 63
+    },
+    "conclusion": "success"
+  }
+}
