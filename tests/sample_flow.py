@@ -416,7 +416,11 @@ def test_strip_mask():
 def test_guard(level, expected):
     out = io.BytesIO()
     Image.new("L", (176, 144), level).save(out, "JPEG")
-    frame = model.exposure_guard(out.getvalue(), FRAME)
+    raw = dict(frames=[dict(FRAME)], tokens=123)
+    reviewed = model.for_review(raw, [out.getvalue()])
+    frame = reviewed["frames"][0]
+    assert reviewed["tokens"] == 123 and raw["frames"][0] == FRAME
+    assert frame is not raw["frames"][0]
     assert frame["quality"] == expected
     if expected != "CLEAR":
         assert frame["product"] == "UNKNOWN" and frame["count"] is None

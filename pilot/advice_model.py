@@ -185,6 +185,14 @@ def exposure_guard(jpeg_bytes,row):
     return dict(EXAMPLE,slot=row["slot"],quality=issue)
 
 
+def for_review(outcome, pictures):
+    """Only suppress unreliable inferences in the operational view. QA scores provider frames."""
+    return dict(outcome, frames=[
+        dict(exposure_guard(jpg, row))
+        for jpg, row in zip(pictures, outcome["frames"], strict=True)
+    ])
+
+
 def cloud(pictures):
     if not settings()["enabled"]:
         raise ProviderError("DISABLED")
@@ -253,7 +261,6 @@ def cloud(pictures):
         if choice["finish_reason"] != "stop" or choice["message"]["role"] != "assistant":
             raise ProviderError("INCOMPLETE")
         frames = parse(choice["message"]["content"], len(pictures))
-        frames = [exposure_guard(image,row) for image,row in zip(pictures,frames,strict=True)]
         return dict(frames=frames, model=MODEL, tokens=cost, effort=EFFORT, usage=usage,
                     effort_echoed="reasoning_effort" in obj,
                     elapsed_ms=round(1000 * (time.monotonic() - started)))

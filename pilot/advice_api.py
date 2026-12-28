@@ -207,6 +207,8 @@ def work(repo, env, scope, job, mode, photos, token):
                 raise
             if meter:
                 meter.finish(job,outcome.get("usage"),True)
+            if mode == "CLOUD":
+                outcome = model.for_review(outcome, photos)
             for row, jpg in zip(outcome["frames"], photos, strict=True):
                 row["barcode"], row["scan"] = model.barcode(jpg)
             result = dict(result=outcome)
