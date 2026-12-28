@@ -31,15 +31,15 @@ jobs:
       PYTHONDONTWRITEBYTECODE: "1"
       SCOPE: ${{ inputs.scope || 'fast' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
           cache-dependency-path: requirements.lock
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "24"
           cache: npm
@@ -63,6 +63,8 @@ jobs:
       - name: Run the selected baseline against fresh data
         shell: pwsh
         run: |
+          python -B -c "from pilot import delivery; print([(row['id'],row['status']) for row in delivery.check()['checks']])"
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
           python -B -u -m tools.verify_baseline --mode $env:SCOPE --reports artifacts/ci
           if ($LASTEXITCODE) {
             $failed = $LASTEXITCODE
@@ -72,7 +74,7 @@ jobs:
             exit $failed
           }
       - name: Upload only the check inventory and totals
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: wh1-${{ github.run_id }}-${{ github.run_attempt }}
           retention-days: 7

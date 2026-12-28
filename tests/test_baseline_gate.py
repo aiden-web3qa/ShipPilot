@@ -120,3 +120,14 @@ def test_pair_receipt(tmp_path, case):
             gate.receipt(f)
     else:
         assert gate.receipt(f) == 39
+
+
+def test_diagnostic_summary_only():
+    from tools.verify_baseline import diagnosis
+
+    output = list(
+        diagnosis(
+            "FAILED tests/example.py::test_one\nE   ValueError: no storage\nE  ValueError: password=private\nE   ValueError: https://private/\nraw body"
+        )
+    )
+    assert output == ["FAILED tests/example.py::test_one", "E   ValueError: no storage"]

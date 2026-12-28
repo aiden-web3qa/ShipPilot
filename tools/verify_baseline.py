@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -20,6 +21,21 @@ def external_temp(path):
     return {key: str(path) for key in ("TMPDIR", "TMP", "TEMP")}
 
 
+def diagnosis(log):
+    # Never upload raw logs, credentials, SQL or captured request/response data.
+    for line in log.splitlines():
+        if re.match(
+            r"^(?:FAILED |ERROR |E +[a-zA-Z0-9_.]+(?:Error|Exception):|E +assert |[a-zA-Z0-9_.]+Error:|tests[\\/][^ ]+:[0-9]+:)",
+            line,
+        ):
+            if re.search(
+                r"(?i)authorization|password|secret|api.key|token|cookie|://|bearer|@|-----BEGIN", line
+            ):
+                continue
+            line = re.sub(r"[A-Za-z]:[\\/][^ ]*", "<path>", line)
+            yield re.sub(r"[a-zA-Z0-9_-]{28,}", "<id>", line)[:180]
+
+
 def run(root, label, argv, env, timeout=3600):
     print("START", label, flush=True)
     log = root / (label + ".log")
@@ -27,6 +43,10 @@ def run(root, label, argv, env, timeout=3600):
         process = subprocess.run(
             argv, cwd=BASE, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=timeout
         )
+    if process.returncode:
+        excerpts = list(dict.fromkeys(diagnosis(log.read_text(encoding="utf8", errors="replace"))))
+        for line in excerpts[:18]:
+            print("Failure detail |", line, flush=True)
     require(process.returncode == 0, f"{label} failed ({process.returncode}). Inspect {log}")
     print("PASS", label, flush=True)
 
