@@ -12,7 +12,7 @@ from pathlib import Path
 import psycopg
 from psycopg.conninfo import make_conninfo
 
-from lab.cluster import executable, run
+from lab.cluster import executable, run, runner_access
 from pilot.persist_pg_data import dump, restore, verify
 from pilot.persist_pg_schema import VERSION, migrate
 
@@ -24,6 +24,8 @@ def _init(root, data, secret):
         raise RuntimeError("PG_CLUSTER_INCOMPLETE")
     # Never put a password in command arguments, the manifest or the server log.
     with tempfile.TemporaryDirectory(prefix="init-secret-") as temp:
+        runner_access(root)
+        runner_access(Path(temp))
         passwd = Path(temp) / "pw"
         passwd.write_bytes(secret.encode("utf8") + b"\n")
         run(

@@ -22,7 +22,7 @@ def main():
         raise SystemExit("This preflight runs only on Windows Actions")
     # The Windows hosted image uses an elevated account. initdb launches a
     # restricted child. Probe an empty directory inside RUNNER_TEMP, not a
-    # profile or persistent service location. Do not touch permissions.
+    # profile or persistent service location. The fresh DB folders grant access only to the job user.
     shared = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
     opts = settings()
     with TemporaryDirectory(dir=shared, prefix="wh1-") as tmp:

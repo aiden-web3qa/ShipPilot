@@ -1,6 +1,8 @@
 """Loopback-only disposable PostgreSQL. No service installation or access to existing databases."""
 
+import csv
 import os
+import re
 import secrets
 import shutil
 import socket
@@ -43,10 +45,39 @@ def run(name, *args):
             raise RuntimeError(name + " " + output.read().decode("utf8", "replace")[-1800:])
 
 
+def runner_access(directory):
+    """initdb drops the Administrators SID. Keep its own account on fresh CI directories."""
+    if not (
+        os.name == "nt"
+        and os.environ.get("GITHUB_ACTIONS") == "true"
+        and os.environ.get("RUNNER_OS") == "Windows"
+    ):
+        return
+    directory = Path(directory)
+    if directory.is_symlink() or directory.is_junction() or any(directory.iterdir()):
+        raise RuntimeError("Expected an empty test directory")
+    path = directory.resolve(strict=True)
+    allowed = [Path(tempfile.gettempdir()).resolve(), Path(os.environ["RUNNER_TEMP"]).resolve()]
+    if not any(parent in path.parents for parent in allowed):
+        raise RuntimeError("Database test directory outside runner temporary storage")
+    system = Path(os.environ["SystemRoot"]) / "System32"
+    account = subprocess.check_output([system / "whoami.exe", "/user", "/fo", "csv", "/nh"], timeout=10)
+    sid = next(csv.reader(account.decode("ascii", "replace").splitlines()))[-1]
+    if not re.fullmatch(r"S-1-5-21-(?:[0-9]+-){3}[0-9]+", sid):
+        raise RuntimeError("Expected a Windows user SID")
+    subprocess.run(
+        [system / "icacls.exe", path, "/grant:r", f"*{sid}:(OI)(CI)M"],
+        check=True,
+        timeout=15,
+        capture_output=True,
+    )
+
+
 @contextmanager
 def temporary():
     with tempfile.TemporaryDirectory(prefix="ship-pg-", ignore_cleanup_errors=True) as wd:
         d = Path(wd)
+        runner_access(d)
         data = d / "data"
         passwd = d / "pw"
         pwd = secrets.token_hex(24)

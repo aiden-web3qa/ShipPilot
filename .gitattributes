@@ -10,3 +10,5 @@
 *.sqlite3 binary
 *.sig binary
 tests/baseline/** whitespace=cr-at-eol
+pilot/persist_pg.py whitespace=cr-at-eol
+lab/cluster.py whitespace=cr-at-eol
