@@ -3,12 +3,14 @@
 import argparse
 import json
 import tkinter as tk
+import webbrowser
 from pathlib import Path
 from tkinter import filedialog, messagebox
 
 from pilot.delivery_wizard_field import FieldWindow, stamp
 from pilot.delivery_wizard_ui import AMBER, EDGE, INK, MINT, PAPER, RED, SUB, TEAL, problem
 
+HOSTED_URL = "https://api.hazelsight.work/"
 ROLES = {
     "desk": ("单机工作台", "在这台电脑办理业务，首次启动时创建账号。", "启动工作台"),
     "hub": ("中央机", "管理联网工位、集中调度、签收和备份。", "启动中央服务"),
@@ -138,7 +140,20 @@ class Wizard(FieldWindow):
                 lambda: filedialog.askopenfilename(parent=self.tk, title="选择由中央机签发的配对文件"),
             )
             self.note(box, "请核对文件来自可信中央机，勿通过公共群聊转发。", AMBER)
-        self.button(self.row(top=18), "检查环境   →", self.check, "check", type_="primary")
+        row = self.row(top=18)
+        self.button(row, "检查环境   →", self.check, "check", type_="primary")
+        self.remote(row)
+
+    def remote(self, row):
+        self.button(row, "打开云端工作台", self.open_remote, "remote")
+        self.note(self.row(top=8), "仅需远程办公可直接登录云端。云端与本机分开保存账号和数据，不会自动上传本机资料。")
+
+    def open_remote(self):
+        try:
+            if not webbrowser.open_new_tab(HOSTED_URL):
+                raise OSError()
+        except (OSError, webbrowser.Error):
+            self.notice("未能启动默认浏览器，请手动访问 " + HOSTED_URL, True)
 
     def check(self):
         if not self.trusted:
@@ -263,6 +278,7 @@ class Wizard(FieldWindow):
             self.button(row, "打开主管工作台", lambda: self.launch(True), "supervisor")
         if role == "node":
             self.button(row, "打开岗位工作台", lambda: self.launch(True), "station_desk")
+        self.remote(row)
         box = self.panel()
         self.note(box, "本机配置", INK, size=17, bold=True, top=0)
         for key, name in (("business", "业务目录"), ("hub", "中央目录"), ("node", "工位目录")):

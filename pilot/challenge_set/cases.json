@@ -1,0 +1,158 @@
+[
+  {
+    "id": "H01",
+    "stage": "SHIP",
+    "truth": {
+      "quality": "DARK",
+      "product": "UNKNOWN",
+      "mark": "UNKNOWN",
+      "count": null,
+      "package": "UNKNOWN",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "f5edbf0fb840858e15c2f2537e7878a95e1291dbb62b50f6372fe312ba8e8855"
+  },
+  {
+    "id": "H02",
+    "stage": "RETURN",
+    "truth": {
+      "quality": "GLARE",
+      "product": "UNKNOWN",
+      "mark": "UNKNOWN",
+      "count": null,
+      "package": "UNKNOWN",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "06036646aa047085b73b7f07501c82199111541d5f91b11dac05984f1110b337"
+  },
+  {
+    "id": "H03",
+    "stage": "SERVICE",
+    "truth": {
+      "quality": "DARK",
+      "product": "UNKNOWN",
+      "mark": "UNKNOWN",
+      "count": null,
+      "package": "UNKNOWN",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "d755677de7fa0519fe282bebad5d7427e483e4d1fa172d896873668b7d592fd5"
+  },
+  {
+    "id": "H04",
+    "stage": "SHIP",
+    "truth": {
+      "quality": "GLARE",
+      "product": "UNKNOWN",
+      "mark": "UNKNOWN",
+      "count": null,
+      "package": "UNKNOWN",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "b44d7b4a81ff30f56f6803c7f671ea4bc9819f792d64034824fad4794ef15f79"
+  },
+  {
+    "id": "H05",
+    "stage": "RETURN",
+    "truth": {
+      "quality": "CLEAR",
+      "product": "UNKNOWN",
+      "mark": "UNKNOWN",
+      "count": null,
+      "package": "UNKNOWN",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "bb60cff4e7564b279aba6cb2fe4ced3ca667c780eaa6c13c04e6e2739236c089"
+  },
+  {
+    "id": "H06",
+    "stage": "SERVICE",
+    "truth": {
+      "quality": "CLEAR",
+      "product": "UNKNOWN",
+      "mark": "UNKNOWN",
+      "count": null,
+      "package": "UNKNOWN",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "c8aa739b922511220d6d243cceb348181ec3dc15cd144af0bf8e899fab48b31f"
+  },
+  {
+    "id": "H07",
+    "stage": "SHIP",
+    "truth": {
+      "quality": "CLEAR",
+      "package": "INTACT",
+      "product": "UNKNOWN",
+      "mark": "UNKNOWN",
+      "count": null,
+      "zone": "UNKNOWN"
+    },
+    "sha256": "61db31784e22972ec867b2ed3d01198d9c9266d0bd722dba4bcf8826681538fd"
+  },
+  {
+    "id": "H08",
+    "stage": "RETURN",
+    "truth": {
+      "quality": "CLEAR",
+      "package": "OPEN",
+      "product": "UNKNOWN",
+      "mark": "UNKNOWN",
+      "count": null,
+      "zone": "UNKNOWN"
+    },
+    "sha256": "604d50c5f43470aca2a1a9e79cc69962365a28f94ce94573435b87a81041f935"
+  },
+  {
+    "id": "H09",
+    "stage": "SERVICE",
+    "truth": {
+      "product": "APPLE",
+      "count": 2,
+      "mark": "GREEN_PATCH",
+      "zone": "MR",
+      "quality": "CLEAR",
+      "package": "UNKNOWN"
+    },
+    "sha256": "6fa9e774b0358e7460194cc65b9259233c2f7d9142535a948b1ce2a41a5178f3"
+  },
+  {
+    "id": "H10",
+    "stage": "SHIP",
+    "truth": {
+      "product": "ORANGE",
+      "count": 3,
+      "mark": "NORMAL",
+      "zone": "UNKNOWN",
+      "quality": "CLEAR",
+      "package": "UNKNOWN"
+    },
+    "sha256": "39caf1bb132aad24c6e64ca045aac8789bb5474c090cf6c3749bd5f314d5ddc0"
+  },
+  {
+    "id": "H11",
+    "stage": "RETURN",
+    "truth": {
+      "product": "APPLE",
+      "count": 3,
+      "mark": "NORMAL",
+      "zone": "UNKNOWN",
+      "quality": "CLEAR",
+      "package": "UNKNOWN"
+    },
+    "sha256": "7eeb0f96dc68a331f62b557afbdc699d3a8f81fca9afc7369c0397af78ca09c5"
+  },
+  {
+    "id": "H12",
+    "stage": "SERVICE",
+    "truth": {
+      "product": "ORANGE",
+      "count": 2,
+      "mark": "BROWN_PATCH",
+      "zone": "MR",
+      "quality": "CLEAR",
+      "package": "UNKNOWN"
+    },
+    "sha256": "263506e8b142b4222a5932fc7ea79eb72ab79272c85f9ab6fc1da95bae9eff14"
+  }
+]

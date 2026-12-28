@@ -48,6 +48,7 @@ export function available(d:Desk){
  }
  if(stampEnabled.value&&d==='manage'&&can('approve'))panels.stamp='签收与签时'
  if(hosted.value&&d==='manage'&&(can('manage')||can('ops')))panels.hosting='服务与费用'
+ if(chainEnabled.value&&!chainStation.value&&((d==='manage'&&can('manage')&&can('approve'))||(d==='risk'&&can('risk'))))panels.samples='业务样本库'
  return panels
 }
 export function allowed(){return roles.filter(d=>Object.keys(available(d)).length)}

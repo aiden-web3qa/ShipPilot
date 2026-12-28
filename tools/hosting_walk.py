@@ -26,7 +26,7 @@ from tools.baseline_report import require
 from tools.trade_walk import team
 
 
-def walk(output, *, quality=False):
+def walk(output, *, quality=False, samples=False):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     with TemporaryDirectory(prefix="host-") as folder:
@@ -114,9 +114,22 @@ def walk(output, *, quality=False):
                     TRADE_REPORT=str(output),
                     TEST_PIN=pin,
                 )
-                script = "tests/recognition-ui.cjs" if quality else "tests/hosting-ui.cjs"
-                subprocess.run(["node", script], check=True, timeout=420, env=child)
+                script = "tests/samples-ui.cjs" if samples else "tests/recognition-ui.cjs" if quality else "tests/hosting-ui.cjs"
+                if samples:
+                    from pilot import advice_model as model
+                    from tests.recognition_flow import USAGE
+
+                    def local(images):
+                        assert len(images) == 1
+                        frame = dict(model.EXAMPLE, quality="CLEAR", product="APPLE", count=1,
+                                     mark="NORMAL", confidence="HIGH", slot=1)
+                        return dict(frames=[frame], usage=USAGE, tokens=320, elapsed_ms=25)
+
+                    with patch.object(model,"cloud",local), patch.object(model,"_CREDENTIALS",("unused","stub")), patch.dict(os.environ,SHIP_AI_CLOUD="1",SHIP_AI_DAILY="30"):
+                        subprocess.run(["node", script], check=True, timeout=420, env=child)
+                else:
+                    subprocess.run(["node", script], check=True, timeout=420, env=child)
 
 
 if __name__ == "__main__":
-    walk(Path(sys.argv[1]), quality=sys.argv[2:] == ["--quality"])
+    walk(Path(sys.argv[1]), quality=sys.argv[2:] == ["--quality"], samples=sys.argv[2:] == ["--samples"])

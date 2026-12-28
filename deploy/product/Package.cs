@@ -242,7 +242,7 @@ static class Package {
             window.MaximizeBox=false;
             window.StartPosition=FormStartPosition.CenterScreen;
             var title=new Label{Left=30,Top=27,Width=500,Height=42,Text="发货留证与退货风控",Font=new Font(window.Font.FontFamily,18,FontStyle.Bold),ForeColor=Color.FromArgb(16,57,75)};
-            var info=new Label{Left=34,Top=82,Width=512,Height=90,Text="WH1    /    离线试运行版    ·    仅当前用户\r\n请先正常关闭工作台、工位与中央服务。版本切换保留业务数据。\r\n"+root};
+            var info=new Label{Left=34,Top=82,Width=512,Height=90,Text="WH1    /    云端入口与本机工作台    ·    仅当前用户\r\n请先正常关闭工作台、工位与中央服务。版本切换保留业务数据。\r\n"+root};
             headline=new Label{Left=34,Top=175,Width=510,Height=50,Text="内含运行环境，无需另装 Python 或 Node.js。"};
             meter=new ProgressBar{Left=34,Top=225,Width=512,Height=7};
             var openFolder=new Button{Left=34,Top=252,Width=153,Height=40,Text="打开程序目录",Visible=false,FlatStyle=FlatStyle.Flat,ForeColor=Color.FromArgb(16,57,75)};

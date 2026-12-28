@@ -130,6 +130,7 @@ def crosscheck(env):
                 env.exports.read(job, ext)
     return dict(
         **(count or {}),
+        **({"samples": schema["samples"]} if "samples" in schema else {}),
         **({"advice": schema["advice"]} if "advice" in schema else {}),
         **({"dossier": schema["dossier"]} if "dossier" in schema else {}),
         **({"trade": schema["trade"]} if "trade" in schema else {}),
@@ -143,7 +144,8 @@ def crosscheck(env):
 
 def comparable(state):
     return (
-        ({"advice": state["advice"]} if "advice" in state else {})
+        ({"samples": state["samples"]} if "samples" in state else {})
+        | ({"advice": state["advice"]} if "advice" in state else {})
         | ({"dossier": state["dossier"]} if "dossier" in state else {})
         | ({"trade": state["trade"]} if "trade" in state else {})
         | {

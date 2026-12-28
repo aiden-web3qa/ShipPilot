@@ -16,3 +16,4 @@ console/Workbench.vue whitespace=cr-at-eol
 pilot/persist_check.py whitespace=cr-at-eol
 pilot/persist_pg_data.py whitespace=cr-at-eol
 tests/identity_floor.py whitespace=cr-at-eol
+deploy/product/Package.cs whitespace=cr-at-eol

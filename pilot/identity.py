@@ -154,6 +154,9 @@ class Gateway:
         if hosted and path=="/hosting/state":
             from pilot.hosted import operations
             return reply(operations(repo,req,user,data))
+        if repo and path.startswith("/samples/"):
+            from pilot.sample_api import handle as samples
+            return samples(repo, req, user, data)
         if repo and path.startswith("/advice/"):
             from pilot.advice_api import handle as advice
 

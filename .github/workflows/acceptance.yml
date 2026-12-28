@@ -72,6 +72,8 @@ jobs:
         run: python -B -u -m tools.verify_hosting --reports artifacts/hosting
       - name: 验证固定模型、合成图评分、共用额度和验收面板（离线）
         run: python -B -u -m tools.verify_recognition --reports artifacts/recognition
+      - name: 验证样本授权、脱敏、双人复核、撤回、恢复和专项识别
+        run: python -B -u -m tools.verify_samples --reports artifacts/samples
       - name: Run the selected baseline against fresh data
         shell: pwsh
         run: |
@@ -99,6 +101,7 @@ jobs:
             artifacts/advice/result.json
             artifacts/hosting/result.json
             artifacts/recognition/result.json
+            artifacts/samples/result.json
 
   linux:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository

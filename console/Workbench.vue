@@ -4,6 +4,7 @@ import {computed,ref,onMounted,onUnmounted,watch} from 'vue'
 import {request,type Lab} from './session'
 import {desks,allowed,available,go,route,type Desk} from './workbench'
 const HostingDesk=deferred(()=>import('./HostingDesk.vue'))
+const SampleDesk=deferred(()=>import('./SampleDesk.vue'))
 const OrderDesk=deferred(()=>import('./OrderDesk.vue'))
 const FloorDesk=deferred(()=>import('./FloorDesk.vue'))
 const ChainDesk=deferred(()=>import('./ChainDesk.vue'))
@@ -153,6 +154,7 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
       <FaultNotice v-if="secure&&lab.faults&&(can('service')||can('risk')||can('approve'))&&(desk==='service'||desk==='risk')" :desk="desk" :panel="panel"/>
       <div class="work-body" :key="visitId" :data-work="desk+'-'+panel">
         <HostingDesk v-if="lab.hosted&&desk==='manage'&&panel==='hosting'" />
+          <SampleDesk v-else-if="panel==='samples'&&lab.chain" :key="desk"/>
         <OrderDesk v-else-if="panel==='orders'&&secure&&lab.storage" :key="desk" :desk="desk" :lab="lab"/>
         <ChainDesk v-else-if="panel==='chain'&&secure&&lab.chain&&(desk==='shipping'||desk==='returns'||desk==='manage')" :key="desk" :lab="lab" :desk="desk"/>
         <TrialDesk v-else-if="panel==='trial'&&secure&&lab.trial" :key="desk" :desk="desk" @capture="change('capture')"/>
