@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>双工位模拟验收 · WH1</title><style>
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;color:#153943;background:#f3f7f6;padding:26px 4%;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+header,.row,.links{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+header{color:#07675c;border-bottom:1px solid #c9d9d6;padding-bottom:12px;font-weight:bold}
+h1{font-size:clamp(24px,4vw,34px);margin:16px 0 6px}h2{font-size:20px;margin-bottom:10px}h3{font-size:17px;margin:10px 0}p{margin:6px 0 10px}
+section,article{background:white;border:1px solid #d0dfda;border-radius:12px;padding:17px;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:13px}
+strong,span{color:#056458}.links{justify-content:flex-start}a{color:#005f5b;padding:6px 10px;background:#e4f4ee;border-radius:6px}
+small{font-variant-numeric:tabular-nums;color:#516b70;display:inline-block;min-width:144px}
+aside{border-left:4px solid #af6416;padding:10px 15px;background:#fff2dc;color:#65360b}
+li{padding:4px 0}code{font-size:14px}ol{margin:0;padding-left:24px}
+@media print{.links{display:none}article,li{break-inside:avoid}body{padding:0;background:white;font-size:11pt}}
+</style><header>发货留证　/　WH1　1.1.1 <b>批次　54D85048</b></header>
+<h1>双工位断网与恢复演练</h1>
+<aside>本机模拟 · 未接入真实外设 · 未现场签认 · 禁止用于真实交付</aside>
+<p>开始时间　2026-12-28T10:19:56.381+00:00　共 <strong>4 件模拟包裹、8 段录像、4 份回执</strong>。重启时两台工位各保留 2 条事件，补传后全部清零。恢复副本逐笔复核通过。</p>
+<h2>逐单核对</h2><div class="grid"><article><div class="row"><b>ST-03　发货</b><span>在线签收</span></div>
+        <h3>SIM-ON-ST-03-54D85048</h3><p>模拟重量 1800 克 · 待传 0 条 · 两路各 30 帧</p>
+        <p>回执 <code>f9f4742736c4e0e415637d831842deeb</code></p><p>封存阶段 501 毫秒　同步复核 575 毫秒</p>
+        <div class="links"><a href="SIM-ON-ST-03-54D85048/top.mp4">查看俯拍录像</a><a href="SIM-ON-ST-03-54D85048/side.mp4">查看侧拍录像</a></div></article><article><div class="row"><b>RC-02　退货</b><span>在线签收</span></div>
+        <h3>SIM-ON-RC-02-54D85048</h3><p>模拟重量 1800 克 · 待传 0 条 · 两路各 30 帧</p>
+        <p>回执 <code>b5f3eddabeb647c0d374e0276dc6f9e9</code></p><p>封存阶段 495 毫秒　同步复核 605 毫秒</p>
+        <div class="links"><a href="SIM-ON-RC-02-54D85048/top.mp4">查看俯拍录像</a><a href="SIM-ON-RC-02-54D85048/side.mp4">查看侧拍录像</a></div></article><article><div class="row"><b>ST-03　发货</b><span>断网后补传</span></div>
+        <h3>SIM-OFF-ST-03-54D85048</h3><p>模拟重量 1800 克 · 待传 0 条 · 两路各 30 帧</p>
+        <p>回执 <code>784f5a8e5ad8de95b93af1fd34d2af8d</code></p><p>封存阶段 2326 毫秒　同步复核 522 毫秒</p>
+        <div class="links"><a href="SIM-OFF-ST-03-54D85048/top.mp4">查看俯拍录像</a><a href="SIM-OFF-ST-03-54D85048/side.mp4">查看侧拍录像</a></div></article><article><div class="row"><b>RC-02　退货</b><span>断网后补传</span></div>
+        <h3>SIM-OFF-RC-02-54D85048</h3><p>模拟重量 1800 克 · 待传 0 条 · 两路各 30 帧</p>
+        <p>回执 <code>7e40853489425e5b4eb9fd7bc6742486</code></p><p>封存阶段 2327 毫秒　同步复核 624 毫秒</p>
+        <div class="links"><a href="SIM-OFF-RC-02-54D85048/top.mp4">查看俯拍录像</a><a href="SIM-OFF-RC-02-54D85048/side.mp4">查看侧拍录像</a></div></article></div>
+<h2>演练记录</h2><section><ol><li><small>10:19:56.381 UTC</small> 中央服务就绪，两个工位独立登记</li><li><small>10:19:56.723 UTC</small> 发货相机和退货秤故障分别阻止派单</li><li><small>10:19:57.135 UTC</small> 设备恢复后逐项认领、复核并关闭告警</li><li><small>10:19:59.058 UTC</small> 两台工位在线办理，签收后复查无重复记录</li><li><small>10:19:59.639 UTC</small> 领取第二批测试任务，重复派单与跨岗转派被拒绝</li><li><small>10:20:02.404 UTC</small> 停止中央监听，两台工位离线封存并保留各两条事件</li><li><small>10:20:07.754 UTC</small> 独立工位进程重启，中央未恢复时补传不成功</li><li><small>10:20:09.336 UTC</small> 中央恢复，两个工位补传并清空队列</li><li><small>10:20:09.569 UTC</small> 逐件比对工位、包裹、回执、重量与双路原件</li><li><small>10:20:10.348 UTC</small> 新建备份，通过解密与独立清单核对</li><li><small>10:20:10.596 UTC</small> 恢复到空目录，对账前拒绝启用</li><li><small>10:20:10.696 UTC</small> 原服务已停，独立核账后复核全部回执和原片</li></ol></section>
+<h2>结果适用范围</h2><p>从监听停止到重新就绪 8500 毫秒，从开始恢复到复核旧回执 344 毫秒。后者仅为同机恢复演练耗时，未覆盖异机部署、授权和恢复后首次业务签收。视频为合成 MP4，播放失败可从对应包裹目录用本地播放器打开。</p>
+<p>报告是生成时的快照，复核前请用独立保存的摘要运行核验工具。包裹与岗位联调库中的业务样例分别编号。</p></html>

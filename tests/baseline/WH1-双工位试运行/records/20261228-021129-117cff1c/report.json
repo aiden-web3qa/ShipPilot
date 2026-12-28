@@ -1,0 +1,155 @@
+{
+  "format": "WH1-pair/1",
+  "version": "1.1.1",
+  "batch": "C9D1B5CC",
+  "simulated": true,
+  "physical_devices": 0,
+  "field_signed": false,
+  "production_open": false,
+  "jobs": [
+    {
+      "parcel": "SIM-ON-ST-03-C9D1B5CC",
+      "station": "ST-03",
+      "pending": 1,
+      "mode": "online",
+      "seal_ms": 710,
+      "receipt": "b7ca5bca06e8c51a019cbcc554d93bef",
+      "upload_ms": 720,
+      "remaining": 0,
+      "media": {
+        "top": {
+          "sha256": "ef9bc02c5c465d02ca44be76d3e271cdda49a43fb63836f96ab662a909db1748",
+          "bytes": 27026
+        },
+        "side": {
+          "sha256": "c1e9c853ffce2d3a7c506eca8062626ec7b9ca661be4618e6f245930a8b44f4a",
+          "bytes": 19989
+        }
+      },
+      "weight_g": 1800,
+      "sample": "c3a712d99ffaedc193c71eae9a2398d7e291b813fa795c23f3bce64ca08fa7a7"
+    },
+    {
+      "parcel": "SIM-ON-RC-02-C9D1B5CC",
+      "station": "RC-02",
+      "pending": 1,
+      "mode": "online",
+      "seal_ms": 721,
+      "receipt": "08f259b632b97193150d46d9df7022c1",
+      "upload_ms": 751,
+      "remaining": 0,
+      "media": {
+        "top": {
+          "sha256": "0bd0283b98c1fcb6561683a7d2bc9c1ccf17061812ae0e24a6c9b75fa5f825be",
+          "bytes": 28014
+        },
+        "side": {
+          "sha256": "a6c8e4aa770f6118eec1cfbac5db3c8d276345c1c763c9277ec7c514a686781e",
+          "bytes": 20240
+        }
+      },
+      "weight_g": 1800,
+      "sample": "6e4fb618a55056ab9daf06a855085e26aabf834a28317f8e6bb911b3bde25891"
+    },
+    {
+      "parcel": "SIM-OFF-ST-03-C9D1B5CC",
+      "station": "ST-03",
+      "pending": 2,
+      "mode": "offline",
+      "seal_ms": 2468,
+      "receipt": "b658bc9ef4aa07b22be154aaff717632",
+      "upload_ms": 679,
+      "remaining": 0,
+      "media": {
+        "top": {
+          "sha256": "19607cb4c6ebbf4b83e2a5276501fafa0a291cad0ed666740767e2a379e20336",
+          "bytes": 27051
+        },
+        "side": {
+          "sha256": "f286af177575ee04bf3763dc11f4adc3d4931af6c816c6a86fc6fc71c5e069d7",
+          "bytes": 19995
+        }
+      },
+      "weight_g": 1800,
+      "sample": "c9c2c305942c86a4b27d5a7266f5e42b71566492f64c48428ae36c3f57fd8bad"
+    },
+    {
+      "parcel": "SIM-OFF-RC-02-C9D1B5CC",
+      "station": "RC-02",
+      "pending": 2,
+      "mode": "offline",
+      "seal_ms": 2468,
+      "receipt": "f575100b818c3fbcd0433c232645924c",
+      "upload_ms": 839,
+      "remaining": 0,
+      "media": {
+        "top": {
+          "sha256": "e7624a253d856046e28ed3503bafef447ccf57d249a5ffe5e3d17f93b6787881",
+          "bytes": 28055
+        },
+        "side": {
+          "sha256": "9b8426e7345d4eae57a0902fd9d4f088f8460f6483a15f0368856e7d4ba5ae71",
+          "bytes": 20268
+        }
+      },
+      "weight_g": 1800,
+      "sample": "e7cb0c33e0b0345f107613dbc098b1057aa924f0e4a3ba43b089d1f6a2b67f20"
+    }
+  ],
+  "steps": [
+    {
+      "code": "ready",
+      "at": "2026-12-28T10:11:31.955+00:00"
+    },
+    {
+      "code": "protect",
+      "at": "2026-12-28T10:11:32.506+00:00"
+    },
+    {
+      "code": "review",
+      "at": "2026-12-28T10:11:33.022+00:00"
+    },
+    {
+      "code": "normal",
+      "at": "2026-12-28T10:11:35.526+00:00"
+    },
+    {
+      "code": "lease",
+      "at": "2026-12-28T10:11:36.480+00:00"
+    },
+    {
+      "code": "outage",
+      "at": "2026-12-28T10:11:39.205+00:00"
+    },
+    {
+      "code": "restart",
+      "at": "2026-12-28T10:11:47.073+00:00"
+    },
+    {
+      "code": "sync",
+      "at": "2026-12-28T10:11:49.342+00:00"
+    },
+    {
+      "code": "identity",
+      "at": "2026-12-28T10:11:49.685+00:00"
+    },
+    {
+      "code": "backup",
+      "at": "2026-12-28T10:11:50.494+00:00"
+    },
+    {
+      "code": "isolated",
+      "at": "2026-12-28T10:11:50.759+00:00"
+    },
+    {
+      "code": "restored",
+      "at": "2026-12-28T10:11:50.870+00:00"
+    }
+  ],
+  "pending_after_restart": {
+    "ST-03": 2,
+    "RC-02": 2
+  },
+  "offline_ms": 11250,
+  "recovery_ms": 390
+}

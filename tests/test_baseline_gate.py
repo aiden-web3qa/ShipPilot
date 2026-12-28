@@ -1,0 +1,122 @@
+"""Negative and positive controls for the 1.2.0 regression gate."""
+
+import json
+from xml.etree import ElementTree as ET
+
+import pytest
+
+from tools import baseline_report as gate
+from tools.verify_baseline import external_temp
+
+
+def test_baseline():
+    source = gate.inventory()
+    assert len(source["suites"]) == 28
+    assert sum(map(len, source["suites"].values())) == 3316
+    assert sum(map(len, source["browsers"].values())) == 390 + 63 + 66
+
+
+@pytest.mark.parametrize("problem", ["", "duplicate", "renamed", "failure", "skipped", "error", "count"])
+def test_junit_gate(tmp_path, problem):
+    f = tmp_path / "tests.xml"
+    suite = ET.Element(
+        "testsuite", errors="0", failures="0", skipped="0", tests="3" if problem == "count" else "2"
+    )
+    ET.SubElement(suite, "testcase", classname="bin", name="a")
+    b = ET.SubElement(suite, "testcase", classname="bin", name="b")
+    if problem in ("error", "failure", "skipped"):
+        ET.SubElement(b, problem)
+    if problem in ("duplicate", "renamed"):
+        b.set("name", "a" if problem == "duplicate" else "x")
+    ET.ElementTree(suite).write(f)
+    expected = [["bin", "b"], ["bin", "a"]]
+    if problem:
+        with pytest.raises(ValueError):
+            gate.junit(f, expected)
+    else:
+        assert gate.junit(f, expected) == 2
+
+
+@pytest.mark.parametrize(
+    "problem", ["", "http", "errors", "simulated", "backend", "overflow", "missing", "wrong", "failed"]
+)
+def test_ui_gate(tmp_path, problem):
+    folder = tmp_path / "chain-ui"
+    folder.mkdir()
+    file = folder / "checks.json"
+    data = {
+        "passed": True,
+        "simulated": True,
+        "backend": "local-server",
+        "group": "chain-ui",
+        "notes": ["a", "b"],
+        "http": [],
+        "errors": [],
+        "layouts": [
+            {"name": s, "width": w, "overflow": 0}
+            for s in ("central", "return-review", "ship-review")
+            for w in (320, 360, 768, 1024, 1360)
+        ],
+    }
+    if problem in ("errors", "http"):
+        data[problem].append(500)
+    if problem == "failed":
+        data["passed"] = False
+    if problem == "simulated":
+        data["simulated"] = False
+    if problem == "backend":
+        data["backend"] = "browser-fixture"
+    if problem == "missing":
+        data["layouts"].pop()
+    if problem == "overflow":
+        data["layouts"][0]["overflow"] = 5
+    if problem == "wrong":
+        data["notes"][1] = "a"
+    file.write_text(json.dumps(data), encoding="utf-8")
+    if problem:
+        with pytest.raises(ValueError):
+            gate.browser(file, gate.CHAIN, ["a", "b"])
+    else:
+        assert gate.browser(file, gate.CHAIN, ["a", "b"]) == 2
+
+
+def test_temp_separate():
+    with pytest.raises(ValueError):
+        external_temp(gate.BASE / ".qa-hidden" / "test")
+    env = external_temp(gate.BASE.parent / "private")
+    assert set(env) == {"TEMP", "TMP", "TMPDIR"} and len(set(env.values())) == 1
+
+
+@pytest.mark.parametrize("case", ["", "repeated", "files", "weight", "unverified", "station", "parcel"])
+def test_pair_receipt(tmp_path, case):
+    f = tmp_path / "receipt.json"
+    a = {
+        "station": "ST-03",
+        "attempt": "a",
+        "receipt": "one",
+        "parcel": "QA-0001",
+        "offline": "NET_OFFLINE",
+        "central_files": 14,
+        "matched_files": 13,
+        "net_g": 1800,
+    }
+    b = dict(a, station="RC-02", attempt="b", receipt="two", central_files=27, matched_files=26)
+    updates = {
+        "station": {"station": "ST-03"},
+        "files": {"matched_files": 13},
+        "repeated": {"receipt": "one"},
+        "weight": {"net_g": 1700},
+        "parcel": {"parcel": "QA-0002"},
+    }
+    b.update(updates.get(case, {}))
+    f.write_text(
+        json.dumps(
+            dict(transport="TLS-loopback", hardware="SIMULATED", verified=case != "unverified", rows=[a, b])
+        ),
+        encoding="utf-8",
+    )
+    if case:
+        with pytest.raises(ValueError):
+            gate.receipt(f)
+    else:
+        assert gate.receipt(f) == 39

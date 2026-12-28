@@ -1,0 +1,8 @@
+{
+  "top": "@device_pnp_\\\\?\\usb#vid_0000&pid_0000&mi_00#replace-top#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\global",
+  "side": "@device_pnp_\\\\?\\usb#vid_0000&pid_0000&mi_00#replace-side#{65e8773d-8f56-11d0-a3b9-00a0c9223196}\\global",
+  "width": 1920,
+  "height": 1080,
+  "fps": 10,
+  "seconds": 20
+}

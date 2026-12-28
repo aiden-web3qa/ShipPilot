@@ -1,0 +1,155 @@
+{
+  "format": "WH1-pair/1",
+  "version": "1.1.1",
+  "batch": "54D85048",
+  "simulated": true,
+  "physical_devices": 0,
+  "field_signed": false,
+  "production_open": false,
+  "jobs": [
+    {
+      "parcel": "SIM-ON-ST-03-54D85048",
+      "station": "ST-03",
+      "pending": 1,
+      "mode": "online",
+      "seal_ms": 501,
+      "receipt": "f9f4742736c4e0e415637d831842deeb",
+      "upload_ms": 575,
+      "remaining": 0,
+      "media": {
+        "top": {
+          "sha256": "43c27a04e60c12b85a70941417bb1ed31ba955803b2684dd22d6a203e6fdc2d7",
+          "bytes": 27077
+        },
+        "side": {
+          "sha256": "115b21af0019c0d3a1231cb40eb3b5340ed512817ca12c8d7fb60dc9a24a5a84",
+          "bytes": 20028
+        }
+      },
+      "weight_g": 1800,
+      "sample": "08d230da9c0cabcbc81ea51ab3f9c4a1ac5b69e186452af479558172ad2f5238"
+    },
+    {
+      "parcel": "SIM-ON-RC-02-54D85048",
+      "station": "RC-02",
+      "pending": 1,
+      "mode": "online",
+      "seal_ms": 495,
+      "receipt": "b5f3eddabeb647c0d374e0276dc6f9e9",
+      "upload_ms": 605,
+      "remaining": 0,
+      "media": {
+        "top": {
+          "sha256": "06778473b40cd6b4ed34c63953deb22c5d44dce04eb53ebdcca24c37d8e4bfbf",
+          "bytes": 28008
+        },
+        "side": {
+          "sha256": "10ad2885a20a1e83c7660dd5a0ee7ccac6a0023120fe561191f02f749c932fb9",
+          "bytes": 20250
+        }
+      },
+      "weight_g": 1800,
+      "sample": "7f1bd4a45de009ad3934670b35942050df26eaf19f3000837fe9ed61d1178aac"
+    },
+    {
+      "parcel": "SIM-OFF-ST-03-54D85048",
+      "station": "ST-03",
+      "pending": 2,
+      "mode": "offline",
+      "seal_ms": 2326,
+      "receipt": "784f5a8e5ad8de95b93af1fd34d2af8d",
+      "upload_ms": 522,
+      "remaining": 0,
+      "media": {
+        "top": {
+          "sha256": "3575c7bbd92f466edca30a0fdfe1e61d51b485bd953c28f9ace1ce3a2003adf9",
+          "bytes": 27049
+        },
+        "side": {
+          "sha256": "1f80f3f0f223e51aa9a272485c1e82a8ec5cf8924a9fe05e5c1993aac5eaf0a0",
+          "bytes": 20000
+        }
+      },
+      "weight_g": 1800,
+      "sample": "03f1afab4b69b40243df909cdb1c50223bbefe251d6a49714eefc754317b21b1"
+    },
+    {
+      "parcel": "SIM-OFF-RC-02-54D85048",
+      "station": "RC-02",
+      "pending": 2,
+      "mode": "offline",
+      "seal_ms": 2327,
+      "receipt": "7e40853489425e5b4eb9fd7bc6742486",
+      "upload_ms": 624,
+      "remaining": 0,
+      "media": {
+        "top": {
+          "sha256": "e397dcad82cf928a99ac0e2f360f1bb9c7fbb380c20a5ea057268e11265040e0",
+          "bytes": 28016
+        },
+        "side": {
+          "sha256": "f430a2fbe46e5e11fccf8fab57ff92435c18ec043a6da1be67afafae5fd6c953",
+          "bytes": 20230
+        }
+      },
+      "weight_g": 1800,
+      "sample": "5431dc25c22ecd31308a9acdbaff397f593cb3c7dd73f75b1feed311e02ba24e"
+    }
+  ],
+  "steps": [
+    {
+      "code": "ready",
+      "at": "2026-12-28T10:19:56.381+00:00"
+    },
+    {
+      "code": "protect",
+      "at": "2026-12-28T10:19:56.723+00:00"
+    },
+    {
+      "code": "review",
+      "at": "2026-12-28T10:19:57.135+00:00"
+    },
+    {
+      "code": "normal",
+      "at": "2026-12-28T10:19:59.058+00:00"
+    },
+    {
+      "code": "lease",
+      "at": "2026-12-28T10:19:59.639+00:00"
+    },
+    {
+      "code": "outage",
+      "at": "2026-12-28T10:20:02.404+00:00"
+    },
+    {
+      "code": "restart",
+      "at": "2026-12-28T10:20:07.754+00:00"
+    },
+    {
+      "code": "sync",
+      "at": "2026-12-28T10:20:09.336+00:00"
+    },
+    {
+      "code": "identity",
+      "at": "2026-12-28T10:20:09.569+00:00"
+    },
+    {
+      "code": "backup",
+      "at": "2026-12-28T10:20:10.348+00:00"
+    },
+    {
+      "code": "isolated",
+      "at": "2026-12-28T10:20:10.596+00:00"
+    },
+    {
+      "code": "restored",
+      "at": "2026-12-28T10:20:10.696+00:00"
+    }
+  ],
+  "pending_after_restart": {
+    "ST-03": 2,
+    "RC-02": 2
+  },
+  "offline_ms": 8500,
+  "recovery_ms": 344
+}

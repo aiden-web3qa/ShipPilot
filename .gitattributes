@@ -1,0 +1,12 @@
+# Preserve exact fixture bytes and signed evidence on Windows checkout.
+* -text
+*.mp4 binary
+*.jpg binary
+*.png binary
+*.ts -text
+*.zip binary
+*.pdf binary
+*.onnx binary
+*.sqlite3 binary
+*.sig binary
+tests/baseline/** whitespace=cr-at-eol

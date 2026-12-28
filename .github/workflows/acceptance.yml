@@ -1,43 +1,82 @@
-name: Warehouse acceptance through WH1 service and disaster recovery
-on: [push, pull_request]
+name: ShipPilot software acceptance
+
+on:
+  push:
+    branches: [main, develop]
+    paths-ignore: ["**.md", "docs/验收归档/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "Windows regression scope"
+        type: choice
+        required: true
+        default: full
+        options: [full, fast, automated, ui]
+
 permissions:
   contents: read
+
+concurrency:
+  group: wh1-${{ github.workflow }}-${{ github.ref }}-${{ inputs.scope || 'fast' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
-  acceptance:
+  regression:
     runs-on: windows-latest
-    timeout-minutes: 180
+    timeout-minutes: 240
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      SCOPE: ${{ inputs.scope || 'fast' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.lock
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
+          node-version: "24"
           cache: npm
-      - run: python -m pip install -r requirements.lock
-      - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm install --prefix .local --ignore-scripts --no-audit --no-fund playwright@1.62.1
-      - shell: pwsh
+      - name: Install locked project dependencies
+        shell: pwsh
         run: |
-          $env:NODE_PATH=(Resolve-Path '.local/node_modules').Path
-          python -m tools.verify_fault --ui
+          python -m pip install --disable-pip-version-check -r requirements.lock
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -m tools.verify_readiness --suite readiness --ui
+          npm.cmd ci --ignore-scripts --no-audit --no-fund
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -m tools.verify_field --suite field --ui
+          npm.cmd install --prefix .local --ignore-scripts --no-audit --no-fund --no-save playwright@1.62.1
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -m tools.verify_live --suite live --ui
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -m tools.verify_fleet --suite fleet --ui
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -m tools.verify_network --suite network
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -m tools.verify_dr --suite dr --ui
-          if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          python -m tools.dr_soak --seconds 90 --interval 20 --period 8 --out artifacts/dr-soak
-      - uses: actions/upload-artifact@v4
-        if: always()
+          if (!(Test-Path 'C:\Program Files\Google\Chrome\Application\chrome.exe')) {
+            & .\.local\node_modules\.bin\playwright.cmd install chromium
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+      - name: Type check and build the workbench
+        run: npm.cmd run build
+      - name: Verify the regression gate
+        run: python -B -m pytest -q -W error tests/test_baseline_gate.py
+      - name: Run the selected baseline against fresh data
+        shell: pwsh
+        run: |
+          python -B -u -m tools.verify_baseline --mode $env:SCOPE --reports artifacts/ci
+          if ($LASTEXITCODE) {
+            $failed = $LASTEXITCODE
+            Get-ChildItem -LiteralPath artifacts/ci -Filter '*.log' -ErrorAction SilentlyContinue |
+              Sort-Object -Property LastWriteTime -Descending | Select-Object -First 1 |
+              ForEach-Object { Write-Output "Inspect failing group $($_.BaseName) locally." }
+            exit $failed
+          }
+      - name: Upload only the check inventory and totals
+        uses: actions/upload-artifact@v4
         with:
-          name: test-results
-          path: artifacts
+          name: wh1-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            artifacts/ci/summary/checks.csv
+            artifacts/ci/summary/result.json
