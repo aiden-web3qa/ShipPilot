@@ -25,7 +25,7 @@ def diagnosis(log):
     # Never upload raw logs, credentials, SQL or captured request/response data.
     for line in log.splitlines():
         if re.match(
-            r"^(?:FAILED |ERROR |E +[a-zA-Z0-9_.]+(?:Error|Exception):|E +assert |[a-zA-Z0-9_.]+Error:|tests[\\/][^ ]+:[0-9]+:)",
+            r"^(?:FAILED |ERROR |E +(?:initdb:|pg_ctl:|FATAL:)|E +[a-zA-Z0-9_.]+(?:Error|Exception):|E +assert |[a-zA-Z0-9_.]+Error:|tests[\\/][^ ]+:[0-9]+:)",
             line,
         ):
             if re.search(
@@ -215,6 +215,8 @@ def main():
     # TEMP inherited from the old network helper may be inside the source tree.
     # Windows deployment checks require the data and program roots to be separate.
     tmp_parent = Path(os.environ["LOCALAPPDATA"]) / "Temp"
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        tmp_parent = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
     tmp_parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(prefix="wh1-", dir=tmp_parent) as tmp:
         scratch = Path(tmp)

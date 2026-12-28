@@ -60,6 +60,8 @@ jobs:
         run: npm.cmd run build
       - name: Verify the regression gate
         run: python -B -m pytest -q -W error tests/test_baseline_gate.py
+      - name: Exercise initdb with a fresh loopback cluster
+        run: python -B -m tools.runner_postgres
       - name: Run the selected baseline against fresh data
         shell: pwsh
         run: |
