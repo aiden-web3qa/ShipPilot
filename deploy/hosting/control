@@ -51,9 +51,28 @@ update_vhost(){
   "$py" -B -m tools.hostproxy "$1" >"$work/new"
   mv "$work/new" "$vhost"
   if nginx -t && systemctl reload nginx;then
-    if [ "$1" = challenge ];then return;fi
-    sleep 2
-    if public_check;then return;fi
+    if [ "$1" = challenge ];then
+      # Nginx signals readiness asynchronously. Confirm the exact webroot before requesting ACME.
+      directory=$acme/.well-known/acme-challenge
+      install -d -m 0755 "$directory"
+      probe=$(mktemp "$directory/ship-XXXXXXXX")
+      tag=$(basename "$probe")
+      printf '%s' "$tag" >"$probe"
+      chmod 0644 "$probe"
+      served=no
+      for n in $(seq 1 12);do
+        if [ "$(curl -fs --noproxy '*' --max-time 3 --resolve "$host:80:127.0.0.1" "http://$host/.well-known/acme-challenge/$tag" || :)" = "$tag" ];then served=yes;break;fi
+        sleep 1
+      done
+      rm -f -- "$probe"
+      if [ "$served" = yes ];then echo 'ACME webroot ready';return;fi
+      echo 'ACME webroot unreachable, reverting vhost' >&2
+    else
+      for n in $(seq 1 8);do
+        sleep 1
+        if public_check;then return;fi
+      done
+    fi
   fi
   if [ -e "$work/old" ];then mv "$work/old" "$vhost";else rm -f -- "$vhost";fi
   nginx -t && systemctl reload nginx

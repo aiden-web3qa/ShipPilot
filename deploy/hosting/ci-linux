@@ -15,18 +15,21 @@ ctl=deploy/hosting/control
 "$ctl" init
 "$ctl" status
 "$ctl" challenge
-install -d /var/lib/shippilot-acme/.well-known/acme-challenge
+echo 'Verify unauthenticated ACME webroot'
+install -d -m 0755 /var/lib/shippilot-acme/.well-known/acme-challenge
 echo example-token >/var/lib/shippilot-acme/.well-known/acme-challenge/test
 curl -fsS --noproxy '*' --resolve "$host:80:127.0.0.1" "http://$host/.well-known/acme-challenge/test" | grep -qx example-token
 install -d -m 0700 "$cert"
 openssl req -x509 -nodes -newkey rsa:2048 -days 20 -subj "/CN=$host" -addext "subjectAltName=DNS:$host" -keyout "$cert/privkey.pem" -out "$cert/fullchain.pem" 2>/dev/null
 cp "$cert/fullchain.pem" "$cert/cert.pem"
 export CURL_CA_BUNDLE=$cert/fullchain.pem
+echo 'Verify TLS and secure proxy'
 "$ctl" https
 "$ctl" health
 test "$(curl -sS --noproxy '*' --resolve "$host:80:127.0.0.1" -o /dev/null -w '%{http_code}' "http://$host/")" = 301
 test "$(curl -sS --noproxy '*' --resolve "$host:443:127.0.0.1" -o /dev/null -w '%{http_code}' "https://$host/identity/setup" -X POST)" = 403
 test "$(curl -sS --noproxy '*' -o /dev/null -w '%{http_code}' http://127.0.0.1:17651/)" = 403
+echo 'Verify backend restart'
 systemctl restart shippilot
 for n in $(seq 1 48);do
     if "$ctl" health >/dev/null 2>&1;then
