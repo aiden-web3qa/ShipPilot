@@ -33,6 +33,11 @@ def _profile(serial, cameras, fault, visual):
 
 def sample(report, folder, serial, cameras, prompt, *, original=False):
     job = None
+    prepared = (
+        video.prepare_pair()
+        if original and serial is None and cameras is None and report["visual"] == "NORMAL"
+        else None
+    )
     with (
         video.preload() if cameras is not None else nullcontext() as worker,
         ThreadPoolExecutor(max_workers=1) as pool,
@@ -47,6 +52,8 @@ def sample(report, folder, serial, cameras, prompt, *, original=False):
             if original:
                 report["scan_at"] = scanned_at
             opts: dict = {"worker": worker} if cameras is not None else {}
+            if prepared is not None:
+                opts["prepared"] = prepared
             if original and cameras is None and serial is not None:
                 opts["simulated_seconds"] = 20
             job = pool.submit(

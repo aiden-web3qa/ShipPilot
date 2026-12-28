@@ -119,6 +119,36 @@ def _direct(cfg, role):
         yield from source.decode(video=0)
 
 
+def prepare_pair(token=None):
+    """Produce the two short simulated inputs before a scan, never the recording.
+
+    Rendering 40 full-HD RGB scenes while capturing creates artificial read stalls
+    on small machines. Keep at most one two-second YUV pair per active station.
+    Encoding, disk flush, actual timing and verification all remain after the scan.
+    """
+    if token is None:
+        token = secrets.randbits(24) << 4
+    pair = {}
+    for index, role in enumerate(VIEWS):
+        tag = token | (index + 1)
+        pair[role] = (tag, [
+            av.VideoFrame.from_image(_frame(tag, seq, 0)).reformat(format="yuv420p")
+            for seq in range(SIM["fps"] * SIM["seconds"])
+        ])
+    return pair
+
+
+def _play(frames):
+    start = time.monotonic_ns()
+    for seq, frame in enumerate(frames):
+        delay = start + seq * 100_000_000 - time.monotonic_ns()
+        if delay > 0:
+            time.sleep(delay / 1e9)
+        frame.time_base = _MS
+        frame.pts = seq * 100
+        yield frame
+
+
 def _simulate(cfg, tag, scenario):
     start = time.monotonic_ns()
     for seq in range(cfg["fps"] * cfg["seconds"]):
@@ -284,7 +314,7 @@ def _view(root, role, cfg, origin, source, tag):
     return row
 
 
-def _pair(root, config, scenario, origin, simulation=SIM):
+def _pair(root, config, scenario, origin, simulation=SIM, prepared=None):
     barrier = threading.Barrier(2, timeout=4)
     token = secrets.randbits(24) << 4
 
@@ -292,6 +322,9 @@ def _pair(root, config, scenario, origin, simulation=SIM):
         barrier.wait()
         if config is not None:
             return _view(root, role, config, origin, _direct(config, role), None)
+        if prepared is not None:
+            tag, frames = prepared[role]
+            return _view(root, role, simulation, origin, _play(frames), tag)
         tag = token | (index + 1)
         source = _simulate(simulation, tag, scenario if role == "top" else "NORMAL")
         return _view(root, role, simulation, origin, source, tag)
@@ -427,6 +460,7 @@ def capture(
     scan_ns: int | None = None,
     worker: _Preloaded | None = None,
     simulated_seconds: int = 2,
+    prepared: dict | None = None,
 ) -> dict:
     """Retain local test clips in a new or empty directory. No field authorization is issued."""
     now = time.monotonic_ns()
@@ -439,6 +473,10 @@ def capture(
     origin = scan_ns if scan_ns is not None else now
     if type(simulated_seconds) is not int or simulated_seconds not in (2, 20):
         raise ValueError("INVALID_SIM_DURATION")
+    if prepared is not None and (
+        config is not None or scenario != "NORMAL" or simulated_seconds != 2 or scan_ns is None
+    ):
+        raise ValueError("INVALID_SIM_PAIR")
     cfg = dict(SIM, seconds=simulated_seconds) if config is None else validate_config(config)
     issues: list[str] = []
     rows: list[dict] = []
@@ -448,7 +486,7 @@ def capture(
         if shutil.disk_usage(output).free < CONFIG["minimum_free_bytes"] + cfg["seconds"] * 4_000_000:
             issues.append("双路录像空间不足")
         elif config is None:
-            rows = _pair(output, None, scenario, origin, cfg)
+            rows = _pair(output, None, scenario, origin, cfg, prepared)
         elif os.name != "nt" or "dshow" not in av.formats_available:
             issues.append("本机未提供 Windows DirectShow 采集支持")
         else:

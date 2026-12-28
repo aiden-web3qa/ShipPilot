@@ -84,7 +84,9 @@ def _token(attempt):
     return int(hashlib.sha256(attempt.encode("ascii")).hexdigest()[:6], 16)
 
 
-def _fixtures(directory, attempt, scenario, origin):
+def _fixtures(directory, attempt, scenario, origin, prepared=None):
+    if prepared is not None:
+        return video._pair(directory, None, scenario, origin, prepared=prepared)
     barrier = threading.Barrier(2, timeout=4)
     token = _token(attempt) << 4
 
@@ -99,7 +101,7 @@ def _fixtures(directory, attempt, scenario, origin):
         return [job.result() for job in jobs]
 
 
-def _capture(directory, config, scenario, origin, attempt, worker):
+def _capture(directory, config, scenario, origin, attempt, worker, prepared=None):
     simulated = config is None
     issues: list[str] = []
     rows: list[dict] = []
@@ -113,7 +115,7 @@ def _capture(directory, config, scenario, origin, attempt, worker):
         ):
             issues.append("DISK_LOW")
         elif simulated:
-            rows = _fixtures(directory, attempt, scenario, origin)
+            rows = _fixtures(directory, attempt, scenario, origin, prepared)
         else:
             rows = video._isolate(directory, config, origin, worker)
             for role, row in zip(VIEWS, rows, strict=True):
@@ -326,11 +328,17 @@ def sample(report, folder, serial=None, cameras=None, prompt=None, *, cancelled=
             if stopped():
                 return
 
+            prepared = (
+                video.prepare_pair((_token(report["attempt"]) << 4) | 8)
+                if serial is None and cameras is None and report["visual"] == "NORMAL"
+                else None
+            )
+
             def capture_if_running(tick):
                 if stopped():
                     return None
                 return _capture(
-                    folder / "clips", cameras, report["visual"], tick, report["attempt"], worker
+                    folder / "clips", cameras, report["visual"], tick, report["attempt"], worker, prepared
                 )
 
             def trigger(tick):

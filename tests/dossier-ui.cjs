@@ -66,7 +66,13 @@ async function run(){
   try{
     const test=n=>page.getByTestId(n),proof=n=>test('proof-'+n),chain=n=>test('chain-'+n)
     const ready=async()=>{await page.locator('[data-testid=dossier][aria-busy=false]').waitFor();await idle()}
-    const stage=name=>page.locator('[data-testid=chain-state][data-state="'+name+'"]').waitFor({timeout:260000})
+    const stage=async name=>{
+      const state=await page.waitForFunction(expected=>{
+        const value=document.querySelector('[data-testid=chain-state]')?.dataset.state
+        return [expected,'BLOCKED','INTERRUPTED'].includes(value)?value:null
+      },name,{timeout:260000})
+      assert.equal(await state.jsonValue(),name,'采集未进入预期状态 '+name)
+    }
     async function save(name,mark=name){
       const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/dossier/actions',{timeout:150000})
       await proof(name).click()
@@ -172,6 +178,9 @@ async function run(){
   }catch(error){
     await shot('failure').catch(()=>{})
     console.error({http,errors,issue:(await page.locator('[role=alert]').allInnerTexts()).slice(0,3)})
+    const state=await page.getByTestId('chain-state').getAttribute('data-state',{timeout:1000}).catch(()=>null)
+    const code=['BLOCKED','INTERRUPTED','CAPTURED','REVIEW','SYNCED'].includes(state)?state:'UNKNOWN'
+    console.error('DossierError: last='+(notes.at(-1)||'start')+' state='+code+' kind='+error.name)
     throw error
   }finally{await browser.close()}
 }
