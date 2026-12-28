@@ -1,0 +1,31 @@
+.trade .dossier .vision-check{border-block:1px solid #cddfdf;margin:12px 0;min-width:0;overflow-wrap:anywhere}
+.trade .dossier .vision-check>summary{padding:14px 4px;font-size:16px}
+.trade .vision-check>summary span{margin-left:8px;font-size:13px;font-weight:400;color:#496570}
+.trade .vision-box{min-width:0;padding:4px 4px 16px;line-height:1.6;container-type:inline-size}
+.trade .vision-box .vision-row{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;margin:10px 0;min-width:0}
+.trade .vision-box h3,.trade .vision-box h4{font-size:15px;color:#163948;margin:0;line-height:1.5}
+.trade .vision-box p{margin:6px 0}
+.trade .vision-box strong,.trade .vision-box ul{color:#87410c}
+.trade .vision-box ul{padding-left:1.35em;margin:5px 0}
+.trade .vision-box small{display:block;color:#496570;font-size:13px}
+.trade .vision-box label,.trade .vision-box :is(select,input,button){min-width:0;max-width:100%;box-sizing:border-box}
+.trade .vision-box label{display:grid;gap:4px;margin:6px 0}
+.trade .vision-box :is(select,input:not([type=checkbox])){width:100%;min-height:39px;background:white}
+.trade .vision-box .vision-crop label{flex:1 1 88px}
+.trade .vision-box .vision-consent{display:block;background:#fff6ea;padding:10px 12px}
+.trade .vision-box .vision-consent input{vertical-align:middle;margin-right:8px;width:18px;height:18px}
+.trade .vision-images{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(126px,100%),1fr));gap:10px;margin:10px 0}
+.trade .vision-images figure{margin:0;background:#edf7f4;padding:8px;min-width:0}
+.trade .vision-images .vision-thumb{display:block;padding:0;width:100%;border:2px solid transparent}
+.trade .vision-images .vision-thumb[aria-pressed=true]{border-color:#00665a}
+.trade .vision-images .vision-thumb img{display:block;width:100%;height:84px;object-fit:contain}
+.trade .vision-images figcaption{font-size:13px}
+.trade .vision-images figcaption button{padding:4px 8px;margin-top:4px}
+.trade .dossier .vision-focus{display:block;max-height:340px;max-width:100%;margin:10px auto;object-fit:contain}
+.trade .vision-record{border-top:1px solid #cddfdf;padding:10px 0;margin-top:14px}
+.trade .vision-row b{color:#00665a}
+.trade .vision-row b:not([data-phase=DONE]){color:#87410c}
+.trade .vision-frame{border-left:3px solid #137c71;padding:10px 12px;margin:10px 0;background:#f0f7f6}
+.trade .vision-feedback{padding:10px 0}
+.trade .vision-box :is(input,select,button,summary):focus-visible{outline:3px solid #087469;outline-offset:2px}
+@container (max-width:340px){.trade .vision-box .vision-row>label{flex:1 1 100%}.trade .vision-box .vision-images{grid-template-columns:1fr}}

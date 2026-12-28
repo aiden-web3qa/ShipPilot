@@ -24,7 +24,7 @@ def create(c):
 
 
 def layout(c, namespace="ship_trade"):
-    if namespace not in ("ship_trade", "ship_dossier"):
+    if namespace not in ("ship_trade", "ship_dossier", "ship_advice"):
         raise ValueError("SCHEMA")
     queries = [
         """select nspowner::regrole::text,nspacl::text from pg_namespace where nspname='ship_trade'""",

@@ -55,6 +55,7 @@ def settings():
     env = environment()
     for key in list(env):
         if key.startswith(("SHIP_", "CHAIN_", "PYTEST_", "PG", "GH_", "GITHUB_TOKEN")) or key in (
+            "DEEPSEEK_API_KEY",
             "P1_URL",
             "P1_SESSION",
             "PYTHONPATH",

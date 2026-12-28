@@ -6,6 +6,7 @@ import {go,type Desk} from './workbench'
 import {code,scenarios,price,type Order} from './orders'
 import {conditions,formatTime} from './chain'
 import ChainDesk from './ChainDesk.vue'
+import AdvicePanel from './AdvicePanel.vue'
 import ChainFiles from './ChainFiles.vue'
 import {operation,phase,decisions,problems,download,type Step,type RecordState} from './dossier'
 
@@ -168,6 +169,7 @@ onUnmounted(()=>{alive=false})
     <p>{{row.note}}</p>
     <ChainFiles :auth="{}" :station="'service'" :dossier="fileParams(row)" :row="{files:row.files!,parcel:'claim',attempt:String(row.version)}"/>
    </details>
+   <AdvicePanel v-if="can('risk')||can('manage')" :key="cid+'-'+record.version+'-'+record.revision" :scope="{...scope,cid}"/>
    <section class="judgement">
     <h3>售后处理</h3>
     <p v-if="stage==='MORE'">风控要求补证。请按下方记录补充材料后再复核。</p>

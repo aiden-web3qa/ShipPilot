@@ -66,6 +66,8 @@ jobs:
         run: python -B -u -m tools.verify_trade --reports artifacts/trade
       - name: Verify order evidence, case separation, approval and offline package checks
         run: python -B -u -m tools.verify_dossier --reports artifacts/dossier
+      - name: 验证识别权限、断网降级、迟到结果与人工复核（模拟云端）
+        run: python -B -u -m tools.verify_advice --reports artifacts/advice
       - name: Run the selected baseline against fresh data
         shell: pwsh
         run: |
@@ -90,3 +92,4 @@ jobs:
             artifacts/ci/summary/result.json
             artifacts/trade/result.json
             artifacts/dossier/result.json
+            artifacts/advice/result.json
