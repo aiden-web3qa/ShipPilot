@@ -158,7 +158,9 @@ class Session:
 
 @pytest.fixture(scope="module")
 def env_home(tmp_path_factory):
-    return tmp_path_factory.mktemp("orders") / "隔离演练"
+    # Keep initdb's native Windows path independent of the runner's ANSI code page.
+    # Exercise Chinese paths at the user-facing backup and package boundaries below.
+    return tmp_path_factory.mktemp("dossier")
 
 
 @pytest.fixture(scope="module")
@@ -478,20 +480,21 @@ def test_backup_includes_media_and_events(ready, tmp_path):
     from lab.cluster import temporary
     from pilot import dossier_store, persist_pg
 
+    backup = tmp_path / "隔离演练" / "数据库备份"
     with ready.repo.env.freeze:
-        result = persist_pg.dump(ready.repo.env.owner, tmp_path / "copy")
+        result = persist_pg.dump(ready.repo.env.owner, backup)
     assert result["dossier"]["dossier_file"] >= 42
     with temporary() as owner:
         persist_pg.migrate(owner)
-        target = tmp_path / "copy/dossier_file.bin"
+        target = backup / "dossier_file.bin"
         original = target.read_bytes()
         target.write_bytes(original[:-1])
         with pytest.raises(RuntimeError):
-            persist_pg.restore(owner, tmp_path / "copy")
+            persist_pg.restore(owner, backup)
         with psycopg.connect(owner) as c:
             assert not dossier_store.exists(c)
         target.write_bytes(original)
-        assert persist_pg.restore(owner, tmp_path / "copy") == result
+        assert persist_pg.restore(owner, backup) == result
         with psycopg.connect(owner) as c:
             events = dossier_store.history(c, "SIM", str(ready.oid), True)
             assert dossier_store.checked_files(c, events[-1])["dossier.zip"] == ready.package
