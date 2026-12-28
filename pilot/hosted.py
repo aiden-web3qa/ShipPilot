@@ -33,12 +33,20 @@ def domain(name):
     return name
 
 
+def secret_mode(path, info, uid):
+    # systemd can project user ACL read access as a group read mask (0440).
+    # Only trust that mask for its two root-managed, unit-local credentials.
+    runtime = path.parent == Path("/run/credentials/shippilot.service") and path.name in {"guard", "astra"}
+    permitted = {0o400, 0o440} if runtime else {0o400, 0o600}
+    return info.st_uid in (0, uid) and info.st_mode & 0o7777 in permitted
+
+
 def read_secret(path):
     if (
         path.is_symlink()
         or not path.is_file()
         or path.stat().st_size > 8192
-        or (os.name != "nt" and path.stat().st_mode & 0o077)
+        or (os.name != "nt" and not secret_mode(path, path.stat(), os.getuid()))
     ):
         raise ValueError("CREDENTIAL_ACCESS")
     return path.read_text("utf8").strip()

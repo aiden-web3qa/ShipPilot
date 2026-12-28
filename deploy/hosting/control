@@ -25,6 +25,7 @@ PY
 }
 wait_ready(){
   for n in $(seq 1 48);do
+    if systemctl is-failed --quiet shippilot;then echo "Service failed";return 1;fi
     if systemctl is-active --quiet shippilot && check_loopback 2>/dev/null;then echo "Backend ready";return;fi
     sleep 3
   done

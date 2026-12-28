@@ -540,6 +540,42 @@
     [
       "tests.hosting_flow",
       "test_repeat_process_lock"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/run/credentials/shippilot.service/guard-288-0-True]"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/run/credentials/shippilot.service/astra-256-109-True]"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/run/credentials/shippilot.service/astra-292-0-False]"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/run/credentials/shippilot.service/guard-304-0-False]"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/run/credentials/shippilot.service/guard-288-110-False]"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/run/credentials/other.service/astra-288-0-False]"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/run/credentials/shippilot.service/other-288-0-False]"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/etc/shippilot/astra-416-0-False]"
+    ],
+    [
+      "tests.hosting_flow",
+      "test_secret_modes[/etc/shippilot/astra-384-0-True]"
     ]
   ],
   "browser": [

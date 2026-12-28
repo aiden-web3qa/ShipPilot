@@ -404,3 +404,26 @@ def test_repeat_process_lock(tmp_path):
             pytest.fail("concurrent lock")
     with locked(tmp_path):
         pass
+
+
+@pytest.mark.parametrize(
+    "filename,mode,owner,ok",
+    [
+        ("/run/credentials/shippilot.service/guard", 0o440, 0, True),
+        ("/run/credentials/shippilot.service/astra", 0o400, 109, True),
+        ("/run/credentials/shippilot.service/astra", 0o444, 0, False),
+        ("/run/credentials/shippilot.service/guard", 0o460, 0, False),
+        ("/run/credentials/shippilot.service/guard", 0o440, 110, False),
+        ("/run/credentials/other.service/astra", 0o440, 0, False),
+        ("/run/credentials/shippilot.service/other", 0o440, 0, False),
+        ("/etc/shippilot/astra", 0o640, 0, False),
+        ("/etc/shippilot/astra", 0o600, 0, True),
+    ],
+)
+def test_secret_modes(filename, mode, owner, ok):
+    from pathlib import Path
+    from types import SimpleNamespace
+
+    from pilot.hosted import secret_mode
+
+    assert secret_mode(Path(filename), SimpleNamespace(st_uid=owner, st_mode=mode), 109) is ok
