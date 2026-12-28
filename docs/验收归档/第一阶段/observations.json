@@ -1,0 +1,134 @@
+{
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "calendar": {
+    "simulated": true,
+    "production_open": false,
+    "field_signed": false,
+    "clock": "injected",
+    "days": 7,
+    "per_day": 96,
+    "snapshots": 672,
+    "simulated_span_seconds": 603935,
+    "cumulative": [
+      96,
+      192,
+      288,
+      384,
+      480,
+      576,
+      672
+    ],
+    "failures_injected": 7,
+    "recovered": 7,
+    "retained": 3
+  },
+  "recovery": {
+    "simulated": true,
+    "production_open": false,
+    "field_signed": false,
+    "snapshot": 1798463392,
+    "interruption": 1798463392,
+    "resumed": 1798463437,
+    "window_s": 0,
+    "elapsed_s": 44.344,
+    "reconciled": true,
+    "primary_offline": true,
+    "old_token_refused": true,
+    "new_supervisor_session": true,
+    "field_target_approved": false,
+    "matched_receipts": 2
+  },
+  "diagnostics": {
+    "hubs": 4,
+    "counts": {
+      "business": {
+        "SKIP": 20
+      },
+      "hub": {
+        "PASS": 20
+      },
+      "hub-work": {
+        "PASS": 20
+      },
+      "hub-cert": {
+        "PASS": 20
+      },
+      "hub-backup": {
+        "PASS": 20
+      },
+      "hub-runtime": {
+        "PASS": 20
+      },
+      "hub-scm": {
+        "WARN": 20
+      },
+      "node": {
+        "SKIP": 20
+      }
+    }
+  },
+  "transfer": {
+    "transport": "TLS-loopback",
+    "hardware": "SIMULATED",
+    "verified": true,
+    "rows": [
+      {
+        "station": "ST-03",
+        "net_g": 1800,
+        "matched_files": 13,
+        "central_files": 14,
+        "offline": "NET_OFFLINE"
+      },
+      {
+        "station": "RC-02",
+        "net_g": 1800,
+        "matched_files": 26,
+        "central_files": 27,
+        "offline": "NET_OFFLINE"
+      }
+    ]
+  },
+  "installer": [
+    {
+      "case": "clean-install",
+      "code": 0,
+      "seconds": 112.984
+    },
+    {
+      "case": "environment",
+      "code": 0,
+      "seconds": 5.953
+    },
+    {
+      "case": "deployment",
+      "code": 0,
+      "seconds": 5.969
+    },
+    {
+      "case": "post-walk-integrity",
+      "code": 0,
+      "seconds": 178.797
+    }
+  ],
+  "new-cli-installed": {
+    "baseline": "1.2.0",
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false,
+    "complete": false,
+    "suites": {},
+    "tests": 0,
+    "browsers": {
+      "browser/chain-ui/checks.json": 63,
+      "browser/chain-ui-fixture/checks.json": 66
+    },
+    "previous_ui": 0,
+    "chain_backend": "installer",
+    "chain_ui": 63,
+    "mock_ui": 66,
+    "started": "2026-12-28T13:47:28.612994+00:00",
+    "finished": "2026-12-28T13:52:09.482274+00:00"
+  }
+}

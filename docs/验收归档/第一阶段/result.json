@@ -1,0 +1,244 @@
+{
+  "baseline": "1.2.0",
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "complete": true,
+  "suites": {
+    "appeal": 149,
+    "continuity": 149,
+    "delivery": 159,
+    "dr": 212,
+    "endurance": 133,
+    "extra30": 4,
+    "fault": 119,
+    "field": 185,
+    "fleet": 204,
+    "identity": 130,
+    "live": 137,
+    "network": 213,
+    "p2": 56,
+    "p3": 36,
+    "pair": 90,
+    "pilot": 47,
+    "rc": 243,
+    "readiness": 58,
+    "rig": 103,
+    "shift": 49,
+    "storage": 152,
+    "switch": 152,
+    "trial": 106,
+    "v30": 184,
+    "warehouse": 48,
+    "workbench": 65,
+    "chain_network": 1,
+    "chain": 132
+  },
+  "tests": 3316,
+  "browsers": {
+    "network/browser/managed.json": 19,
+    "network/browser/result.json": 58,
+    "legacy/browser/cases/result.json": 16,
+    "legacy/browser/floor/result.json": 11,
+    "legacy/browser/handoff/result.json": 27,
+    "legacy/browser/identity/result.json": 129,
+    "legacy/browser/layout/result.json": 25,
+    "legacy/browser/manage/result.json": 12,
+    "walk/browser/cases/result.json": 18,
+    "walk/browser/control/result.json": 22,
+    "walk/browser/floor/result.json": 18,
+    "walk/browser/login/result.json": 12,
+    "walk/browser/manifest/result.json": 23,
+    "browser/chain-ui/checks.json": 63,
+    "browser/chain-ui-fixture/checks.json": 66
+  },
+  "previous_ui": 390,
+  "chain_backend": "installer",
+  "chain_ui": 63,
+  "mock_ui": 66,
+  "matched_files": 39,
+  "baseline_commit": "db578d7cecddc7912b83747ac213676028bb558a",
+  "exe_sha256": "92f7af9093f4fa3a710242e7c07e238b33127df5feee03147329994b41a69724",
+  "source_uid": "0b949727904b83176d78f467fdd951aaf68d20130e883ad655c05e124f3e37a4",
+  "drivers": "synthetic",
+  "repeat_runs": [
+    "delivery",
+    "warehouse",
+    "pair",
+    "chain_network",
+    "legacy/browser/handoff",
+    "walk/browser/floor"
+  ],
+  "completed_utc": "2026-12-28T13:26:14.726006+00:00",
+  "platform": "Windows x64, TLS loopback",
+  "test_metadata": {
+    "appeal": {
+      "cases": 149,
+      "started": "2026-12-28T05:22:22.089492-08:00",
+      "elapsed_seconds": 76.094,
+      "rerun": false
+    },
+    "continuity": {
+      "cases": 149,
+      "started": "2026-12-28T05:03:00.702415-08:00",
+      "elapsed_seconds": 669.116,
+      "rerun": false
+    },
+    "delivery": {
+      "cases": 159,
+      "started": "2026-12-28T05:13:07.024976-08:00",
+      "elapsed_seconds": 117.9,
+      "rerun": true
+    },
+    "dr": {
+      "cases": 212,
+      "started": "2026-12-28T05:07:52.302697-08:00",
+      "elapsed_seconds": 447.485,
+      "rerun": false
+    },
+    "endurance": {
+      "cases": 133,
+      "started": "2026-12-28T05:05:42.183723-08:00",
+      "elapsed_seconds": 78.204,
+      "rerun": false
+    },
+    "extra30": {
+      "cases": 4,
+      "started": "2026-12-28T05:18:36.464633-08:00",
+      "elapsed_seconds": 82.008,
+      "rerun": false
+    },
+    "fault": {
+      "cases": 119,
+      "started": "2026-12-28T05:14:34.936079-08:00",
+      "elapsed_seconds": 216.157,
+      "rerun": false
+    },
+    "field": {
+      "cases": 185,
+      "started": "2026-12-28T05:03:00.702415-08:00",
+      "elapsed_seconds": 137.852,
+      "rerun": false
+    },
+    "fleet": {
+      "cases": 204,
+      "started": "2026-12-28T05:07:06.832920-08:00",
+      "elapsed_seconds": 210.146,
+      "rerun": false
+    },
+    "identity": {
+      "cases": 130,
+      "started": "2026-12-28T05:07:03.572652-08:00",
+      "elapsed_seconds": 209.267,
+      "rerun": false
+    },
+    "live": {
+      "cases": 137,
+      "started": "2026-12-28T05:03:00.702415-08:00",
+      "elapsed_seconds": 242.545,
+      "rerun": false
+    },
+    "network": {
+      "cases": 213,
+      "started": "2026-12-28T05:05:21.772370-08:00",
+      "elapsed_seconds": 144.364,
+      "rerun": false
+    },
+    "p2": {
+      "cases": 56,
+      "started": "2026-12-28T05:20:01.412254-08:00",
+      "elapsed_seconds": 104.255,
+      "rerun": false
+    },
+    "p3": {
+      "cases": 36,
+      "started": "2026-12-28T05:09:33.769247-08:00",
+      "elapsed_seconds": 365.602,
+      "rerun": false
+    },
+    "pair": {
+      "cases": 90,
+      "started": "2026-12-28T05:13:49.832841-08:00",
+      "elapsed_seconds": 7.43,
+      "rerun": true
+    },
+    "pilot": {
+      "cases": 47,
+      "started": "2026-12-28T05:15:44.519791-08:00",
+      "elapsed_seconds": 168.127,
+      "rerun": false
+    },
+    "rc": {
+      "cases": 243,
+      "started": "2026-12-28T05:05:57.807519-08:00",
+      "elapsed_seconds": 178.191,
+      "rerun": false
+    },
+    "readiness": {
+      "cases": 58,
+      "started": "2026-12-28T05:18:17.653280-08:00",
+      "elapsed_seconds": 226.623,
+      "rerun": false
+    },
+    "rig": {
+      "cases": 103,
+      "started": "2026-12-28T05:03:00.702415-08:00",
+      "elapsed_seconds": 82.819,
+      "rerun": false
+    },
+    "shift": {
+      "cases": 49,
+      "started": "2026-12-28T05:22:15.740715-08:00",
+      "elapsed_seconds": 68.187,
+      "rerun": false
+    },
+    "storage": {
+      "cases": 152,
+      "started": "2026-12-28T05:03:00.702415-08:00",
+      "elapsed_seconds": 823.39,
+      "rerun": false
+    },
+    "switch": {
+      "cases": 152,
+      "started": "2026-12-28T05:03:00.702415-08:00",
+      "elapsed_seconds": 1128.124,
+      "rerun": false
+    },
+    "trial": {
+      "cases": 106,
+      "started": "2026-12-28T05:17:10.896414-08:00",
+      "elapsed_seconds": 305.68,
+      "rerun": false
+    },
+    "v30": {
+      "cases": 184,
+      "started": "2026-12-28T05:03:00.702415-08:00",
+      "elapsed_seconds": 386.916,
+      "rerun": false
+    },
+    "warehouse": {
+      "cases": 48,
+      "started": "2026-12-28T05:15:33.502409-08:00",
+      "elapsed_seconds": 40.023,
+      "rerun": true
+    },
+    "workbench": {
+      "cases": 65,
+      "started": "2026-12-28T05:04:26.751063-08:00",
+      "elapsed_seconds": 72.323,
+      "rerun": false
+    },
+    "chain_network": {
+      "cases": 1,
+      "started": "2026-12-28T05:22:15.210581-08:00",
+      "elapsed_seconds": 150.649,
+      "rerun": true
+    },
+    "chain": {
+      "cases": 132,
+      "started": "2026-12-28T05:08:59.494891-08:00",
+      "elapsed_seconds": 398.759,
+      "rerun": false
+    }
+  }
+}

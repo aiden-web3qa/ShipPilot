@@ -1,0 +1,32 @@
+{
+  "baseline": "1.2.0",
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "complete": false,
+  "suites": {},
+  "tests": 0,
+  "browsers": {
+    "network/browser/managed.json": 19,
+    "network/browser/result.json": 58,
+    "legacy/browser/cases/result.json": 16,
+    "legacy/browser/floor/result.json": 11,
+    "legacy/browser/handoff/result.json": 27,
+    "legacy/browser/identity/result.json": 129,
+    "legacy/browser/layout/result.json": 25,
+    "legacy/browser/manage/result.json": 12,
+    "walk/browser/cases/result.json": 18,
+    "walk/browser/control/result.json": 22,
+    "walk/browser/floor/result.json": 18,
+    "walk/browser/login/result.json": 12,
+    "walk/browser/manifest/result.json": 23,
+    "browser/chain-ui/checks.json": 63,
+    "browser/chain-ui-fixture/checks.json": 66
+  },
+  "previous_ui": 390,
+  "chain_backend": "source",
+  "chain_ui": 63,
+  "mock_ui": 66,
+  "started": "2026-12-28T13:18:08.315597+00:00",
+  "finished": "2026-12-28T13:28:22.010881+00:00"
+}

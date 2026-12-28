@@ -1,0 +1,25 @@
+{
+  "baseline": "1.2.0",
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "complete": false,
+  "suites": {
+    "warehouse": 48,
+    "pair": 90,
+    "chain": 132,
+    "chain_network": 1
+  },
+  "tests": 271,
+  "browsers": {
+    "browser/chain-ui/checks.json": 63,
+    "browser/chain-ui-fixture/checks.json": 66
+  },
+  "previous_ui": 0,
+  "chain_backend": "source",
+  "chain_ui": 63,
+  "mock_ui": 66,
+  "matched_files": 39,
+  "started": "2026-12-28T13:34:05.539595+00:00",
+  "finished": "2026-12-28T13:43:46.987848+00:00"
+}
