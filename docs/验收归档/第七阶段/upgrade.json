@@ -1,0 +1,85 @@
+{
+  "version": "1.8.0",
+  "sha256": "55132100d40beaea36d2695da61048e9e2f53a84a4a688eb6f668e78775a522a",
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "files": 9462,
+  "steps": [
+    {
+      "case": "base",
+      "code": 0,
+      "seconds": 60.594
+    },
+    {
+      "case": "enroll",
+      "code": 0,
+      "seconds": 3.813
+    },
+    {
+      "case": "sealed-offline",
+      "pending": 2
+    },
+    {
+      "case": "upgrade",
+      "code": 0,
+      "seconds": 53.047
+    },
+    {
+      "case": "snapshot",
+      "files": 3,
+      "pending": 2
+    },
+    {
+      "case": "new-profile",
+      "code": 0,
+      "seconds": 3.469
+    },
+    {
+      "case": "new-client-sync",
+      "code": 0,
+      "seconds": 3.5
+    },
+    {
+      "case": "offline-reviewed",
+      "cleared": true
+    },
+    {
+      "case": "rollback",
+      "code": 0,
+      "seconds": 33.485
+    },
+    {
+      "case": "old-client-sync",
+      "code": 0,
+      "seconds": 3.563
+    },
+    {
+      "case": "resumed",
+      "pending": 0,
+      "receipts": 2,
+      "retained_new": true,
+      "previous": "1.2.0"
+    },
+    {
+      "case": "return-to-1.8",
+      "code": 0,
+      "seconds": 31.984
+    },
+    {
+      "case": "verify-return",
+      "code": 0,
+      "seconds": 3.563
+    },
+    {
+      "case": "installed-sample-migration",
+      "code": 0,
+      "seconds": 10.718
+    },
+    {
+      "case": "verify-files-after-sample",
+      "code": 0,
+      "seconds": 3.219
+    }
+  ]
+}

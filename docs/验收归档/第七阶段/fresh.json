@@ -1,0 +1,80 @@
+{
+  "version": "1.8.0",
+  "sha256": "55132100d40beaea36d2695da61048e9e2f53a84a4a688eb6f668e78775a522a",
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "files": 9462,
+  "steps": [
+    {
+      "case": "clean-install",
+      "code": 0,
+      "seconds": 60.921
+    },
+    {
+      "case": "wizard",
+      "code": 0,
+      "seconds": 9.781
+    },
+    {
+      "case": "environment",
+      "code": 0,
+      "seconds": 3.516
+    },
+    {
+      "case": "desk",
+      "code": 0,
+      "seconds": 3.562
+    },
+    {
+      "case": "startup",
+      "code": 0,
+      "seconds": 20.047
+    },
+    {
+      "case": "persistent-profile",
+      "code": 0,
+      "seconds": 3.657
+    },
+    {
+      "case": "repeat-install",
+      "code": 0,
+      "seconds": 10.609
+    },
+    {
+      "case": "still-configured",
+      "code": 0,
+      "seconds": 3.359
+    },
+    {
+      "case": "no-rollback",
+      "code": 2,
+      "seconds": 6.282
+    },
+    {
+      "case": "changed-program",
+      "code": 2,
+      "seconds": 0.968
+    },
+    {
+      "case": "changed-signature",
+      "code": 2,
+      "seconds": 0.172
+    },
+    {
+      "case": "verified-again",
+      "code": 0,
+      "seconds": 3.297
+    },
+    {
+      "case": "installed-sample-migration",
+      "code": 0,
+      "seconds": 11.297
+    },
+    {
+      "case": "verify-files-after-sample",
+      "code": 0,
+      "seconds": 3.375
+    }
+  ]
+}

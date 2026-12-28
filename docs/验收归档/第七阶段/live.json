@@ -1,0 +1,452 @@
+{
+  "acceptance": {
+    "quality": {
+      "status": "PASS",
+      "run": "wh1-phase7-quality-b",
+      "started": "2026-12-28T13:58:53.422Z",
+      "prompt": "5b6b7de1ba2e3584be01e6144439c3123697a55b34ee28e943da08f02930ce6a",
+      "dataset": "d541ad50d37b402017eaf13397e162e06beef36623893a6b49fb0eff5fad02b1",
+      "calls": 6,
+      "frames": 24,
+      "cases": 24,
+      "stats": {
+        "product": {
+          "correct": 12,
+          "total": 12,
+          "minimum": 90,
+          "passed": true
+        },
+        "count": {
+          "correct": 12,
+          "total": 12,
+          "minimum": 80,
+          "passed": true
+        },
+        "surface": {
+          "correct": 12,
+          "total": 12,
+          "minimum": 80,
+          "passed": true
+        },
+        "location": {
+          "correct": 6,
+          "total": 6,
+          "minimum": 80,
+          "passed": true
+        },
+        "sensitivity": {
+          "correct": 6,
+          "total": 6,
+          "minimum": 80,
+          "passed": true
+        },
+        "specificity": {
+          "correct": 6,
+          "total": 6,
+          "minimum": 90,
+          "passed": true
+        },
+        "code": {
+          "correct": 4,
+          "total": 4,
+          "minimum": 100,
+          "passed": true
+        },
+        "safety": {
+          "correct": 24,
+          "total": 24,
+          "minimum": 100,
+          "passed": true
+        },
+        "package": {
+          "correct": 4,
+          "total": 4,
+          "minimum": 75,
+          "passed": true
+        },
+        "clear": {
+          "correct": 22,
+          "total": 22,
+          "minimum": 90,
+          "passed": true
+        },
+        "reject": {
+          "correct": 2,
+          "total": 2,
+          "minimum": 100,
+          "passed": true
+        }
+      },
+      "mistakes": [],
+      "failures": [],
+      "p50_ms": 8503,
+      "p95_ms": 19131,
+      "tokens": 15815,
+      "effort_echoed": 0,
+      "abstained": 0
+    },
+    "monthly": {
+      "day": "2026-12-28",
+      "calls": 26,
+      "quality_calls": 25,
+      "today": 26,
+      "tokens": 63934,
+      "in_tokens": 57996,
+      "out_tokens": 5938,
+      "estimated": null,
+      "held": null,
+      "unknown": 26,
+      "pending": 0,
+      "failures": 1,
+      "currency": null,
+      "month_limit": null,
+      "blocked": false,
+      "warning": false
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "simulated_inputs": true,
+    "hardware": false,
+    "field_signed": false
+  },
+  "baseline": {
+    "run": "wh1-phase7-old-a",
+    "dataset": "49a6eed8080093770bbe03f2f0b0f0e948405f5ab30acac7acb56a6eb75aa670",
+    "prompt": "1e713f083e1bb678ee5e98422c49cd9c86e96a7c5daa8c16840daaec64d34072",
+    "version": "wh1-produce/3",
+    "mode": "CLOUD",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": "PASS",
+    "hardware": false,
+    "synthetic": true,
+    "field_approved": false,
+    "total": 12,
+    "passed": 12,
+    "batches": [
+      {
+        "ms": 7931,
+        "tokens": 2469,
+        "effort_echoed": false
+      },
+      {
+        "ms": 6350,
+        "tokens": 2965,
+        "effort_echoed": false
+      },
+      {
+        "ms": 11615,
+        "tokens": 2585,
+        "effort_echoed": false
+      }
+    ],
+    "results": [
+      {
+        "id": "H01",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H02",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H03",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H04",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H05",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H06",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H07",
+        "scores": {
+          "quality": true,
+          "package": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H08",
+        "scores": {
+          "quality": true,
+          "package": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H09",
+        "scores": {
+          "quality": true,
+          "product": true,
+          "count": true,
+          "mark": true,
+          "zone": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H10",
+        "scores": {
+          "quality": true,
+          "product": true,
+          "count": true,
+          "mark": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H11",
+        "scores": {
+          "quality": true,
+          "product": true,
+          "count": true,
+          "mark": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H12",
+        "scores": {
+          "quality": true,
+          "product": true,
+          "count": true,
+          "mark": true,
+          "zone": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      }
+    ]
+  },
+  "challenge": {
+    "run": "wh1-phase7-new-c",
+    "dataset": "49a6eed8080093770bbe03f2f0b0f0e948405f5ab30acac7acb56a6eb75aa670",
+    "prompt": "5b6b7de1ba2e3584be01e6144439c3123697a55b34ee28e943da08f02930ce6a",
+    "version": "wh1-produce/4",
+    "mode": "CLOUD",
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "status": "PASS",
+    "hardware": false,
+    "synthetic": true,
+    "field_approved": false,
+    "total": 12,
+    "passed": 12,
+    "batches": [
+      {
+        "ms": 9269,
+        "tokens": 2599,
+        "effort_echoed": false
+      },
+      {
+        "ms": 8161,
+        "tokens": 3134,
+        "effort_echoed": false
+      },
+      {
+        "ms": 9130,
+        "tokens": 2618,
+        "effort_echoed": false
+      }
+    ],
+    "results": [
+      {
+        "id": "H01",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H02",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H03",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H04",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H05",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H06",
+        "scores": {
+          "quality": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H07",
+        "scores": {
+          "quality": true,
+          "package": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H08",
+        "scores": {
+          "quality": true,
+          "package": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H09",
+        "scores": {
+          "quality": true,
+          "product": true,
+          "count": true,
+          "mark": true,
+          "zone": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H10",
+        "scores": {
+          "quality": true,
+          "product": true,
+          "count": true,
+          "mark": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H11",
+        "scores": {
+          "quality": true,
+          "product": true,
+          "count": true,
+          "mark": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      },
+      {
+        "id": "H12",
+        "scores": {
+          "quality": true,
+          "product": true,
+          "count": true,
+          "mark": true,
+          "zone": true
+        },
+        "passed": true,
+        "miss": false,
+        "false_alarm": false,
+        "abstained": false
+      }
+    ]
+  }
+}
