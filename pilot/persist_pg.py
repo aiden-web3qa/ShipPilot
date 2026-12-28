@@ -24,7 +24,12 @@ def _init(root, data, secret):
         raise RuntimeError("PG_CLUSTER_INCOMPLETE")
     # Never put a password in command arguments, the manifest or the server log.
     with tempfile.TemporaryDirectory(prefix="init-secret-") as temp:
-        runner_access(root)
+        if runner_access(root):
+            # initdb's restricted Windows child cannot stat every intermediate
+            # generation directory. Give it a fresh leaf, without opening the
+            # installation, its parent folders or any existing database.
+            data.mkdir(mode=0o700)
+            runner_access(data)
         runner_access(Path(temp))
         passwd = Path(temp) / "pw"
         passwd.write_bytes(secret.encode("utf8") + b"\n")

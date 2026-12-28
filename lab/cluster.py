@@ -52,7 +52,7 @@ def runner_access(directory):
         and os.environ.get("GITHUB_ACTIONS") == "true"
         and os.environ.get("RUNNER_OS") == "Windows"
     ):
-        return
+        return False
     directory = Path(directory)
     if directory.is_symlink() or directory.is_junction() or any(directory.iterdir()):
         raise RuntimeError("Expected an empty test directory")
@@ -71,6 +71,7 @@ def runner_access(directory):
         timeout=15,
         capture_output=True,
     )
+    return True
 
 
 @contextmanager

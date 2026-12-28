@@ -44,7 +44,10 @@ def exercise():
         for line in str(exc).splitlines():
             if any(k in line.lower() for k in ("initdb:", "pg_ctl:", "fatal:", "could not", "denied")):
                 if not re.search("password|user=|://|key=|token|secret=", line, re.I):
-                    print("PG_DETAIL", line[:180], flush=True)
+                    clean = line.replace(
+                        os.environ.get("RUNNER_TEMP", "<temp>").replace("\\", "/"), "<temp>"
+                    )
+                    print("PG_DETAIL", clean[-178:], flush=True)
         raise SystemExit(1) from None
     print("ready")
 

@@ -1,6 +1,7 @@
 """Negative and positive controls for the 1.2.0 regression gate."""
 
 import json
+import os
 from xml.etree import ElementTree as ET
 
 import pytest
@@ -157,3 +158,73 @@ def test_network_terminal_fails_promptly(terminal):
     repo = SimpleNamespace(node_station="RC-02", chain=SimpleNamespace(lock=Lock(), rows=rows))
     with pytest.raises(AssertionError, match="BIND_FAILED"):
         wait(repo, "CAPTURED")
+
+
+@pytest.mark.skipif(os.name != "nt", reason="Windows runner ACL")
+@pytest.mark.parametrize("case", ["local", "nonempty", "outside", "wrong_sid", "fresh"])
+def test_private_runner_directory(monkeypatch, tmp_path, case):
+    from lab import cluster
+
+    allowed = tmp_path / "runner"
+    allowed.mkdir()
+    target = (tmp_path if case == "outside" else allowed) / "cluster"
+    target.mkdir()
+    if case == "nonempty":
+        (target / "existing").touch()
+    monkeypatch.setenv("RUNNER_TEMP", str(allowed))
+    monkeypatch.setenv("GITHUB_ACTIONS", "false" if case == "local" else "true")
+    monkeypatch.setenv("RUNNER_OS", "Windows")
+    monkeypatch.setattr(cluster.tempfile, "gettempdir", lambda: str(allowed))
+    sid = "S-1-5-32-544" if case == "wrong_sid" else "S-1-5-21-111-222-333-1001"
+    calls = []
+    monkeypatch.setattr(cluster.subprocess, "check_output", lambda *a, **kw: f'"runner","{sid}"'.encode())
+    monkeypatch.setattr(cluster.subprocess, "run", lambda cmd, **kw: calls.append((cmd, kw)))
+    if case in ("nonempty", "wrong_sid", "outside"):
+        with pytest.raises(RuntimeError):
+            cluster.runner_access(target)
+    else:
+        cluster.runner_access(target)
+    if case == "fresh":
+        ((cmd, kwargs),) = calls
+        assert cmd[0].name == "icacls.exe"
+        assert cmd[1:] == [target.resolve(), "/grant:r", "*" + sid + ":(OI)(CI)M"]
+        assert kwargs["check"] is True
+    else:
+        assert not calls
+
+
+@pytest.mark.parametrize("case", ["developer", "runner", "existing"])
+def test_persistent_database_leaf(monkeypatch, tmp_path, case):
+    from pathlib import Path
+
+    from pilot import persist_pg
+
+    base = tmp_path / "pg"
+    base.mkdir()
+    data = base / "data"
+    seen = []
+
+    def access(folder):
+        assert not any(folder.iterdir())
+        seen.append(folder)
+        return case == "runner"
+
+    def simulate(command, flag, directory, *args):
+        assert (command, flag, directory) == ("initdb", "-D", data)
+        assert data.is_dir() == (case == "runner")
+        data.mkdir(exist_ok=True)
+        assert not any(data.iterdir())
+        assert Path(args[args.index("--pwfile") + 1]).exists()
+
+    monkeypatch.setattr(persist_pg, "runner_access", access)
+    monkeypatch.setattr(persist_pg, "run", simulate)
+    if case == "existing":
+        data.mkdir()
+        with pytest.raises(RuntimeError, match="PG_CLUSTER_INCOMPLETE"):
+            persist_pg._init(base, data, "fixture")
+        assert not seen
+        return
+    persist_pg._init(base, data, "fixture")
+    assert (data in seen) == (case == "runner")
+    assert not seen[-1].exists()
+    assert "fsync=on" in (data / "postgresql.conf").read_text(encoding="utf8")
