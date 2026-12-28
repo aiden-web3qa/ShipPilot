@@ -2,11 +2,13 @@
 import {computed,onMounted,ref} from 'vue'
 import {request} from './session'
 import {principal} from './identity'
+import RecognitionReport, {type Quality} from './RecognitionReport.vue'
 type Report={
+ quality:Quality
  release:string,domain:string,at:string,started:string,requests:number,denied:number,errors:number,restricted:boolean
  backup:{ok:boolean,last:string|null,copies:number,free:number,interval:number}
  ai:{enabled:boolean,model:string,effort:string,used:number,limit:number,day:string,
-    calls:number,tokens:number,in_tokens:number,out_tokens:number,estimated:number|null,
+    calls:number,quality_calls:number,tokens:number,in_tokens:number,out_tokens:number,estimated:number|null,
     held:number|null,unknown:number,pending:number,failures:number,currency:string|null,
     month_limit:number|null,blocked:boolean,warning:boolean}
 }
@@ -49,8 +51,10 @@ onMounted(()=>void load())
     <div><span>可核算费用</span><b data-testid="host-fee">{{amount(ai.estimated)}}</b><small v-if="ai.month_limit">月预算 {{amount(ai.month_limit)}}<br>待结算预留 {{amount(ai.held)}}</small><small v-else>仅统计调用次数与已知用量</small></div>
    </div>
    <p data-testid="host-unknown">处理中 {{ai.pending}} 次　失败或中断 {{ai.failures}} 次　尚未计价 {{ai.unknown}} 次</p>
+   <p data-testid="host-split">其中合成图验收 {{ai.quality_calls}} 次，岗位识别 {{ai.calls-ai.quality_calls}} 次。两类请求共用每日额度。</p>
    <p>按服务器记录和配置单价估算。缺少用量、单价或结算回执的调用不计入可核算费用。实际扣费以供应商账单为准。</p>
   </section>
+  <RecognitionReport :report="data.quality"/>
   <section>
    <h3>运行与备份 <small data-testid="host-health">{{data.backup.ok?'自动备份正常':'需要核查备份'}} · 每 {{data.backup.interval}} 分钟</small></h3>
    <div class="stats">

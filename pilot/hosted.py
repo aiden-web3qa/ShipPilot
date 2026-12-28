@@ -16,7 +16,7 @@ from core.common import Problem, decode, now, require, utc
 from pilot import advice_model as model
 from pilot.hosting_cost import Ledger
 
-RELEASE = "1.6.0"
+RELEASE = "1.7.0"
 LISTEN = 17651
 DOMAIN = re.compile(r"(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}")
 LOCKED = ("/fault/", "/switch/", "/storage/", "/continuity/", "/network/", "/fleet/", "/trial/", "/bucket/")
@@ -37,6 +37,7 @@ def secret_mode(path, info, uid):
     # systemd can project user ACL read access as a group read mask (0440).
     # Only trust that mask for its two root-managed, unit-local credentials.
     runtime = path.parent == Path("/run/credentials/shippilot.service") and path.name in {"guard", "astra"}
+    runtime = runtime or path == Path("/run/credentials/shippilot-quality.service/astra")
     permitted = {0o400, 0o440} if runtime else {0o400, 0o600}
     return info.st_uid in (0, uid) and info.st_mode & 0o7777 in permitted
 
@@ -207,12 +208,14 @@ def report(repo, site):
     import psycopg
 
     from pilot import advice_store
+    from pilot.recognition import latest
 
     status = repo.state()
     try:
         with psycopg.connect(repo.env.owner, connect_timeout=3) as db:
             used = advice_store.used(db)
         spend = repo.meter.summary()
+        quality = latest(repo.meter)
     except (sqlite3.Error, psycopg.Error, OSError) as exc:
         raise Problem(503, "SERVICE_CHECK") from exc
     cfg = model.settings()
@@ -234,6 +237,7 @@ def report(repo, site):
             interval=status["interval_minutes"],
         ),
         ai=dict(**cfg, used=max(used, spend["today"]), **spend),
+        quality=quality,
     )
 
 

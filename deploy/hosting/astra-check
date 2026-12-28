@@ -1,0 +1,24 @@
+#!/bin/bash
+# Usage: bash deploy/hosting/astra-check RUN-ID 6
+set -eu -o pipefail
+umask 077
+[[ "$(id -u)" = 0 ]] || exit 1
+[[ $# = 2 && "$1" =~ ^[a-z0-9][a-z0-9-]{5,39}$ && "$2" =~ ^[1-6]$ ]] || exit 2
+release=$(realpath "$(dirname "$0")/../..")
+[[ "$release" = /opt/shippilot/releases/* ]] || exit 3
+cfg=/etc/shippilot
+[[ "$(stat -c %U:%a "$cfg/astra")" = root:600 ]] || exit 4
+test -s "$cfg/astra"
+if grep -qx disabled "$cfg/astra"; then echo 'QA_DISABLED'; exit 5; fi
+exec 9>"$cfg/astra-check.lock"
+flock -n 9 || exit 6
+source "$release/deploy/hosting/astra-network"
+astra_network "$release/.venv/bin/python" quality
+exec systemd-run --unit=shippilot-quality --quiet --collect --wait --pipe \
+  -p User=shippilot -p DynamicUser=yes -p StateDirectory=shippilot -p StateDirectoryMode=0700 \
+  -p LoadCredential=astra:"$cfg/astra" -p EnvironmentFile="$cfg/runtime" \
+  -p WorkingDirectory="$release" -p MemoryMax=200M -p RuntimeMaxSec=700 \
+  -p NoNewPrivileges=yes -p PrivateDevices=yes -p PrivateTmp=yes -p ProtectSystem=strict -p ProtectHome=yes \
+  -p LimitCORE=0 -p UMask=0077 -p 'CapabilityBoundingSet=' -p 'RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6' \
+  -E LANG=C.UTF-8 -E OPENBLAS_NUM_THREADS=1 -E OMP_NUM_THREADS=1 -E PYTHONUTF8=1 \
+  "${astra_args[@]}" "$release/.venv/bin/python" -B -m tools.astra_accept --live --run "$1" --calls "$2"

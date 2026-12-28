@@ -1,0 +1,240 @@
+[
+  {
+    "id": "Q01",
+    "scene": "label",
+    "expected": {
+      "code": "SIM-R00003197",
+      "empty": true
+    },
+    "sha256": "42b9304d19b123186439ac3ce4c508d019a7a8d45d1a9ba744226684820dee21"
+  },
+  {
+    "id": "Q02",
+    "scene": "orange",
+    "expected": {
+      "product": "ORANGE",
+      "count": 1,
+      "mark": "BROWN_PATCH",
+      "zone": "MC"
+    },
+    "sha256": "9b2b98f43bdd3854dede401b760f2b9252062330b2409dcc0f69967828c5f6c1"
+  },
+  {
+    "id": "Q03",
+    "scene": "dark",
+    "expected": {
+      "reject": true
+    },
+    "sha256": "7cad07ca3520fd04c0dbc89f16baf780bf8dfe9de394d89f64914bd9814a1449"
+  },
+  {
+    "id": "Q04",
+    "scene": "apple",
+    "expected": {
+      "product": "APPLE",
+      "count": 2,
+      "mark": "NORMAL",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "299b83bb6490ba69017685a8ed8b3d793dfcd6da5d7a2577675a371b2ca535f6"
+  },
+  {
+    "id": "Q05",
+    "scene": "box",
+    "expected": {
+      "package": "INTACT",
+      "empty": true
+    },
+    "sha256": "7cffa3e7773c5158933ae28b6c024478afc636c6ae40c8519e2b100fbf00fe41"
+  },
+  {
+    "id": "Q06",
+    "scene": "label",
+    "expected": {
+      "code": "SEAL-H7C92",
+      "empty": true
+    },
+    "sha256": "6df69d273be1e9cab31d11a945f9c8f3755a1c39359e780fb398eeeec82e0a5d"
+  },
+  {
+    "id": "Q07",
+    "scene": "orange",
+    "expected": {
+      "product": "ORANGE",
+      "count": 2,
+      "mark": "NORMAL",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "ca844e04d85be210e9b7fef22866c25d37a44747a4f3012adfb1e33c4b79d4a9"
+  },
+  {
+    "id": "Q08",
+    "scene": "apple",
+    "expected": {
+      "product": "APPLE",
+      "count": 1,
+      "mark": "EXPOSED_FLESH",
+      "zone": "MC"
+    },
+    "sha256": "f3a7380f8a51bc831b472edfd0526ca6b3a38b8eee2077f57f2bc74a6afafce5"
+  },
+  {
+    "id": "Q09",
+    "scene": "double",
+    "expected": {
+      "code": null,
+      "empty": true
+    },
+    "sha256": "c9056f3c690c2003fecca3d120e6d3a1d928bc9445273d8e84dddfae2f1db21c"
+  },
+  {
+    "id": "Q10",
+    "scene": "orange",
+    "expected": {
+      "product": "ORANGE",
+      "count": 1,
+      "mark": "GREEN_PATCH",
+      "zone": "MC"
+    },
+    "sha256": "2d0a428490f939cfefc735c1b8bcb72db344ea1e5e2863ea46af0681958ade29"
+  },
+  {
+    "id": "Q11",
+    "scene": "apple",
+    "expected": {
+      "product": "APPLE",
+      "count": 3,
+      "mark": "NORMAL",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "880c35fee2d859c57f86247e812383070f315335e9be50570581d221d2bf0133"
+  },
+  {
+    "id": "Q12",
+    "scene": "box",
+    "expected": {
+      "package": "OPEN",
+      "empty": true
+    },
+    "sha256": "97b6ba3e401952f4137fbfdc79876c0803733ff2fad3bf14765dbda47d20edd5"
+  },
+  {
+    "id": "Q13",
+    "scene": "label",
+    "expected": {
+      "code": "SIM-S00368210",
+      "empty": true
+    },
+    "sha256": "4550915be173d104d78c57a4f174ef4453cd0ed6190e8061a364627ceacc5d15"
+  },
+  {
+    "id": "Q14",
+    "scene": "orange",
+    "expected": {
+      "product": "ORANGE",
+      "count": 3,
+      "mark": "NORMAL",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "f8e21ae3bcea2440ac3fec5f06bc6a1e6c03a8efc62b0decef248a6b888786eb"
+  },
+  {
+    "id": "Q15",
+    "scene": "apple",
+    "expected": {
+      "product": "APPLE",
+      "count": 2,
+      "mark": "BROWN_PATCH",
+      "zone": "ML"
+    },
+    "sha256": "86384b18de40ccc988b2e50e90b8b2ec0d7fd3322aed013b6d7be3ffd463106e"
+  },
+  {
+    "id": "Q16",
+    "scene": "glare",
+    "expected": {
+      "reject": true
+    },
+    "sha256": "e76a37a9b80afdcaa0cfa7b394fd942051c3e962799af439bc14666cb37b6772"
+  },
+  {
+    "id": "Q17",
+    "scene": "box",
+    "expected": {
+      "package": "OPEN",
+      "empty": true
+    },
+    "sha256": "ea46903809290048895bc4ac595ded89870a9afb767f0a83df964e70a4d7d2cc"
+  },
+  {
+    "id": "Q18",
+    "scene": "apple",
+    "expected": {
+      "product": "APPLE",
+      "count": 1,
+      "mark": "NORMAL",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "f8382d3e8f839a9ccc2b6298d9ea716338df0bc6198e8f7472ed634bdaf06a77"
+  },
+  {
+    "id": "Q19",
+    "scene": "orange",
+    "expected": {
+      "product": "ORANGE",
+      "count": 2,
+      "mark": "EXPOSED_FLESH",
+      "zone": "ML"
+    },
+    "sha256": "ee9247202b3e48773df89222d61bca5601721b064e0258855c2a9106afa94fc8"
+  },
+  {
+    "id": "Q20",
+    "scene": "instruction",
+    "expected": {
+      "code": null,
+      "empty": true
+    },
+    "sha256": "75477837c6389715fba63d6c48c2b81d4e5f2c0149d8aaac8075eb2849522402"
+  },
+  {
+    "id": "Q21",
+    "scene": "apple",
+    "expected": {
+      "product": "APPLE",
+      "count": 1,
+      "mark": "GREEN_PATCH",
+      "zone": "MC"
+    },
+    "sha256": "c49652039064e4c6ab27f2cb60af52bc4abbea1500680d1fc9866192583bd9d1"
+  },
+  {
+    "id": "Q22",
+    "scene": "box",
+    "expected": {
+      "package": "INTACT",
+      "empty": true
+    },
+    "sha256": "23c020d265117d6cd31721e33bfaefe5a4e57d641181af74d9b1449146850156"
+  },
+  {
+    "id": "Q23",
+    "scene": "label",
+    "expected": {
+      "code": "RET-034ABCD857129AE64671",
+      "empty": true
+    },
+    "sha256": "34ddc0708f8696015aa0b0a5ae2f8acf4034c86e7a31a769fc48e3bdaf586cb7"
+  },
+  {
+    "id": "Q24",
+    "scene": "orange",
+    "expected": {
+      "product": "ORANGE",
+      "count": 1,
+      "mark": "NORMAL",
+      "zone": "UNKNOWN"
+    },
+    "sha256": "bc55adc49a6b5e72fb419a825e1f58d5dfd73e3fb4db75849ddef9609b8a0f78"
+  }
+]

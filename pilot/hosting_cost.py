@@ -39,7 +39,7 @@ def prices(config):
 
 
 class Ledger:
-    def __init__(self, folder, tariff=None):
+    def __init__(self, folder, tariff=None, *, recover=True):
         self.currency, self.in_rate, self.out_rate, self.cap, self.reserve = prices(tariff)
         self.path = folder / "usage.sqlite3"
         with self.connection() as db:
@@ -53,7 +53,16 @@ class Ledger:
                 (self.currency,),
             ).fetchone():
                 raise ValueError("CURRENCY_CHANGED")
-            db.execute("update calls set state='INTERRUPTED' where state='SENDING'")
+            # An independent quality run may overlap a live business request.
+            if recover:
+                db.execute("update calls set state='INTERRUPTED' where state='SENDING' and id not like 'qa:%'")
+            db.execute("""create table if not exists quality_runs(
+                run text primary key, started text not null, plan text not null, prompt text not null,
+                model text not null, effort text not null, batches integer not null,
+                completed integer not null default 0)""")
+            db.execute("""create table if not exists quality_results(
+                run text not null, batch integer not null, payload text not null,
+                primary key(run,batch))""")
 
     @contextmanager
     def connection(self):
@@ -70,16 +79,17 @@ class Ledger:
             coalesce(sum(fee),0),coalesce(sum(max(hold,0)),0),coalesce(sum(fee is null),0),
             coalesce(sum(state='SENDING'),0),coalesce(sum(state not in ('OK','SENDING')),0),
             coalesce(sum(input),0),coalesce(sum(output),0),
-            coalesce(sum(hold<0),0),coalesce(sum(currency is null),0)
+            coalesce(sum(hold<0),0),coalesce(sum(currency is null),0), coalesce(sum(id like 'qa:%'),0)
             from calls where day>=? and day<=?""",
             (day, month + "-01", month + "-31"),
         ).fetchone()
-        calls, today, tokens, fee, held, unknown, pending, errors, n_in, n_out, overspent, unpriced = row
+        calls, today, tokens, fee, held, unknown, pending, errors, n_in, n_out, overspent, unpriced, checks = row
         used = fee + held
         stop = self.cap is not None and (used + self.reserve > self.cap or unpriced > 0 or overspent > 0)
         return dict(
             day=day,
             calls=calls,
+            quality_calls=checks,
             today=today,
             tokens=tokens,
             in_tokens=n_in,

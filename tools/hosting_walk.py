@@ -26,7 +26,7 @@ from tools.baseline_report import require
 from tools.trade_walk import team
 
 
-def walk(output):
+def walk(output, *, quality=False):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     with TemporaryDirectory(prefix="host-") as folder:
@@ -62,6 +62,22 @@ def walk(output):
             ledger.finish("ok", dict(prompt_tokens=1000, completion_tokens=1000, total_tokens=2000), True)
             ledger.book("lost", 30)
             ledger.finish("lost", None, False)
+            if quality:
+                from pilot import advice_model as model, recognition
+                from tests.recognition_flow import reference, USAGE
+
+                def fixture(images):
+                    n = ledger.summary()["quality_calls"] - 1
+                    assert len(images) == 4
+                    frames = [reference(i) for i in range(4*n, 4*n+4)]
+                    if n == 0:
+                        frames[0]["code"] = None
+                    return dict(frames=frames, model=model.MODEL, effort=model.EFFORT,
+                                effort_echoed=False, usage=USAGE)
+
+                with patch.object(model, "cloud", fixture), patch.object(model, "_CREDENTIALS", ("unused", "stub")), patch.dict(os.environ, SHIP_AI_CLOUD="1", SHIP_AI_DAILY="30"):
+                    outcome = recognition.evaluate(ledger, "fixture-run", 6)
+                    require(outcome["status"] == "REVIEW", "Review fixture")
             app = Boundary(env.app, site)
 
             async def reverse(scope, receive, send):
@@ -98,8 +114,9 @@ def walk(output):
                     TRADE_REPORT=str(output),
                     TEST_PIN=pin,
                 )
-                subprocess.run(["node", "tests/hosting-ui.cjs"], check=True, timeout=420, env=child)
+                script = "tests/recognition-ui.cjs" if quality else "tests/hosting-ui.cjs"
+                subprocess.run(["node", script], check=True, timeout=420, env=child)
 
 
 if __name__ == "__main__":
-    walk(Path(sys.argv[1]))
+    walk(Path(sys.argv[1]), quality=sys.argv[2:] == ["--quality"])

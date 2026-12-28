@@ -1,0 +1,30 @@
+#!/bin/bash
+# Source before systemd-run on a host that restricts the application to loopback.
+# This file is never sourced from a writable application data directory.
+# shellcheck shell=bash
+astra_network() {
+    local output="$1" group="$2" addresses ip tmp
+    [[ "$group" = quality || "$group" = backend ]] || return 1
+    [[ "$(id -u)" = 0 && -d /etc/shippilot && -x "$output" ]] || return 1
+    addresses=$(timeout 12 "$output" -IB - <<'PY'
+import ipaddress,socket
+ips=sorted({ipaddress.ip_address(row[4][0]) for row in
+            socket.getaddrinfo("gugaapi.online",443,socket.AF_INET,socket.SOCK_STREAM)})
+if not 1<=len(ips)<=24 or any(not ip.is_global or ip.is_multicast for ip in ips):
+    raise SystemExit("No usable public provider address")
+for ip in ips:
+    print(ip)
+PY
+    ) || return 1
+    tmp=$(mktemp "/etc/shippilot/.hosts-$group.XXXXXX") || return 1
+    printf '127.0.0.1 localhost\n::1 localhost ip6-localhost\n' > "$tmp" || return 1
+    astra_args=(-p IPAddressDeny=any -p IPAddressAllow=localhost)
+    for ip in $addresses; do
+        [[ "$ip" =~ ^[0-9.]+$ ]] || return 1
+        printf '%s gugaapi.online\n' "$ip" >> "$tmp" || return 1
+        astra_args+=(-p IPAddressAllow="$ip/32")
+    done
+    chmod 0644 "$tmp" || return 1
+    mv -fT "$tmp" "/etc/shippilot/hosts-$group" || return 1
+    astra_args+=(-p "BindReadOnlyPaths=/etc/shippilot/hosts-$group:/etc/hosts")
+}

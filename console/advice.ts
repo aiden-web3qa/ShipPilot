@@ -7,7 +7,7 @@ export type Shot={photo:Photo,area:number[],url:string,hash:string}
 type Frame={slot:number,quality:string,confidence:string,product:string,mark:string,zone:string,defect:string,package:string,code:string|null,barcode?:string|null,scan?:string,count:number|null}
 type Job={id:string,mode:string,phase:string,issue?:string,pending:boolean,at:string,deadline:string,actor:string,version:string,model:string,
  completed?:string,prompt:string,sources:(Photo&{sent_hash:string,area:number[]})[],
- result?:{frames:Frame[],model:string,findings:string[],tokens:number|null},feedback?:{actor:string,at:string,note:string,opinion:string}}
+ result?:{frames:Frame[],model:string,findings:string[],tokens:number|null,elapsed_ms?:number,effort_echoed?:boolean},feedback?:{actor:string,at:string,note:string,opinion:string}}
 export type Overview=Scope&{basis:string,available:boolean,policy:{enabled:boolean,authorized:boolean,limit:number,used:number,model:string,version:string},
  photos:Photo[],jobs:Job[],measures:{sent:number|null,received:number|null,delta:number|null,physical:boolean,other:number|null,
  comparable:boolean,calibrated:boolean,captured:(number|null)[],priority:string,reasons:string[],missing:string[]}}

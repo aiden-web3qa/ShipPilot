@@ -93,7 +93,7 @@ def state(c, repo, ctx, rights):
             phase = "CANCELLED"
         elif finish:
             issue = finish.get("issue")
-            phase = "TIMEOUT" if finish["late"] else "FAILED" if issue else "DONE"
+            phase = "TIMEOUT" if finish["late"] or issue == "QUEUE_TIMEOUT" else "FAILED" if issue else "DONE"
         elif not pending:
             phase = "INTERRUPTED"
         elif stamp >= body["deadline"]:
@@ -189,7 +189,7 @@ def work(repo, env, scope, job, mode, photos, token):
                     x["origin"] != "claim" for x in start["inputs"]
                 ):
                     return
-                if utc(store.clock(c)) >= start["deadline"]:
+                if utc(store.clock(c)) >= start.get("send_by", start["deadline"]):
                     store.append(
                         c, scope, events, job, str(uuid4()), "system", "finish", dict(issue="QUEUE_TIMEOUT")
                     )
@@ -201,9 +201,9 @@ def work(repo, env, scope, job, mode, photos, token):
                 meter.book(job,model.settings()["limit"])
             try:
                 outcome = (model.cloud if mode == "CLOUD" else model.simulate)(photos)
-            except Exception:
+            except Exception as exc:
                 if meter:
-                    meter.finish(job,None,False)
+                    meter.finish(job, exc.usage if isinstance(exc, model.ProviderError) else None, False)
                 raise
             if meter:
                 meter.finish(job,outcome.get("usage"),True)
@@ -276,6 +276,7 @@ def start_job(c, repo, ctx, events, rights, data):
             break
     return dict(
         mode=mode,
+        hosted=mode=="CLOUD" and getattr(repo, "site", None) is not None,
         inputs=inputs,
         confirmed=data["confirm"],
         version=model.VERSION,

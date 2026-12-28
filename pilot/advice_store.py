@@ -55,6 +55,9 @@ def append(c, scope, events, job, cmd, actor, op, body):
     at = clock(c)
     if op == "start":
         body["deadline"] = utc(at + timedelta(seconds=5))
+        if body.get("hosted"):
+            body["send_by"] = body["deadline"]
+            body["deadline"] = utc(at + timedelta(seconds=95))
     if op == "finish":
         start = next(e for e in events if e["job"] == job)
         body["late"] = utc(at) >= start["body"]["deadline"]

@@ -70,6 +70,8 @@ jobs:
         run: python -B -u -m tools.verify_advice --reports artifacts/advice
       - name: 验证 HTTPS 访问、费用监控、运维授权和重启恢复
         run: python -B -u -m tools.verify_hosting --reports artifacts/hosting
+      - name: 验证固定模型、合成图评分、共用额度和验收面板（离线）
+        run: python -B -u -m tools.verify_recognition --reports artifacts/recognition
       - name: Run the selected baseline against fresh data
         shell: pwsh
         run: |
@@ -96,6 +98,7 @@ jobs:
             artifacts/dossier/result.json
             artifacts/advice/result.json
             artifacts/hosting/result.json
+            artifacts/recognition/result.json
 
   linux:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
@@ -118,6 +121,8 @@ jobs:
           sudo install -d "$root"
           git archive HEAD adapters config contracts core db deploy edge gateway lab ops phase2 phase3 pilot public templates tests/fixtures tools worker requirements.lock | sudo tar --no-same-owner --no-same-permissions -xm -C "$root"
           sudo chmod -R go-w "$root"
+          sudo bash -n "$root/deploy/hosting/astra-network"
+          sudo bash -n "$root/deploy/hosting/astra-check"
           sudo bash "$root/deploy/hosting/ci-linux" "$GITHUB_SHA" "$(command -v python)"
       - name: 只输出脱敏后的服务失败类型
         if: failure()

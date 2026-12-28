@@ -193,16 +193,19 @@ onUnmounted(()=>{live=false;clearTimeout(timer);clearPhotos()})
    </div>
    <p v-if="entry.issue" class="bad">{{explain(entry.issue)}}</p>
    <div v-if="entry.pending">
+    <p v-if="entry.mode==='CLOUD'">正在请求 6.3 Astra，推理等级极高。预计最晚 {{formatTime(entry.deadline)}} 更新等待状态。切换页面不会再次发送。</p>
     <p>无需等待，可直接人工核实。取消后丢弃结果，已发出的图片无法收回。</p>
     <button v-if="entry.actor===principal?.username||data.policy.authorized" @click="submit('cancel')" :disabled="locked">取消本次分析</button>
    </div>
    <button v-if="entry.phase==='TIMEOUT'&&entry.result&&!reveal" data-testid="ai-reveal" @click="reveal=true">主动查看迟到结果</button>
    <template v-if="entry.result&&visible">
     <p v-if="entry.mode==='DEMO'">模拟结果，未调用云端模型。</p>
+    <p v-else-if="entry.result.elapsed_ms!=null">6.3 Astra · 极高推理{{entry.result.effort_echoed?'已回显':'已请求，供应商未回显等级'}} · {{(entry.result.elapsed_ms/1000).toFixed(1)}} 秒。件数只表示选区内可见的商品，请勿跨图相加。</p>
     <article v-for="(f,i) in entry.result.frames" :key="entry.id+i" class="vision-frame" data-testid="ai-frame">
      <h4>图 {{f.slot}}　{{names[entry.sources[i].origin]}} · {{entry.sources[i].label}}　记录 {{entry.sources[i].version}}</h4>
      <p>画面 {{names[f.quality]}}　模型自评把握 {{names[f.confidence]}}</p>
      <template v-if="entry.mode==='CLOUD'">
+      <p v-if="f.confidence!=='HIGH'||f.quality!=='CLEAR'" class="bad">请补拍或放大原片核实。当前画面或把握不足，已隐藏云端读码和件数。</p>
       <p>候选品类 {{names[f.product]}}　可数件数 {{f.count??'无法判断'}}</p>
       <p>表面 {{names[f.mark]}}{{f.zone!=='UNKNOWN'?'（'+names[f.zone]+'）':''}}　包装 {{names[f.package]}}</p>
       <p>可能原因 {{names[f.defect]}}　云端读码 {{f.code||'未可靠读出'}}</p>
