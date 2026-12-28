@@ -40,6 +40,7 @@ export function available(d:Desk){
    if(d==='shipping'||d==='returns')panels.chain='原片采集'
    if(d==='manage')panels.chain='中央原件'
  }
+ if(chainEnabled.value&&!chainStation.value&&can(d))panels.orders='订单中心'
  if(trialEnabled.value){
    if(d==='manage'&&(can('manage')||can('approve')))panels.trial='试点与班次'
    if((d==='shipping'||d==='returns')&&can(d))panels.trial='我的班次'

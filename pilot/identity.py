@@ -23,7 +23,7 @@ def unique(pairs):
 async def parse(req):
     require(req.headers.get("content-type", "").split(";")[0].strip() == "application/json", 415, "FIELDS")
     limit = (
-        65536 if req.url.path.startswith(("/identity/", "/fleet/", "/network/", "/chain/")) else 12582912
+        65536 if req.url.path.startswith(("/identity/", "/fleet/", "/network/", "/chain/", "/orders/")) else 12582912
     )
     raw = bytearray()
     async for part in req.stream():
@@ -143,6 +143,10 @@ class Gateway:
         if path == "/lab/state" and req.method == "GET":
             return reply(snapshot(self.env, user))
         repo = getattr(self.env, "repo", None)
+        if repo and path.startswith("/orders/"):
+            from pilot.trade_api import handle as orders
+
+            return reply(orders(repo, req, user, data))
         if repo and path.startswith("/chain/"):
             from pilot.chain_api import handle
 

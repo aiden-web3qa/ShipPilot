@@ -11,6 +11,7 @@ from psycopg.rows import dict_row
 
 from core import audit
 from phase3.recovery import columns, identities
+from pilot import trade_schema
 from pilot.persist_pg_schema import VERSION, history
 
 FORMAT = "ship-pg-copy/1"
@@ -67,11 +68,19 @@ def _audit(c):
         _check(head == (len(rows), checked["head"]), "PG_AUDIT_TAIL")
 
 
-def _inventory(c):
+def _inventory(c, *, blank=False):
     changes = history(c)
     _check(len(changes) == VERSION, "PG_PENDING_MIGRATION")
     _audit(c)
     tables = {table: dict(columns=columns(c, table), rows=_count(c, table)) for table in _names(c)}
+    has_trade = trade_schema.exists(c)
+    if has_trade:
+        if not blank:
+            trade_schema.reconcile(c)
+        for name in trade_schema.TABLES:
+            cols = columns(c, "ship_trade." + name)
+            count = c.execute(sql.SQL("select count(*) from {}").format(sql.Identifier("ship_trade", name)))
+            tables[name] = dict(columns=cols, rows=count.fetchone()[0])
     sequences = _sequences(c)
     summary = dict(
         version=VERSION,
@@ -80,6 +89,8 @@ def _inventory(c):
         rows=sum(t["rows"] for t in tables.values()),
         sequences=len(sequences),
     )
+    if has_trade:
+        summary["trade"] = {name: tables[name]["rows"] for name in trade_schema.TABLES}
     return dict(
         format=FORMAT,
         major=c.info.server_version // 10000,
@@ -98,7 +109,7 @@ def verify(owner: str) -> dict:
 
 def _cmd(table, cols, export):
     return sql.SQL("COPY {} ({}) {} (FORMAT BINARY)").format(
-        sql.Identifier("ship_p1", table),
+        sql.Identifier("ship_trade" if table in trade_schema.TABLES else "ship_p1", table),
         sql.SQL(",").join(map(sql.Identifier, cols)),
         sql.SQL("TO STDOUT" if export else "FROM STDIN"),
     )
@@ -162,7 +173,11 @@ def restore(owner: str, src: Path) -> dict:
                     sql.SQL(",").join(map(sql.Identifier, tables))
                 )
             )
-            expected = _inventory(c)
+            _check(not trade_schema.exists(c), "PG_RESTORE_NOT_EMPTY")
+            if (src / "trade_config.bin").is_file():
+                trade_schema.create(c)
+                tables.extend(trade_schema.TABLES)
+            expected = _inventory(c, blank=True)
             _check(
                 not expected["summary"]["rows"] and all(v == 1 for v in expected["sequences"].values()),
                 "PG_RESTORE_NOT_EMPTY",
@@ -189,7 +204,11 @@ def restore(owner: str, src: Path) -> dict:
                         entry["sha256"] == digest.hexdigest() and entry["size"] == f.tell(),
                         "PG_BACKUP_HASH",
                     )
-                _check(_count(c, name) == entry["rows"], "PG_BACKUP_COUNT")
+                if name in trade_schema.TABLES:
+                    count = c.execute(sql.SQL("select count(*) from {}").format(sql.Identifier("ship_trade", name)))
+                    _check(count.fetchone()[0] == entry["rows"], "PG_BACKUP_COUNT")
+                else:
+                    _check(_count(c, name) == entry["rows"], "PG_BACKUP_COUNT")
             c.execute("set constraints all immediate")
             c.execute("alter table return_case alter constraint eval_same_case not deferrable")
             for seq in expected["sequences"]:

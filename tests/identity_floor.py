@@ -46,7 +46,14 @@ def line(tmp_path_factory):
 
         def browser():
             return stack.enter_context(
-                httpx.Client(base_url=url, trust_env=False, timeout=60, headers={"X-Workbench": "1"})
+                # A second actor can sit idle past the server keep-alive while the first records.
+                # Keep the login cookie, but never reuse an idle socket between floor actions.
+                httpx.Client(
+                    base_url=url,
+                    trust_env=False,
+                    timeout=60,
+                    headers={"X-Workbench": "1", "Connection": "close"},
+                )
             )
 
         admin = browser()

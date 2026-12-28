@@ -12,3 +12,7 @@
 tests/baseline/** whitespace=cr-at-eol
 pilot/persist_pg.py whitespace=cr-at-eol
 lab/cluster.py whitespace=cr-at-eol
+console/Workbench.vue whitespace=cr-at-eol
+pilot/persist_check.py whitespace=cr-at-eol
+pilot/persist_pg_data.py whitespace=cr-at-eol
+tests/identity_floor.py whitespace=cr-at-eol

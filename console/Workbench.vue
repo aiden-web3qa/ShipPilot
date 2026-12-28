@@ -3,6 +3,7 @@ import {deferred} from "./deferred"
 import {computed,ref,onMounted,onUnmounted,watch} from 'vue'
 import {request,type Lab} from './session'
 import {desks,allowed,available,go,route,type Desk} from './workbench'
+const OrderDesk=deferred(()=>import('./OrderDesk.vue'))
 const FloorDesk=deferred(()=>import('./FloorDesk.vue'))
 const ChainDesk=deferred(()=>import('./ChainDesk.vue'))
 const CaseDesk=deferred(()=>import('./CaseDesk.vue'))
@@ -93,7 +94,7 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
 </script>
 
 <template>
-<div class="work-shell" data-testid="workbench">
+<div class="work-shell" :class="{'trade-open':panel==='orders'}" data-testid="workbench">
   <div class="rail">
     <div class="mark">
       <svg width="35" height="37" viewBox="0 0 36 38" fill="none" aria-hidden="true">
@@ -118,7 +119,7 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
   </div>
   <div class="stage">
     <div class="strip">
-      <div class="place"><svg viewBox="0 0 24 24"><path d="M2 21V8l10-5 10 5v13h-4V11H6v10zm7-6h6m-6 4h6"/></svg><b>WH1 仓</b><span class="store">SHOP-A</span></div>
+      <div class="place"><svg viewBox="0 0 24 24"><path d="M2 21V8l10-5 10 5v13h-4V11H6v10zm7-6h6m-6 4h6"/></svg><b>WH1 仓</b><span class="store">{{panel==='orders'?'订单中心':'SHOP-A'}}</span></div>
       <div class="badge">{{panel==='chain'?'隔离试运行':'模拟环境'}}</div>
       <div class="time" v-if="!secure">{{timeFormat.format(moment)}} 北京时间</div>
       <button v-if="can(desk)" class="inbox" data-testid="wb-inbox" @click="show()">
@@ -141,7 +142,8 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
       </nav>
       <details v-if="can(desk)" :key="desk" class="shift-tip" data-testid="wh-help">
         <summary>{{current.short}}岗操作提示</summary>
-        <p v-if="panel==='chain'">只使用隔离编号。交班前逐单核对工位、拍摄内容和回执。待传原片要留在采集机上，异常包裹单独暂存。</p>
+        <p v-if="panel==='orders'">模拟经营与原有工位记录分开显示。发货前核对明细和批次，退货时从毛重中扣除包装及夹杂物。发现异常请交人工核查。</p>
+        <p v-else-if="panel==='chain'">只使用隔离编号。交班前逐单核对工位、拍摄内容和回执。待传原片要留在采集机上，异常包裹单独暂存。</p>
         <p v-else>{{tips[desk]}}</p>
         <p>交接单只转交核对任务。未收到回执时先查原单，再决定是否补办。</p>
       </details>
@@ -149,7 +151,8 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
       <p v-if="connection"  role="alert" class="warning">{{connection}}</p>
       <FaultNotice v-if="secure&&lab.faults&&(can('service')||can('risk')||can('approve'))&&(desk==='service'||desk==='risk')" :desk="desk" :panel="panel"/>
       <div class="work-body" :key="visitId" :data-work="desk+'-'+panel">
-        <ChainDesk v-if="panel==='chain'&&secure&&lab.chain&&(desk==='shipping'||desk==='returns'||desk==='manage')" :key="desk" :lab="lab" :desk="desk"/>
+        <OrderDesk v-if="panel==='orders'&&secure&&lab.storage" :key="desk" :desk="desk"/>
+        <ChainDesk v-else-if="panel==='chain'&&secure&&lab.chain&&(desk==='shipping'||desk==='returns'||desk==='manage')" :key="desk" :lab="lab" :desk="desk"/>
         <TrialDesk v-else-if="panel==='trial'&&secure&&lab.trial" :key="desk" :desk="desk" @capture="change('capture')"/>
         <StampDesk v-else-if="desk==='manage'&&panel==='stamp'&&secure&&lab.storage&&lab.faults&&can('approve')"/>
         <FloorDesk v-else-if="desk==='shipping'||desk==='returns'" :key="desk" :lab="lab" :desk="desk" :panel="panel" :focus-id="route?.focusId" @panel="change"/>
@@ -184,6 +187,15 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
 <style scoped src="./workbench.css"></style>
 
 <style scoped>
+@media(max-width:560px){
+ .trade-open .strip{gap:4px;white-space:nowrap;padding-inline:8px;height:auto;min-height:48px;flex-wrap:wrap}
+ .trade-open .strip button{font-size:12px}
+ .trade-open .place svg,.trade-open .inbox svg{display:none}
+ .trade-open .strip .place{margin-right:auto}
+ .trade-open .panels{flex-wrap:wrap;gap:0 11px;margin:0 -2px 7px}
+ .trade-open .panels button{white-space:nowrap;flex:none;font-size:13px;padding:5px 0}
+ .trade-open .mast{padding-bottom:2px}
+}
 .shift-tip{font-size:14px;color:#38575d;margin:8px 0}.shift-tip summary{cursor:pointer;font-weight:600;width:fit-content;padding:6px 0}
 .shift-tip[open]{background:#edf6f4;border-left:3px solid #22816d;padding:8px 14px;line-height:1.65}.shift-tip p{margin:2px 0}
 </style>
