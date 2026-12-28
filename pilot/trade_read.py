@@ -64,6 +64,22 @@ def number(v):
     return int(v)
 
 
+def evidence_match(c, source, phrase):
+    from pilot import dossier_store
+
+    if not re.fullmatch(
+        r"(?:(?:SHP|RET)-[a-fA-F0-9]{20}|[a-fA-F0-9-]{32,36})", phrase, re.I
+    ) or not dossier_store.exists(c):
+        return None
+    row = c.execute(
+        """select oid from ship_dossier.dossier_event where source=%s and
+        ((action='prepare' and body->>'parcel'=%s) or
+         (action='seal' and (body->>'attempt'=%s or body->>'receipt'=%s))) limit 1""",
+        (source, phrase.upper(), phrase.lower(), phrase.lower()),
+    ).fetchone()
+    return row[0] if row else None
+
+
 def listing(c, q, money):
     valid(set(q) <= {"source", "page", "q", "shop", "state", "scenario", "sku", "begin", "end"})
     phrase, page = search(q, money)
@@ -105,6 +121,7 @@ def listing(c, q, money):
             clauses.append(condition)
     valid(not (q.get("begin") and q.get("end")) or q["begin"] <= q["end"])
     if phrase:
+        phrase = evidence_match(c, "SIM", phrase) or phrase
         mark = re.fullmatch(r"(MO-|MC-|MA-|SKU-|SIM-S|SIM-R)?([0-9]{1,8})", phrase.upper())
         if mark:
             prefix, num = mark.groups()
@@ -232,8 +249,12 @@ def existing(c, q, one):
         return order
     valid(set(q) <= {"source", "q", "page"})
     phrase, page = search(q, False)
+    match = evidence_match(c, "DESK", phrase)
     values = []
-    if phrase:
+    if match:
+        base += " and o.order_id=%s"
+        values = [match]
+    elif phrase:
         base += """ and (o.order_id=%s or o.external_order_no=%s or exists(select from ship_p1.parcel p
               where p.tenant_id=o.tenant_id and p.order_id=o.order_id and p.tracking_no=%s)
               or exists(select from ship_p1.return_case a where a.tenant_id=o.tenant_id

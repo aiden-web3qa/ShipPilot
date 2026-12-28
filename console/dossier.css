@@ -1,0 +1,33 @@
+.trade .dossier-tabs{display:flex;gap:0;margin-bottom:14px;border-bottom:1px solid #cbdcdc}
+.trade .dossier-tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;line-height:1.3}
+.trade .dossier-tabs button[aria-pressed=true]{color:#00665a;font-weight:700;border-color:#087367}
+.trade .dossier .case-heading,.trade .case-pick{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.trade .dossier h2{margin:0;color:#163948;font-size:20px}
+.trade .case-pick{padding:10px 0}
+.trade .case-pick b{color:#006558;display:inline-block}
+.trade .dossier .evidence-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid #cadae0;margin:8px 0}
+.trade .evidence-line>div{padding:10px;background:#f5f8fa}
+.trade .evidence-line>div+div{border-left:1px solid #cadae0}
+.trade .evidence-line strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.trade .evidence-line .arrived{color:#055b50;background:#e5f5f0}
+.trade .dossier p{margin:7px 0}
+.trade .dossier label{display:block;min-width:0;max-width:100%;margin-bottom:8px}
+.trade .dossier label :is(select,input:not([type=checkbox])){width:100%;display:block;margin-top:4px}
+.trade .dossier :is(code,small,b){overflow-wrap:anywhere;white-space:normal}
+.trade .dossier .origin{color:#536878;font-size:13px}
+.trade .dossier .gaps{border-left:3px solid #bf670d;padding:5px 8px;color:#8d3605;background:#fff6ea}
+.trade .dossier details{margin:12px 0;min-width:0}
+.trade .dossier summary{cursor:pointer;color:#006359;font-weight:600}
+.trade .dossier .attached .grid{grid-template-columns:minmax(0,1fr)}
+.trade .dossier .attached .record{padding:4px 0;min-width:0;display:block}
+.trade .dossier .attached{gap:8px;margin:10px 0;min-width:0}
+.trade .dossier .attached .record:empty{display:none}
+.trade .dossier .judgement,.trade .case-trail,.trade .capture-task{padding-top:10px;border-top:1px solid #cadae0;margin-top:12px}
+.trade .dossier .judgement>div{margin:10px 0}
+.trade .dossier .judgement button{margin:4px 6px 3px 0}
+.trade .case-trail ol{padding:0 12px 0 20px;margin:0}
+.trade .case-trail li{padding-bottom:10px}
+.trade .case-trail small{display:block;color:#506977}
+.trade .dossier video,.trade .dossier img{max-width:100%;height:auto}
+.trade .dossier :is(.proof,.files,.item,.line,.actions){min-width:0}
+.trade .dossier .line{flex-wrap:wrap}

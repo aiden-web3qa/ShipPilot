@@ -3,7 +3,7 @@ import {computed,onUnmounted,ref} from 'vue'
 import {client,invalidate,pollingAllowed,principal,snapshotSignal} from './identity'
 import {bytes,fileLabel,type ChainRow,type RecordFile} from './chain'
 
-const props=defineProps<{station:string,row:ChainRow,auth:Record<string,string>}>()
+const props=defineProps<{station:string,row:Pick<ChainRow,'files'|'attempt'|'parcel'>,dossier?:Record<string,string>,auth:Record<string,string>}>()
 const loading=ref(''),problem=ref(''),media=ref(''),caption=ref(''),picture=ref(false)
 let pending=new AbortController()
 const previews=computed(()=>props.row.files
@@ -28,8 +28,8 @@ async function open(file:Pick<RecordFile,'name'> & {bytes?:number},preview:boole
  problem.value=''
  loading.value=file.name
  try{
-  const params=new URLSearchParams({station:props.station,attempt:props.row.attempt,name:file.name})
-  const response=await fetch('/chain/file?'+params,{cache:'no-store',headers:{...props.auth,...client()},signal:pending.signal})
+  const params=new URLSearchParams(props.dossier?{...props.dossier,name:file.name}:{station:props.station,attempt:props.row.attempt,name:file.name})
+  const response=await fetch((props.dossier?'/dossier/file?':'/chain/file?')+params,{cache:'no-store',headers:{...props.auth,...client()},signal:pending.signal})
   if(stale())return
   if(response.status===401){invalidate();return}
   if(!response.ok)throw Error()

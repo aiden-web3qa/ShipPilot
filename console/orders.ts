@@ -25,6 +25,7 @@ export const labels:Record<string,string>={WAIT:'待发货',SHIPPED:'运输中',
   OPEN:'待处理',RECEIVED:'已收件',REVIEWED:'已复核',create:'创建订单',dispatch:'模拟发货',sign:'模拟签收',claim:'登记售后',
   receive:'退货称重',review:'完成复核',generate:'生成经营数据'}
 export const errors:Record<string,string>={
+  DOSSIER_REQUIRED:'此单已进入留证流程，请打开「原片与售后证据」完成操作。',
   ORDER_AMOUNT:'申请金额超出当前可用额度，请核对累计金额。',ORDER_FIELDS:'请检查编号、日期、件数和称量值。',ORDER_EMPTY:'请先联系主管生成模拟数据。',
   ORDER_CHANGED:'单据已变化，请刷新后核对最新版本。',ORDER_MISSING:'未找到订单，请核对来源和编号。',ORDER_CASE_MISSING:'此订单下没有对应售后单。',
   ORDER_STATE:'当前进度不允许此操作，请刷新后核对。',ORDER_DENIED:'当前账号或工位无权执行此操作。',ORDER_EXISTS:'已生成过经营数据，请刷新。原记录不会被覆盖。',

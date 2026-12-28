@@ -64,6 +64,8 @@ jobs:
         run: python -B -m tools.runner_postgres
       - name: Verify order center, recovery and all five roles with 100k simulated orders
         run: python -B -u -m tools.verify_trade --reports artifacts/trade
+      - name: Verify order evidence, case separation, approval and offline package checks
+        run: python -B -u -m tools.verify_dossier --reports artifacts/dossier
       - name: Run the selected baseline against fresh data
         shell: pwsh
         run: |
@@ -87,3 +89,4 @@ jobs:
             artifacts/ci/summary/checks.csv
             artifacts/ci/summary/result.json
             artifacts/trade/result.json
+            artifacts/dossier/result.json

@@ -11,7 +11,7 @@ from psycopg.rows import dict_row
 
 from core import audit
 from phase3.recovery import columns, identities
-from pilot import trade_schema
+from pilot import dossier_store, trade_schema
 from pilot.persist_pg_schema import VERSION, history
 
 FORMAT = "ship-pg-copy/1"
@@ -81,6 +81,16 @@ def _inventory(c, *, blank=False):
             cols = columns(c, "ship_trade." + name)
             count = c.execute(sql.SQL("select count(*) from {}").format(sql.Identifier("ship_trade", name)))
             tables[name] = dict(columns=cols, rows=count.fetchone()[0])
+    has_dossier = dossier_store.exists(c)
+    if has_dossier:
+        if not blank:
+            dossier_store.reconcile(c)
+        for name in dossier_store.TABLES:
+            cols = columns(c, "ship_dossier." + name)
+            count = c.execute(
+                sql.SQL("select count(*) from {}").format(sql.Identifier("ship_dossier", name))
+            )
+            tables[name] = dict(columns=cols, rows=count.fetchone()[0])
     sequences = _sequences(c)
     summary = dict(
         version=VERSION,
@@ -89,6 +99,8 @@ def _inventory(c, *, blank=False):
         rows=sum(t["rows"] for t in tables.values()),
         sequences=len(sequences),
     )
+    if has_dossier:
+        summary["dossier"] = {name: tables[name]["rows"] for name in dossier_store.TABLES}
     if has_trade:
         summary["trade"] = {name: tables[name]["rows"] for name in trade_schema.TABLES}
     return dict(
@@ -109,7 +121,14 @@ def verify(owner: str) -> dict:
 
 def _cmd(table, cols, export):
     return sql.SQL("COPY {} ({}) {} (FORMAT BINARY)").format(
-        sql.Identifier("ship_trade" if table in trade_schema.TABLES else "ship_p1", table),
+        sql.Identifier(
+            "ship_dossier"
+            if table in dossier_store.TABLES
+            else "ship_trade"
+            if table in trade_schema.TABLES
+            else "ship_p1",
+            table,
+        ),
         sql.SQL(",").join(map(sql.Identifier, cols)),
         sql.SQL("TO STDOUT" if export else "FROM STDIN"),
     )
@@ -177,6 +196,10 @@ def restore(owner: str, src: Path) -> dict:
             if (src / "trade_config.bin").is_file():
                 trade_schema.create(c)
                 tables.extend(trade_schema.TABLES)
+            _check(not dossier_store.exists(c), "PG_RESTORE_NOT_EMPTY")
+            if (src / "dossier_config.bin").is_file():
+                dossier_store.create(c, blank=True)
+                tables.extend(dossier_store.TABLES)
             expected = _inventory(c, blank=True)
             _check(
                 not expected["summary"]["rows"] and all(v == 1 for v in expected["sequences"].values()),
@@ -204,8 +227,11 @@ def restore(owner: str, src: Path) -> dict:
                         entry["sha256"] == digest.hexdigest() and entry["size"] == f.tell(),
                         "PG_BACKUP_HASH",
                     )
-                if name in trade_schema.TABLES:
-                    count = c.execute(sql.SQL("select count(*) from {}").format(sql.Identifier("ship_trade", name)))
+                if name in trade_schema.TABLES + dossier_store.TABLES:
+                    schema = "ship_trade" if name in trade_schema.TABLES else "ship_dossier"
+                    count = c.execute(
+                        sql.SQL("select count(*) from {}").format(sql.Identifier(schema, name))
+                    )
                     _check(count.fetchone()[0] == entry["rows"], "PG_BACKUP_COUNT")
                 else:
                     _check(_count(c, name) == entry["rows"], "PG_BACKUP_COUNT")

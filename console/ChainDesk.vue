@@ -9,12 +9,13 @@ import {
  type ChainRow,type Mode,type Snapshot,type Command,type Action
 } from './chain'
 
-const props=defineProps<{desk:'shipping'|'returns'|'manage',lab:Lab}>()
+const props=defineProps<{desk:'shipping'|'returns'|'manage',lab:Lab,ticket?:string}>()
+const emit=defineEmits<{synced:[ready:boolean]}>()
 const central=props.desk==='manage',returns=props.desk==='returns'
 const actor=desks[props.desk].actor
 const station=central?'central':actor
 const auth=()=>props.lab.auth[actor]||{}
-const snapshot=ref<Snapshot>(),chosen=ref(''),parcel=ref(''),mode=ref<Mode>('SIMULATED')
+const snapshot=ref<Snapshot>(),chosen=ref(''),parcel=ref(props.ticket||''),mode=ref<Mode>('SIMULATED')
 const query=ref(''),filter=ref<'any'|'attention'|'SYNCED'|'ARCHIVED'>('any')
 const inventory=computed(()=>snapshot.value?.inventory)
 const rows=computed(()=>snapshot.value?.rows||[])
@@ -25,8 +26,9 @@ const visible=computed(()=>rows.value.filter(r=>{
  return ok&&[r.station,r.parcel,r.actor,r.receipt].some(v=>v?.toUpperCase().includes(q))
 }))
 const selected=computed(()=>rows.value.find(r=>r.attempt===chosen.value))
+watch(()=>selected.value?.state,state=>emit('synced',state==='SYNCED'))
 const condition=ref<ChainRow['condition']>(''),note=ref(''),ice=ref(true),other=ref(false)
-const near=ref<HTMLElement>(),historyParcel=ref('')
+const near=ref<HTMLElement>(),historyParcel=ref(props.ticket||'')
 const lookupValid=computed(()=>/^[A-Z0-9][A-Z0-9-]{5,39}$/.test(query.value.trim().toUpperCase()))
 const ready=computed(()=>!!condition.value&&(condition.value==='INTACT'||!!note.value.trim()))
 const valid=computed(()=>/^[A-Z0-9][A-Z0-9-]{5,39}$/.test(parcel.value.trim()))
@@ -65,7 +67,7 @@ function schedule(){
 function accept(data:Snapshot,captured?:string){
  if(data.station!==station||!Array.isArray(data.rows))throw Error('CHAIN_STALE')
  snapshot.value=data
- if(!data.configured)mode.value='SIMULATED'
+ if(!data.configured||props.ticket)mode.value='SIMULATED'
  if(captured){
   query.value=''
   filter.value='any'
@@ -184,14 +186,14 @@ onUnmounted(()=>{
 })
 </script>
 <template>
- <section class="chain" data-testid="chain" :data-station="station">
+ <section class="chain" :class="{attached:!!ticket}" data-testid="chain" :data-station="station">
   <div class="heading">
    <h2>{{central?'中央原件台账':returns?'退货拆包与验货':'发货原片采集'}}</h2>
    <span v-if="snapshot" class="muted">签收位置 · {{targets[snapshot.destination]}}</span>
-   <button v-if="!central" data-testid="chain-inventory" :disabled="!snapshot||locked||busy" @click="run('inventory')">清点设备</button>
+   <button v-if="!central&&!ticket" data-testid="chain-inventory" :disabled="!snapshot||locked||busy" @click="run('inventory')">清点设备</button>
    <button class="refresh" data-testid="chain-refresh" :disabled="writing||reading" @click="refresh(true)">刷新记录</button>
   </div>
-  <div v-if="inventory" class="tip" role="status" data-testid="chain-inventory-summary">
+  <div v-if="inventory&&!ticket" class="tip" role="status" data-testid="chain-inventory-summary">
    <p v-if="inventory.scanning">正在清点本机串口和视频设备，不打开串口，不录制。</p>
    <template v-else>
     <b>串口候选 {{inventory.serial??'未知'}} · 视频候选 {{inventory.cameras??'未知'}} · {{inventory.matched?'标识匹配':'尚未匹配'}}</b>
@@ -220,8 +222,9 @@ onUnmounted(()=>{
     <button class="primary" data-testid="chain-capture" type="submit" :disabled="!valid||locked||busy">{{busy?'工位作业中':returns?'开始收件录像':'开始双路录像'}}</button>
     <small id="parcel-hint" :class="{invalid:parcel&&!valid}">输入 6 至 40 位大写字母、数字或短横线，首位不能是短横线。{{!snapshot.configured?'工位未配置现场设备，当前仅可模拟。':mode==='SIMULATED'?'模拟原片仅供流程演练。':'请将隔离编号和实物一同放入双路画面。'}}</small>
    </form>
+   <button v-if="ticket&&!rows.length" type="button" class="primary" data-testid="chain-capture" :disabled="!valid||locked||busy||reading" @click="run('capture')">{{returns?'开始模拟收件录像':'开始模拟发货录像'}}</button>
    <div class="grid">
-    <aside class="ledger">
+    <aside v-if="!ticket" class="ledger">
      <div class="heading">
       <h3>原件记录 · {{rows.length}}</h3>
       <span v-if="pending.length" class="pill">{{pending.length}} 待处理</span>
@@ -246,14 +249,14 @@ onUnmounted(()=>{
      </div>
     </aside>
     <section ref="near" class="record" aria-label="原件详情">
-     <div v-if="!selected" class="empty">
+     <div v-if="!selected&&!ticket" class="empty">
       <h3>{{historyParcel?'没有查到对应编号':central?'等待工位提交原件':'开始前请核对实物和隔离编号'}}</h3>
       <p v-if="historyParcel">请核对隔离编号和工位，或返回最近记录继续操作。</p>
       <p v-else-if="central">按编号、工位或回执搜索记录，逐单检查两路原片和验货结果。</p>
       <p v-else-if="returns">先录下外包装与收件重量，再按提示拆包，分别称量商品、包装、冰袋和辅材。</p>
       <p v-else>将包裹放在秤上，保持编号和称重过程在镜头内。采集完成后先核对原片，再提交签收。</p>
      </div>
-     <template v-else>
+     <template v-else-if="selected">
       <div class="heading">
        <h3 data-testid="chain-current">{{selected.parcel}}</h3>
        <span class="pill" :class="{done:selected.state==='SYNCED',warn:attention(selected)}" data-testid="chain-state" :data-state="selected.state" role="status">{{stages[selected.state]}}</span>

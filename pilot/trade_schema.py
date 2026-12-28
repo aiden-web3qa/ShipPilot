@@ -23,7 +23,9 @@ def create(c):
     c.execute("set local search_path=ship_p1,pg_catalog")
 
 
-def layout(c):
+def layout(c, namespace="ship_trade"):
+    if namespace not in ("ship_trade", "ship_dossier"):
+        raise ValueError("SCHEMA")
     queries = [
         """select nspowner::regrole::text,nspacl::text from pg_namespace where nspname='ship_trade'""",
         """select relname,relkind,relrowsecurity,relacl::text,relowner::regrole::text from pg_class
@@ -41,7 +43,7 @@ def layout(c):
              join pg_class r on r.oid=t.tgrelid where r.relnamespace='ship_trade'::regnamespace
              group by 1,2,3 order by 1,2,3""",
     ]
-    data = [c.execute(s).fetchall() for s in queries]
+    data = [c.execute(s.replace("ship_trade", namespace)).fetchall() for s in queries]
     return hashlib.sha256(json.dumps(data, default=str).encode()).hexdigest()
 
 

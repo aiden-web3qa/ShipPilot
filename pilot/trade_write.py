@@ -213,6 +213,23 @@ def command(c, repo, user, cmd, data):
         result = generate(c, **body)
     else:
         require(ready, 409, "ORDER_EMPTY")
+        if op in ("review", "dispatch", "receive"):
+            from pilot import dossier_store
+            from pilot.dossier_book import JOBS, leg
+
+            if dossier_store.exists(c):
+                events = dossier_store.history(c, "SIM", str(integer(body.get("oid"))))
+                ref = "" if op == "dispatch" else str(integer(body.get("cid")))
+                active = leg(events, ref)
+                if op == "review":
+                    require(
+                        not any(e and e["action"] != "release" for e in (leg(events, ""), active))
+                        and not any(e["cid"] == ref and e["action"] not in JOBS for e in events),
+                        409,
+                        "DOSSIER_REQUIRED",
+                    )
+                elif active:
+                    require(active["action"] != "prepare", 409, "DOSSIER_REQUIRED")
         result = create_order(c, body) if op == "create" else advance(c, op, body)
     c.execute(
         """insert into trade_event(command,actor,digest,action,oid,cid,result)

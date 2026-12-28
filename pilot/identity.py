@@ -143,6 +143,10 @@ class Gateway:
         if path == "/lab/state" and req.method == "GET":
             return reply(snapshot(self.env, user))
         repo = getattr(self.env, "repo", None)
+        if repo and path.startswith("/dossier/"):
+            from pilot.dossier_api import handle as dossier
+
+            return dossier(repo, req, user, data)
         if repo and path.startswith("/orders/"):
             from pilot.trade_api import handle as orders
 

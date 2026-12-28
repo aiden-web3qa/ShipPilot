@@ -5,8 +5,11 @@ import {code, stamp, labels, scenarios, money, right, price, get, post, errors, 
 import OrderDetail from './OrderDetail.vue'
 import OrderForm from './OrderForm.vue'
 import type {Desk} from './workbench'
+import type {Lab} from './session'
+import OrderProof from './OrderProof.vue'
 
-defineProps<{desk:Desk}>()
+defineProps<{desk:Desk,lab:Lab}>()
+const evidence=ref(false)
 const empty=()=>({q:'',shop:'',scenario:'',state:'',begin:'',end:''})
 const view=ref<'SIM'|'DESK'>('SIM'),filters=ref(empty()),applied=ref(empty())
 const summary=ref<Summary>(),list=ref<Listing>(),selected=ref<Order>()
@@ -19,7 +22,7 @@ function fail(e:unknown){
  failure.value=errors[reason.split(' ')[0]]||'无法完成请求，请检查连接并刷新。'
  return reason.includes('HTTP ')
 }
-function reset(){show.value=false;more.value=false;open.value=false;selected.value=undefined;filters.value=empty();applied.value=empty()}
+function reset(){evidence.value=false;show.value=false;more.value=false;open.value=false;selected.value=undefined;filters.value=empty();applied.value=empty()}
 async function load(page:number,focus?:number) {
  const opts=simulated.value?applied.value:{q:applied.value.q}
  const found=await get<Listing>('list',{source:view.value,page:String(page),...opts})
@@ -48,13 +51,14 @@ function source(v:'SIM'|'DESK'){
 }
 function query(page=1,submit=false){
  if(busy.value)return
- open.value=false;selected.value=undefined;list.value=undefined
+ open.value=false;evidence.value=false;selected.value=undefined;list.value=undefined
  if(submit)applied.value={...filters.value}
  void run(()=>load(page))
 }
 function select(id:number){
  if(busy.value)return
  void run(async()=>{
+   evidence.value=false
    selected.value=undefined
    selected.value=await get<Order>('detail',{source:view.value,id:String(id)})
    open.value=true
@@ -135,7 +139,7 @@ onMounted(()=>refresh())
    <p v-else>当前账号所属店铺的工位订单。只读查询，物流单号仅显示尾号。未采集的金额和重量留空。</p>
    <OrderForm v-if="show&&simulated" :summary="summary" :disabled="busy||!!pending" @create="submit"/>
    <form class="trade-search" @submit.prevent="query(1,true)">
-    <input type="search" v-model.trim="filters.q" aria-label="按单号或商品查找" data-testid="trade-q" maxlength="100" :placeholder="simulated?'订单号、运单号、售后号、SKU、批次或品名':'订单号、外部单号、运单号或退货号'">
+    <input type="search" v-model.trim="filters.q" aria-label="按单号或商品查找" data-testid="trade-q" maxlength="100" :placeholder="simulated?'单号、回执、采集编号、SKU、批次或品名':'订单号、外部单号、运单号、退货号或回执'">
     <template v-if="simulated">
      <select v-model="filters.shop" aria-label="店铺" data-testid="trade-shop"><option value="">全部店铺</option><option v-for="s in summary.shops" :key="s.id" :value="String(s.id)">{{s.name}}</option></select>
      <select v-model="filters.state" aria-label="订单进度" data-testid="trade-state"><option value="">全部进度</option><option v-for="s in ['WAIT','SHIPPED','SIGNED','AFTER','PENDING','MANUAL']" :key="s" :value="s">{{labels[s]}}</option></select>
@@ -166,7 +170,12 @@ onMounted(()=>refresh())
     </div>
     <div class="document" v-if="selected">
      <button class="mobile-back" @click="open=false" data-testid="trade-back">返回列表</button>
-     <OrderDetail :key="String(selected.id)+':'+selected.revision" :simulated="simulated" :order="selected"
+     <div class="dossier-tabs" aria-label="查看订单内容">
+       <button type="button" data-testid="order-info" :aria-pressed="!evidence" @click="evidence=false">订单明细</button>
+       <button type="button" data-testid="order-evidence" :aria-pressed="evidence" :disabled="busy||!!pending" @click="evidence=true;open=true">原片与售后证据</button>
+     </div>
+     <OrderProof v-if="evidence" :key="view+selected.id" :source="view" :desk="desk" :order="selected" :lab="lab" @changed="refresh"/>
+     <OrderDetail v-else :key="String(selected.id)+':'+selected.revision" :simulated="simulated" :order="selected"
        :disabled="busy||!!pending" :shop="simulated?shopName(selected.shop):'SHOP-A'" @act="submit" @jump="select"/>
     </div>
    </div>

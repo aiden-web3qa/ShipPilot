@@ -151,7 +151,7 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
       <p v-if="connection"  role="alert" class="warning">{{connection}}</p>
       <FaultNotice v-if="secure&&lab.faults&&(can('service')||can('risk')||can('approve'))&&(desk==='service'||desk==='risk')" :desk="desk" :panel="panel"/>
       <div class="work-body" :key="visitId" :data-work="desk+'-'+panel">
-        <OrderDesk v-if="panel==='orders'&&secure&&lab.storage" :key="desk" :desk="desk"/>
+        <OrderDesk v-if="panel==='orders'&&secure&&lab.storage" :key="desk" :desk="desk" :lab="lab"/>
         <ChainDesk v-else-if="panel==='chain'&&secure&&lab.chain&&(desk==='shipping'||desk==='returns'||desk==='manage')" :key="desk" :lab="lab" :desk="desk"/>
         <TrialDesk v-else-if="panel==='trial'&&secure&&lab.trial" :key="desk" :desk="desk" @capture="change('capture')"/>
         <StampDesk v-else-if="desk==='manage'&&panel==='stamp'&&secure&&lab.storage&&lab.faults&&can('approve')"/>
