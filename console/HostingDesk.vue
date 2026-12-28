@@ -30,8 +30,8 @@ onMounted(()=>void load())
 </script>
 <template>
 <section class="hosted" data-testid="hosting" :aria-busy="busy">
- <header><div><h2>服务与费用</h2><p v-if="data">{{data.domain}}　版本 {{data.release}}　{{stamp(data.at)}} 更新</p></div>
- <button data-testid="host-refresh" :disabled="busy" @click="load()">刷新</button></header>
+ <div class="host-title"><div><h2>服务与费用</h2><p v-if="data">{{data.domain}}　版本 {{data.release}}　{{stamp(data.at)}} 更新</p></div>
+ <button data-testid="host-refresh" :disabled="busy" @click="load()">刷新</button></div>
  <p v-if="busy" role="status">正在核对服务器记录…</p>
  <p v-if="error" role="alert" class="attention">{{error}}</p>
  <p v-if="notice" role="status" data-testid="host-ok">{{notice}}</p>
@@ -69,12 +69,16 @@ onMounted(()=>void load())
 </template>
 <style scoped>
 .hosted{min-width:0;overflow-wrap:anywhere;color:#173643;line-height:1.55}
-header,.banner,.manual,h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.host-title,.banner,.manual,h3{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
 h2,h3,p{margin:0}h2{font-size:20px}h3{font-size:17px;margin-bottom:16px}
 p,small,.banner span,.stats span{color:#48636e;font-size:14px;font-weight:400}
 p{margin:6px 0}.banner,.attention{margin:16px 0;background:#e2f4ec;padding:13px;border-left:4px solid #087462}
 .attention{background:#fff1dc;border-color:#be7416;color:#864010}
-.hosted>section{padding:20px 0;border-bottom:1px solid #cddcde}
+.host-title{background:#fff;color:#173643;gap:12px}
+.host-title p{margin-bottom:0}
+.hosted>section{padding:18px 0;border:0;border-radius:0}
+.hosted>section+section{border-top:1px solid #cddcde}
+@media(max-width:520px){.host-title>div{flex:1;min-width:164px}.host-title p{font-size:13px}.banner{gap:4px}}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:14px;margin:14px 0}
 .stats div{border-top:2px solid #8bbcb6;display:flex;flex-direction:column;gap:5px;min-width:0;padding-top:9px}
 b{font-size:20px;font-variant-numeric:tabular-nums}progress{width:100%;height:8px;accent-color:#00695d}

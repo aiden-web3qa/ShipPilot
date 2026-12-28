@@ -43,6 +43,7 @@ async function run(){
   for(const key of ['manage','ops']){
    await login(key)
    await idle()
+   assert.equal(await page.locator('.host-title').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)')
    check(key+'-host', (await id('hosting').innerText()).includes('warehouse.example.org'))
    check(key+'-model',(await id('host-model').innerText()).includes('gpt-6.3-astra · 极高推理 · 未启用'))
    check(key+'-amount',(await id('host-fee').innerText())==='0.01 CNY')

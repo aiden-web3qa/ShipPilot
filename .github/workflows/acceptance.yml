@@ -116,7 +116,7 @@ jobs:
           sudo apt-get install -y -qq nginx postgresql-16 ffmpeg libgomp1
           root=/opt/shippilot/releases/$GITHUB_SHA
           sudo install -d "$root"
-          git archive HEAD adapters config contracts core db deploy edge gateway lab ops phase2 phase3 pilot public templates tools worker requirements.lock | sudo tar --no-same-owner --no-same-permissions -x -C "$root"
+          git archive HEAD adapters config contracts core db deploy edge gateway lab ops phase2 phase3 pilot public templates tests/fixtures tools worker requirements.lock | sudo tar --no-same-owner --no-same-permissions -xm -C "$root"
           sudo chmod -R go-w "$root"
           sudo bash "$root/deploy/hosting/ci-linux" "$GITHUB_SHA" "$(command -v python)"
       - name: 只输出脱敏后的服务失败类型
