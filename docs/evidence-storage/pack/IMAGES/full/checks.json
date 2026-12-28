@@ -1,0 +1,72 @@
+{
+  "archive_pin": "54f51fc3d93d1519502bc60638fc37638822b6cc9f4ccfcc3af4d3613d0fc9d0",
+  "receiver_pin": "b2d1943b0780c590f2f14d34684be5458b81adafb2fd2ab96bde6a404c30abb7",
+  "meta": {
+    "simulation": true,
+    "production_open": false,
+    "field_signed": false,
+    "reference": "AB12C3D4",
+    "revision": 3,
+    "platform": "IMAGES",
+    "version": "IMAGES-1",
+    "expires_at": "2030-01-01T00:00:00.000Z",
+    "mode": "IMAGES",
+    "files": [
+      {
+        "name": "00-summary.png",
+        "source": "SUMMARY",
+        "mime": "image/png",
+        "bytes": 281187,
+        "sha256": "2d4a616f5731ed15e3e7f2d109ba1bf883670e8de47b91737316cea4405ab10c"
+      },
+      {
+        "name": "01-shipment/ship.png",
+        "source": "SHIP_WEIGHT",
+        "mime": "image/png",
+        "bytes": 15428,
+        "sha256": "8fc523b5636ae3bb5e486dd671223b44a9e6d0762488b744dfb1f10615579aa5"
+      },
+      {
+        "name": "01-shipment/seal.png",
+        "source": "SHIP_SEAL",
+        "mime": "image/png",
+        "bytes": 2024,
+        "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+      },
+      {
+        "name": "02-return/return.png",
+        "source": "RETURN_OPEN",
+        "mime": "image/png",
+        "bytes": 10630,
+        "sha256": "a33f7cb1e382417d5d648c23fd6384c6613e922b1f07172e0371e14f8618c61c"
+      }
+    ],
+    "sha256": "322d1ac287e2c63296b619e98b5f432d6d461fa1fe696cd921fc089056eb0662",
+    "bytes": 311074,
+    "manifest_sha256": "1a63da618ec8be0f84c0f96c7d61ccd8ed0f4885c1bd0ef97593d2c66a878cf1",
+    "fingerprint": "54f51fc3d93d1519502bc60638fc37638822b6cc9f4ccfcc3af4d3613d0fc9d0",
+    "rule_sha256": "c1b1e5048eee4cfe3a8a98dd4ef5ae1403fe49bb38b2c07cd97472d3344ce224",
+    "deliver": [
+      {
+        "name": "00-summary.png",
+        "bytes": 281187,
+        "sha256": "2d4a616f5731ed15e3e7f2d109ba1bf883670e8de47b91737316cea4405ab10c"
+      },
+      {
+        "name": "01-shipment/ship.png",
+        "bytes": 15428,
+        "sha256": "8fc523b5636ae3bb5e486dd671223b44a9e6d0762488b744dfb1f10615579aa5"
+      },
+      {
+        "name": "01-shipment/seal.png",
+        "bytes": 2024,
+        "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+      },
+      {
+        "name": "02-return/return.png",
+        "bytes": 10630,
+        "sha256": "a33f7cb1e382417d5d648c23fd6384c6613e922b1f07172e0371e14f8618c61c"
+      }
+    ]
+  }
+}

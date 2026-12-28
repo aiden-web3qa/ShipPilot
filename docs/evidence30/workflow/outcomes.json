@@ -1,0 +1,89 @@
+{
+  "case": {
+    "return_id": "Rpartial24",
+    "version": 5,
+    "round_no": 2,
+    "status": "IN_REVIEW",
+    "deadline_at": null,
+    "missing_items": [
+      "DEADLINE",
+      "POLICY_UNAPPROVED",
+      "SHIPMENT"
+    ],
+    "order_id": "Orpartial24",
+    "latest_eval": {
+      "stage": "APPLICATION",
+      "checks": [
+        {
+          "code": "W01",
+          "reason": "范围不同，按行核查",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "T01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "S01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "C01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "G01",
+          "reason": "一期未启用关联分析",
+          "outcome": "NOT_APPLICABLE"
+        }
+      ],
+      "eval_id": "fe3cb67f-fdac-48a3-90e2-a3baa1d5822d",
+      "decision": "MANUAL_REVIEW",
+      "fact_ids": [],
+      "order_id": "Orpartial24",
+      "cutoff_at": "2026-12-26T09:03:55.580Z",
+      "return_id": "Rpartial24",
+      "rule_hits": [],
+      "human_label": null,
+      "input_sha256": "6135fa647d14859b4bbf89a1fa54d29c4157068f6735e4f948daaa01bce6dcb4",
+      "reason_codes": [
+        "DEADLINE",
+        "POLICY_UNAPPROVED",
+        "SHIPMENT"
+      ],
+      "graph_metrics": {
+        "truncated": false,
+        "snapshot_at": "2026-12-26T09:03:55.580Z",
+        "cluster_size": null,
+        "shared_device_accounts": null,
+        "shared_addr_accounts_7d": null
+      },
+      "iforest_score": null,
+      "model_version": null,
+      "is_shadow_mode": false,
+      "policy_version": "DEMO-OFF-1",
+      "lgbm_fraud_prob": null,
+      "final_risk_score": 0
+    },
+    "inspection_ids": [],
+    "active_receipts": []
+  },
+  "inbox": [
+    {
+      "reference": "OLD",
+      "state": "REVIEW"
+    },
+    {
+      "reference": "REF-24",
+      "state": "APPLIED"
+    }
+  ],
+  "balance": [
+    2,
+    0,
+    1
+  ]
+}

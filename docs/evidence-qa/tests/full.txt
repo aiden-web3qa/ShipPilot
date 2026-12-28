@@ -1,0 +1,92 @@
+No broken requirements found.
+All checks passed!
+Success: no issues found in 28 source files
+No broken requirements found.
+All checks passed!
+Success: no issues found in 37 source files
+No broken requirements found.
+All checks passed!
+Success: no issues found in 28 source files
+All checks passed!
+Success: no issues found in 100 source files
+PASS schema and FK
+PASS device sequence
+PASS one current weight
+PASS net mismatch
+PASS unknown tare
+PASS T04-01/02
+PASS T04-04
+PASS T04-05
+PASS tie up
+PASS 9 local examples. No device used.
+✓ 66 modules transformed.
+✓ built in 1.95s
+184 passed in 264.95s (0:04:24)
+PASS required case inventory 184
+PASS [('D01', 2), ('D02', 5), ('D03', 9), ('D04', 15), ('D05', 12), ('D06', 11), ('D07', 7), ('D08', 8), ('D09', 5), ('D10', 10), ('D11', 9), ('D12', 6), ('D13', 2), ('D14', 7), ('D15', 8), ('D16', 5), ('D17', 4), ('D18', 5), ('D19', 5), ('D20', 3), ('D21', 3), ('D22', 1), ('D23', 22), ('D24', 5), ('D25', 2), ('D26', 4), ('D27', 2), ('D28', 2), ('D29', 3), ('D30', 2)]
+Desktop scan click to live indicator (ms): 314
+Desktop station: 首帧 188 ms
+Desktop shipment seal click to next scan enabled (ms): 556
+Narrow scan click to live indicator (ms): 306
+Narrow station: 首帧 172 ms
+Narrow return scan click to live indicator (ms): 321
+Narrow return station: 首帧 203 ms
+Narrow return seal click to next scan enabled (ms): 580
+PASS | RC-02 return receipt, BOUND, PARTIAL, RETURN_OPEN, verified, no horizontal overflow
+PASS | two browser contexts | receive v2, inspect v3, NEED_INFO v4, stale 409, hold
+Unclaimed scan click to live indicator (ms): 355
+Unclaimed station: 首帧 235 ms
+Unclaimed seal click to next scan enabled (ms): 810
+PASS | damage, custody, opening, reweigh, unbound, dual approval
+PASS | event received, next page request interrupted, replayed on retry
+PASS | scoped feed, interrupted draft, review, preview PDF, revoke, switch shop, monitor
+PASS | Chrome 1360x900 / 375x812 | orders, lookup, two stations, offline/reconnect, walkthrough, replay 18/21, anchor, refresh, overflow, capture, tare, sealing, upload, receipt, refund and cancellation
+PASS trace [201, 409] [1800.0, None, 2100.0] 22 events
+PASS delivery {'timeline': {'frames': 20, 'delay_injected_ms': 25, 'pts_mismatch': 0, 'visual_mismatch': 0, 'lock_event_ms': 1245, 'loss_event_ms': 1560, 'max_event_to_visible_ms': 80, 'gap_ms': [1500, 1540]}, 'outbound': {'id': '3807b560-e23e-4c4e-91fd-1b1a185cf4f9', 'seal_ms': 453, 'frames': 16, 'items': 7, 'binding': 'BOUND', 'completeness': 'COMPLETE', 'missing': [], 'integrity': 'VERIFIED', 'version': 2, 'time_proof': 'SERVER_SIGNED', 'gaps': []}, 'return': {'id': '91062e98-695b-45ae-978d-9ed21c6a4fff', 'seal_ms': 531, 'frames': 12, 'items': 10, 'binding': 'BOUND', 'completeness': 'PARTIAL', 'missing': ['RETURN_OPEN', 'GAPS'], 'integrity': 'VERIFIED', 'version': 2, 'time_proof': 'SERVER_SIGNED', 'gaps': ['side:24671593-24672031:RECONNECT']}}
+4 passed in 65.19s (0:01:05)
+PASS inventory acceptance-extra30.json 4
+56 passed in 86.39s (0:01:26)
+PASS inventory acceptance-p2.json 56
+PASS 创建一期退件，收到推送，查询七日比例
+PASS 双字段一致，原图与局部放大
+PASS 独立双路比图及桌面宽度
+PASS 封签不同，保留人工意见
+PASS 窄屏关系来源及公共节点更正
+PASS 撤回留样并隐藏相关分值与图像
+PASS 重新载入后按快照还原人工意见及撤回状态
+PASS 补拍期间断开推送，轮询后恢复连接
+PASS 丢失 202 后原键查回，新版未沿用旧结论
+PASS 独立超时与停用分析后的人工入口
+PASS 本机 JPEG 上传，主动查看历史人工意见
+PASS 一期另窗撤销退件，二期同步清除封签、照片和历史视图
+二期临时环境启动通过 local
+PASS phase 2 with browser
+36 passed in 198.48s (0:03:18)
+PASS inventory acceptance-p3.json 36
+三期临时环境启动通过 local
+PASS 创建模拟退件，复核页显示实时推送与同址比例 2 / 3
+PASS 手动画框、删框、采纳模型候选并提交初审
+PASS 独立复核不显示前一人的输入，分歧由品控主管裁定
+PASS 标注快照冻结，浏览器下载包含清单、图片和 YOLO 标签的 ZIP
+PASS 离线对照展示三组指标、分类召回、复现条件与未发布提示
+PASS 影子配对、登记待定标签、正式分值保持不变，模拟报告暂不放行
+PASS 停用影子仍保留旧结果，退出评估岗清空页面
+PASS 旧版清单签时超时，原签收有效，重试后模拟凭证核验通过
+PASS 复验同一凭证，拒绝错误摘要，原清单未变，可下载模拟验证包
+PASS 试用读取器、主动回退、新版启动失败回退，待传数量保持不变
+PASS 关系同窗核对、单案投影试读与旧读回退
+PASS 五个三期页签在 1360 和 390 像素宽度均无整页横向溢出，无浏览器错误或警告
+PASS phase 3 with browser
+47 passed in 103.33s (0:01:43)
+PASS inventory acceptance-pilot.json 47
+试点模拟临时环境启动通过 local
+PASS wrong device prevents approval
+PASS damaged acknowledgment requires reconciliation
+PASS pending edits prevent approval
+PASS timed reading 4929 ms, separate scores
+PASS dual confirmation, limited mode and stop
+PASS export, station isolation and resume
+PASS navigation, desktop and mobile layouts
+PASS signed export gate.json b68b0c155b5e1176b17fb0926bc5908694e1966bc365d29f485f3f37dd6a5097
+PASS signed export browser/export.json 2fb3641e6adf41b469913ac7205a1b4ca4957143140e4dcc6d391c3c8701cc7c
+PASS pilot with browser

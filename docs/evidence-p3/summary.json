@@ -1,0 +1,22 @@
+{
+  "simulation": true,
+  "counts": {
+    "phase1": 184,
+    "extended": 4,
+    "phase2": 56,
+    "phase3": 36
+  },
+  "pytest_total": 280,
+  "manual_ids": 20,
+  "ui": {
+    "third": 12,
+    "viewports": [
+      1360,
+      390
+    ],
+    "screenshots": 10,
+    "downloads": 2
+  },
+  "business_release": false,
+  "shadow": "HOLD"
+}

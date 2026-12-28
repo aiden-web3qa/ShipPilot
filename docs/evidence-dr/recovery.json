@@ -1,0 +1,19 @@
+{
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "snapshot": 1798406070,
+  "interruption": 1798406070,
+  "resumed": 1798406098,
+  "window_s": 0,
+  "elapsed_s": 27.891,
+  "receipts": [
+    "5419e31b4c3aa95495e5f39999297216",
+    "7ae5c33c4e56084ae70d79f590311118"
+  ],
+  "reconciled": true,
+  "primary_offline": true,
+  "old_token_refused": true,
+  "new_supervisor_session": true,
+  "field_target_approved": false
+}

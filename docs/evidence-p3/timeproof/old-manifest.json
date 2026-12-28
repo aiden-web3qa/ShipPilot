@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "manifest_version": 1,
+  "manifest_sha256": "4075775c9799767d891638b95ed1391a7f71e5a8dc96fe014dd52cbb27a33bf6",
+  "evidence_id": "510e5004-a356-4920-ae5a-3862da3f1482",
+  "captured_at": "2026-12-24T11:33:20.066Z",
+  "clock_status": "UNKNOWN",
+  "received_at": "2026-12-25T11:43:20.066Z",
+  "receipt_id": "f52f00ae-b021-4342-ac39-83f8a12e79bd",
+  "key_id": "retired-1",
+  "receipt_type": "SERVER_SIGNED",
+  "receipt_verified": true,
+  "projection_version": "1.1",
+  "monotonic_known": null,
+  "gap_count": null,
+  "station_id": "ST-03",
+  "purpose": "SHIPMENT"
+}

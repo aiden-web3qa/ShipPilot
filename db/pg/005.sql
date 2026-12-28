@@ -1,0 +1,44 @@
+BEGIN;
+SET LOCAL search_path=ship_p1,pg_catalog;
+ALTER TABLE policy ADD COLUMN revision bigint NOT NULL DEFAULT 1;
+ALTER TABLE binding_task ADD COLUMN created_at timestamptz NOT NULL DEFAULT clock_timestamp();
+ALTER TABLE custody ADD COLUMN recorded_by text;
+ALTER TABLE intake ADD COLUMN request_hash text;
+ALTER TABLE inspection ADD COLUMN replaced_id uuid;
+ALTER TABLE inspection ADD COLUMN result jsonb;
+ALTER TABLE case_fact ADD COLUMN recorded_at timestamptz NOT NULL DEFAULT clock_timestamp();
+ALTER TABLE case_fact ADD COLUMN confirmed_at timestamptz;
+ALTER TABLE case_fact ADD COLUMN void_at timestamptz;
+ALTER TABLE assignment ADD COLUMN history jsonb NOT NULL DEFAULT '[]';
+CREATE UNIQUE INDEX intake_evidence ON intake(tenant_id,evidence_id) WHERE voided_at IS NULL;
+CREATE UNIQUE INDEX custody_evidence ON custody(tenant_id,evidence_id) WHERE evidence_id IS NOT NULL;
+CREATE INDEX queue_assign ON assignment(tenant_id,state,due_at);
+CREATE INDEX active_mapping ON binding(tenant_id,order_id,package_id,return_id) WHERE ended_at IS NULL;
+CREATE UNIQUE INDEX active_release ON release_permit(tenant_id,evidence_id) WHERE state IN ('ISSUED','CONFIRMED');
+CREATE TABLE outcome_inbox(
+ tenant_id text, source text, reference text, return_id text NOT NULL, round_no integer NOT NULL,
+ payload jsonb NOT NULL, state text NOT NULL, received_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ PRIMARY KEY(tenant_id,source,reference), FOREIGN KEY(tenant_id,return_id) REFERENCES return_case(tenant_id,return_id));
+ALTER TABLE outcome_inbox ENABLE ROW LEVEL SECURITY;
+CREATE POLICY tenant_guard ON outcome_inbox USING(tenant_id=nullif(current_setting('app.tenant_id',true),''));
+GRANT SELECT ON read_lease,access_grant,export_job,delivery,policy TO ship_api;
+GRANT SELECT,INSERT ON hold,release_permit,binding_task,custody,intake,inspection,evaluation,case_fact,case_action,assignment,outcome_inbox TO ship_api;
+GRANT UPDATE(released_at,release_actor) ON hold TO ship_api;
+GRANT UPDATE(state,version) ON release_permit TO ship_api;
+GRANT UPDATE(version,mapping_version,binding_status) ON evidence TO ship_api;
+GRANT UPDATE(ended_at) ON binding TO ship_api;
+GRANT UPDATE(status,reviewer,resolution,version) ON binding_task TO ship_api;
+GRANT UPDATE(state,allocation,evidence_id) ON custody TO ship_api;
+GRANT UPDATE(voided_at) ON intake TO ship_api;
+GRANT UPDATE(status) ON inspection TO ship_api;
+GRANT UPDATE(confirmed_by,valid,confirmed_at,void_at) ON case_fact TO ship_api;
+GRANT UPDATE(owner_id,version,history,due_at,state) ON assignment TO ship_api;
+GRANT UPDATE(round_no,latest_eval_id,expected_tracking) ON return_case TO ship_api;
+GRANT UPDATE(state) ON outcome_inbox TO ship_api;
+GRANT UPDATE(revoked_at) ON access_grant TO ship_api;
+GRANT UPDATE(status,version) ON export_job TO ship_api;
+GRANT UPDATE(correction_due) ON delivery TO ship_api;
+GRANT SELECT ON binding,binding_task,hold,policy,case_fact,return_case,return_line,parcel_line,intake,inspection,evaluation TO ship_worker;
+GRANT INSERT ON evaluation TO ship_worker;
+GRANT UPDATE(latest_eval_id) ON return_case TO ship_worker;
+COMMIT;

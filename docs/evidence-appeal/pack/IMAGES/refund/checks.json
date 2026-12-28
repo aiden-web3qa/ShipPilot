@@ -1,0 +1,60 @@
+{
+  "archive_pin": "9a51aae8a066116f7670795baaa393ace68c25f5338b6aa793c95ed9544a46c9",
+  "receiver_pin": "c386c9e4e6a71a617705bf00ed90e45eabf7f9ea6e7d9c036a6457f462db3574",
+  "meta": {
+    "simulation": true,
+    "production_open": false,
+    "field_signed": false,
+    "reference": "AB12C3D4",
+    "revision": 3,
+    "platform": "IMAGES",
+    "version": "IMAGES-1",
+    "expires_at": "2030-01-01T00:00:00.000Z",
+    "mode": "IMAGES",
+    "files": [
+      {
+        "name": "00-summary.png",
+        "source": "SUMMARY",
+        "mime": "image/png",
+        "bytes": 248506,
+        "sha256": "14a865386842b87a27eed29f50bf3c02532161b8b036e6ed13f5029d5f42f331"
+      },
+      {
+        "name": "01-shipment/ship.png",
+        "source": "SHIP_WEIGHT",
+        "mime": "image/png",
+        "bytes": 15428,
+        "sha256": "8fc523b5636ae3bb5e486dd671223b44a9e6d0762488b744dfb1f10615579aa5"
+      },
+      {
+        "name": "01-shipment/seal.png",
+        "source": "SHIP_SEAL",
+        "mime": "image/png",
+        "bytes": 2024,
+        "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+      }
+    ],
+    "sha256": "e8fa3e27225fade3d2f87f696b0021f14354af34c5c9ceae8a9d57bd77dee1ab",
+    "bytes": 267483,
+    "manifest_sha256": "2de51e07c1bb0641adb8e9ecf344da8de52fbaa98f4e8d2b80b0464fe7c15523",
+    "fingerprint": "9a51aae8a066116f7670795baaa393ace68c25f5338b6aa793c95ed9544a46c9",
+    "rule_sha256": "c1b1e5048eee4cfe3a8a98dd4ef5ae1403fe49bb38b2c07cd97472d3344ce224",
+    "deliver": [
+      {
+        "name": "00-summary.png",
+        "bytes": 248506,
+        "sha256": "14a865386842b87a27eed29f50bf3c02532161b8b036e6ed13f5029d5f42f331"
+      },
+      {
+        "name": "01-shipment/ship.png",
+        "bytes": 15428,
+        "sha256": "8fc523b5636ae3bb5e486dd671223b44a9e6d0762488b744dfb1f10615579aa5"
+      },
+      {
+        "name": "01-shipment/seal.png",
+        "bytes": 2024,
+        "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+      }
+    ]
+  }
+}

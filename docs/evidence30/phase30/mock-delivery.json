@@ -1,0 +1,30 @@
+{
+  "simulation": true,
+  "external_contact": false,
+  "registered": {
+    "export_version": 3,
+    "reference": "SYNTHETIC-REF",
+    "submitted_at": "2026-12-26T09:00:27.515Z",
+    "recipient_ref": "mock-platform",
+    "files": [
+      {
+        "name": "media/001.png",
+        "sha256": "5aa9ee66bb798b570516c97208c02608b408328d178ce375180c7dc0dcddb670"
+      }
+    ]
+  },
+  "correction": {
+    "tenant_id": "DEMO",
+    "delivery_id": "2dbb0be3-4d6a-475c-bbb1-1085810bb82c",
+    "recipient_ref": "mock-platform",
+    "owner_id": "reviewer",
+    "due_at": "2026-12-26 03:00:27.706985-08:00",
+    "notice_ref": null,
+    "notified_at": null
+  },
+  "simulation_record": {
+    "delivery_id": "2dbb0be3-4d6a-475c-bbb1-1085810bb82c",
+    "notified_at": "2026-12-26T09:00:27.858Z",
+    "notice_ref": "SIM-TICKET"
+  }
+}

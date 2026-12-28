@@ -1,0 +1,574 @@
+{
+  "report": {
+    "format": "endurance-rehearsal/1",
+    "at": "2026-12-26T19:35:49.000Z",
+    "scope": [
+      "DEMO",
+      "SHOP-A",
+      "WH1"
+    ],
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false,
+    "state": {
+      "station": "ST-03",
+      "revision": 8,
+      "simulated": true,
+      "field_signed": false,
+      "production_open": false
+    },
+    "events": [
+      {
+        "station": "ST-03",
+        "revision": 1,
+        "action": "LEDGER",
+        "at": "2026-12-26T19:35:44.433Z",
+        "actor": "lead",
+        "info": {
+          "scenario": "LEDGER",
+          "passed": false,
+          "summary": "已核对 1 件，一致 0 件，待核对 1 件，差异 0 件。",
+          "sha256": "f65745274a51652835eef5ff030452636500fe4025109655e02f258c5a6ab0fd"
+        },
+        "prev": null
+      },
+      {
+        "station": "ST-03",
+        "revision": 2,
+        "action": "LEDGER",
+        "at": "2026-12-26T19:35:47.178Z",
+        "actor": "lead",
+        "info": {
+          "scenario": "LEDGER",
+          "passed": true,
+          "summary": "已核对 1 件，一致 1 件，待核对 0 件，差异 0 件。",
+          "sha256": "68c0aef3eb45c0ada78474f34a6fc94eb04b12422da61af7cf91c5302d89109f"
+        },
+        "prev": "176d0e3d3e762c7b11f03b8f0df78faa0a3e93159e6fc9c182dd53d601a0c18e"
+      },
+      {
+        "station": "ST-03",
+        "revision": 3,
+        "action": "LEDGER",
+        "at": "2026-12-26T19:35:47.450Z",
+        "actor": "lead",
+        "info": {
+          "scenario": "LEDGER",
+          "passed": false,
+          "summary": "已核对 1 件，一致 0 件，待核对 0 件，差异 1 件。",
+          "sha256": "3a9b972447ff36c1f4ce649e4eb658046a8bc5a6c1a02d3830c7fbab2a1d55c8"
+        },
+        "prev": "3e80f7a88d3a7bf16746681cff6bdf0c94cd3512ecc25268b6d041d606b92fc7"
+      },
+      {
+        "station": "ST-03",
+        "revision": 4,
+        "action": "LEDGER",
+        "at": "2026-12-26T19:35:47.661Z",
+        "actor": "lead",
+        "info": {
+          "scenario": "LEDGER",
+          "passed": false,
+          "summary": "已核对 1 件，一致 0 件，待核对 0 件，差异 1 件。",
+          "sha256": "21241f073a7ca9104c6592ae0c31243c140d2b50dbba7ea204b3ff7e8a261ec6"
+        },
+        "prev": "5727b2513668715cf6e099167d5645cf6d3a874e2b5022830d816cb6e1aaa12b"
+      },
+      {
+        "station": "ST-03",
+        "revision": 5,
+        "action": "ALERT",
+        "at": "2026-12-26T19:35:47.882Z",
+        "actor": "lead",
+        "info": {
+          "incident": "da3cd2e2-100e-4818-8f65-b4381af1bc99",
+          "shift_revision": 1
+        },
+        "prev": "6bd0a4d9f26f56616772e172e395023e445ba3dec012b2b58d88d87272edb357"
+      },
+      {
+        "station": "ST-03",
+        "revision": 6,
+        "action": "LEDGER",
+        "at": "2026-12-26T19:35:48.394Z",
+        "actor": "lead",
+        "info": {
+          "scenario": "LEDGER",
+          "passed": true,
+          "summary": "已核对 1 件，一致 1 件，待核对 0 件，差异 0 件。",
+          "sha256": "401ccd3909077e964972256a0c462bd247c3e9808beee58652ef454b361984f9"
+        },
+        "prev": "5a4b3b0b698e9b6c2f304fa7d622509f8867b59c9dea436d02641f57500fb06d"
+      },
+      {
+        "station": "ST-03",
+        "revision": 7,
+        "action": "MODEL",
+        "at": "2026-12-26T19:35:48.704Z",
+        "actor": "lead",
+        "info": {
+          "scenario": "NORMAL",
+          "passed": true,
+          "summary": "24 小时模拟断网演练通过。离线封存 1200 单，复网新增 343 单，已核验 1543 单，待核验 0 单，拒绝开单 0 次。",
+          "sha256": "b7af2dc839ebcea359eccedc40943e45f5f5326932badf6cd41ae8991b01c0d6"
+        },
+        "prev": "960fef2475d52b6a310f81af5e74905dccf3936529e8ae125bc65f1fe06f9649"
+      },
+      {
+        "station": "ST-03",
+        "revision": 8,
+        "action": "SAMPLES",
+        "at": "2026-12-26T19:35:48.931Z",
+        "actor": "lead",
+        "info": {
+          "scenario": "NORMAL",
+          "passed": true,
+          "summary": "模拟记录汇总数据核对一致。不能证明真实断网、逐单一致或现场达标。",
+          "sha256": "92d29a9c3f0a3cd461ec7bb9b2e79ed72f0a122f67a40b1ff339d4c32711cf8a"
+        },
+        "prev": "f82777fa3d1a714faa09f9ad9a66d8a065f7590d93655b3e4ef357a883228dc8"
+      }
+    ],
+    "head": "c48a627b629b97376273fe6cc70386398086ff41feaee0dd3d1275a03b5d6374",
+    "results": {
+      "1": {
+        "station": "ST-03",
+        "scenario": "LEDGER",
+        "simulated": true,
+        "field_signed": false,
+        "production_open": false,
+        "passed": false,
+        "issues": [
+          "1 件待核对"
+        ],
+        "metrics": {
+          "checked": 1,
+          "verified": 0,
+          "pending": 1,
+          "differences": 0,
+          "assets": 7,
+          "bytes": 110053,
+          "offline": false,
+          "rows": [
+            {
+              "id": "44783eac-b59d-428c-9532-7802f01682a4",
+              "at": "2026-12-26T19:35:44.321Z",
+              "assets": 7,
+              "bytes": 110053,
+              "issues": [
+                "等待上传或签收"
+              ],
+              "status": "PENDING"
+            }
+          ],
+          "sha256": "0a9fb5fc1eab21a4c9e849ce8b363a03a1d8f454c6dcf9b7748a106b3994b9e3",
+          "basis": "fe8e196d1ec597fe303acc49eae1020979cc999027cc01e35e3dc2e14b368cef"
+        },
+        "summary": "已核对 1 件，一致 0 件，待核对 1 件，差异 0 件。"
+      },
+      "2": {
+        "station": "ST-03",
+        "scenario": "LEDGER",
+        "simulated": true,
+        "field_signed": false,
+        "production_open": false,
+        "passed": true,
+        "issues": [],
+        "metrics": {
+          "checked": 1,
+          "verified": 1,
+          "pending": 0,
+          "differences": 0,
+          "assets": 7,
+          "bytes": 110053,
+          "offline": false,
+          "rows": [
+            {
+              "id": "44783eac-b59d-428c-9532-7802f01682a4",
+              "at": "2026-12-26T19:35:44.321Z",
+              "assets": 7,
+              "bytes": 110053,
+              "issues": [],
+              "status": "VERIFIED"
+            }
+          ],
+          "sha256": "ba66fbfeb95887c87a3547906207e7eb20fbc8688e81f3099c85ee3258668e1e",
+          "basis": "f911888cf4be9eaa0e53647b43e0e9aba0a0f8236e3182b240d138280580815a"
+        },
+        "summary": "已核对 1 件，一致 1 件，待核对 0 件，差异 0 件。"
+      },
+      "3": {
+        "station": "ST-03",
+        "scenario": "LEDGER",
+        "simulated": true,
+        "field_signed": false,
+        "production_open": false,
+        "passed": false,
+        "issues": [
+          "1 件存在差异，请保留原件并复核"
+        ],
+        "metrics": {
+          "checked": 1,
+          "verified": 0,
+          "pending": 0,
+          "differences": 1,
+          "assets": 7,
+          "bytes": 110053,
+          "offline": false,
+          "rows": [
+            {
+              "id": "44783eac-b59d-428c-9532-7802f01682a4",
+              "at": "2026-12-26T19:35:44.321Z",
+              "assets": 7,
+              "bytes": 110053,
+              "issues": [
+                "本机第 1 项文件缺失、不可读或内容不符"
+              ],
+              "status": "DIFFERENCE"
+            }
+          ],
+          "sha256": "815b4e7c1ec54ecb5380b1d8515ef80eea1aafe06d92c3e094cabe0fc04e2002",
+          "basis": "9f4bafdd8e93b2c2472b84a0a7775e8eb9aefb669b0d2b7c2f7a02d64e357c00"
+        },
+        "summary": "已核对 1 件，一致 0 件，待核对 0 件，差异 1 件。"
+      },
+      "4": {
+        "station": "ST-03",
+        "scenario": "LEDGER",
+        "simulated": true,
+        "field_signed": false,
+        "production_open": false,
+        "passed": false,
+        "issues": [
+          "1 件存在差异，请保留原件并复核"
+        ],
+        "metrics": {
+          "checked": 1,
+          "verified": 0,
+          "pending": 0,
+          "differences": 1,
+          "assets": 7,
+          "bytes": 110053,
+          "offline": false,
+          "rows": [
+            {
+              "id": "44783eac-b59d-428c-9532-7802f01682a4",
+              "at": "2026-12-26T19:35:44.321Z",
+              "assets": 7,
+              "bytes": 110053,
+              "issues": [
+                "服务端第 1 项对象版本缺失、不可读或内容不符"
+              ],
+              "status": "DIFFERENCE"
+            }
+          ],
+          "sha256": "11a538a6d511255a2c1876b80fac5e953e9d676736c3f4279426471d08c93cf3",
+          "basis": "f62f8f17dba0c45223b0b82a224b9af14f85d4107c0f0015a277603b223997c5"
+        },
+        "summary": "已核对 1 件，一致 0 件，待核对 0 件，差异 1 件。"
+      },
+      "6": {
+        "station": "ST-03",
+        "scenario": "LEDGER",
+        "simulated": true,
+        "field_signed": false,
+        "production_open": false,
+        "passed": true,
+        "issues": [],
+        "metrics": {
+          "checked": 1,
+          "verified": 1,
+          "pending": 0,
+          "differences": 0,
+          "assets": 7,
+          "bytes": 110053,
+          "offline": false,
+          "rows": [
+            {
+              "id": "44783eac-b59d-428c-9532-7802f01682a4",
+              "at": "2026-12-26T19:35:44.321Z",
+              "assets": 7,
+              "bytes": 110053,
+              "issues": [],
+              "status": "VERIFIED"
+            }
+          ],
+          "sha256": "ba66fbfeb95887c87a3547906207e7eb20fbc8688e81f3099c85ee3258668e1e",
+          "basis": "59078745cbc1821bad956b6034c34cd594f1d89886336b9cba92d4990d1ef2a2"
+        },
+        "summary": "已核对 1 件，一致 1 件，待核对 0 件，差异 0 件。"
+      },
+      "7": {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "simulated": true,
+        "production_open": false,
+        "field_signed": false,
+        "passed": true,
+        "issues": [],
+        "summary": "24 小时模拟断网演练通过。离线封存 1200 单，复网新增 343 单，已核验 1543 单，待核验 0 单，拒绝开单 0 次。",
+        "metrics": {
+          "plan": {
+            "orders_per_hour": 50,
+            "uplink_mbps": 24,
+            "free_gb": 160
+          },
+          "offline_seconds": 86400,
+          "network_verified": false,
+          "outage_count": 1200,
+          "outage_bytes": 54000000000,
+          "opened": 1543,
+          "recovery_new": 343,
+          "verified": 1543,
+          "rejected": 0,
+          "blocked": {},
+          "quarantined": [],
+          "awaiting": 0,
+          "pending_bytes": 0,
+          "uploaded_bytes": 69435000000,
+          "min_free_bytes": 90565000000,
+          "required_bytes": 80200000000,
+          "first_empty_s": 24695,
+          "recovery_seconds": 24720,
+          "disconnects": 0,
+          "reconnects": 0,
+          "resumes": 0,
+          "sample_count": 1853,
+          "shifts": [
+            {
+              "number": 1,
+              "opened": 400,
+              "rejected": 0,
+              "waiting": 400
+            },
+            {
+              "number": 2,
+              "opened": 400,
+              "rejected": 0,
+              "waiting": 800
+            },
+            {
+              "number": 3,
+              "opened": 400,
+              "rejected": 0,
+              "waiting": 1200
+            }
+          ],
+          "windows": [
+            {
+              "hour": 1,
+              "elapsed_s": 3600,
+              "link_down_s": 0,
+              "added_bytes": 2250000000,
+              "verified_bytes": 10125000000,
+              "net_bytes": 7875000000,
+              "pending_bytes": 46125000000,
+              "oldest_s": 73755
+            },
+            {
+              "hour": 2,
+              "elapsed_s": 3600,
+              "link_down_s": 0,
+              "added_bytes": 2250000000,
+              "verified_bytes": 10125000000,
+              "net_bytes": 7875000000,
+              "pending_bytes": 38250000000,
+              "oldest_s": 61155
+            },
+            {
+              "hour": 3,
+              "elapsed_s": 3600,
+              "link_down_s": 0,
+              "added_bytes": 2250000000,
+              "verified_bytes": 10125000000,
+              "net_bytes": 7875000000,
+              "pending_bytes": 30375000000,
+              "oldest_s": 48555
+            },
+            {
+              "hour": 4,
+              "elapsed_s": 3600,
+              "link_down_s": 0,
+              "added_bytes": 2250000000,
+              "verified_bytes": 10125000000,
+              "net_bytes": 7875000000,
+              "pending_bytes": 22500000000,
+              "oldest_s": 35955
+            },
+            {
+              "hour": 5,
+              "elapsed_s": 3600,
+              "link_down_s": 0,
+              "added_bytes": 2250000000,
+              "verified_bytes": 10125000000,
+              "net_bytes": 7875000000,
+              "pending_bytes": 14625000000,
+              "oldest_s": 23355
+            },
+            {
+              "hour": 6,
+              "elapsed_s": 3600,
+              "link_down_s": 0,
+              "added_bytes": 2250000000,
+              "verified_bytes": 10125000000,
+              "net_bytes": 7875000000,
+              "pending_bytes": 6750000000,
+              "oldest_s": 10755
+            },
+            {
+              "hour": 7,
+              "elapsed_s": 3120,
+              "link_down_s": 0,
+              "added_bytes": 1935000000,
+              "verified_bytes": 8685000000,
+              "net_bytes": 6750000000,
+              "pending_bytes": 0,
+              "oldest_s": 0
+            }
+          ],
+          "orders_sha256": "e1d1622f22ff14509cc6751d4183f0aa6c2f31b9da92f3b84913aafad9abc353",
+          "samples_sha256": "2d34022c46d64d3335b2d43782073c0fbcc5286842892755def97026ca1d64ab",
+          "windows_sha256": "77250fdf7de8980c9ee41155fb0f030a2103e1a8c1f74daf76a3cd5fe13c94a5"
+        }
+      },
+      "8": {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "simulated": true,
+        "field_signed": false,
+        "production_open": false,
+        "passed": true,
+        "issues": [],
+        "summary": "模拟记录汇总数据核对一致。不能证明真实断网、逐单一致或现场达标。",
+        "metrics": {
+          "source": "SIMULATED",
+          "station_matched": true,
+          "samples": 1802,
+          "link_samples": 1801,
+          "offline_s": 86400.0,
+          "recovery_s": 21600.0,
+          "max_gap_ms": 60000,
+          "link_gap_ms": 60000,
+          "continuous_24h": true,
+          "link_covered": true,
+          "network_verified": false,
+          "counters_reset": false,
+          "conserved": true,
+          "clock_jumps": 0,
+          "min_free_bytes": 79000000000,
+          "peak_backlog": 1440,
+          "offline_pending_bytes": 64800000000,
+          "recovery_added_bytes": 16200000000,
+          "recovery_verified_bytes": 81000000000,
+          "net_drain_bytes": 64800000000,
+          "final_pending_bytes": 0,
+          "final_backlog": 0,
+          "shift_additions": [
+            480,
+            480,
+            480
+          ],
+          "sha256": {
+            "offline": "4e991b98b0973fac937a84194c178edffea00b805a219cf151931c7db669e3c1",
+            "recovery": "f279fbf49a39ab19a03ce45ffc703cc7ce8ecc188c79df7a7c9463521d9fb9b6",
+            "link": "8a9c50a20fbb50d8fedf318016ad91280079ad0672def274df60d4f4904043e0"
+          },
+          "first_empty_s": 21600.0,
+          "added_while_draining_bytes": 16200000000,
+          "positive_windows": 12,
+          "window_count": 12,
+          "windows": [
+            {
+              "end_s": 1800.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 59400000000
+            },
+            {
+              "end_s": 3600.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 54000000000
+            },
+            {
+              "end_s": 5400.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 48600000000
+            },
+            {
+              "end_s": 7200.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 43200000000
+            },
+            {
+              "end_s": 9000.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 37800000000
+            },
+            {
+              "end_s": 10800.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 32400000000
+            },
+            {
+              "end_s": 12600.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 27000000000
+            },
+            {
+              "end_s": 14400.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 21600000000
+            },
+            {
+              "end_s": 16200.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 16200000000
+            },
+            {
+              "end_s": 18000.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 10800000000
+            },
+            {
+              "end_s": 19800.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 5400000000
+            },
+            {
+              "end_s": 21600.0,
+              "added_bytes": 1350000000,
+              "verified_bytes": 6750000000,
+              "net_bytes": 5400000000,
+              "pending_bytes": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "sha256": "414fc86ba0e41ce71cd76f78c9803964cc82eb04fc3ca530a23415dbf4c50707",
+  "signature": "6803c661bc04082d727a5db3d4f516350ce55d0c70614f0fbe531722c693be5f8b8161a605b8f59b6b87b092a433ed16c8a07888813ed1c84275980e34d13e0a",
+  "public_key": "3bf945511302822f37426c11b66b241f74141d3e974449fcd43937025a37f1a9",
+  "fingerprint": "0ebca1f7fb1a612368e40e1b3dd4ceb4ea2ccf6cde156737ae9bc378e8d2ef5d"
+}

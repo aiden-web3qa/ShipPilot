@@ -1,0 +1,2054 @@
+{
+  "note": "bad 为应被拒绝的孤立测试。schema 检验结构，domain 需服务端语义校验。unclaimed 为应被允许的无运单暂存正例。",
+  "bad": [
+    {
+      "test": "B01",
+      "title": "已核验却没有回执",
+      "schema": "EvidenceStatus",
+      "payload": {
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "version": 2,
+        "mapping_version": 1,
+        "return_id": null,
+        "package_id": "P-01",
+        "binding": "BOUND",
+        "integrity": "VERIFIED",
+        "completeness": "PARTIAL",
+        "time_proof": "SERVER_SIGNED",
+        "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be",
+        "receipt": null,
+        "shipment": {
+          "evidence_id": "00000000-0000-4000-8000-000000000002",
+          "order_id": "O-2601",
+          "package_id": "P-01",
+          "tracking_no": "OUT-0081",
+          "sku_category": "BERRY",
+          "gross_weight_g": 2280,
+          "net_weight_g": 1800,
+          "has_ice_pack": true,
+          "weighing_trace_json": [
+            {
+              "ts_ms": 1796086798800,
+              "weight_g": 2251,
+              "stable": false,
+              "mono_ms": 10800,
+              "device_seq": 1,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 1
+            },
+            {
+              "ts_ms": 1796086798900,
+              "weight_g": 2306,
+              "stable": false,
+              "mono_ms": 10900,
+              "device_seq": 2,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 2
+            },
+            {
+              "ts_ms": 1796086799000,
+              "weight_g": 2268,
+              "stable": false,
+              "mono_ms": 11000,
+              "device_seq": 3,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 3
+            },
+            {
+              "ts_ms": 1796086799100,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11100,
+              "device_seq": 4,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 4
+            },
+            {
+              "ts_ms": 1796086799200,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11200,
+              "device_seq": 5,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 5
+            },
+            {
+              "ts_ms": 1796086799300,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11300,
+              "device_seq": 6,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 6
+            },
+            {
+              "ts_ms": 1796086799400,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11400,
+              "device_seq": 7,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 7
+            },
+            {
+              "ts_ms": 1796086799500,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11500,
+              "device_seq": 8,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 8
+            },
+            {
+              "ts_ms": 1796086799600,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11600,
+              "device_seq": 9,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 9
+            },
+            {
+              "ts_ms": 1796086799700,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11700,
+              "device_seq": 10,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 10
+            },
+            {
+              "ts_ms": 1796086799800,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11800,
+              "device_seq": 11,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 11
+            },
+            {
+              "ts_ms": 1796086799900,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11900,
+              "device_seq": 12,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 12
+            },
+            {
+              "ts_ms": 1796086800000,
+              "weight_g": 2280,
+              "stable": true,
+              "mono_ms": 12000,
+              "device_seq": 13,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 13
+            }
+          ],
+          "video_object_key": null,
+          "keyframe_keys": [],
+          "embedding_vector": null,
+          "video_sha256": null,
+          "tsa_token_key": null,
+          "station_id": "ST-03",
+          "operator_id": "OP-01",
+          "recorded_at": "2026-12-01T00:59:48.000Z"
+        },
+        "missing_items": [
+          "VIDEO",
+          "FRAME",
+          "SEAL"
+        ]
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B02",
+      "title": "应用把影子结果返回给客服",
+      "schema": "ReturnCase",
+      "payload": {
+        "round_no": 1,
+        "active_receipts": [
+          "00000000-0000-4000-8000-000000000019"
+        ],
+        "return_id": "R-01",
+        "order_id": "O-2601",
+        "version": 3,
+        "status": "IN_REVIEW",
+        "deadline_at": "2026-12-06T04:00:00.000Z",
+        "latest_eval": {
+          "fact_ids": [],
+          "checks": [
+            {
+              "code": "W01",
+              "outcome": "UNAPPROVED",
+              "reason": "试验分组未批准"
+            }
+          ],
+          "eval_id": "00000000-0000-4000-8000-000000000008",
+          "return_id": "R-01",
+          "order_id": "O-2601",
+          "stage": "AFTER_INSPECTION",
+          "cutoff_at": "2026-12-04T01:02:00.000Z",
+          "input_sha256": "3280ab2080084646ae5709d88997bb854cc765fbcc6fc9d29de32df5acb58fc2",
+          "policy_version": "DEMO-OFF-1",
+          "model_version": null,
+          "rule_hits": [],
+          "graph_metrics": {
+            "cluster_size": null,
+            "shared_addr_accounts_7d": null,
+            "shared_device_accounts": null,
+            "truncated": false,
+            "snapshot_at": null
+          },
+          "iforest_score": null,
+          "lgbm_fraud_prob": null,
+          "final_risk_score": 0,
+          "decision": "MANUAL_REVIEW",
+          "is_shadow_mode": true,
+          "human_label": null,
+          "reason_codes": [
+            "WEIGHT_POLICY_UNAPPROVED",
+            "MISSING_MEDIA"
+          ]
+        },
+        "missing_items": [
+          "VIDEO",
+          "FRAME",
+          "SEAL"
+        ],
+        "inspection_ids": [
+          "00000000-0000-4000-8000-000000000007"
+        ]
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B03",
+      "title": "返回超时但输出错误匹配结论",
+      "schema": "InspectionResult",
+      "payload": {
+        "revision": 1,
+        "case_version": 3,
+        "space_id": null,
+        "batch_sample_count": null,
+        "inspect_id": "00000000-0000-4000-8000-000000000007",
+        "return_id": "R-01",
+        "input_version": 1,
+        "status": "AI_TIMEOUT",
+        "accepted_at": "2026-12-04T01:01:00.000Z",
+        "deadline_at": "2026-12-04T01:01:05.000Z",
+        "ocr_tracking_no": null,
+        "ocr_seal_code": null,
+        "tracking_matched": false,
+        "clip_similarity_shipment": null,
+        "clip_similarity_batch_sample": null,
+        "yolo_defects": null,
+        "alert_flags": [
+          "AI_TIMEOUT"
+        ],
+        "model_version": null,
+        "source_asset_id": null
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B04",
+      "title": "同一项重复登记",
+      "schema": "Manifest",
+      "payload": {
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "session_id": "00000000-0000-4000-8000-000000000032",
+        "local_ticket_id": "BOX-OUT",
+        "boot_id": "00000000-0000-4000-8000-000000000042",
+        "config_sha256": "0de1dbbde1874750742ee1907175ae6492cfc2a8c42f10ee697fb3b5d47a386e",
+        "unreadable_reason": null,
+        "shift_ticket_id": "00000000-0000-4000-8000-000000000052",
+        "schema_version": "1.1",
+        "purpose": "SHIPMENT",
+        "station_id": "ST-03",
+        "operator_id": "OP-01",
+        "manifest_version": 1,
+        "scan_value": "OUT-0081",
+        "recorded_at": "2026-12-01T00:59:48.000Z",
+        "clock_status": "SYNCED",
+        "assets": [
+          {
+            "asset_id": "00000000-0000-4000-8000-000000000003",
+            "role": "TRACE",
+            "media_type": "application/json",
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "seq": 1,
+            "captured_at": "2026-12-01T01:00:00.000Z",
+            "source_asset_id": null,
+            "view": null,
+            "clock": null
+          },
+          {
+            "asset_id": "00000000-0000-4000-8000-000000000003",
+            "role": "TRACE",
+            "media_type": "application/json",
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "seq": 1,
+            "captured_at": "2026-12-01T01:00:00.000Z",
+            "source_asset_id": null,
+            "view": null,
+            "clock": null
+          }
+        ],
+        "weight": {
+          "weight_version": 1,
+          "lock_seq": 13,
+          "tare_record_id": "TARE-01",
+          "gross_weight_g": 2280,
+          "packaging_g": 180,
+          "ice_g": 300,
+          "other_tare_g": 0,
+          "net_weight_g": 1800,
+          "has_ice_pack": true,
+          "weighed_at": "2026-12-01T01:00:00.000Z",
+          "tare_source": "MEASURED",
+          "weighing_trace_json": [
+            {
+              "ts_ms": 1796086798800,
+              "weight_g": 2251,
+              "stable": false,
+              "mono_ms": 10800,
+              "device_seq": 1,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 1
+            },
+            {
+              "ts_ms": 1796086798900,
+              "weight_g": 2306,
+              "stable": false,
+              "mono_ms": 10900,
+              "device_seq": 2,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 2
+            },
+            {
+              "ts_ms": 1796086799000,
+              "weight_g": 2268,
+              "stable": false,
+              "mono_ms": 11000,
+              "device_seq": 3,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 3
+            },
+            {
+              "ts_ms": 1796086799100,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11100,
+              "device_seq": 4,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 4
+            },
+            {
+              "ts_ms": 1796086799200,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11200,
+              "device_seq": 5,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 5
+            },
+            {
+              "ts_ms": 1796086799300,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11300,
+              "device_seq": 6,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 6
+            },
+            {
+              "ts_ms": 1796086799400,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11400,
+              "device_seq": 7,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 7
+            },
+            {
+              "ts_ms": 1796086799500,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11500,
+              "device_seq": 8,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 8
+            },
+            {
+              "ts_ms": 1796086799600,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11600,
+              "device_seq": 9,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 9
+            },
+            {
+              "ts_ms": 1796086799700,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11700,
+              "device_seq": 10,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 10
+            },
+            {
+              "ts_ms": 1796086799800,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11800,
+              "device_seq": 11,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 11
+            },
+            {
+              "ts_ms": 1796086799900,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11900,
+              "device_seq": 12,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 12
+            },
+            {
+              "ts_ms": 1796086800000,
+              "weight_g": 2280,
+              "stable": true,
+              "mono_ms": 12000,
+              "device_seq": 13,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 13
+            }
+          ]
+        },
+        "gaps": [
+          "DEMO_NO_MEDIA"
+        ]
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B05",
+      "title": "同一文件号不同序号",
+      "schema": "Manifest",
+      "payload": {
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "session_id": "00000000-0000-4000-8000-000000000032",
+        "local_ticket_id": "BOX-OUT",
+        "boot_id": "00000000-0000-4000-8000-000000000042",
+        "config_sha256": "0de1dbbde1874750742ee1907175ae6492cfc2a8c42f10ee697fb3b5d47a386e",
+        "unreadable_reason": null,
+        "shift_ticket_id": "00000000-0000-4000-8000-000000000052",
+        "schema_version": "1.1",
+        "purpose": "SHIPMENT",
+        "station_id": "ST-03",
+        "operator_id": "OP-01",
+        "manifest_version": 1,
+        "scan_value": "OUT-0081",
+        "recorded_at": "2026-12-01T00:59:48.000Z",
+        "clock_status": "SYNCED",
+        "assets": [
+          {
+            "asset_id": "00000000-0000-4000-8000-000000000003",
+            "role": "TRACE",
+            "media_type": "application/json",
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "seq": 1,
+            "captured_at": "2026-12-01T01:00:00.000Z",
+            "source_asset_id": null,
+            "view": null,
+            "clock": null
+          },
+          {
+            "asset_id": "00000000-0000-4000-8000-000000000003",
+            "role": "TRACE",
+            "media_type": "application/json",
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "seq": 2,
+            "captured_at": "2026-12-01T01:00:00.000Z",
+            "source_asset_id": null,
+            "view": null,
+            "clock": null
+          }
+        ],
+        "weight": {
+          "weight_version": 1,
+          "lock_seq": 13,
+          "tare_record_id": "TARE-01",
+          "gross_weight_g": 2280,
+          "packaging_g": 180,
+          "ice_g": 300,
+          "other_tare_g": 0,
+          "net_weight_g": 1800,
+          "has_ice_pack": true,
+          "weighed_at": "2026-12-01T01:00:00.000Z",
+          "tare_source": "MEASURED",
+          "weighing_trace_json": [
+            {
+              "ts_ms": 1796086798800,
+              "weight_g": 2251,
+              "stable": false,
+              "mono_ms": 10800,
+              "device_seq": 1,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 1
+            },
+            {
+              "ts_ms": 1796086798900,
+              "weight_g": 2306,
+              "stable": false,
+              "mono_ms": 10900,
+              "device_seq": 2,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 2
+            },
+            {
+              "ts_ms": 1796086799000,
+              "weight_g": 2268,
+              "stable": false,
+              "mono_ms": 11000,
+              "device_seq": 3,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 3
+            },
+            {
+              "ts_ms": 1796086799100,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11100,
+              "device_seq": 4,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 4
+            },
+            {
+              "ts_ms": 1796086799200,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11200,
+              "device_seq": 5,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 5
+            },
+            {
+              "ts_ms": 1796086799300,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11300,
+              "device_seq": 6,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 6
+            },
+            {
+              "ts_ms": 1796086799400,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11400,
+              "device_seq": 7,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 7
+            },
+            {
+              "ts_ms": 1796086799500,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11500,
+              "device_seq": 8,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 8
+            },
+            {
+              "ts_ms": 1796086799600,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11600,
+              "device_seq": 9,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 9
+            },
+            {
+              "ts_ms": 1796086799700,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11700,
+              "device_seq": 10,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 10
+            },
+            {
+              "ts_ms": 1796086799800,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11800,
+              "device_seq": 11,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 11
+            },
+            {
+              "ts_ms": 1796086799900,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11900,
+              "device_seq": 12,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 12
+            },
+            {
+              "ts_ms": 1796086800000,
+              "weight_g": 2280,
+              "stable": true,
+              "mono_ms": 12000,
+              "device_seq": 13,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 13
+            }
+          ]
+        },
+        "gaps": [
+          "DEMO_NO_MEDIA"
+        ]
+      },
+      "expected_layer": "domain",
+      "error": "ASSET_ID_CONFLICT"
+    },
+    {
+      "test": "B06",
+      "title": "再扣一次冰袋",
+      "schema": "Weight",
+      "payload": {
+        "weight_version": 1,
+        "lock_seq": 13,
+        "tare_record_id": "TARE-01",
+        "gross_weight_g": 2280,
+        "packaging_g": 180,
+        "ice_g": 300,
+        "other_tare_g": 0,
+        "net_weight_g": 1500,
+        "has_ice_pack": true,
+        "weighed_at": "2026-12-01T01:00:00.000Z",
+        "tare_source": "MEASURED",
+        "weighing_trace_json": [
+          {
+            "ts_ms": 1796086798800,
+            "weight_g": 2251,
+            "stable": false,
+            "mono_ms": 10800,
+            "device_seq": 1,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 1
+          },
+          {
+            "ts_ms": 1796086798900,
+            "weight_g": 2306,
+            "stable": false,
+            "mono_ms": 10900,
+            "device_seq": 2,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 2
+          },
+          {
+            "ts_ms": 1796086799000,
+            "weight_g": 2268,
+            "stable": false,
+            "mono_ms": 11000,
+            "device_seq": 3,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 3
+          },
+          {
+            "ts_ms": 1796086799100,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11100,
+            "device_seq": 4,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 4
+          },
+          {
+            "ts_ms": 1796086799200,
+            "weight_g": 2281,
+            "stable": false,
+            "mono_ms": 11200,
+            "device_seq": 5,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 5
+          },
+          {
+            "ts_ms": 1796086799300,
+            "weight_g": 2279,
+            "stable": false,
+            "mono_ms": 11300,
+            "device_seq": 6,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 6
+          },
+          {
+            "ts_ms": 1796086799400,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11400,
+            "device_seq": 7,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 7
+          },
+          {
+            "ts_ms": 1796086799500,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11500,
+            "device_seq": 8,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 8
+          },
+          {
+            "ts_ms": 1796086799600,
+            "weight_g": 2281,
+            "stable": false,
+            "mono_ms": 11600,
+            "device_seq": 9,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 9
+          },
+          {
+            "ts_ms": 1796086799700,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11700,
+            "device_seq": 10,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 10
+          },
+          {
+            "ts_ms": 1796086799800,
+            "weight_g": 2279,
+            "stable": false,
+            "mono_ms": 11800,
+            "device_seq": 11,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 11
+          },
+          {
+            "ts_ms": 1796086799900,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11900,
+            "device_seq": 12,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 12
+          },
+          {
+            "ts_ms": 1796086800000,
+            "weight_g": 2280,
+            "stable": true,
+            "mono_ms": 12000,
+            "device_seq": 13,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 13
+          }
+        ]
+      },
+      "expected_layer": "domain",
+      "error": "WEIGHT_MISMATCH"
+    },
+    {
+      "test": "B07",
+      "title": "未知包材却给净重",
+      "schema": "Weight",
+      "payload": {
+        "weight_version": 1,
+        "lock_seq": 10,
+        "tare_record_id": "TARE-02",
+        "gross_weight_g": 1910,
+        "packaging_g": null,
+        "ice_g": 0,
+        "other_tare_g": 0,
+        "net_weight_g": 1750,
+        "has_ice_pack": false,
+        "weighed_at": "2026-12-04T01:00:00.000Z",
+        "tare_source": "MEASURED",
+        "weighing_trace_json": [
+          {
+            "ts_ms": 1796345999100,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11100,
+            "device_seq": 1,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 1
+          },
+          {
+            "ts_ms": 1796345999200,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11200,
+            "device_seq": 2,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 2
+          },
+          {
+            "ts_ms": 1796345999300,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11300,
+            "device_seq": 3,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 3
+          },
+          {
+            "ts_ms": 1796345999400,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11400,
+            "device_seq": 4,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 4
+          },
+          {
+            "ts_ms": 1796345999500,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11500,
+            "device_seq": 5,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 5
+          },
+          {
+            "ts_ms": 1796345999600,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11600,
+            "device_seq": 6,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 6
+          },
+          {
+            "ts_ms": 1796345999700,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11700,
+            "device_seq": 7,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 7
+          },
+          {
+            "ts_ms": 1796345999800,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11800,
+            "device_seq": 8,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 8
+          },
+          {
+            "ts_ms": 1796345999900,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11900,
+            "device_seq": 9,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 9
+          },
+          {
+            "ts_ms": 1796346000000,
+            "weight_g": 1910,
+            "stable": true,
+            "mono_ms": 12000,
+            "device_seq": 10,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 10
+          }
+        ]
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B08",
+      "title": "重复上送重量",
+      "schema": "SubmitInspection",
+      "payload": {
+        "case_version": 2,
+        "intake_id": "00000000-0000-4000-8000-000000000019",
+        "weight_version": 1,
+        "input_version": 1,
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "asset_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "observed_tracking": "IN-9016",
+        "observed_seal": "F-28",
+        "scope": "FULL",
+        "condition_notes": [
+          "仅有称量轨迹，影像缺失，转人工。"
+        ],
+        "weight": {
+          "weight_version": 1,
+          "lock_seq": 10,
+          "tare_record_id": "TARE-02",
+          "gross_weight_g": 1910,
+          "packaging_g": 160,
+          "ice_g": 0,
+          "other_tare_g": 0,
+          "net_weight_g": 1750,
+          "has_ice_pack": false,
+          "weighed_at": "2026-12-04T01:00:00.000Z",
+          "tare_source": "MEASURED",
+          "weighing_trace_json": [
+            {
+              "ts_ms": 1796345999100,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11100,
+              "device_seq": 1,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 1
+            },
+            {
+              "ts_ms": 1796345999200,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11200,
+              "device_seq": 2,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 2
+            },
+            {
+              "ts_ms": 1796345999300,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11300,
+              "device_seq": 3,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 3
+            },
+            {
+              "ts_ms": 1796345999400,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11400,
+              "device_seq": 4,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 4
+            },
+            {
+              "ts_ms": 1796345999500,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11500,
+              "device_seq": 5,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 5
+            },
+            {
+              "ts_ms": 1796345999600,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11600,
+              "device_seq": 6,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 6
+            },
+            {
+              "ts_ms": 1796345999700,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11700,
+              "device_seq": 7,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 7
+            },
+            {
+              "ts_ms": 1796345999800,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11800,
+              "device_seq": 8,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 8
+            },
+            {
+              "ts_ms": 1796345999900,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11900,
+              "device_seq": 9,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 9
+            },
+            {
+              "ts_ms": 1796346000000,
+              "weight_g": 1910,
+              "stable": true,
+              "mono_ms": 12000,
+              "device_seq": 10,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 10
+            }
+          ]
+        }
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B09",
+      "title": "时钟序列回退",
+      "schema": "Weight",
+      "payload": {
+        "weight_version": 1,
+        "lock_seq": 13,
+        "tare_record_id": "TARE-01",
+        "gross_weight_g": 2280,
+        "packaging_g": 180,
+        "ice_g": 300,
+        "other_tare_g": 0,
+        "net_weight_g": 1800,
+        "has_ice_pack": true,
+        "weighed_at": "2026-12-01T01:00:00.000Z",
+        "tare_source": "MEASURED",
+        "weighing_trace_json": [
+          {
+            "ts_ms": 1796086798800,
+            "weight_g": 2251,
+            "stable": false,
+            "mono_ms": 10800,
+            "device_seq": 1,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 1
+          },
+          {
+            "ts_ms": 1796086798900,
+            "weight_g": 2306,
+            "stable": false,
+            "mono_ms": 10900,
+            "device_seq": 2,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 2
+          },
+          {
+            "ts_ms": 1796086799000,
+            "weight_g": 2268,
+            "stable": false,
+            "mono_ms": 11000,
+            "device_seq": 3,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 3
+          },
+          {
+            "ts_ms": 1796086799100,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11100,
+            "device_seq": 4,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 4
+          },
+          {
+            "ts_ms": 1796086799200,
+            "weight_g": 2281,
+            "stable": false,
+            "mono_ms": 11200,
+            "device_seq": 5,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 5
+          },
+          {
+            "ts_ms": 1796086799300,
+            "weight_g": 2279,
+            "stable": false,
+            "mono_ms": 11300,
+            "device_seq": 6,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 6
+          },
+          {
+            "ts_ms": 1796086799400,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11400,
+            "device_seq": 7,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 7
+          },
+          {
+            "ts_ms": 1796086799500,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11500,
+            "device_seq": 8,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 8
+          },
+          {
+            "ts_ms": 1796086799600,
+            "weight_g": 2281,
+            "stable": false,
+            "mono_ms": 11600,
+            "device_seq": 9,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 9
+          },
+          {
+            "ts_ms": 1796086799700,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11700,
+            "device_seq": 10,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 10
+          },
+          {
+            "ts_ms": 1796086799800,
+            "weight_g": 2279,
+            "stable": false,
+            "mono_ms": 11800,
+            "device_seq": 11,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 11
+          },
+          {
+            "ts_ms": 1796086799900,
+            "weight_g": 2280,
+            "stable": false,
+            "mono_ms": 11900,
+            "device_seq": 12,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 12
+          },
+          {
+            "ts_ms": 1796086800000,
+            "weight_g": 2280,
+            "stable": true,
+            "mono_ms": 1,
+            "device_seq": 13,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 13
+          }
+        ]
+      },
+      "expected_layer": "domain",
+      "error": "MONO_ORDER"
+    },
+    {
+      "test": "B10",
+      "title": "零宽度框",
+      "schema": "Defect",
+      "payload": {
+        "label": "demo",
+        "confidence": 0.9,
+        "bbox": [
+          100,
+          50,
+          100,
+          60
+        ]
+      },
+      "expected_layer": "domain",
+      "error": "BBOX_EMPTY"
+    },
+    {
+      "test": "B11",
+      "title": "没有完成全图审查却确认负样本",
+      "schema": "Correction",
+      "payload": {
+        "expected_revision": 1,
+        "input_version": 1,
+        "source_asset_id": "00000000-0000-4000-8000-000000000020",
+        "asset_version": "v1",
+        "width_px": 1000,
+        "height_px": 800,
+        "transform_id": "ORI1",
+        "negative_confirmed": true,
+        "full_image_reviewed": false,
+        "candidate_boxes": [],
+        "reason": "demo"
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B12",
+      "title": "未授权模板申请正式外发",
+      "schema": "ExportRequest",
+      "payload": {
+        "approval_id": null,
+        "return_id": "R-01",
+        "case_version": 4,
+        "purpose": "SUBMISSION",
+        "platform": "GENERIC",
+        "template_version": "DEMO-PREVIEW-1",
+        "dispute": "核对称量范围与缺失材料",
+        "evidence_ids": [
+          "00000000-0000-4000-8000-000000000002",
+          "00000000-0000-4000-8000-000000000005"
+        ],
+        "redaction_version": "DEMO-1"
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B13",
+      "title": "仅退款虚填退件号",
+      "schema": "ReturnRequest",
+      "payload": {
+        "external_return_no": "EXT-R-01",
+        "return_id": "R-01",
+        "order_id": "O-2601",
+        "shop_id": "SHOP-A",
+        "platform": "DEMO",
+        "kind": "REFUND_ONLY",
+        "reason_code": "QUANTITY",
+        "lines": [
+          {
+            "package_line_id": "L-01",
+            "quantity": 1
+          }
+        ],
+        "expected_tracking": [
+          "IN-9016"
+        ],
+        "deadline_at": "2026-12-06T04:00:00.000Z",
+        "event_id": "00000000-0000-4000-8000-000000000004",
+        "occurred_at": "2026-12-02T09:00:00.000Z"
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B14",
+      "title": "缺少原图却给出检测框数组",
+      "schema": "InspectionResult",
+      "payload": {
+        "revision": 1,
+        "case_version": 3,
+        "space_id": null,
+        "batch_sample_count": null,
+        "inspect_id": "00000000-0000-4000-8000-000000000007",
+        "return_id": "R-01",
+        "input_version": 1,
+        "status": "READY",
+        "accepted_at": "2026-12-04T01:01:00.000Z",
+        "deadline_at": "2026-12-04T01:01:05.000Z",
+        "ocr_tracking_no": null,
+        "ocr_seal_code": null,
+        "tracking_matched": null,
+        "clip_similarity_shipment": null,
+        "clip_similarity_batch_sample": null,
+        "yolo_defects": [],
+        "alert_flags": [
+          "MISSING_MEDIA"
+        ],
+        "model_version": null,
+        "source_asset_id": null
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B15",
+      "title": "单号缺失且无原因",
+      "schema": "Manifest",
+      "payload": {
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "session_id": "00000000-0000-4000-8000-000000000035",
+        "local_ticket_id": "BOX-RET",
+        "boot_id": "00000000-0000-4000-8000-000000000045",
+        "config_sha256": "0de1dbbde1874750742ee1907175ae6492cfc2a8c42f10ee697fb3b5d47a386e",
+        "unreadable_reason": null,
+        "shift_ticket_id": "00000000-0000-4000-8000-000000000055",
+        "schema_version": "1.1",
+        "purpose": "RETURN",
+        "station_id": "RC-02",
+        "operator_id": "OP-02",
+        "manifest_version": 1,
+        "scan_value": null,
+        "recorded_at": "2026-12-04T00:59:48.000Z",
+        "clock_status": "SYNCED",
+        "assets": [
+          {
+            "asset_id": "00000000-0000-4000-8000-000000000006",
+            "role": "TRACE",
+            "media_type": "application/json",
+            "bytes": 1322,
+            "sha256": "9dcb541fb8330e2d1a1ad725837517cdd2f027be7afcf7f359314b61fdbc7f76",
+            "seq": 1,
+            "captured_at": "2026-12-04T01:00:00.000Z",
+            "source_asset_id": null,
+            "view": null,
+            "clock": null
+          }
+        ],
+        "weight": {
+          "weight_version": 1,
+          "lock_seq": 10,
+          "tare_record_id": "TARE-02",
+          "gross_weight_g": 1910,
+          "packaging_g": 160,
+          "ice_g": 0,
+          "other_tare_g": 0,
+          "net_weight_g": 1750,
+          "has_ice_pack": false,
+          "weighed_at": "2026-12-04T01:00:00.000Z",
+          "tare_source": "MEASURED",
+          "weighing_trace_json": [
+            {
+              "ts_ms": 1796345999100,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11100,
+              "device_seq": 1,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 1
+            },
+            {
+              "ts_ms": 1796345999200,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11200,
+              "device_seq": 2,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 2
+            },
+            {
+              "ts_ms": 1796345999300,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11300,
+              "device_seq": 3,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 3
+            },
+            {
+              "ts_ms": 1796345999400,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11400,
+              "device_seq": 4,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 4
+            },
+            {
+              "ts_ms": 1796345999500,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11500,
+              "device_seq": 5,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 5
+            },
+            {
+              "ts_ms": 1796345999600,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11600,
+              "device_seq": 6,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 6
+            },
+            {
+              "ts_ms": 1796345999700,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11700,
+              "device_seq": 7,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 7
+            },
+            {
+              "ts_ms": 1796345999800,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11800,
+              "device_seq": 8,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 8
+            },
+            {
+              "ts_ms": 1796345999900,
+              "weight_g": 1910,
+              "stable": false,
+              "mono_ms": 11900,
+              "device_seq": 9,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 9
+            },
+            {
+              "ts_ms": 1796346000000,
+              "weight_g": 1910,
+              "stable": true,
+              "mono_ms": 12000,
+              "device_seq": 10,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 10
+            }
+          ]
+        },
+        "gaps": [
+          "DEMO_NO_MEDIA"
+        ]
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    },
+    {
+      "test": "B16",
+      "title": "清单与预期摘要不一致",
+      "schema": "RegisterEvidence",
+      "payload": {
+        "return_id": null,
+        "parent_evidence_id": null,
+        "manifest": {
+          "evidence_id": "00000000-0000-4000-8000-000000000002",
+          "session_id": "00000000-0000-4000-8000-000000000032",
+          "local_ticket_id": "BOX-OUT",
+          "boot_id": "00000000-0000-4000-8000-000000000042",
+          "config_sha256": "0de1dbbde1874750742ee1907175ae6492cfc2a8c42f10ee697fb3b5d47a386e",
+          "unreadable_reason": null,
+          "shift_ticket_id": "00000000-0000-4000-8000-000000000052",
+          "schema_version": "1.1",
+          "purpose": "SHIPMENT",
+          "station_id": "ST-03",
+          "operator_id": "OP-01",
+          "manifest_version": 1,
+          "scan_value": "OUT-0081",
+          "recorded_at": "2026-12-01T00:59:48.000Z",
+          "clock_status": "SYNCED",
+          "assets": [
+            {
+              "asset_id": "00000000-0000-4000-8000-000000000003",
+              "role": "TRACE",
+              "media_type": "application/json",
+              "bytes": 1724,
+              "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+              "seq": 1,
+              "captured_at": "2026-12-01T01:00:00.000Z",
+              "source_asset_id": null,
+              "view": null,
+              "clock": null
+            }
+          ],
+          "weight": {
+            "weight_version": 1,
+            "lock_seq": 13,
+            "tare_record_id": "TARE-01",
+            "gross_weight_g": 2280,
+            "packaging_g": 180,
+            "ice_g": 300,
+            "other_tare_g": 0,
+            "net_weight_g": 1800,
+            "has_ice_pack": true,
+            "weighed_at": "2026-12-01T01:00:00.000Z",
+            "tare_source": "MEASURED",
+            "weighing_trace_json": [
+              {
+                "ts_ms": 1796086798800,
+                "weight_g": 2251,
+                "stable": false,
+                "mono_ms": 10800,
+                "device_seq": 1,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 1
+              },
+              {
+                "ts_ms": 1796086798900,
+                "weight_g": 2306,
+                "stable": false,
+                "mono_ms": 10900,
+                "device_seq": 2,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 2
+              },
+              {
+                "ts_ms": 1796086799000,
+                "weight_g": 2268,
+                "stable": false,
+                "mono_ms": 11000,
+                "device_seq": 3,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 3
+              },
+              {
+                "ts_ms": 1796086799100,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11100,
+                "device_seq": 4,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 4
+              },
+              {
+                "ts_ms": 1796086799200,
+                "weight_g": 2281,
+                "stable": false,
+                "mono_ms": 11200,
+                "device_seq": 5,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 5
+              },
+              {
+                "ts_ms": 1796086799300,
+                "weight_g": 2279,
+                "stable": false,
+                "mono_ms": 11300,
+                "device_seq": 6,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 6
+              },
+              {
+                "ts_ms": 1796086799400,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11400,
+                "device_seq": 7,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 7
+              },
+              {
+                "ts_ms": 1796086799500,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11500,
+                "device_seq": 8,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 8
+              },
+              {
+                "ts_ms": 1796086799600,
+                "weight_g": 2281,
+                "stable": false,
+                "mono_ms": 11600,
+                "device_seq": 9,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 9
+              },
+              {
+                "ts_ms": 1796086799700,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11700,
+                "device_seq": 10,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 10
+              },
+              {
+                "ts_ms": 1796086799800,
+                "weight_g": 2279,
+                "stable": false,
+                "mono_ms": 11800,
+                "device_seq": 11,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 11
+              },
+              {
+                "ts_ms": 1796086799900,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11900,
+                "device_seq": 12,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 12
+              },
+              {
+                "ts_ms": 1796086800000,
+                "weight_g": 2280,
+                "stable": true,
+                "mono_ms": 12000,
+                "device_seq": 13,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 13
+              }
+            ]
+          },
+          "gaps": [
+            "DEMO_NO_MEDIA"
+          ]
+        },
+        "manifest_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+        "order_id": "O-2601",
+        "package_id": "P-01",
+        "mapping_version": 1
+      },
+      "expected_layer": "domain",
+      "error": "MANIFEST_MISMATCH"
+    },
+    {
+      "test": "B17",
+      "title": "以相同文件片号替换另一片",
+      "schema": "FinishUpload",
+      "payload": {
+        "parts": [
+          {
+            "number": 1,
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "etag": "DEMO-ETAG-01"
+          },
+          {
+            "number": 1,
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "etag": "other"
+          }
+        ],
+        "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be"
+      },
+      "expected_layer": "domain",
+      "error": "PART_SEQUENCE"
+    },
+    {
+      "test": "B18",
+      "title": "不完整材料却列为完整",
+      "schema": "EvidenceStatus",
+      "payload": {
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "version": 1,
+        "mapping_version": 1,
+        "return_id": null,
+        "package_id": "P-01",
+        "binding": "BOUND",
+        "integrity": "REGISTERED",
+        "completeness": "COMPLETE",
+        "time_proof": "PENDING",
+        "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be",
+        "receipt": null,
+        "shipment": {
+          "evidence_id": "00000000-0000-4000-8000-000000000002",
+          "order_id": "O-2601",
+          "package_id": "P-01",
+          "tracking_no": "OUT-0081",
+          "sku_category": "BERRY",
+          "gross_weight_g": 2280,
+          "net_weight_g": 1800,
+          "has_ice_pack": true,
+          "weighing_trace_json": [
+            {
+              "ts_ms": 1796086798800,
+              "weight_g": 2251,
+              "stable": false,
+              "mono_ms": 10800,
+              "device_seq": 1,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 1
+            },
+            {
+              "ts_ms": 1796086798900,
+              "weight_g": 2306,
+              "stable": false,
+              "mono_ms": 10900,
+              "device_seq": 2,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 2
+            },
+            {
+              "ts_ms": 1796086799000,
+              "weight_g": 2268,
+              "stable": false,
+              "mono_ms": 11000,
+              "device_seq": 3,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 3
+            },
+            {
+              "ts_ms": 1796086799100,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11100,
+              "device_seq": 4,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 4
+            },
+            {
+              "ts_ms": 1796086799200,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11200,
+              "device_seq": 5,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 5
+            },
+            {
+              "ts_ms": 1796086799300,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11300,
+              "device_seq": 6,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 6
+            },
+            {
+              "ts_ms": 1796086799400,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11400,
+              "device_seq": 7,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 7
+            },
+            {
+              "ts_ms": 1796086799500,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11500,
+              "device_seq": 8,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 8
+            },
+            {
+              "ts_ms": 1796086799600,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11600,
+              "device_seq": 9,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 9
+            },
+            {
+              "ts_ms": 1796086799700,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11700,
+              "device_seq": 10,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 10
+            },
+            {
+              "ts_ms": 1796086799800,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11800,
+              "device_seq": 11,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 11
+            },
+            {
+              "ts_ms": 1796086799900,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11900,
+              "device_seq": 12,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 12
+            },
+            {
+              "ts_ms": 1796086800000,
+              "weight_g": 2280,
+              "stable": true,
+              "mono_ms": 12000,
+              "device_seq": 13,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 13
+            }
+          ],
+          "video_object_key": null,
+          "keyframe_keys": [],
+          "embedding_vector": null,
+          "video_sha256": null,
+          "tsa_token_key": null,
+          "station_id": "ST-03",
+          "operator_id": "OP-01",
+          "recorded_at": "2026-12-01T00:59:48.000Z"
+        },
+        "missing_items": [
+          "VIDEO",
+          "FRAME",
+          "SEAL"
+        ]
+      },
+      "expected_layer": "schema",
+      "error": "SCHEMA"
+    }
+  ],
+  "unclaimed": {
+    "return_id": null,
+    "parent_evidence_id": null,
+    "manifest": {
+      "evidence_id": "00000000-0000-4000-8000-000000000050",
+      "session_id": "00000000-0000-4000-8000-000000000151",
+      "local_ticket_id": "BOX-UNKNOWN",
+      "boot_id": "00000000-0000-4000-8000-000000000045",
+      "config_sha256": "0de1dbbde1874750742ee1907175ae6492cfc2a8c42f10ee697fb3b5d47a386e",
+      "unreadable_reason": "标签被浸湿",
+      "shift_ticket_id": "00000000-0000-4000-8000-000000000055",
+      "schema_version": "1.1",
+      "purpose": "RETURN",
+      "station_id": "RC-02",
+      "operator_id": "OP-02",
+      "manifest_version": 1,
+      "scan_value": null,
+      "recorded_at": "2026-12-04T00:59:48.000Z",
+      "clock_status": "SYNCED",
+      "assets": [
+        {
+          "asset_id": "00000000-0000-4000-8000-000000000152",
+          "role": "TRACE",
+          "media_type": "application/json",
+          "bytes": 1322,
+          "sha256": "9dcb541fb8330e2d1a1ad725837517cdd2f027be7afcf7f359314b61fdbc7f76",
+          "seq": 1,
+          "captured_at": "2026-12-04T01:00:00.000Z",
+          "source_asset_id": null,
+          "view": null,
+          "clock": null
+        }
+      ],
+      "weight": {
+        "weight_version": 1,
+        "lock_seq": 10,
+        "tare_record_id": "TARE-02",
+        "gross_weight_g": 1910,
+        "packaging_g": 160,
+        "ice_g": 0,
+        "other_tare_g": 0,
+        "net_weight_g": 1750,
+        "has_ice_pack": false,
+        "weighed_at": "2026-12-04T01:00:00.000Z",
+        "tare_source": "MEASURED",
+        "weighing_trace_json": [
+          {
+            "ts_ms": 1796345999100,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11100,
+            "device_seq": 1,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 1
+          },
+          {
+            "ts_ms": 1796345999200,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11200,
+            "device_seq": 2,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 2
+          },
+          {
+            "ts_ms": 1796345999300,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11300,
+            "device_seq": 3,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 3
+          },
+          {
+            "ts_ms": 1796345999400,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11400,
+            "device_seq": 4,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 4
+          },
+          {
+            "ts_ms": 1796345999500,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11500,
+            "device_seq": 5,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 5
+          },
+          {
+            "ts_ms": 1796345999600,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11600,
+            "device_seq": 6,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 6
+          },
+          {
+            "ts_ms": 1796345999700,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11700,
+            "device_seq": 7,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 7
+          },
+          {
+            "ts_ms": 1796345999800,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11800,
+            "device_seq": 8,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 8
+          },
+          {
+            "ts_ms": 1796345999900,
+            "weight_g": 1910,
+            "stable": false,
+            "mono_ms": 11900,
+            "device_seq": 9,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 9
+          },
+          {
+            "ts_ms": 1796346000000,
+            "weight_g": 1910,
+            "stable": true,
+            "mono_ms": 12000,
+            "device_seq": 10,
+            "device_stable": null,
+            "window_epoch": 1,
+            "seq": 10
+          }
+        ]
+      },
+      "gaps": [
+        "DEMO_NO_MEDIA"
+      ]
+    },
+    "manifest_sha256": "b9f533df15f3ab32e8b021408e38df411a387264fe1bdeef1ebf8d8052dd29c9",
+    "order_id": null,
+    "package_id": null,
+    "mapping_version": null
+  }
+}

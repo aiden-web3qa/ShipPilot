@@ -1,0 +1,45 @@
+{
+  "format": "appeal-receipt/1",
+  "simulation": true,
+  "production_open": false,
+  "field_signed": false,
+  "id": "SIM-197d93f86a0f442e9f5091ba937887b2",
+  "received_at": "2026-12-26T22:55:16.258Z",
+  "previous": null,
+  "platform": "IMAGES",
+  "recipient": "SIM-IMAGES",
+  "reference": "AB12C3D4",
+  "revision": 3,
+  "version": "IMAGES-1",
+  "manifest_sha256": "1a63da618ec8be0f84c0f96c7d61ccd8ed0f4885c1bd0ef97593d2c66a878cf1",
+  "status": "RECEIVED",
+  "items": [
+    {
+      "name": "00-summary.png",
+      "bytes": 281187,
+      "sha256": "2d4a616f5731ed15e3e7f2d109ba1bf883670e8de47b91737316cea4405ab10c",
+      "status": "RECEIVED"
+    },
+    {
+      "name": "01-shipment/ship.png",
+      "bytes": 15428,
+      "sha256": "8fc523b5636ae3bb5e486dd671223b44a9e6d0762488b744dfb1f10615579aa5",
+      "status": "RECEIVED"
+    },
+    {
+      "name": "01-shipment/seal.png",
+      "bytes": 2024,
+      "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137",
+      "status": "RECEIVED"
+    },
+    {
+      "name": "02-return/return.png",
+      "bytes": 10630,
+      "sha256": "a33f7cb1e382417d5d648c23fd6384c6613e922b1f07172e0371e14f8618c61c",
+      "status": "RECEIVED"
+    }
+  ],
+  "public_key": "3428d72d8fcbc2bad9689ddb51585857763a48dd5b19eea24c11986daab36d86",
+  "fingerprint": "b2d1943b0780c590f2f14d34684be5458b81adafb2fd2ab96bde6a404c30abb7",
+  "signature": "771ce6b01dc0f435d3dd2699d7e25e1081d75e2710df8ff6e1c0589b085da893904505bf36104c20ae6d4e451b0455b8f1668bf3764e8ab4853af92ba0164a07"
+}

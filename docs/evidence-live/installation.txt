@@ -1,0 +1,49 @@
+added 52 packages in 25s
+PASS offline preparation
+试点模拟临时环境启动通过 local
+PASS new environment
+试点模拟临时环境启动通过 local
+PASS second launch
+PASS live-packer-no-access
+PASS live-supervisor-access
+PASS live-legacy-viewer-retained
+PASS live-site-warning
+PASS live-blank-locked
+PASS live-file-alone-locked
+PASS live-invalid-pin
+PASS live-state-stopped
+PASS live-source-labels
+PASS live-attempt-counts
+PASS live-monitoring
+PASS live-history-length
+PASS live-history-order
+PASS live-summary-1360
+PASS live-summary-768
+PASS live-summary-360
+PASS live-summary-320
+PASS live-proof-identifiers
+PASS live-proof-content
+PASS live-proof-net
+PASS live-blocked-reason
+PASS live-blocked-no-other-receipt
+PASS live-proof-1360
+PASS live-proof-768
+PASS live-proof-360
+PASS live-proof-320
+PASS live-pin-edit-hides-result
+PASS live-substituted-pin
+PASS live-recheck-recovers
+PASS live-file-change-hides-result
+PASS live-tamper-original-pin
+PASS live-tamper-replaced-pin
+PASS live-signature-rejected
+PASS live-invalid-json
+PASS live-large-file
+PASS live-clear
+PASS live-no-storage
+PASS live-no-upload
+PASS live-no-http-errors
+PASS live-no-script-errors
+PASS live browser 40 layouts 8
+PASS independent UI
+PASS optional serial driver import

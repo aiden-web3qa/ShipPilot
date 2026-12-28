@@ -1,0 +1,137 @@
+{
+  "station": "ST-03",
+  "scenario": "BYTE_MISMATCH",
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "passed": false,
+  "issues": [
+    "待传、验签字节与单量或最老任务时间不一致",
+    "复网后未完成清空"
+  ],
+  "summary": "模拟记录存在异常。不能证明真实断网、逐单一致或现场达标。",
+  "metrics": {
+    "source": "SIMULATED",
+    "station_matched": true,
+    "samples": 1802,
+    "link_samples": 1801,
+    "offline_s": 86400.0,
+    "recovery_s": 21600.0,
+    "max_gap_ms": 60000,
+    "link_gap_ms": 60000,
+    "continuous_24h": true,
+    "link_covered": true,
+    "network_verified": false,
+    "counters_reset": false,
+    "conserved": false,
+    "clock_jumps": 0,
+    "min_free_bytes": 79000000000,
+    "peak_backlog": 1440,
+    "offline_pending_bytes": 64800000000,
+    "recovery_added_bytes": 16200000001,
+    "recovery_verified_bytes": 81000000000,
+    "net_drain_bytes": 64799999999,
+    "final_pending_bytes": 1,
+    "final_backlog": 0,
+    "shift_additions": [
+      480,
+      480,
+      480
+    ],
+    "sha256": {
+      "offline": "4e991b98b0973fac937a84194c178edffea00b805a219cf151931c7db669e3c1",
+      "recovery": "c7692b01b27b49c2c714e155aded39fbe164867c57c89e9e904e0a9a1a53e7a3",
+      "link": "8a9c50a20fbb50d8fedf318016ad91280079ad0672def274df60d4f4904043e0"
+    },
+    "first_empty_s": null,
+    "added_while_draining_bytes": 16200000001,
+    "positive_windows": 12,
+    "window_count": 12,
+    "windows": [
+      {
+        "end_s": 1800.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 59400000000
+      },
+      {
+        "end_s": 3600.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 54000000000
+      },
+      {
+        "end_s": 5400.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 48600000000
+      },
+      {
+        "end_s": 7200.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 43200000000
+      },
+      {
+        "end_s": 9000.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 37800000000
+      },
+      {
+        "end_s": 10800.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 32400000000
+      },
+      {
+        "end_s": 12600.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 27000000000
+      },
+      {
+        "end_s": 14400.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 21600000000
+      },
+      {
+        "end_s": 16200.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 16200000000
+      },
+      {
+        "end_s": 18000.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 10800000000
+      },
+      {
+        "end_s": 19800.0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5400000000,
+        "pending_bytes": 5400000000
+      },
+      {
+        "end_s": 21600.0,
+        "added_bytes": 1350000001,
+        "verified_bytes": 6750000000,
+        "net_bytes": 5399999999,
+        "pending_bytes": 1
+      }
+    ]
+  }
+}

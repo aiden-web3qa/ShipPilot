@@ -1,0 +1,58 @@
+All checks passed!
+Success: no issues found in 129 source files
+No broken requirements found.
+✓ built in 4.37s
+152 passed in 561.06s (0:09:21)
+PASS inventory acceptance-storage.json 152
+PASS storage-admin-entry
+PASS storage-second-entry
+PASS storage-service-no-entry
+PASS storage-state-private
+PASS storage-actions-private
+PASS storage-workbench-retained
+PASS storage-profile-no-entry
+PASS storage-case-created
+PASS storage-profile-retained
+PASS storage-schedule
+PASS storage-manual-selected
+PASS storage-drill-required
+PASS storage-confirm-verification
+PASS storage-independent-trial
+PASS storage-report-rendered
+PASS storage-audit-anchored
+PASS storage-request-ready
+PASS storage-drill-1360
+PASS storage-drill-1024
+PASS storage-drill-768
+PASS storage-drill-360
+PASS storage-drill-320
+PASS storage-abandon-intent
+PASS storage-reason-required-request
+PASS storage-reason-format-request
+PASS storage-confirm-required-request
+PASS storage-submit-intent
+PASS storage-self-cannot-approve
+PASS storage-recheck-pending
+PASS storage-reason-required-approve
+PASS storage-reason-format-approve
+PASS storage-confirm-required-approve
+PASS storage-approve-1360
+PASS storage-approve-1024
+PASS storage-approve-768
+PASS storage-approve-360
+PASS storage-approve-320
+PASS storage-distinct-approval
+PASS storage-restart-instruction
+PASS storage-approver-visible
+PASS storage-shared-decision
+PASS storage-reason-required-cancel
+PASS storage-reason-format-cancel
+PASS storage-confirm-required-cancel
+PASS storage-revoke-approved
+PASS storage-audit-retained
+PASS storage-old-point-stale
+PASS storage-block-regression
+PASS storage-no-browser-errors
+PASS storage-no-http-errors
+PASS storage browser checks 50
+PASS storage 152 with browser

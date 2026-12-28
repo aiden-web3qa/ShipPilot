@@ -1,0 +1,189 @@
+[
+  {
+    "issues": [],
+    "serials": {
+      "top": "SIM-01",
+      "side": "SIM-02",
+      "scale": "SIM-03",
+      "scanner": "SIM-04"
+    },
+    "ports": {
+      "top": 1,
+      "side": 0,
+      "scale": 2,
+      "scanner": 3
+    },
+    "firmware": "SIM-1",
+    "calibration_mg": [
+      0,
+      500000
+    ],
+    "clips": [
+      {
+        "file": "c2da833583a346e99e7af2b8802f9da6-top.ts",
+        "frames": 4,
+        "label": "A",
+        "keyframe": true,
+        "first_pts": 0,
+        "last_pts": 27000,
+        "size_bytes": 9212
+      },
+      {
+        "file": "c2da833583a346e99e7af2b8802f9da6-side.ts",
+        "frames": 4,
+        "label": "A",
+        "keyframe": true,
+        "first_pts": 0,
+        "last_pts": 27000,
+        "size_bytes": 9400
+      }
+    ],
+    "scanner": [
+      "AB01"
+    ],
+    "at": "2026-12-25T20:27:23.292Z",
+    "epoch": 1,
+    "last_good": "2026-12-25T20:27:23.292Z",
+    "backlog": 0,
+    "fallback": "BACKUP-OUT"
+  },
+  {
+    "issues": [
+      "CAMERA_ID"
+    ],
+    "serials": {
+      "top": "SIM-01",
+      "side": "SIM-02",
+      "scale": "SIM-03",
+      "scanner": "SIM-04"
+    },
+    "ports": {
+      "scale": 2,
+      "scanner": 3
+    },
+    "firmware": "SIM-1",
+    "calibration_mg": [
+      0,
+      500000
+    ],
+    "clips": [],
+    "scanner": [
+      "AB01"
+    ],
+    "at": "2026-12-25T20:27:23.324Z",
+    "epoch": 1,
+    "last_good": "2026-12-25T20:27:23.292Z",
+    "backlog": 0,
+    "fallback": "BACKUP-OUT"
+  },
+  {
+    "issues": [
+      "DISK_OR_CAMERA"
+    ],
+    "serials": {
+      "top": "SIM-01",
+      "side": "SIM-02",
+      "scale": "SIM-03",
+      "scanner": "SIM-04"
+    },
+    "ports": {
+      "top": 0,
+      "side": 1,
+      "scale": 2,
+      "scanner": 3
+    },
+    "firmware": "SIM-1",
+    "calibration_mg": [
+      0,
+      500000
+    ],
+    "clips": [],
+    "scanner": [
+      "AB01"
+    ],
+    "at": "2026-12-25T20:27:23.347Z",
+    "epoch": 1,
+    "last_good": "2026-12-25T20:27:23.292Z",
+    "backlog": 0,
+    "fallback": "BACKUP-OUT"
+  },
+  {
+    "issues": [
+      "MISSING_MAIN"
+    ],
+    "serials": {
+      "top": "SIM-01",
+      "side": "SIM-02",
+      "scale": "SIM-03",
+      "scanner": "SIM-04"
+    },
+    "ports": {
+      "top": 0,
+      "side": 1,
+      "scale": 2,
+      "scanner": 3
+    },
+    "firmware": "SIM-1",
+    "calibration_mg": [
+      0,
+      500000
+    ],
+    "clips": [],
+    "scanner": [
+      "AB01"
+    ],
+    "at": "2026-12-25T20:27:23.381Z",
+    "epoch": 1,
+    "last_good": "2026-12-25T20:27:23.292Z",
+    "backlog": 0,
+    "fallback": "BACKUP-OUT"
+  },
+  {
+    "issues": [],
+    "serials": {
+      "top": "SIM-01",
+      "side": "SIM-02",
+      "scale": "SIM-03",
+      "scanner": "SIM-04"
+    },
+    "ports": {
+      "top": 0,
+      "side": 1,
+      "scale": 2,
+      "scanner": 3
+    },
+    "firmware": "SIM-1",
+    "calibration_mg": [
+      0,
+      500000
+    ],
+    "clips": [
+      {
+        "file": "71d92fa7f1c646e0933c541482d65be1-top.ts",
+        "frames": 4,
+        "label": "A",
+        "keyframe": true,
+        "first_pts": 0,
+        "last_pts": 27000,
+        "size_bytes": 9400
+      },
+      {
+        "file": "71d92fa7f1c646e0933c541482d65be1-side.ts",
+        "frames": 4,
+        "label": "A",
+        "keyframe": true,
+        "first_pts": 0,
+        "last_pts": 27000,
+        "size_bytes": 9400
+      }
+    ],
+    "scanner": [
+      "AB01"
+    ],
+    "at": "2026-12-25T20:27:23.519Z",
+    "epoch": 1,
+    "last_good": "2026-12-25T20:27:23.519Z",
+    "backlog": 0,
+    "fallback": "BACKUP-OUT"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "kind": "OCR",
+  "input_version": 1,
+  "status": "AI_TIMEOUT",
+  "reason": "DEADLINE",
+  "revision": 3,
+  "model_version": "LAB-C39-GLYPH-1",
+  "case_version": 1,
+  "round_no": 1,
+  "source_hash": "7709501e1f100fbdbb30a971484697128f5c668672cc38c7a8f8252a3eea98e1",
+  "attempts": 1,
+  "task_id": "d2cfecab-61bd-4930-bf76-cbf34706ee99",
+  "inspect_id": "d2cfecab-61bd-4930-bf76-cbf34706ee99",
+  "accepted_at": "2026-12-26T17:59:17.533Z",
+  "deadline_at": "2026-12-26T17:59:22.533Z",
+  "elapsed_ms": 5143.742,
+  "result": null,
+  "manual": {
+    "at": "2026-12-26T17:59:22.708Z",
+    "seal": "F-29",
+    "actor": "lead",
+    "reason": "现场手工核对",
+    "tracking": "001"
+  },
+  "source": {
+    "box": null,
+    "seal": null,
+    "source": "合成相片",
+    "tracking": [
+      "INlate"
+    ],
+    "seal_source": "未提供发货封签",
+    "submitted_by": "lead",
+    "tracking_version": 1
+  },
+  "picture": "/v2/returns/Rlate/assist/photos/d2cfecab-61bd-4930-bf76-cbf34706ee99",
+  "status_url": "/v2/returns/Rlate/assist"
+}

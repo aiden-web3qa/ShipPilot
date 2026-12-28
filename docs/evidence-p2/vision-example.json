@@ -1,0 +1,139 @@
+{
+  "shipment": {
+    "cosine": 0.6,
+    "score": 0.8,
+    "count": 3,
+    "reason": null,
+    "samples": [
+      {
+        "sample_id": "S1",
+        "cosine": 0.54,
+        "views": 1,
+        "sources": [
+          {
+            "asset_sha": "3e1a65974a52d8fb884daffdf26efd7af47a4a87761d03713d4efe54362d52ec",
+            "region": [
+              0.25,
+              0.125,
+              0.75,
+              0.875
+            ],
+            "version": 1,
+            "captured_at": "2025-11-01T09:00:00.000Z",
+            "view": "top",
+            "quality_rank": 1.0
+          }
+        ]
+      },
+      {
+        "sample_id": "S2",
+        "cosine": 0.6,
+        "views": 1,
+        "sources": [
+          {
+            "asset_sha": "4a3d95ded63d6088eed121192bcb4473482e210d928d13a1d3b32df1fdf616f0",
+            "region": [
+              0.25,
+              0.125,
+              0.75,
+              0.875
+            ],
+            "version": 1,
+            "captured_at": "2025-11-01T09:02:00.000Z",
+            "view": "top",
+            "quality_rank": 0.99
+          }
+        ]
+      },
+      {
+        "sample_id": "S3",
+        "cosine": 0.66,
+        "views": 1,
+        "sources": [
+          {
+            "asset_sha": "71071f7862d6bf6bc3f6a44641659989f146caa889dfc2f60edaa3004c37c99f",
+            "region": [
+              0.25,
+              0.125,
+              0.75,
+              0.875
+            ],
+            "version": 1,
+            "captured_at": "2025-11-01T09:04:00.000Z",
+            "view": "top",
+            "quality_rank": 0.98
+          }
+        ]
+      }
+    ]
+  },
+  "batch": {
+    "cosine": 0.76,
+    "score": 0.88,
+    "count": 3,
+    "reason": null,
+    "samples": [
+      {
+        "sample_id": "B1",
+        "cosine": 0.7,
+        "views": 1,
+        "sources": [
+          {
+            "asset_sha": "1a999464dd6f8fb7221ead0eacf5247eeaea9de4e2349b804e6d1f662dddf453",
+            "region": [
+              0.25,
+              0.125,
+              0.75,
+              0.875
+            ],
+            "version": 1,
+            "captured_at": "2025-11-01T09:06:00.000Z",
+            "view": "top",
+            "quality_rank": 0.97
+          }
+        ]
+      },
+      {
+        "sample_id": "B2",
+        "cosine": 0.76,
+        "views": 1,
+        "sources": [
+          {
+            "asset_sha": "3e67836ee8cd10a4372d8915014519dfcb7a3e8bb5342bb64784e42dc5fb7a5f",
+            "region": [
+              0.25,
+              0.125,
+              0.75,
+              0.875
+            ],
+            "version": 1,
+            "captured_at": "2025-11-01T09:08:00.000Z",
+            "view": "top",
+            "quality_rank": 0.96
+          }
+        ]
+      },
+      {
+        "sample_id": "B3",
+        "cosine": 0.82,
+        "views": 1,
+        "sources": [
+          {
+            "asset_sha": "984799be50445852aee9266ac93ffaae4fb2cc12a4435b492dec2ab3b544a8d7",
+            "region": [
+              0.25,
+              0.125,
+              0.75,
+              0.875
+            ],
+            "version": 1,
+            "captured_at": "2025-11-01T09:10:00.000Z",
+            "view": "top",
+            "quality_rank": 0.95
+          }
+        ]
+      }
+    ]
+  },
+  "excluded": []
+}

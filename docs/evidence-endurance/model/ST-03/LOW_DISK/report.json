@@ -1,0 +1,79 @@
+{
+  "station": "ST-03",
+  "scenario": "LOW_DISK",
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "passed": false,
+  "issues": [
+    "NO_SPACE",
+    "INSUFFICIENT_RESERVE",
+    "NO_RECOVERY_LOAD"
+  ],
+  "summary": "24 小时模拟断网演练未通过。离线封存 0 单，复网新增 0 单，已核验 0 单，待核验 0 单，拒绝开单 1200 次。",
+  "metrics": {
+    "plan": {
+      "orders_per_hour": 50,
+      "uplink_mbps": 24,
+      "free_gb": 2
+    },
+    "offline_seconds": 86400,
+    "network_verified": false,
+    "outage_count": 0,
+    "outage_bytes": 0,
+    "opened": 0,
+    "recovery_new": 0,
+    "verified": 0,
+    "rejected": 1200,
+    "blocked": {
+      "NO_SPACE": 1200
+    },
+    "quarantined": [],
+    "awaiting": 0,
+    "pending_bytes": 0,
+    "uploaded_bytes": 0,
+    "min_free_bytes": 2000000000,
+    "required_bytes": 80200000000,
+    "first_empty_s": null,
+    "recovery_seconds": 60,
+    "disconnects": 0,
+    "reconnects": 0,
+    "resumes": 0,
+    "sample_count": 1442,
+    "shifts": [
+      {
+        "number": 1,
+        "opened": 0,
+        "rejected": 400,
+        "waiting": 0
+      },
+      {
+        "number": 2,
+        "opened": 0,
+        "rejected": 400,
+        "waiting": 0
+      },
+      {
+        "number": 3,
+        "opened": 0,
+        "rejected": 400,
+        "waiting": 0
+      }
+    ],
+    "windows": [
+      {
+        "hour": 1,
+        "elapsed_s": 60,
+        "link_down_s": 0,
+        "added_bytes": 0,
+        "verified_bytes": 0,
+        "net_bytes": 0,
+        "pending_bytes": 0,
+        "oldest_s": 0
+      }
+    ],
+    "orders_sha256": "12b50ece3f5ddadb74fdff24202de32028bdd7d81fd2de9e88077016f42f0717",
+    "samples_sha256": "5731ea70d2178afa9418cf4342610c3a6bf96b9863a7dd46dbf448e860b70882",
+    "windows_sha256": "f8e9c9afe3027772b928572ba386ff655a41add993d84d8a6c4811ae0cce4f98"
+  }
+}

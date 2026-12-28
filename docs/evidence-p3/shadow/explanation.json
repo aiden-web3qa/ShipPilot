@@ -1,0 +1,44 @@
+{
+  "score": 89,
+  "probability": 0.894658856160277,
+  "iforest_score": -0.4680121594320121,
+  "recommendation": "MANUAL_REVIEW",
+  "weights": "febdcde804eef92200e065da7ff6d27aad405b1630f895745eff676de44d9caa",
+  "model": "b08488b4efbb33bccd4483beb443ea19ab19706612dc0bd4ba83b076a1083821",
+  "raw": 2.115888101081973,
+  "base": -1.7664392101415594,
+  "scale": "raw_log_odds",
+  "top": [
+    {
+      "name": "售后类型",
+      "delta": 2.435449765236317,
+      "direction": "增加",
+      "values": {
+        "refund": 1
+      }
+    },
+    {
+      "name": "申请占比及数量",
+      "delta": 1.5957961546861887,
+      "direction": "增加",
+      "values": {
+        "fraction": 1.0,
+        "units": 1,
+        "lines": 1
+      }
+    },
+    {
+      "name": "复称可用性与差异",
+      "delta": -0.11058718038325498,
+      "direction": "降低",
+      "values": {
+        "known_delta": 0,
+        "missing_delta": 1
+      }
+    }
+  ],
+  "other": -0.03833142831571836,
+  "threshold": 80,
+  "alert": true,
+  "fallback": null
+}

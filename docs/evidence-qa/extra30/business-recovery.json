@@ -1,0 +1,44 @@
+{
+  "checked": 14,
+  "next_ids": {
+    "audit_log.log_id": "75"
+  },
+  "stopped": {},
+  "timeproofs": 0,
+  "packages": 0,
+  "blocked_evidence": [],
+  "unrecoverable_receipts": [],
+  "wrong_objects": 0,
+  "receipts": 2,
+  "isolated": true,
+  "differences": [],
+  "unresolved": [],
+  "ledger_time": "2026-12-26T15:16:00.243Z",
+  "head_agrees": true,
+  "anchored": 74,
+  "old_grants_enabled": false,
+  "revoked_scopes": 0,
+  "restored_holds": 0,
+  "revocations": 0,
+  "tables": 47,
+  "normal": [
+    "VERIFIED",
+    1
+  ],
+  "kind": "REFUND_ONLY",
+  "mapping": [
+    [
+      1,
+      false
+    ],
+    [
+      2,
+      true
+    ]
+  ],
+  "same_receipt": true,
+  "order_history": [
+    1,
+    2
+  ]
+}

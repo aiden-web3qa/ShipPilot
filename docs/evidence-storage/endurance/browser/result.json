@@ -1,0 +1,243 @@
+{
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    {
+      "event": "empty-station-is-not-verified-or-escalated",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "model-expanded-at-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "parameter-validation-and-24h-recovery-with-new-orders",
+      "ok": true,
+      "info": {
+        "recovery": 343
+      }
+    },
+    {
+      "event": "simulation-and-cancel-never-hold-station",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "samples-expanded-at-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "independent-samples-do-not-overwrite-model-failure",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "manual-hold-only-affects-one-station",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "independent-supervisor-releases-without-replaying-alarm",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "supervisor-cannot-resume-without-reconciling-uploaded-order",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "ledger-expanded-at-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "shared-ledger-rechecks-same-order-after-upload",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "supervisor-releases-after-reconciliation",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "station-scoped-signed-export-includes-failures",
+      "ok": true,
+      "info": {
+        "revision": 10
+      }
+    },
+    {
+      "event": "no-client-or-unexpected-http-errors",
+      "ok": true,
+      "info": {}
+    }
+  ],
+  "events": [
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 409,
+      "expected": "LEDGER_REQUIRED"
+    },
+    {
+      "endpoint": "/endurance/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    }
+  ],
+  "layouts": [
+    {
+      "group": "model",
+      "width": 320,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "model",
+      "width": 360,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "model",
+      "width": 768,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "model",
+      "width": 1360,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "samples",
+      "width": 320,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "samples",
+      "width": 360,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "samples",
+      "width": 768,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "samples",
+      "width": 1360,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "ledger",
+      "width": 320,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "ledger",
+      "width": 360,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "ledger",
+      "width": 768,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    },
+    {
+      "group": "ledger",
+      "width": 1360,
+      "overflow": 0,
+      "outside": [],
+      "open": 1
+    }
+  ],
+  "errors": [],
+  "fingerprint": "5f394781458af0243d35929c395c9d497ccb4fa4b4ec1691283b5e7fe33ad5d6"
+}

@@ -1,0 +1,15 @@
+56 passed in 92.27s (0:01:32)
+PASS inventory acceptance-p2.json 56
+PASS 创建一期退件，收到推送，查询七日比例
+PASS 双字段一致，原图与局部放大
+PASS 独立双路比图及桌面宽度
+PASS 封签不同，保留人工意见
+PASS 窄屏关系来源及公共节点更正
+PASS 撤回留样并隐藏相关分值与图像
+PASS 重新载入后按快照还原人工意见及撤回状态
+PASS 补拍期间断开推送，轮询后恢复连接
+PASS 丢失 202 后原键查回，新版未沿用旧结论
+PASS 独立超时与停用分析后的人工入口
+PASS 本机 JPEG 上传，主动查看历史人工意见
+PASS 一期另窗撤销退件，二期同步清除封签、照片和历史视图
+PASS phase 2 with browser

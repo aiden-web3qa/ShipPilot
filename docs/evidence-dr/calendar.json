@@ -1,0 +1,22 @@
+{
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "clock": "injected",
+  "days": 7,
+  "per_day": 96,
+  "snapshots": 672,
+  "simulated_span_seconds": 603935,
+  "cumulative": [
+    96,
+    192,
+    288,
+    384,
+    480,
+    576,
+    672
+  ],
+  "failures_injected": 7,
+  "recovered": 7,
+  "retained": 3
+}

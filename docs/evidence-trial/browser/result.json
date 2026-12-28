@@ -1,0 +1,467 @@
+{
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    {
+      "event": "case-preview-and-frame-order-validation",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "printable-redacted-summary-matches-digest",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "masked-clip-placement-and-regeneration",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "editor-at-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "reading-at-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "cancel-and-five-second-hidden-recall",
+      "ok": true,
+      "info": {
+        "elapsed": 5440
+      }
+    },
+    {
+      "event": "independent-review-return-and-approval",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "approved-at-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "authorized-zip-digest-is-not-receipt",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "platform-rejection-and-missing-receipt-recovery",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "receipt-at-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "withdraw-rebuild-reapprove-and-four-per-file-digests",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "signed-export-tied-to-corrected-receipt",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "missing-footage-and-unverified-platform-previews-only",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "refund-only-omits-return-footage",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "no-client-or-unexpected-http-errors",
+      "ok": true,
+      "info": {}
+    }
+  ],
+  "events": [
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/reading",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/reading",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/reading",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/reading",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/grant",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/download",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/grant",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/download",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/grant",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/download",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/grant",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/download",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/grant",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/download",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/report",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/cases",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/state",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/preview",
+      "status": 200
+    },
+    {
+      "endpoint": "/appeal/actions",
+      "status": 200
+    }
+  ],
+  "layouts": [
+    {
+      "group": "editor",
+      "width": 320,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "editor",
+      "width": 360,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "editor",
+      "width": 768,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "editor",
+      "width": 1360,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "reading",
+      "width": 320,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "reading",
+      "width": 360,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "reading",
+      "width": 768,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "reading",
+      "width": 1360,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "approved",
+      "width": 320,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "approved",
+      "width": 360,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "approved",
+      "width": 768,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "approved",
+      "width": 1360,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "receipt",
+      "width": 320,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "receipt",
+      "width": 360,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "receipt",
+      "width": 768,
+      "overflow": 0,
+      "outside": []
+    },
+    {
+      "group": "receipt",
+      "width": 1360,
+      "overflow": 0,
+      "outside": []
+    }
+  ],
+  "errors": [],
+  "receiver_fingerprint": "b275c68dcde3b667f450cfda95059935d93d025ca3a788a34f11632ac7c5ddcb",
+  "fingerprint": "77d1b7495b50b02fde1c86ca5b2833ca9d474a155ac2cbd643990954d0f5bb31"
+}

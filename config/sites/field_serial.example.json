@@ -1,0 +1,5 @@
+{
+  "scanner": {"serial":"REPLACE-SCANNER","vid":1027,"pid":24577},
+  "scale": {"serial":"REPLACE-SCALE","vid":1027,"pid":24577},
+  "protocol": "ST-GS-ASCII-1"
+}

@@ -1,0 +1,75 @@
+> python.exe -m ruff format --check core edge lab adapters worker tools gateway templates ops tests
+133 files already formatted
+> python.exe -m ruff check core edge lab adapters worker tools gateway templates ops tests
+All checks passed!
+> python.exe -m mypy core edge lab adapters worker tools gateway templates ops
+Success: no issues found in 97 source files
+> python.exe tests/fixtures/12_check_contract.py
+OpenAPI 通过，操作 30 数据结构 59
+顺序样例 21 次交换，案件版本 4 合成签名与变更检查 2 审计行 2
+应拒绝的反例 18 项按预定层拦截，另通过待认领正例。此脚本未发起网络请求。
+> python.exe tests/fixtures/edge_smoke.py
+PASS schema and FK
+PASS device sequence
+PASS one current weight
+PASS net mismatch
+PASS unknown tare
+PASS T04-01/02
+PASS T04-04
+PASS T04-05
+PASS tie up
+PASS 9 local examples. No device used.
+> npm.cmd run build
+
+> ship-p1-workbench@0.2.0 build
+> npm run typecheck && vite build console --outDir ../public --emptyOutDir
+
+
+> ship-p1-workbench@0.2.0 typecheck
+> vue-tsc --noEmit -p console/tsconfig.json
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 33 modules transformed.
+rendering chunks...
+computing gzip size...
+../public/index.html                   0.43 kB │ gzip:  0.34 kB
+../public/assets/index-CC1pnJkw.css    8.57 kB │ gzip:  2.51 kB
+../public/assets/index-B25dyq7q.js   143.49 kB │ gzip: 53.38 kB
+✓ built in 1.49s
+> python.exe -m pytest --tb=short -q --junitxml=artifacts\phase30final\junit.xml
+........................................................................ [ 39%]
+........................................................................ [ 78%]
+........................................                                 [100%]
+184 passed in 264.42s (0:04:24)
+PASS required case inventory 184
+PASS [('D01', 2), ('D02', 5), ('D03', 9), ('D04', 15), ('D05', 12), ('D06', 11), ('D07', 7), ('D08', 8), ('D09', 5), ('D10', 10), ('D11', 9), ('D12', 6), ('D13', 2), ('D14', 7), ('D15', 8), ('D16', 5), ('D17', 4), ('D18', 5), ('D19', 5), ('D20', 3), ('D21', 3), ('D22', 1), ('D23', 22), ('D24', 5), ('D25', 2), ('D26', 4), ('D27', 2), ('D28', 2), ('D29', 3), ('D30', 2)]
+> python.exe -m lab --ui-test
+正在启动模拟环境。数据仅在本次会话有效。
+Desktop scan click to live indicator (ms): 334
+Desktop station: 首帧 188 ms
+Desktop shipment seal click to next scan enabled (ms): 550
+Narrow scan click to live indicator (ms): 334
+Narrow station: 首帧 204 ms
+Narrow return scan click to live indicator (ms): 321
+Narrow return station: 首帧 187 ms
+Narrow return seal click to next scan enabled (ms): 624
+PASS | RC-02 return receipt, BOUND, PARTIAL, RETURN_OPEN, verified, no horizontal overflow
+PASS | two browser contexts | receive v2, inspect v3, NEED_INFO v4, stale 409, hold
+Unclaimed scan click to live indicator (ms): 308
+Unclaimed station: 首帧 172 ms
+Unclaimed seal click to next scan enabled (ms): 771
+PASS | damage, custody, opening, reweigh, unbound, dual approval
+PASS | event received, next page request interrupted, replayed on retry
+PASS | scoped feed, interrupted draft, review, preview PDF, revoke, switch shop, monitor
+PASS | Chrome 1360x900 / 375x812 | orders, lookup, two stations, offline/reconnect, walkthrough, replay 18/21, anchor, refresh, overflow, capture, tare, sealing, upload, receipt, refund and cancellation
+> python.exe -m tools.trace_report --dest artifacts\phase30final\trace
+PASS trace [201, 409] [1800.0, None, 2100.0] 22 events
+> python.exe -m tools.delivery_report --dest artifacts\phase30final\delivery
+PASS delivery {'timeline': {'frames': 20, 'delay_injected_ms': 25, 'pts_mismatch': 0, 'visual_mismatch': 0, 'lock_event_ms': 1245, 'loss_event_ms': 1560, 'max_event_to_visible_ms': 80, 'gap_ms': [1500, 1540]}, 'outbound': {'id': 'bea18638-d856-4c4f-b0c0-0c340fe9f615', 'seal_ms': 390, 'frames': 16, 'items': 7, 'binding': 'BOUND', 'completeness': 'COMPLETE', 'missing': [], 'integrity': 'VERIFIED', 'version': 2, 'time_proof': 'SERVER_SIGNED', 'gaps': []}, 'return': {'id': 'f6333cbe-434e-49c3-8bdb-9b15e82e00a8', 'seal_ms': 453, 'frames': 12, 'items': 10, 'binding': 'BOUND', 'completeness': 'PARTIAL', 'missing': ['RETURN_OPEN', 'GAPS'], 'integrity': 'VERIFIED', 'version': 2, 'time_proof': 'SERVER_SIGNED', 'gaps': ['side:2548281-2548703:RECONNECT']}}
+> python.exe -m tools.media_trials --dest artifacts\phase30final\media
+cold1 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 6.7524999999999995, 'p95_ms': 7.779, 'max_ms': 14.883}
+cold2 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 12.287500000000001, 'p95_ms': 13.839, 'max_ms': 15.833}
+warm1 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 3.286, 'p95_ms': 4.002, 'max_ms': 5.472}
+warm2 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 6.2219999999999995, 'p95_ms': 7.232, 'max_ms': 8.636}
+验收运行结束。浏览器步骤已执行。

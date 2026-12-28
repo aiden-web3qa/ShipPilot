@@ -1,0 +1,43 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "passed": 2218,
+  "regression": 2014,
+  "added": 204,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": {
+    "v30": 184,
+    "extra30": 4,
+    "p2": 56,
+    "p3": 36,
+    "pilot": 47,
+    "shift": 49,
+    "rig": 103,
+    "endurance": 133,
+    "appeal": 149,
+    "workbench": 65,
+    "identity": 130,
+    "storage": 152,
+    "continuity": 149,
+    "switch": 152,
+    "trial": 106,
+    "fault": 119,
+    "readiness": 58,
+    "field": 185,
+    "live": 137,
+    "fleet": 204
+  },
+  "browser": {
+    "fleet": 63,
+    "live": 40,
+    "manage": 12,
+    "layout": 25,
+    "floor": 11
+  },
+  "installation_checked": true,
+  "method": "分组运行，含复测。先前未通过的测试批次见 attempts.json。",
+  "trial_inventory": "WH1, four logical stations, no physical device or live order"
+}

@@ -1,0 +1,102 @@
+{
+  "evidence_id": "f6333cbe-434e-49c3-8bdb-9b15e82e00a8",
+  "version": 2,
+  "binding": "BOUND",
+  "integrity": "VERIFIED",
+  "completeness": "PARTIAL",
+  "time_proof": "SERVER_SIGNED",
+  "manifest_sha256": "626aef51d03596811e98eb3a472e4856ffd22474a7fdb2ea8b7f162e716d113e",
+  "receipt": {
+    "body": {
+      "algorithm": "Ed25519",
+      "evidence_id": "f6333cbe-434e-49c3-8bdb-9b15e82e00a8",
+      "key_id": "lab-receipt-1",
+      "manifest_sha256": "626aef51d03596811e98eb3a472e4856ffd22474a7fdb2ea8b7f162e716d113e",
+      "manifest_version": 1,
+      "objects": [
+        {
+          "asset_id": "f6b49265-8b15-4eb4-9ce5-d220518c0277",
+          "bytes": 12220,
+          "object_ref": "52ee16c7-d5c2-45c8-a8e8-23694fbe7287",
+          "sha256": "11c1ff877c511fc33ddad9c3e3ee3b7eeb5f4a9ef5650d33abf2dcc8c7147dc4",
+          "version_id": "1393fbc4-41db-4996-8322-696f4fa9274e"
+        },
+        {
+          "asset_id": "f77c5ab7-9eb3-4c77-ae9b-8c6e72c709e6",
+          "bytes": 18612,
+          "object_ref": "44346920-3b1f-4b8f-87d2-7ac12802dbee",
+          "sha256": "6be2a2b938102a68b9862a0c62c3062bb4a109df6d67dc40d7dea548c796ae7d",
+          "version_id": "bf4af67b-64ad-4581-b410-42714d8f835f"
+        },
+        {
+          "asset_id": "ce82a638-c2ad-4123-a8cc-2207f339c6f7",
+          "bytes": 5828,
+          "object_ref": "13b230af-3f88-48d6-90cb-29e7ed2d5052",
+          "sha256": "b12b939d575a95aded431aee8dc9bc0e12c92ed9142a51ede0035b242e6b421d",
+          "version_id": "4230ffc3-5453-43e6-97c7-e8f8887979ca"
+        },
+        {
+          "asset_id": "29868d4f-0311-4d17-8e10-3346114ce896",
+          "bytes": 9400,
+          "object_ref": "4927965c-30e1-4f60-a4a7-9e5ae66d673f",
+          "sha256": "54fd64d9b5ce9280e541fdf74c8205a56cd941386e0e73020c3a62710fb4b967",
+          "version_id": "6389e699-8685-4e52-bdcf-702cf2ae2cb6"
+        },
+        {
+          "asset_id": "45eebc9f-cd91-4905-a77c-850fcb36c3c4",
+          "bytes": 8460,
+          "object_ref": "dd4ac18b-c0b4-4ad1-a8bf-0b1e91099108",
+          "sha256": "43a864eb3abc5edea310344235e4404721d1598614590ed0382243e6d0abb2f5",
+          "version_id": "10b5c32e-f780-4964-a9cf-df5de83db545"
+        },
+        {
+          "asset_id": "6ea1fca8-c15a-429f-a103-b4751ef1b5b9",
+          "bytes": 12220,
+          "object_ref": "3104077c-5d1b-45a8-a8c0-cbbb9dd38834",
+          "sha256": "077ee56d5f9d01b2d9745d296f72b1b7361a162fc7aab7a8785615f487ba6adf",
+          "version_id": "be003afa-1d00-4222-b809-b6a1b8c334eb"
+        },
+        {
+          "asset_id": "4ac0f515-2360-4dd9-9824-ae1eebb1cab6",
+          "bytes": 11473,
+          "object_ref": "e2a0b57a-3a21-402d-bed8-96953a21b265",
+          "sha256": "b31898aca26b679c2fa09089c65c3e4073e43a7b8bb3eb954d3a321b72b160f6",
+          "version_id": "920441c3-3f99-4863-a11e-daa7075566bf"
+        },
+        {
+          "asset_id": "5d46cdb5-2f1d-4d71-9e22-9ca8dc824859",
+          "bytes": 11628,
+          "object_ref": "1c07c989-a692-4181-8b2f-38f1c20d999e",
+          "sha256": "8247f05a9415969439933c88d767bda1662325a4a8318726f55d64b21e638278",
+          "version_id": "39acd706-f885-4bf2-b895-2ceff27ec37f"
+        },
+        {
+          "asset_id": "d756909f-891c-4d7b-81e3-daad33980201",
+          "bytes": 11629,
+          "object_ref": "40aa4f53-39ea-46bc-aa6a-bda7a6208fd2",
+          "sha256": "993506455e4ce36a479b4e7e21ac23930231350b50bb9aa3805535a654d39f1a",
+          "version_id": "41396bbf-7ced-4222-ae9c-1aa36e2c4fef"
+        },
+        {
+          "asset_id": "43969d55-19b6-4a05-93c8-51263e9ed7a2",
+          "bytes": 12497,
+          "object_ref": "e7efc510-057c-49da-994f-7e4ddb65e1ae",
+          "sha256": "d8e87945eedfe30945cd97fc0a07426954865e42fcb09a0cbc36e297fb5acf71",
+          "version_id": "68396827-2f57-4f4a-87c2-39b92cda6a18"
+        }
+      ],
+      "receipt_id": "bdd21256-50f4-4826-88eb-a2852231cd56",
+      "received_at": "2026-12-26T09:06:13.892Z",
+      "tenant_id": "DEMO"
+    },
+    "signature_b64": "BXh3lYs3xU6drOPtZd6xIRP3Itjb98JYa71q9zwxniXEzGA1nkZ7cvYWthCadddoEdks6RxEL8lJCFiSbgXZBA=="
+  },
+  "shipment": null,
+  "missing_items": [
+    "RETURN_OPEN",
+    "GAPS"
+  ],
+  "mapping_version": 1,
+  "return_id": "R-01",
+  "package_id": "P-01"
+}

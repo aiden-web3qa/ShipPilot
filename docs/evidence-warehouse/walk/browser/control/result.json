@@ -1,0 +1,32 @@
+{
+  "group": "control",
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    "shipping-seal-guidance",
+    "offline-retain-originals",
+    "ship-dual-video",
+    "ship-locked-net",
+    "ship-signed-receipt",
+    "lost-send-visible",
+    "reopen-write-guard",
+    "drawer-small-width",
+    "SEND-same-command-after-ack-loss",
+    "receipt-filter-and-reset",
+    "one-receipt-after-replay",
+    "RECEIVE-same-command-after-ack-loss",
+    "read-failure-after-commit",
+    "one-history-row",
+    "resume-order-after-ack",
+    "shift-both-sites",
+    "shift-control-open",
+    "station-check-open",
+    "stale-overview-hidden",
+    "overview-recovered",
+    "control-no-uncaught-errors",
+    "control-no-http-errors"
+  ],
+  "layouts": [],
+  "errors": [],
+  "http": []
+}

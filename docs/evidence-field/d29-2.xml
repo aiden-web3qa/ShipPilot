@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="12.992" timestamp="2026-12-27T07:00:55.452486-08:00"><testcase classname="tests.e2e.test_shift30" name="test_D29_parallel_manual" time="11.147" /></testsuite></testsuites>

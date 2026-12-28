@@ -1,0 +1,61 @@
+{
+  "simulated": true,
+  "production_open": false,
+  "assets": [
+    {
+      "name": "ship.png",
+      "bytes": 8614,
+      "sha256": "acd91681e605baf3f0d5607fa1e7388c72bf2b2edb69470c10c881f733be9c5e",
+      "dimensions": [
+        320,
+        180
+      ]
+    },
+    {
+      "name": "seal.png",
+      "bytes": 1057,
+      "sha256": "88dbc19341f95a1356660ff15f9354cf8b3d72a34d3c866be61ae929908bb853",
+      "dimensions": [
+        320,
+        180
+      ]
+    },
+    {
+      "name": "ship.mp4",
+      "bytes": 12167,
+      "sha256": "ac8f0c63498bdfea3c3076028f29ffbcf970a7fe2d9144ffadc820c159dcb219",
+      "duration_ms": 3000,
+      "frames": 30
+    },
+    {
+      "name": "return.png",
+      "bytes": 7443,
+      "sha256": "211e471ae70b95d9118141b774a20995fadf7a68f3b606b1781d144c6277edcd",
+      "dimensions": [
+        320,
+        180
+      ]
+    },
+    {
+      "name": "return.mp4",
+      "bytes": 12934,
+      "sha256": "0190ade0d20373f1bf2f41af2fe7b50b3c3da2d08227ea489450bf09055f82e0",
+      "duration_ms": 3000,
+      "frames": 30
+    },
+    {
+      "name": "summary.png",
+      "bytes": 211380,
+      "sha256": "5ab9af79d435a1b46a7e173e1ab3f2e455b24e7d720829487e1b301b7b825947",
+      "dimensions": [
+        992,
+        1404
+      ]
+    },
+    {
+      "name": "summary.pdf",
+      "bytes": 165118,
+      "sha256": "65beb699d2cd6e0cbdfca035d36193b897cf96a1b37ad9c914bb3337f878cd39"
+    }
+  ]
+}

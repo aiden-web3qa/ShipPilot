@@ -1,0 +1,23 @@
+All checks passed!
+Success: no issues found in 101 source files
+PASS schema and FK
+PASS device sequence
+PASS one current weight
+PASS net mismatch
+PASS unknown tare
+PASS T04-01/02
+PASS T04-04
+PASS T04-05
+PASS tie up
+PASS 9 local examples. No device used.
+✓ built in 2.07s
+184 passed in 258.17s (0:04:18)
+PASS required case inventory 184
+PASS [('D01', 2), ('D02', 5), ('D03', 9), ('D04', 15), ('D05', 12), ('D06', 11), ('D07', 7), ('D08', 8), ('D09', 5), ('D10', 10), ('D11', 9), ('D12', 6), ('D13', 2), ('D14', 7), ('D15', 8), ('D16', 5), ('D17', 4), ('D18', 5), ('D19', 5), ('D20', 3), ('D21', 3), ('D22', 1), ('D23', 22), ('D24', 5), ('D25', 2), ('D26', 4), ('D27', 2), ('D28', 2), ('D29', 3), ('D30', 2)]
+PASS | RC-02 return receipt, BOUND, PARTIAL, RETURN_OPEN, verified, no horizontal overflow
+PASS | two browser contexts | receive v2, inspect v3, NEED_INFO v4, stale 409, hold
+PASS | damage, custody, opening, reweigh, unbound, dual approval
+PASS | event received, next page request interrupted, replayed on retry
+PASS | scoped feed, interrupted draft, review, preview PDF, revoke, switch shop, monitor
+PASS | Chrome 1360x900 / 375x812 | orders, lookup, two stations, offline/reconnect, walkthrough, replay 18/21, anchor, refresh, overflow, capture, tare, sealing, upload, receipt, refund and cancellation
+验收运行结束。浏览器步骤已执行。

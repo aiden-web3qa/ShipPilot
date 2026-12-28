@@ -1,0 +1,1364 @@
+{
+  "report": {
+    "format": "shift-rehearsal/1",
+    "simulated": true,
+    "production_open": false,
+    "field_signed": false,
+    "scope": [
+      "DEMO",
+      "SHOP-A",
+      "WH1"
+    ],
+    "at": "2026-12-27T10:37:31.188Z",
+    "state": {
+      "station": "ST-03",
+      "revision": 22,
+      "owner": "both",
+      "incident": null,
+      "handover": null,
+      "simulated": true,
+      "production_open": false,
+      "field_signed": false
+    },
+    "events": [
+      {
+        "revision": 1,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "ALERT",
+        "at": "2026-12-27T10:37:15.464Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83712,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "kind": "CAMERA",
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "affected": []
+        },
+        "previous": null,
+        "state": "1eb44451bea745b28db5c7a362dae45df267d5c9c7fa635ae768aece995aee7e"
+      },
+      {
+        "revision": 2,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CLAIM",
+        "at": "2026-12-27T10:37:16.939Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83711,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "kind": "CAMERA"
+        },
+        "previous": "93b4ba93aaca563eb586b3abf3b48dde60c9858e86ffc5f07c7861c99d590f72",
+        "state": "062424a7d47acfdd9e173ad1f7923637dfb2aa350817b9436741552d9916bd3a"
+      },
+      {
+        "revision": 3,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CHECK_BEGIN",
+        "at": "2026-12-27T10:37:17.110Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83711,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "kind": "CAMERA",
+          "scenario": "MAIN_STOP"
+        },
+        "previous": "7eede0a09f4e5754e91df03b851f2e66c2aa08d3d1e510a78031edafd155f163",
+        "state": "db9328a939ba7267fc78bfb76c9fcd3e20baa2e95a3d42bec8d75805fff917cc"
+      },
+      {
+        "revision": 4,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CHECK",
+        "at": "2026-12-27T10:37:17.564Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83710,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "kind": "CAMERA",
+          "scenario": "MAIN_STOP",
+          "result": {
+            "station": "ST-03",
+            "scenario": "MAIN_STOP",
+            "passed": false,
+            "simulated": true,
+            "issues": [
+              "后单 · 帧数不符",
+              "后单 · 主路停写，核对缺失区间后重新试录",
+              "后单 · 无法在两路完整录像中定位锁重时刻"
+            ],
+            "metrics": {
+              "orders": [
+                {
+                  "binding_version": 2,
+                  "first_ms": 16,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 1910,
+                  "reference_g": 1910,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 19552,
+                      "frames": 13,
+                      "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+                  "label": "前单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "9c6b1b845b274806aed1e5ffd16bb130eb6bd3c75aa78c98590f25b88e02d07f",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 16,
+                    "identity": "9bce9421712bf307f1b8e410b20a6a7648ab5ef22657da0a6f4cf683cc434ab5",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 1910,
+                    "reference_g": 1910,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224"
+                      },
+                      "top": {
+                        "bytes": 19552,
+                        "frames": 13,
+                        "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05"
+                      }
+                    },
+                    "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                },
+                {
+                  "binding_version": 2,
+                  "first_ms": 13,
+                  "issues": [
+                    "帧数不符",
+                    "主路停写，核对缺失区间后重新试录",
+                    "无法在两路完整录像中定位锁重时刻"
+                  ],
+                  "lock_at_ms": 1002,
+                  "locked_g": 2280,
+                  "reference_g": 2280,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20304,
+                      "frames": 13,
+                      "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 9588,
+                      "frames": 6,
+                      "sha256": "4221d50f97ad6a7b15d0fffb27b5e942debc9797f5f5e39a59639388c58bb3e0",
+                      "verified": false
+                    }
+                  },
+                  "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029",
+                  "label": "后单",
+                  "passed": false,
+                  "binding_ok": true,
+                  "boundary_ok": false,
+                  "manifest_sha256": "49ec798ad46c7f8983e9803fc1f3bcd66666b337f82a0e2a8202fac104d0476e",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 13,
+                    "identity": "e8cceaa4b1e6dc0c4609663c88c0b7a32c3ff463a57e5933c5c625dfa1e9ccfe",
+                    "issues": [
+                      "帧数不符",
+                      "主路停写，核对缺失区间后重新试录"
+                    ],
+                    "lock_at_ms": 1002,
+                    "locked_g": 2280,
+                    "reference_g": 2280,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20304,
+                        "frames": 13,
+                        "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7"
+                      },
+                      "top": {
+                        "bytes": 9588,
+                        "frames": 6,
+                        "sha256": "4221d50f97ad6a7b15d0fffb27b5e942debc9797f5f5e39a59639388c58bb3e0"
+                      }
+                    },
+                    "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029"
+                  },
+                  "lock_error_ms": null,
+                  "verified_files": 1
+                }
+              ],
+              "quarantined": [
+                "后单"
+              ],
+              "boundary_ok": false,
+              "binding_ok": true,
+              "binding_version": 2,
+              "files_ok": false,
+              "verified_files": 3,
+              "expected_files": 4,
+              "worst_first_ms": 16,
+              "clock_limit_ms": 200
+            },
+            "summary": "保持停单，隔离异常材料，核对绑定与设备后重新试录。"
+          },
+          "sha256": "6072e3393021c87ffa0811ee5b093ee1ec590c8e49f36188be6f2205ddc2cd80"
+        },
+        "previous": "a2f45deef6fa0b5209de5d26db6cf0411b7b7aaa2d026c162fd63e02385237e5",
+        "state": "7ec39eac3cbc0e2dabf2c21c78be91c5dcb7620da09e512faada1104300724b2"
+      },
+      {
+        "revision": 5,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CHECK_BEGIN",
+        "at": "2026-12-27T10:37:18.866Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83706,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "kind": "CAMERA",
+          "scenario": "NORMAL"
+        },
+        "previous": "c69971bdca190cba36a3583162c65a717648e38ef17c7c9beb89f920ab5e91cd",
+        "state": "82d417bde9fcf2602bbac15638d4ddb5f8ce877b79a56b0a466168704a1613fe"
+      },
+      {
+        "revision": 6,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CHECK",
+        "at": "2026-12-27T10:37:19.324Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83704,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "kind": "CAMERA",
+          "scenario": "NORMAL",
+          "result": {
+            "station": "ST-03",
+            "scenario": "NORMAL",
+            "passed": true,
+            "simulated": true,
+            "issues": [],
+            "metrics": {
+              "orders": [
+                {
+                  "binding_version": 2,
+                  "first_ms": 13,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 1910,
+                  "reference_g": 1910,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 19552,
+                      "frames": 13,
+                      "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+                  "label": "前单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "b841aa36a140b46c6e48ad8b9a2a7b268698bbad041dbb6511d61f5a7cd35f98",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 13,
+                    "identity": "9bce9421712bf307f1b8e410b20a6a7648ab5ef22657da0a6f4cf683cc434ab5",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 1910,
+                    "reference_g": 1910,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224"
+                      },
+                      "top": {
+                        "bytes": 19552,
+                        "frames": 13,
+                        "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05"
+                      }
+                    },
+                    "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                },
+                {
+                  "binding_version": 2,
+                  "first_ms": 11,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 2280,
+                  "reference_g": 2280,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20304,
+                      "frames": 13,
+                      "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029",
+                  "label": "后单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "631ebaa7eceb6bb4f4f982f7e7a3656697b7abdb4f32437cb1d4a4442c7062e9",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 11,
+                    "identity": "e8cceaa4b1e6dc0c4609663c88c0b7a32c3ff463a57e5933c5c625dfa1e9ccfe",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 2280,
+                    "reference_g": 2280,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20304,
+                        "frames": 13,
+                        "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7"
+                      },
+                      "top": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243"
+                      }
+                    },
+                    "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                }
+              ],
+              "quarantined": [],
+              "boundary_ok": true,
+              "binding_ok": true,
+              "binding_version": 2,
+              "files_ok": true,
+              "verified_files": 4,
+              "expected_files": 4,
+              "worst_first_ms": 13,
+              "clock_limit_ms": 200
+            },
+            "summary": "前后两单试录、锁重、归属和封存核对通过，等待主管复核。"
+          },
+          "sha256": "7becc69a2bec7fb823f93594ef9e079544dd0fd549fbf4a9a2254edf2ea42212"
+        },
+        "previous": "b2d3d9c27f36658557812a394f03195533e3072b6c3d10a00df3de37b744fb9b",
+        "state": "ff0bc376bbcd6135a3bd04482beb40552bf15192a8d68bac8f8120ec470ff9f4"
+      },
+      {
+        "revision": 7,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "ALERT",
+        "at": "2026-12-27T10:37:19.515Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83703,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "kind": "CAMERA",
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "affected": []
+        },
+        "previous": "67eaf98778d556cf59ce49f4b53cffe9f72f3c0ef98c551cb8b9c6285d1959c6",
+        "state": "064c8259a34ac04590a4c3c387372c4e77ad252b0be6d33aaecec215bbc8ce05"
+      },
+      {
+        "revision": 8,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CHECK_BEGIN",
+        "at": "2026-12-27T10:37:19.689Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83703,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "kind": "CAMERA",
+          "scenario": "NORMAL"
+        },
+        "previous": "33459a75d5f8aef0199a20a5db2c8685dfce03963d54d08ff752a747078d299f",
+        "state": "5ac2a39717ab90dbb976b91755ad81879b1211a38afc1cd7790b74a9030fcb15"
+      },
+      {
+        "revision": 9,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CHECK",
+        "at": "2026-12-27T10:37:20.132Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83703,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "kind": "CAMERA",
+          "scenario": "NORMAL",
+          "result": {
+            "station": "ST-03",
+            "scenario": "NORMAL",
+            "passed": true,
+            "simulated": true,
+            "issues": [],
+            "metrics": {
+              "orders": [
+                {
+                  "binding_version": 2,
+                  "first_ms": 13,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 1910,
+                  "reference_g": 1910,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 19552,
+                      "frames": 13,
+                      "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+                  "label": "前单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "b841aa36a140b46c6e48ad8b9a2a7b268698bbad041dbb6511d61f5a7cd35f98",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 13,
+                    "identity": "9bce9421712bf307f1b8e410b20a6a7648ab5ef22657da0a6f4cf683cc434ab5",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 1910,
+                    "reference_g": 1910,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224"
+                      },
+                      "top": {
+                        "bytes": 19552,
+                        "frames": 13,
+                        "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05"
+                      }
+                    },
+                    "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                },
+                {
+                  "binding_version": 2,
+                  "first_ms": 12,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 2280,
+                  "reference_g": 2280,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20304,
+                      "frames": 13,
+                      "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029",
+                  "label": "后单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "85cbba0d8b5e0a69cd2b640df343c06804055c5c558409e6bbf98e5b2a2789f2",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 12,
+                    "identity": "e8cceaa4b1e6dc0c4609663c88c0b7a32c3ff463a57e5933c5c625dfa1e9ccfe",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 2280,
+                    "reference_g": 2280,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20304,
+                        "frames": 13,
+                        "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7"
+                      },
+                      "top": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243"
+                      }
+                    },
+                    "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                }
+              ],
+              "quarantined": [],
+              "boundary_ok": true,
+              "binding_ok": true,
+              "binding_version": 2,
+              "files_ok": true,
+              "verified_files": 4,
+              "expected_files": 4,
+              "worst_first_ms": 13,
+              "clock_limit_ms": 200
+            },
+            "summary": "前后两单试录、锁重、归属和封存核对通过，等待主管复核。"
+          },
+          "sha256": "979023ba46404dc3dad997e69b022debd9be28ce4d870dc132816d24365ba8f2"
+        },
+        "previous": "c1ceb68556b0af32e857b9c085d34ebb073661b7109e7cf8be01395c3001db75",
+        "state": "fcd29460c8973f9039dd88bd8b68232ae197d7667d746525aeec09c21e9685e5"
+      },
+      {
+        "revision": 10,
+        "station": "ST-03",
+        "actor": "both",
+        "action": "RESUME",
+        "at": "2026-12-27T10:37:21.870Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83698,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "ce757988-108f-41f0-91ac-fb4899d79358",
+          "kind": "CAMERA",
+          "checked_by": "lead",
+          "proof": "979023ba46404dc3dad997e69b022debd9be28ce4d870dc132816d24365ba8f2"
+        },
+        "previous": "477d88dfe1eb2d49d5f111feaadbe192b49662882bfc1334cc7d4ae44d5860ab",
+        "state": "99d59044654e5500b499950df1e508a4cc4ede6786b60942a4a2bbbcad9ead05"
+      },
+      {
+        "revision": 11,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "HANDOVER",
+        "at": "2026-12-27T10:37:22.555Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83697,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "from": "lead",
+          "to": "both",
+          "at": "2026-12-27T10:37:22.555Z"
+        },
+        "previous": "8b371d881ea0f3fd7246109722ea927d0c22014cf63116d24e89eb8bbe7fe415",
+        "state": "300f3b0970a12bcd182397fa1b910f49e18a202ac7deab39e1c0c1a69742d6b8"
+      },
+      {
+        "revision": 12,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CANCEL",
+        "at": "2026-12-27T10:37:23.552Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83696,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "from": "lead",
+          "to": "both",
+          "at": "2026-12-27T10:37:22.555Z"
+        },
+        "previous": "f7f75e124d9dc21b4ceb55006d37de8012159a25291b3698e7a9a1e72abd096f",
+        "state": "52c31eb1b6049e9435496a836b3d9e54f39b3948795df572fdbffcf579a9e52d"
+      },
+      {
+        "revision": 13,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "ALERT",
+        "at": "2026-12-27T10:37:24.555Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83696,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "kind": "BINDING",
+          "incident": "8abddd9e-72c2-48c3-9171-25cc1bb6be8b",
+          "affected": []
+        },
+        "previous": "2135bec9e8ce7449ff9109dceeeb93e1f08bedd6623bc25a8e9ac28e0729b1ba",
+        "state": "1eae93e3a0f53b54dad308209b2ee61f4f7ae33ab157a4fff5c7a6fdc2a11447"
+      },
+      {
+        "revision": 14,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CLAIM",
+        "at": "2026-12-27T10:37:24.733Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83696,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "8abddd9e-72c2-48c3-9171-25cc1bb6be8b",
+          "kind": "BINDING"
+        },
+        "previous": "383dfa18ad37c18db771bf9d2c4d6eb66daf60b321d52291db5100e843de569c",
+        "state": "81e205dc9648271c9bd80502ab029f1d750214fc6fd022e765b635ebbfb3670c"
+      },
+      {
+        "revision": 15,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CHECK_BEGIN",
+        "at": "2026-12-27T10:37:24.900Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83696,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "8abddd9e-72c2-48c3-9171-25cc1bb6be8b",
+          "kind": "BINDING",
+          "scenario": "NORMAL"
+        },
+        "previous": "190d5d02e8f52d90bdd0941267e3c41b5a833655dcebdf2952d29d45da443c14",
+        "state": "7a579aeb5765798c485aefb77a2b04e9f4d20f7441ecae4c3532cab273789315"
+      },
+      {
+        "revision": 16,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "CHECK",
+        "at": "2026-12-27T10:37:25.371Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83695,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "8abddd9e-72c2-48c3-9171-25cc1bb6be8b",
+          "kind": "BINDING",
+          "scenario": "NORMAL",
+          "result": {
+            "station": "ST-03",
+            "scenario": "NORMAL",
+            "passed": true,
+            "simulated": true,
+            "issues": [],
+            "metrics": {
+              "orders": [
+                {
+                  "binding_version": 2,
+                  "first_ms": 12,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 1910,
+                  "reference_g": 1910,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 19552,
+                      "frames": 13,
+                      "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+                  "label": "前单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "be78fa90bc8806339b7665f45ea91d8b7912783a88035e48d32df078f679b625",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 12,
+                    "identity": "9bce9421712bf307f1b8e410b20a6a7648ab5ef22657da0a6f4cf683cc434ab5",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 1910,
+                    "reference_g": 1910,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224"
+                      },
+                      "top": {
+                        "bytes": 19552,
+                        "frames": 13,
+                        "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05"
+                      }
+                    },
+                    "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                },
+                {
+                  "binding_version": 2,
+                  "first_ms": 11,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 2280,
+                  "reference_g": 2280,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20304,
+                      "frames": 13,
+                      "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029",
+                  "label": "后单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "631ebaa7eceb6bb4f4f982f7e7a3656697b7abdb4f32437cb1d4a4442c7062e9",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 11,
+                    "identity": "e8cceaa4b1e6dc0c4609663c88c0b7a32c3ff463a57e5933c5c625dfa1e9ccfe",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 2280,
+                    "reference_g": 2280,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20304,
+                        "frames": 13,
+                        "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7"
+                      },
+                      "top": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243"
+                      }
+                    },
+                    "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                }
+              ],
+              "quarantined": [],
+              "boundary_ok": true,
+              "binding_ok": true,
+              "binding_version": 2,
+              "files_ok": true,
+              "verified_files": 4,
+              "expected_files": 4,
+              "worst_first_ms": 12,
+              "clock_limit_ms": 200
+            },
+            "summary": "前后两单试录、锁重、归属和封存核对通过，等待主管复核。"
+          },
+          "sha256": "b5fca5824b9b4820ae7d46329d1c101255cfdb756035757a013a289b60b23152"
+        },
+        "previous": "437f6b0e46457ce932b47519167c4e9803deafb397894f0215156f2a3c169ef9",
+        "state": "28116d030ef1829c0292fc6f4ab98300e35372a1480ef25a7bc9046dfe004a23"
+      },
+      {
+        "revision": 17,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "HANDOVER",
+        "at": "2026-12-27T10:37:25.543Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83695,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "from": "lead",
+          "to": "both",
+          "at": "2026-12-27T10:37:25.543Z"
+        },
+        "previous": "56d51fa2fab6de2ade3c20fac5810e3d258409c73089a792432f453ba9d0446b",
+        "state": "b6ffae0bc92ce45f3b0bc05814184f72103e48ff30c1843c03f343dfeda6b29c"
+      },
+      {
+        "revision": 18,
+        "station": "ST-03",
+        "actor": "both",
+        "action": "ACCEPT",
+        "at": "2026-12-27T10:37:27.133Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83695,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "from": "lead",
+          "to": "both",
+          "at": "2026-12-27T10:37:25.543Z"
+        },
+        "previous": "194fa8da1ad6373a8cfff5cdebd7b23461f494b6bc540bf4fcf08956a2ea03ff",
+        "state": "7ffa3ffb206c6e2e17a05a7555ba7d77ee9071677e45ce8c1d8b7582e79cc5cf"
+      },
+      {
+        "revision": 19,
+        "station": "ST-03",
+        "actor": "both",
+        "action": "CLAIM",
+        "at": "2026-12-27T10:37:27.292Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83695,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "8abddd9e-72c2-48c3-9171-25cc1bb6be8b",
+          "kind": "BINDING"
+        },
+        "previous": "c51711ba706ce0474b4399877da109083174f551a876ffe05b292cdd4d2d0cc5",
+        "state": "1365af3e56beb54f2ce7d76ab788955f5b9ef6ff86da0b101f8732f2032d5514"
+      },
+      {
+        "revision": 20,
+        "station": "ST-03",
+        "actor": "both",
+        "action": "CHECK_BEGIN",
+        "at": "2026-12-27T10:37:27.455Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83695,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "8abddd9e-72c2-48c3-9171-25cc1bb6be8b",
+          "kind": "BINDING",
+          "scenario": "NORMAL"
+        },
+        "previous": "d477fdbfc94456f55682656245064d537ad389ce8db93df189ba1edeb9225d85",
+        "state": "83ff40299e3d824c4720a5dec2f8bfcda22f8cce8a3f42f61ad6d45ab2622931"
+      },
+      {
+        "revision": 21,
+        "station": "ST-03",
+        "actor": "both",
+        "action": "CHECK",
+        "at": "2026-12-27T10:37:27.912Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83695,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "8abddd9e-72c2-48c3-9171-25cc1bb6be8b",
+          "kind": "BINDING",
+          "scenario": "NORMAL",
+          "result": {
+            "station": "ST-03",
+            "scenario": "NORMAL",
+            "passed": true,
+            "simulated": true,
+            "issues": [],
+            "metrics": {
+              "orders": [
+                {
+                  "binding_version": 2,
+                  "first_ms": 12,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 1910,
+                  "reference_g": 1910,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 19552,
+                      "frames": 13,
+                      "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+                  "label": "前单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "be78fa90bc8806339b7665f45ea91d8b7912783a88035e48d32df078f679b625",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 12,
+                    "identity": "9bce9421712bf307f1b8e410b20a6a7648ab5ef22657da0a6f4cf683cc434ab5",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 1910,
+                    "reference_g": 1910,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224"
+                      },
+                      "top": {
+                        "bytes": 19552,
+                        "frames": 13,
+                        "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05"
+                      }
+                    },
+                    "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                },
+                {
+                  "binding_version": 2,
+                  "first_ms": 13,
+                  "issues": [],
+                  "lock_at_ms": 1002,
+                  "locked_g": 2280,
+                  "reference_g": 2280,
+                  "samples": 10,
+                  "scan_ok": true,
+                  "station": "ST-03",
+                  "streams": {
+                    "side": {
+                      "bytes": 20304,
+                      "frames": 13,
+                      "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7",
+                      "verified": true
+                    },
+                    "top": {
+                      "bytes": 20116,
+                      "frames": 13,
+                      "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243",
+                      "verified": true
+                    }
+                  },
+                  "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029",
+                  "label": "后单",
+                  "passed": true,
+                  "binding_ok": true,
+                  "boundary_ok": true,
+                  "manifest_sha256": "e229864f2ef36e509d44ca8ecb18e35e856a76afe7162e8ec7b5afb1412c5025",
+                  "seal": {
+                    "binding_version": 2,
+                    "first_ms": 13,
+                    "identity": "e8cceaa4b1e6dc0c4609663c88c0b7a32c3ff463a57e5933c5c625dfa1e9ccfe",
+                    "issues": [],
+                    "lock_at_ms": 1002,
+                    "locked_g": 2280,
+                    "reference_g": 2280,
+                    "samples": 10,
+                    "scan_ok": true,
+                    "station": "ST-03",
+                    "streams": {
+                      "side": {
+                        "bytes": 20304,
+                        "frames": 13,
+                        "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7"
+                      },
+                      "top": {
+                        "bytes": 20116,
+                        "frames": 13,
+                        "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243"
+                      }
+                    },
+                    "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029"
+                  },
+                  "lock_error_ms": 2,
+                  "verified_files": 2
+                }
+              ],
+              "quarantined": [],
+              "boundary_ok": true,
+              "binding_ok": true,
+              "binding_version": 2,
+              "files_ok": true,
+              "verified_files": 4,
+              "expected_files": 4,
+              "worst_first_ms": 13,
+              "clock_limit_ms": 200
+            },
+            "summary": "前后两单试录、锁重、归属和封存核对通过，等待主管复核。"
+          },
+          "sha256": "0321ae028adff7d99a2a53120ebf208bd88ebb9c6c3a6d4645718f703f53a012"
+        },
+        "previous": "f3092d0338ccc01f7bb9dd92a6c858873cf4bdf96a220bd7e06879314354ebd1",
+        "state": "ad1ac9ebea667ccc6424e1a4a36cc090f72e769c9cf924661e50da0e0cf3b727"
+      },
+      {
+        "revision": 22,
+        "station": "ST-03",
+        "actor": "lead",
+        "action": "RESUME",
+        "at": "2026-12-27T10:37:28.273Z",
+        "info": {
+          "snapshot": {
+            "active": 0,
+            "waiting": 0,
+            "pending": 0,
+            "verified": 0,
+            "sealed": 0,
+            "oldest_s": 0,
+            "free_mb": 83695,
+            "problems": [],
+            "discrepancies": [],
+            "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "pilot_mode": "TRAINING",
+            "shop_paused": false
+          },
+          "incident": "8abddd9e-72c2-48c3-9171-25cc1bb6be8b",
+          "kind": "BINDING",
+          "checked_by": "both",
+          "proof": "0321ae028adff7d99a2a53120ebf208bd88ebb9c6c3a6d4645718f703f53a012"
+        },
+        "previous": "07564e39bb5847d9120ca6a191e8ed50fda5dfd36f23ca2b8cfbfa968d253097",
+        "state": "6abba266f17029867b7ddb39d53d475e66b0b5ead20e54a3a8cb8ac43b1c61b0"
+      }
+    ],
+    "snapshot": {
+      "active": 0,
+      "waiting": 0,
+      "pending": 0,
+      "verified": 0,
+      "sealed": 0,
+      "oldest_s": 0,
+      "free_mb": 83694,
+      "problems": [],
+      "discrepancies": [],
+      "ledger_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "pilot_mode": "TRAINING",
+      "shop_paused": false
+    },
+    "boot": "ac5b5529-1a6e-4377-a677-ae916c6d89ae",
+    "config": "fbe6d5d3285b00e32a6b468779a07500ca7cc256304079f43a75d4d797508455"
+  },
+  "sha256": "9e69d8f668ba7742dd33cf59c980632e9c1ad6896d3ebaac09b3de7d43b18604",
+  "signature": "1929596a76df3cf74e6a5ed30a14818d8d7d7d264cf4f8855a09251fb3072f73774546614cbb14934a0062d64c9dafa0e41d2f67f4117c45cc367f511eaf6e08",
+  "public_key": "6986f61df2be3c85754b4caef68a8258061a6fe0fd01c38d2f310978d0715c79",
+  "fingerprint": "a05b4249a02079724fdd654359677d59c5ff73458701aa921b46ca354a29d59b"
+}

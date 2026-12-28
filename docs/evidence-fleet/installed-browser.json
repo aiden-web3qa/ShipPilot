@@ -1,0 +1,120 @@
+{
+  "group": "fleet",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "fleet-packer-hidden",
+    "fleet-logout-in-flight",
+    "fleet-opt-in",
+    "fleet-retained",
+    "fleet-boundary",
+    "fleet-4-stations",
+    "fleet-initial-ready",
+    "fleet-available-standbys",
+    "fleet-device-view",
+    "fleet-bad-label",
+    "fleet-created",
+    "fleet-occupied",
+    "fleet-selection-reset",
+    "fleet-cross-role-duplicate",
+    "fleet-retry-lock",
+    "fleet-retry-identical",
+    "fleet-retry-single",
+    "fleet-parallel-types",
+    "fleet-same-kind-standby",
+    "fleet-board-1360",
+    "fleet-board-768",
+    "fleet-board-360",
+    "fleet-board-320",
+    "fleet-capturing",
+    "fleet-isolated-interruption",
+    "fleet-hold-no-move",
+    "fleet-camera-stop",
+    "fleet-incident-summary",
+    "fleet-review-locked",
+    "fleet-review-reconfirm",
+    "fleet-reviewed",
+    "fleet-confirm-destination",
+    "fleet-moved",
+    "fleet-no-bounce",
+    "fleet-resumed-on-spare",
+    "fleet-warning-not-interruption",
+    "fleet-warning-finish",
+    "fleet-alerts-visible",
+    "fleet-owner",
+    "fleet-live-no-close",
+    "fleet-alerts-1360",
+    "fleet-alerts-768",
+    "fleet-alerts-360",
+    "fleet-alerts-320",
+    "fleet-recovery-pending",
+    "fleet-stop-resolved",
+    "fleet-no-active-alerts",
+    "fleet-audit",
+    "fleet-heartbeat-timeout",
+    "fleet-frozen-heartbeat",
+    "fleet-merged-alert",
+    "fleet-reconnected",
+    "fleet-stale-no-overwrite",
+    "fleet-refresh-reconciles",
+    "fleet-collapsed",
+    "fleet-reopen",
+    "fleet-mixed-feed",
+    "fleet-unknown-feed",
+    "fleet-no-background-requests",
+    "fleet-no-storage",
+    "fleet-scope",
+    "fleet-http",
+    "fleet-script"
+  ],
+  "layouts": [
+    {
+      "p": "board",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "board",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "board",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "board",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "alerts",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "alerts",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "alerts",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "alerts",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "expected": [
+    [
+      409,
+      "/fleet/actions"
+    ]
+  ],
+  "errors": []
+}

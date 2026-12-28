@@ -1,0 +1,7583 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "农特产品电商发货留证与退货风控系统 · 核心业务接口",
+    "version": "1.1.0",
+    "description": "设计稿，未绑定运行环境。服务器为不可用的占位域，仅供静态导入和联调约定。"
+  },
+  "servers": [
+    {
+      "url": "https://api.example.invalid"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/orders/events": {
+      "post": {
+        "operationId": "pushOrder",
+        "summary": "接收订单快照",
+        "description": "订单适配器权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "orders"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderAck"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OrderEvent"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evidence": {
+      "post": {
+        "operationId": "registerEvidence",
+        "summary": "登记发货或退件清单",
+        "description": "工位权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "evidence"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceStatus"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RegisterEvidence"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "evidencePage",
+        "summary": "列出授权范围内的证据",
+        "description": "仓库主管权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "evidence"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidencePage"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/v1/evidence/{id}": {
+      "get": {
+        "operationId": "getEvidence",
+        "summary": "读取证据核验状态",
+        "description": "工位或案件审核员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "evidence"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EvidenceStatus"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/uploads": {
+      "post": {
+        "operationId": "startUpload",
+        "summary": "按文件创建上传会话",
+        "description": "工位权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "uploads"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Upload"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartUpload"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/uploads/{id}/parts": {
+      "post": {
+        "operationId": "authorizePart",
+        "summary": "获取指定分片上传授权",
+        "description": "工位权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "uploads"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PartGrant"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthorizePart"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/uploads/{id}/complete": {
+      "post": {
+        "operationId": "finishUpload",
+        "summary": "提交合并及文件核验",
+        "description": "工位权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "uploads"
+        ],
+        "responses": {
+          "202": {
+            "description": "已受理，按返回的资源标识查询结果。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Upload"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FinishUpload"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/uploads/{id}": {
+      "get": {
+        "operationId": "readUpload",
+        "summary": "查询会话与分片",
+        "description": "工位权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "uploads"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Upload"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/v1/returns": {
+      "post": {
+        "operationId": "openReturn",
+        "summary": "受理售后并触发初评",
+        "description": "售后权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnRequest"
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "operationId": "returnQueue",
+        "summary": "按状态与期限查询工单",
+        "description": "审核员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Cases"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/v1/returns/{id}": {
+      "get": {
+        "operationId": "getReturn",
+        "summary": "获取案件与当前正式评估",
+        "description": "审核员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/v1/returns/{id}/inspections": {
+      "post": {
+        "operationId": "submitInspection",
+        "summary": "提交已登记的拆箱记录",
+        "description": "收货员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "202": {
+            "description": "已受理，按返回的资源标识查询结果。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitInspection"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/inspections/{id}": {
+      "get": {
+        "operationId": "getInspection",
+        "summary": "读取有效质检版本",
+        "description": "收货员或审核员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "inspections"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InspectionResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/returns/{id}/reviews": {
+      "post": {
+        "operationId": "reviewCase",
+        "summary": "提交内部复核意见",
+        "description": "审核员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exports": {
+      "post": {
+        "operationId": "requestExport",
+        "summary": "冻结本次导出快照",
+        "description": "申诉专员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "exports"
+        ],
+        "responses": {
+          "202": {
+            "description": "已受理，按返回的资源标识查询结果。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportJob"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExportRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exports/{id}": {
+      "get": {
+        "operationId": "getExport",
+        "summary": "读取导出任务进度",
+        "description": "申诉专员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "exports"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportJob"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/evidence/{id}/binding-requests": {
+      "post": {
+        "operationId": "requestBinding",
+        "summary": "创建补绑或纠正申请",
+        "description": "工位主管或收货员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "evidence"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BindingTask"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BindingRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/binding-requests/{id}/resolution": {
+      "post": {
+        "operationId": "resolveBinding",
+        "summary": "独立审批归属变更",
+        "description": "另一名主管权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "binding-requests"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BindingTask"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Resolution"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/returns/{id}/receipts": {
+      "post": {
+        "operationId": "receiveReturn",
+        "summary": "确认实物交接",
+        "description": "收货员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IntakeAck"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Intake"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/returns/{id}/amendments": {
+      "post": {
+        "operationId": "amendCase",
+        "summary": "登记换单、补件或重开",
+        "description": "审核员或主管权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Amendment"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/returns/{id}/outcomes": {
+      "post": {
+        "operationId": "recordOutcome",
+        "summary": "登记外部或内部结案依据",
+        "description": "授权负责人权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnCase"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Outcome"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/inspections/{id}/corrections": {
+      "post": {
+        "operationId": "correctInspection",
+        "summary": "提交标注修订",
+        "description": "质检人员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "inspections"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CorrectionAck"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Correction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/returns/{id}/view-grants": {
+      "post": {
+        "operationId": "requestView",
+        "summary": "为指定素材申请内部查看授权",
+        "description": "审核员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessGrant"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ViewRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exports/{id}/grants": {
+      "post": {
+        "operationId": "grantExport",
+        "summary": "申请短期交付授权",
+        "description": "申诉专员权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "exports"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccessGrant"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DownloadRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/downloads/{id}": {
+      "get": {
+        "operationId": "readAuthorized",
+        "summary": "按授权读取指定版本字节",
+        "description": "获准接收人权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "downloads"
+        ],
+        "responses": {
+          "200": {
+            "description": "完整文件字节",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                }
+              }
+            },
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "206": {
+            "description": "单段字节",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                }
+              },
+              "Content-Range": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "416": {
+            "description": "范围无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标失效或授权已撤销。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Range",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^bytes=[0-9]+-[0-9]*$"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/v1/exports/{id}/revocations": {
+      "post": {
+        "operationId": "revokeExport",
+        "summary": "停止后续发放与读取",
+        "description": "主管权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "exports"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExportJob"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RevokeRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/events": {
+      "get": {
+        "operationId": "readEvents",
+        "summary": "断线后按游标取变更",
+        "description": "当前用户权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "events"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Events"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标失效或授权已撤销。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          }
+        ]
+      }
+    },
+    "/v1/binding-requests": {
+      "get": {
+        "operationId": "pendingBindings",
+        "summary": "查询授权范围内的归属申请及影响面",
+        "description": "审批主管权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "binding-requests"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BindingQueue"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ]
+      }
+    },
+    "/v1/evidence/{id}/release-permits": {
+      "post": {
+        "operationId": "requestRelease",
+        "summary": "按清单版本申请本地副本回收许可",
+        "description": "所属工位权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "evidence"
+        ],
+        "responses": {
+          "201": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleasePermit"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/release-permits/{id}/confirm": {
+      "post": {
+        "operationId": "confirmRelease",
+        "summary": "重新验证并确认限时回收许可",
+        "description": "原申请工位权限。按租户与资源授权，影子结果不得进入正式处理。",
+        "tags": [
+          "release-permits"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReleasePermit"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "游标失效或授权已撤销。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReleaseConfirm"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "current_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "description": "错误正文不返回敏感字段原值。",
+        "required": [
+          "code",
+          "message",
+          "request_id",
+          "retryable",
+          "field",
+          "current_version"
+        ]
+      },
+      "OrderLine": {
+        "type": "object",
+        "properties": {
+          "package_line_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sku_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sku_category": {
+            "type": "string",
+            "minLength": 1
+          },
+          "batch_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "首期按件数分配。散装按称量行另记克数。",
+        "required": [
+          "package_line_id",
+          "sku_id",
+          "sku_category",
+          "batch_id",
+          "quantity",
+          "unit"
+        ]
+      },
+      "Package": {
+        "type": "object",
+        "properties": {
+          "package_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "carrier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tracking_no": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLine"
+            },
+            "minItems": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "package_id",
+          "carrier",
+          "tracking_no",
+          "lines"
+        ]
+      },
+      "OrderEvent": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "platform": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shop_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "occurred_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "packages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Package"
+            },
+            "minItems": 1
+          },
+          "external_order_no": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "外部号在租户、平台与店铺内唯一。内码在租户内唯一，由对接适配器按原映射稳定分配。",
+        "required": [
+          "event_id",
+          "source",
+          "platform",
+          "shop_id",
+          "order_id",
+          "source_version",
+          "occurred_at",
+          "packages",
+          "external_order_no"
+        ]
+      },
+      "OrderAck": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "APPLIED",
+              "DUPLICATE",
+              "REVIEW",
+              "STALE"
+            ]
+          },
+          "source_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "event_id",
+          "status",
+          "source_version"
+        ]
+      },
+      "Point": {
+        "type": "object",
+        "properties": {
+          "ts_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "weight_g": {
+            "type": "number"
+          },
+          "stable": {
+            "type": "boolean"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "device_seq": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "mono_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "device_stable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "window_epoch": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "seq 为会话顺序。mono_ms 只在同一启动世代可比较。无稳定标志的设备填 null。stable 是软件状态，不能反过来作为硬件稳定输入。",
+        "required": [
+          "ts_ms",
+          "weight_g",
+          "stable",
+          "seq",
+          "device_seq",
+          "mono_ms",
+          "device_stable",
+          "window_epoch"
+        ]
+      },
+      "Weight": {
+        "type": "object",
+        "properties": {
+          "gross_weight_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "packaging_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "ice_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "other_tare_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "net_weight_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "has_ice_pack": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "weighed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "tare_source": {
+            "type": "string",
+            "enum": [
+              "MEASURED",
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "weighing_trace_json": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "minItems": 0
+          },
+          "weight_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lock_seq": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "tare_record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "克数非负且至多三位小数。组合值按整数毫克复算，未知不得被减成零。没有有效锁定事件的手工称量需要单独审核。",
+        "required": [
+          "gross_weight_g",
+          "packaging_g",
+          "ice_g",
+          "other_tare_g",
+          "net_weight_g",
+          "has_ice_pack",
+          "weighed_at",
+          "tare_source",
+          "weighing_trace_json",
+          "weight_version",
+          "lock_seq",
+          "tare_record_id"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "has_ice_pack": {
+                  "const": false
+                }
+              },
+              "required": [
+                "has_ice_pack"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ice_g": {
+                  "const": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "has_ice_pack": {
+                  "const": true
+                }
+              },
+              "required": [
+                "has_ice_pack"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ice_g": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "has_ice_pack": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "has_ice_pack"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ice_g": {
+                  "type": "null"
+                },
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "gross_weight_g": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "gross_weight_g"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "packaging_g": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "packaging_g"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "ice_g": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "ice_g"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "other_tare_g": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "other_tare_g"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tare_source": {
+                  "const": "UNKNOWN"
+                }
+              },
+              "required": [
+                "tare_source"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Asset": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "VIDEO",
+              "FRAME",
+              "TRACE",
+              "SEAL",
+              "RETURN_OPEN",
+              "REVIEW_IMAGE",
+              "CHAT",
+              "LOGISTICS",
+              "OTHER"
+            ]
+          },
+          "media_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "captured_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "source_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "view": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "clock": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FrameClock"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "一项一个不可变对象。清单内 seq 与 asset_id 分别唯一。",
+        "required": [
+          "asset_id",
+          "role",
+          "media_type",
+          "bytes",
+          "sha256",
+          "seq",
+          "captured_at",
+          "source_asset_id",
+          "view",
+          "clock"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "role": {
+                  "const": "VIDEO"
+                }
+              },
+              "required": [
+                "role"
+              ]
+            },
+            "then": {
+              "properties": {
+                "clock": {
+                  "$ref": "#/components/schemas/FrameClock"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Manifest": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "SHIPMENT",
+              "RETURN"
+            ]
+          },
+          "station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operator_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "manifest_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "scan_value": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "clock_status": {
+            "type": "string",
+            "enum": [
+              "SYNCED",
+              "UNSYNCED",
+              "UNKNOWN"
+            ]
+          },
+          "assets": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Asset"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "weight": {
+            "$ref": "#/components/schemas/Weight"
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "schema_version": {
+            "const": "1.1"
+          },
+          "local_ticket_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "session_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "shift_ticket_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "config_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "boot_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "unreadable_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "采集时冻结，去除可变业务绑定。按 seq 严格升序。文件版更正或补拍一律新 evidence_id，历史清单与选用关系分开。",
+        "required": [
+          "evidence_id",
+          "purpose",
+          "station_id",
+          "operator_id",
+          "manifest_version",
+          "scan_value",
+          "recorded_at",
+          "clock_status",
+          "assets",
+          "weight",
+          "gaps",
+          "schema_version",
+          "local_ticket_id",
+          "session_id",
+          "shift_ticket_id",
+          "config_sha256",
+          "boot_id",
+          "unreadable_reason"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "scan_value": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "scan_value"
+              ]
+            },
+            "then": {
+              "properties": {
+                "unreadable_reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "unreadable_reason": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "RegisterEvidence": {
+        "type": "object",
+        "properties": {
+          "manifest": {
+            "$ref": "#/components/schemas/Manifest"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "order_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "package_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "mapping_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "return_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "parent_evidence_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false,
+        "description": "归属单独校验。无法确定时映射四项全空，允许只做暂存。主文件与补录的关系需要重新鉴权。",
+        "required": [
+          "manifest",
+          "manifest_sha256",
+          "order_id",
+          "package_id",
+          "mapping_version",
+          "return_id",
+          "parent_evidence_id"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "order_id": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "order_id"
+              ]
+            },
+            "then": {
+              "properties": {
+                "package_id": {
+                  "type": "null"
+                },
+                "mapping_version": {
+                  "type": "null"
+                },
+                "return_id": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "package_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "mapping_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "manifest": {
+                  "properties": {
+                    "purpose": {
+                      "const": "SHIPMENT"
+                    }
+                  }
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "return_id": {
+                  "type": "null"
+                }
+              }
+            },
+            "else": {
+              "if": {
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "return_id": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ReceiptAsset": {
+        "type": "object",
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "version_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "object_ref": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "object_ref 是稳定定位号，连同版本可在授权后台反查后端、桶与键，不暴露直链。",
+        "required": [
+          "asset_id",
+          "version_id",
+          "sha256",
+          "bytes",
+          "object_ref"
+        ]
+      },
+      "ReceiptBody": {
+        "type": "object",
+        "properties": {
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "manifest_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "objects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReceiptAsset"
+            },
+            "minItems": 1
+          },
+          "received_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "algorithm": {
+            "type": "string",
+            "enum": [
+              "Ed25519"
+            ]
+          },
+          "key_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "服务生成。objects 按清单顺序，签名输入为规范化正文。",
+        "required": [
+          "tenant_id",
+          "receipt_id",
+          "evidence_id",
+          "manifest_version",
+          "manifest_sha256",
+          "objects",
+          "received_at",
+          "algorithm",
+          "key_id"
+        ]
+      },
+      "Receipt": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "$ref": "#/components/schemas/ReceiptBody"
+          },
+          "signature_b64": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9+/]{86}==$"
+          }
+        },
+        "additionalProperties": false,
+        "description": "独立公钥校验。此字段不表示第三方时间戳。",
+        "required": [
+          "body",
+          "signature_b64"
+        ]
+      },
+      "ShipmentEvidence": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "order_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "package_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "tracking_no": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sku_category": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "gross_weight_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "net_weight_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "has_ice_pack": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "weighing_trace_json": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "minItems": 0
+          },
+          "video_object_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "keyframe_keys": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "embedding_vector": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number"
+            },
+            "minItems": 512,
+            "maxItems": 512
+          },
+          "video_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "tsa_token_key": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operator_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "发货详情聚合投影，video 字段指选定主视频。未完成、未授权或二期未启用时对应字段为空。对象键不作访问凭据。",
+        "required": [
+          "evidence_id",
+          "order_id",
+          "package_id",
+          "tracking_no",
+          "sku_category",
+          "gross_weight_g",
+          "net_weight_g",
+          "has_ice_pack",
+          "weighing_trace_json",
+          "video_object_key",
+          "keyframe_keys",
+          "embedding_vector",
+          "video_sha256",
+          "tsa_token_key",
+          "station_id",
+          "operator_id",
+          "recorded_at"
+        ]
+      },
+      "EvidenceStatus": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "binding": {
+            "type": "string",
+            "enum": [
+              "UNBOUND",
+              "CONFLICT",
+              "BOUND"
+            ]
+          },
+          "integrity": {
+            "type": "string",
+            "enum": [
+              "REGISTERED",
+              "UPLOADING",
+              "VERIFYING",
+              "SIGN_PENDING",
+              "VERIFIED",
+              "QUARANTINED"
+            ]
+          },
+          "completeness": {
+            "type": "string",
+            "enum": [
+              "UNKNOWN",
+              "COMPLETE",
+              "PARTIAL"
+            ]
+          },
+          "time_proof": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "SERVER_SIGNED",
+              "TSA_PENDING",
+              "TSA_VERIFIED",
+              "TSA_FAILED"
+            ]
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "receipt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Receipt"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shipment": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ShipmentEvidence"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "missing_items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "mapping_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "return_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "package_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "VERIFIED 需要有效回执。绑定、内容完整度与签时独立判断。TSA_PENDING 允许已有内部回执。",
+        "required": [
+          "evidence_id",
+          "version",
+          "binding",
+          "integrity",
+          "completeness",
+          "time_proof",
+          "manifest_sha256",
+          "receipt",
+          "shipment",
+          "missing_items",
+          "mapping_version",
+          "return_id",
+          "package_id"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "integrity": {
+                  "const": "VERIFIED"
+                }
+              },
+              "required": [
+                "integrity"
+              ]
+            },
+            "then": {
+              "properties": {
+                "receipt": {
+                  "$ref": "#/components/schemas/Receipt"
+                },
+                "time_proof": {
+                  "type": "string",
+                  "enum": [
+                    "SERVER_SIGNED",
+                    "TSA_PENDING",
+                    "TSA_VERIFIED",
+                    "TSA_FAILED"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "completeness": {
+                  "const": "COMPLETE"
+                }
+              },
+              "required": [
+                "completeness"
+              ]
+            },
+            "then": {
+              "properties": {
+                "missing_items": {
+                  "maxItems": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "completeness": {
+                  "const": "PARTIAL"
+                }
+              },
+              "required": [
+                "completeness"
+              ]
+            },
+            "then": {
+              "properties": {
+                "missing_items": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "binding": {
+                  "const": "BOUND"
+                }
+              },
+              "required": [
+                "binding"
+              ]
+            },
+            "then": {
+              "properties": {
+                "mapping_version": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "package_id": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "StartUpload": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "asset_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "description": "目标对象与字节数从已授权的清单取得。",
+        "required": [
+          "evidence_id",
+          "asset_id",
+          "manifest_sha256"
+        ]
+      },
+      "Part": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "etag": {
+            "type": "string",
+            "minLength": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "description": "ETag 保留原值。分片字节摘要不替代完整文件摘要。",
+        "required": [
+          "number",
+          "etag",
+          "bytes",
+          "sha256"
+        ]
+      },
+      "Upload": {
+        "type": "object",
+        "properties": {
+          "upload_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "asset_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "SINGLE",
+              "MULTIPART"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "MERGING",
+              "STORED",
+              "FAILED",
+              "EXPIRED"
+            ]
+          },
+          "part_bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "minItems": 0
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "version_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "单文件会话。SINGLE 约定只有第 1 片，完成请求触发对象核验，无须分片合并。",
+        "required": [
+          "upload_id",
+          "evidence_id",
+          "asset_id",
+          "mode",
+          "status",
+          "part_bytes",
+          "parts",
+          "next_cursor",
+          "version_id"
+        ]
+      },
+      "AuthorizePart": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "bytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "description": "按序号校验预期偏移和长度。重新授权使用新幂等键。",
+        "required": [
+          "number",
+          "bytes",
+          "sha256"
+        ]
+      },
+      "PartGrant": {
+        "type": "object",
+        "properties": {
+          "number": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "method": {
+            "type": "string",
+            "enum": [
+              "PUT"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uri"
+          },
+          "expires_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "additionalProperties": false,
+        "description": "仅发给获准工位，禁止把临时 URL 写入日志。",
+        "required": [
+          "number",
+          "method",
+          "url",
+          "expires_at",
+          "headers"
+        ]
+      },
+      "FinishUpload": {
+        "type": "object",
+        "properties": {
+          "parts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Part"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "description": "片号从 1 连续递增。同键重试不生成新版本。",
+        "required": [
+          "parts",
+          "manifest_sha256"
+        ]
+      },
+      "ReturnLine": {
+        "type": "object",
+        "properties": {
+          "package_line_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "package_line_id",
+          "quantity"
+        ]
+      },
+      "ReturnRequest": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "shop_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "platform": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "REFUND_ONLY",
+              "RETURN_REFUND"
+            ]
+          },
+          "reason_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReturnLine"
+            },
+            "minItems": 1
+          },
+          "expected_tracking": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "deadline_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "event_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "occurred_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "external_return_no": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "仅退款允许空退件单号列表。截止时间缺失须人工补核。",
+        "required": [
+          "return_id",
+          "order_id",
+          "shop_id",
+          "platform",
+          "kind",
+          "reason_code",
+          "lines",
+          "expected_tracking",
+          "deadline_at",
+          "event_id",
+          "occurred_at",
+          "external_return_no"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "REFUND_ONLY"
+                }
+              },
+              "required": [
+                "kind"
+              ]
+            },
+            "then": {
+              "properties": {
+                "expected_tracking": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "RuleHit": {
+        "type": "object",
+        "properties": {
+          "rule_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "score_delta": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "rule_code",
+          "reason",
+          "score_delta"
+        ]
+      },
+      "GraphMetrics": {
+        "type": "object",
+        "properties": {
+          "cluster_size": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "shared_addr_accounts_7d": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "shared_device_accounts": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "snapshot_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "未启用不填零。截断时不加图分。",
+        "required": [
+          "cluster_size",
+          "shared_addr_accounts_7d",
+          "shared_device_accounts",
+          "truncated",
+          "snapshot_at"
+        ]
+      },
+      "ReturnRiskEvaluation": {
+        "type": "object",
+        "properties": {
+          "eval_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "APPLICATION",
+              "ARRIVAL",
+              "AFTER_INSPECTION"
+            ]
+          },
+          "cutoff_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "input_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "policy_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "rule_hits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RuleHit"
+            },
+            "minItems": 0
+          },
+          "graph_metrics": {
+            "$ref": "#/components/schemas/GraphMetrics"
+          },
+          "iforest_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lgbm_fraud_prob": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "final_risk_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "AUTO_APPROVE",
+              "MANUAL_REVIEW",
+              "INSPECT_FIRST"
+            ],
+            "description": "仅建议。默认不调用平台执行。"
+          },
+          "is_shadow_mode": {
+            "type": "boolean"
+          },
+          "human_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "NORMAL",
+              "SWAP_FRAUD",
+              "REFUND_ONLY_ABUSE",
+              "LOGISTICS_DAMAGE",
+              null
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "CHECKED",
+                    "NOT_APPLICABLE",
+                    "MISSING",
+                    "UNAPPROVED"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "outcome",
+                "reason"
+              ]
+            },
+            "minItems": 0
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "对外审核接口只提供生产评估，影子记录单独授权读取。",
+        "required": [
+          "eval_id",
+          "return_id",
+          "order_id",
+          "stage",
+          "cutoff_at",
+          "input_sha256",
+          "policy_version",
+          "model_version",
+          "rule_hits",
+          "graph_metrics",
+          "iforest_score",
+          "lgbm_fraud_prob",
+          "final_risk_score",
+          "decision",
+          "is_shadow_mode",
+          "human_label",
+          "reason_codes",
+          "checks",
+          "fact_ids"
+        ]
+      },
+      "ReturnCase": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "WAIT_RETURN",
+              "IN_REVIEW",
+              "NEED_INFO",
+              "DECIDED",
+              "CLOSED",
+              "CANCELLED"
+            ]
+          },
+          "deadline_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "latest_eval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductionEvaluation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "missing_items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "inspection_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 0
+          },
+          "round_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "active_receipts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "受理成功不表示实物已收到。生产评估尚未齐全时可为空，前端进入人工待办。",
+        "required": [
+          "return_id",
+          "order_id",
+          "version",
+          "status",
+          "deadline_at",
+          "latest_eval",
+          "missing_items",
+          "inspection_ids",
+          "round_no",
+          "active_receipts"
+        ]
+      },
+      "SubmitInspection": {
+        "type": "object",
+        "properties": {
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "input_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "observed_tracking": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "observed_seal": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "FULL",
+              "PARTIAL",
+              "MIXED",
+              "UNKNOWN"
+            ]
+          },
+          "condition_notes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "intake_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "weight_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "以交接、证据和称量版本为准，禁止由前端重传可独立修改的重量。按案件检查素材归属、输入版本与有效性。",
+        "required": [
+          "case_version",
+          "input_version",
+          "evidence_id",
+          "asset_ids",
+          "observed_tracking",
+          "observed_seal",
+          "scope",
+          "condition_notes",
+          "intake_id",
+          "weight_version"
+        ]
+      },
+      "Defect": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "bbox": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            },
+            "minItems": 4,
+            "maxItems": 4
+          }
+        },
+        "additionalProperties": false,
+        "description": "[x1,y1,x2,y2) 方向校正后原图像素，必须满足正面积和图片边界。",
+        "required": [
+          "label",
+          "confidence",
+          "bbox"
+        ]
+      },
+      "InspectionResult": {
+        "type": "object",
+        "properties": {
+          "inspect_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "input_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "MANUAL",
+              "PENDING",
+              "READY",
+              "AI_TIMEOUT",
+              "FAILED",
+              "SUPERSEDED"
+            ]
+          },
+          "accepted_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "deadline_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "ocr_tracking_no": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "ocr_seal_code": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "tracking_matched": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "clip_similarity_shipment": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "clip_similarity_batch_sample": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "yolo_defects": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/Defect"
+            },
+            "minItems": 0
+          },
+          "alert_flags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "model_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "source_asset_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "space_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "batch_sample_count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "description": "识别未知不等于不符。检测未运行时为 null，运行无命中为 []。多个目标图按 source_asset_id 分结果。",
+        "required": [
+          "inspect_id",
+          "return_id",
+          "input_version",
+          "status",
+          "accepted_at",
+          "deadline_at",
+          "ocr_tracking_no",
+          "ocr_seal_code",
+          "tracking_matched",
+          "clip_similarity_shipment",
+          "clip_similarity_batch_sample",
+          "yolo_defects",
+          "alert_flags",
+          "model_version",
+          "source_asset_id",
+          "revision",
+          "case_version",
+          "space_id",
+          "batch_sample_count"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "MANUAL"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "deadline_at": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "AI_TIMEOUT",
+                    "PENDING",
+                    "READY"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "deadline_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "date-time"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "enum": [
+                    "AI_TIMEOUT",
+                    "PENDING",
+                    "MANUAL",
+                    "FAILED"
+                  ]
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ocr_tracking_no": {
+                  "type": "null"
+                },
+                "ocr_seal_code": {
+                  "type": "null"
+                },
+                "tracking_matched": {
+                  "type": "null"
+                },
+                "clip_similarity_shipment": {
+                  "type": "null"
+                },
+                "clip_similarity_batch_sample": {
+                  "type": "null"
+                },
+                "yolo_defects": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "AI_TIMEOUT"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "alert_flags": {
+                  "contains": {
+                    "enum": [
+                      "AI_TIMEOUT",
+                      "OVERLOAD"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "ocr_tracking_no": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "ocr_tracking_no"
+              ]
+            },
+            "then": {
+              "properties": {
+                "tracking_matched": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "yolo_defects": {
+                  "type": "array"
+                }
+              },
+              "required": [
+                "yolo_defects"
+              ]
+            },
+            "then": {
+              "properties": {
+                "source_asset_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Review": {
+        "type": "object",
+        "properties": {
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "eval_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "REQUEST_INFO",
+              "INSPECT_FIRST",
+              "APPROVE",
+              "ESCALATE",
+              "CANCEL"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "只表达内部建议。版本与最新正式 eval_id 均须相符。缺少评估可请求补证、升级或撤销，不能批准。",
+        "required": [
+          "case_version",
+          "eval_id",
+          "action",
+          "reason",
+          "evidence_ids"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "enum": [
+                    "APPROVE",
+                    "INSPECT_FIRST"
+                  ]
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "properties": {
+                "eval_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "evidence_ids": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ExportRequest": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "INTERNAL",
+              "SUBMISSION"
+            ]
+          },
+          "platform": {
+            "type": "string",
+            "enum": [
+              "TAOBAO",
+              "PDD",
+              "DOUDIAN",
+              "GENERIC"
+            ]
+          },
+          "template_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "dispute": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "redaction_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "approval_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false,
+        "description": "未核准模板只允许内部预览。",
+        "required": [
+          "return_id",
+          "case_version",
+          "purpose",
+          "platform",
+          "template_version",
+          "dispute",
+          "evidence_ids",
+          "redaction_version",
+          "approval_id"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "purpose": {
+                  "const": "SUBMISSION"
+                }
+              },
+              "required": [
+                "purpose"
+              ]
+            },
+            "then": {
+              "properties": {
+                "approval_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "platform": {
+                  "type": "string",
+                  "enum": [
+                    "TAOBAO",
+                    "PDD",
+                    "DOUDIAN"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      },
+      "ExportJob": {
+        "type": "object",
+        "properties": {
+          "export_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "QUEUED",
+              "BUILDING",
+              "PREVIEW_ONLY",
+              "READY",
+              "BLOCKED",
+              "FAILED",
+              "REVOKED",
+              "EXPIRED"
+            ]
+          },
+          "snapshot_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "zip_sha256": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "blocking_reasons": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "下载另需一次受审计的短时授权，不公开永久 URL。",
+        "required": [
+          "export_id",
+          "status",
+          "snapshot_id",
+          "zip_sha256",
+          "blocking_reasons",
+          "expires_at",
+          "version"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "READY"
+                }
+              },
+              "required": [
+                "status"
+              ]
+            },
+            "then": {
+              "properties": {
+                "zip_sha256": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "expires_at": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "date-time"
+                },
+                "blocking_reasons": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AuditLog": {
+        "type": "object",
+        "properties": {
+          "log_id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "tenant_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chain_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "chain_seq": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[1-9][0-9]*$"
+          },
+          "format_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "actor_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "UPLOAD_EVIDENCE",
+              "VIEW_VIDEO",
+              "OVERRIDE_DECISION",
+              "EXPORT_APPEAL_PACK",
+              "BIND_EVIDENCE",
+              "READ_RESULT",
+              "REVIEW_CASE",
+              "ACCESS_DENIED",
+              "RECORD_OUTCOME",
+              "GRANT_DOWNLOAD",
+              "REVOKE_EXPORT",
+              "CORRECT_ANNOTATION",
+              "RECEIVE_RETURN",
+              "CHANGE_MAPPING",
+              "REQUEST_BINDING",
+              "RETENTION_ACTION"
+            ]
+          },
+          "resource_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "payload_json": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "prev_hash": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "row_hash": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "created_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "command_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false,
+        "description": "数据库主键为 bigserial，接口用十进制字符串防止精度丢失。哈希输入不包含 prev_hash 或 row_hash 字段，前摘要原始字节单独拼接。",
+        "required": [
+          "log_id",
+          "tenant_id",
+          "chain_id",
+          "chain_seq",
+          "format_version",
+          "actor_id",
+          "action",
+          "resource_id",
+          "payload_json",
+          "prev_hash",
+          "row_hash",
+          "created_at",
+          "request_id",
+          "command_id"
+        ]
+      },
+      "Event": {
+        "type": "object",
+        "properties": {
+          "event_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "resource_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "occurred_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "cursor": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "WebSocket 只发事件索引，重连按快照恢复。",
+        "required": [
+          "event_id",
+          "type",
+          "resource_id",
+          "version",
+          "occurred_at",
+          "request_id",
+          "cursor"
+        ]
+      },
+      "FrameClock": {
+        "type": "object",
+        "properties": {
+          "camera_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "first_pts": {
+            "type": "integer"
+          },
+          "time_base_num": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "time_base_den": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "first_mono_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "uncertainty_ms": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "description": "每段独立映射。PTS 允许负起点，时间基分母必须为正。",
+        "required": [
+          "camera_id",
+          "first_pts",
+          "time_base_num",
+          "time_base_den",
+          "first_mono_ms",
+          "uncertainty_ms"
+        ]
+      },
+      "ProductionEvaluation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ReturnRiskEvaluation"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "is_shadow_mode": {
+                "const": false
+              }
+            }
+          }
+        ],
+        "description": "正式查询、缓存与通知必须拒绝影子投影。"
+      },
+      "BindingRequest": {
+        "type": "object",
+        "properties": {
+          "evidence_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "from_mapping_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "to_order_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_package_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "to_return_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "证据标识来自路径。申请人从访问身份取得。",
+        "required": [
+          "evidence_version",
+          "from_mapping_version",
+          "to_order_id",
+          "to_package_id",
+          "to_return_id",
+          "reason"
+        ]
+      },
+      "BindingTask": {
+        "type": "object",
+        "properties": {
+          "binding_request_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING",
+              "RESOLVED",
+              "REJECTED",
+              "STALE"
+            ]
+          },
+          "mapping_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "applicant_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "proposed": {
+            "$ref": "#/components/schemas/BindingRequest"
+          },
+          "affected_returns": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "affected_exports": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "binding_request_id",
+          "version",
+          "evidence_id",
+          "status",
+          "mapping_version",
+          "applicant_ref",
+          "proposed",
+          "affected_returns",
+          "affected_exports"
+        ]
+      },
+      "Resolution": {
+        "type": "object",
+        "properties": {
+          "request_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_evidence_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "ACCEPT",
+              "REJECT"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "不允许申请人自批。提交后关闭旧映射、撤回未过期导出、写审计与待发事件。",
+        "required": [
+          "request_version",
+          "expected_evidence_version",
+          "action",
+          "reason"
+        ]
+      },
+      "Intake": {
+        "type": "object",
+        "properties": {
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "local_ticket_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "mapping_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "received_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "storage_slot": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hand_off_id": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "同一交接批次可关联多项独立交接。实物号须做唯一占用，跨案分摊单独审核。",
+        "required": [
+          "case_version",
+          "local_ticket_id",
+          "evidence_id",
+          "mapping_version",
+          "received_at",
+          "storage_slot",
+          "hand_off_id"
+        ]
+      },
+      "IntakeAck": {
+        "type": "object",
+        "properties": {
+          "intake_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "local_ticket_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "received_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "intake_id",
+          "case_version",
+          "return_id",
+          "local_ticket_id",
+          "received_at"
+        ]
+      },
+      "Amendment": {
+        "type": "object",
+        "properties": {
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "REPLACE_TRACKING",
+              "ADD_EVIDENCE",
+              "REOPEN"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tracking_numbers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "重开需主管权限。换单保留旧版有效期，补证须核对归属。",
+        "required": [
+          "case_version",
+          "action",
+          "reason",
+          "tracking_numbers",
+          "evidence_ids"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "REPLACE_TRACKING"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "properties": {
+                "tracking_numbers": {
+                  "minItems": 1
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "ADD_EVIDENCE"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "properties": {
+                "evidence_ids": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Outcome": {
+        "type": "object",
+        "properties": {
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "PLATFORM",
+              "AUTHORIZED_INTERNAL"
+            ]
+          },
+          "outcome_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "occurred_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "round_no": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "只记录已核实结果。内部依据与平台回执区分。",
+        "required": [
+          "case_version",
+          "source",
+          "outcome_code",
+          "reference",
+          "occurred_at",
+          "round_no"
+        ]
+      },
+      "Correction": {
+        "type": "object",
+        "properties": {
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "input_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_asset_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "asset_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "width_px": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "height_px": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "transform_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "candidate_boxes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "bbox": {
+                  "type": "array",
+                  "items": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "label",
+                "bbox"
+              ]
+            },
+            "minItems": 0
+          },
+          "full_image_reviewed": {
+            "type": "boolean"
+          },
+          "negative_confirmed": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "服务端复核真实尺寸、变换和区域边界。此操作只提交候选，不能替代独立二审。",
+        "required": [
+          "expected_revision",
+          "input_version",
+          "source_asset_id",
+          "asset_version",
+          "width_px",
+          "height_px",
+          "transform_id",
+          "candidate_boxes",
+          "full_image_reviewed",
+          "negative_confirmed",
+          "reason"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "negative_confirmed": {
+                  "const": true
+                }
+              },
+              "required": [
+                "negative_confirmed"
+              ]
+            },
+            "then": {
+              "properties": {
+                "full_image_reviewed": {
+                  "const": true
+                },
+                "candidate_boxes": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CorrectionAck": {
+        "type": "object",
+        "properties": {
+          "correction_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "PENDING_REVIEW",
+              "NEEDS_INFO"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "correction_id",
+          "revision",
+          "status"
+        ]
+      },
+      "ViewRequest": {
+        "type": "object",
+        "properties": {
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "asset_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "asset_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "purpose": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "case_version",
+          "evidence_id",
+          "asset_id",
+          "asset_version",
+          "purpose"
+        ]
+      },
+      "DownloadRequest": {
+        "type": "object",
+        "properties": {
+          "export_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "INTERNAL",
+              "SUBMISSION"
+            ]
+          },
+          "recipient_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "export_version",
+          "purpose",
+          "recipient_ref",
+          "reason"
+        ]
+      },
+      "AccessGrant": {
+        "type": "object",
+        "properties": {
+          "grant_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "expires_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "resource_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope": {
+            "type": "string",
+            "enum": [
+              "VIEW",
+              "INTERNAL_DOWNLOAD",
+              "SUBMISSION_DOWNLOAD"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "授权与身份同时校验。GET /downloads/{id} 使用 grant_id，不能凭编号匿名读取。",
+        "required": [
+          "grant_id",
+          "expires_at",
+          "resource_version",
+          "scope"
+        ]
+      },
+      "RevokeRequest": {
+        "type": "object",
+        "properties": {
+          "export_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "export_version",
+          "reason"
+        ]
+      },
+      "Cases": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CaseBrief"
+            },
+            "minItems": 0
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "as_of": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "resume_cursor": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "先在同一快照取得事件水位 resume_cursor，翻页沿用相同快照和水位。完成后自该水位补齐事件。next_cursor 只用于分页，不能跨授权范围复用。",
+        "required": [
+          "items",
+          "next_cursor",
+          "as_of",
+          "resume_cursor"
+        ]
+      },
+      "EvidencePage": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EvidenceBrief"
+            },
+            "minItems": 0
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "as_of": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "resume_cursor": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "先在同一快照取得事件水位 resume_cursor，翻页沿用相同快照和水位。完成后自该水位补齐事件。next_cursor 只用于分页，不能跨授权范围复用。",
+        "required": [
+          "items",
+          "next_cursor",
+          "as_of",
+          "resume_cursor"
+        ]
+      },
+      "Events": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Event"
+            },
+            "minItems": 0
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "as_of": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "resume_cursor": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "先在同一快照取得事件水位 resume_cursor，翻页沿用相同快照和水位。完成后自该水位补齐事件。next_cursor 只用于分页，不能跨授权范围复用。",
+        "required": [
+          "items",
+          "next_cursor",
+          "as_of",
+          "resume_cursor"
+        ]
+      },
+      "EvidenceBrief": {
+        "type": "object",
+        "properties": {
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "local_ticket_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scan_tail": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "recorded_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "binding": {
+            "type": "string",
+            "enum": [
+              "UNBOUND",
+              "CONFLICT",
+              "BOUND"
+            ]
+          },
+          "integrity": {
+            "type": "string",
+            "enum": [
+              "REGISTERED",
+              "UPLOADING",
+              "VERIFYING",
+              "SIGN_PENDING",
+              "VERIFIED",
+              "QUARANTINED"
+            ]
+          },
+          "missing_items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          }
+        },
+        "additionalProperties": false,
+        "description": "按权限展示短码与工位信息，不含媒体路径、原始明文、称量轨迹或向量。",
+        "required": [
+          "evidence_id",
+          "version",
+          "local_ticket_id",
+          "station_id",
+          "scan_tail",
+          "recorded_at",
+          "binding",
+          "integrity",
+          "missing_items"
+        ]
+      },
+      "CaseBrief": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "round_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "WAIT_RETURN",
+              "IN_REVIEW",
+              "NEED_INFO",
+              "DECIDED",
+              "CLOSED",
+              "CANCELLED"
+            ]
+          },
+          "deadline_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "missing_items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "next_action": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "受理队列有意省略评估详情、案件附件与个人信息。",
+        "required": [
+          "return_id",
+          "version",
+          "round_no",
+          "status",
+          "deadline_at",
+          "missing_items",
+          "next_action"
+        ]
+      },
+      "BindingQueue": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BindingTask"
+            },
+            "minItems": 0
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "as_of": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "resume_cursor": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "先在同一快照取得事件水位 resume_cursor，翻页沿用相同快照和水位。完成后自该水位补齐事件。next_cursor 只用于分页，不能跨授权范围复用。",
+        "required": [
+          "items",
+          "next_cursor",
+          "as_of",
+          "resume_cursor"
+        ]
+      },
+      "ReleaseRequest": {
+        "type": "object",
+        "properties": {
+          "receipt_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "expected_evidence_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_mapping_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "cleanup_batch": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false,
+        "description": "最后一份本地采集件回收申请。仅限所属工位。在线检查保留、冻结、签收、争议、租约及远端可恢复性。",
+        "required": [
+          "receipt_id",
+          "manifest_sha256",
+          "expected_evidence_version",
+          "expected_mapping_version",
+          "asset_ids",
+          "cleanup_batch"
+        ]
+      },
+      "ReleasePermit": {
+        "type": "object",
+        "properties": {
+          "permit_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "evidence_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "cleanup_batch": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "owner_station_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "evidence_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "mapping_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "asset_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "expires_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ISSUED",
+              "CONFIRMED",
+              "REVOKED",
+              "EXPIRED"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "description": "只能处理所列本地副本。禁止用作删除云端原件的授权。",
+        "required": [
+          "permit_id",
+          "evidence_id",
+          "cleanup_batch",
+          "owner_station_id",
+          "version",
+          "evidence_version",
+          "mapping_version",
+          "asset_ids",
+          "expires_at",
+          "state"
+        ]
+      },
+      "ReleaseConfirm": {
+        "type": "object",
+        "properties": {
+          "permit_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_evidence_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "expected_mapping_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "cleanup_batch": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "manifest_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        },
+        "additionalProperties": false,
+        "description": "按授权资源锁定，重新检查状态与期限。重复确认不得刷新过期时刻，必须核对当前状态。",
+        "required": [
+          "permit_version",
+          "expected_evidence_version",
+          "expected_mapping_version",
+          "cleanup_batch",
+          "manifest_sha256"
+        ]
+      }
+    }
+  }
+}

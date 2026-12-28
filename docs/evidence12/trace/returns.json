@@ -1,0 +1,25 @@
+{
+  "status_codes": [
+    201,
+    409
+  ],
+  "winner": "Rlast-item",
+  "balance_qty_reserved_consumed": [
+    [
+      1,
+      1,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0
+    ]
+  ],
+  "mismatches": []
+}

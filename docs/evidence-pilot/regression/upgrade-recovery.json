@@ -1,0 +1,39 @@
+{
+  "wait": {
+    "version": "1.1",
+    "outcome": "WAIT_SEAL",
+    "revision": 0,
+    "active": 1,
+    "backlog": 1,
+    "available_bytes": 102943420416,
+    "rollback": "1.1",
+    "queue_schema": 12,
+    "simulation": true
+  },
+  "failed": {
+    "version": "1.1",
+    "outcome": "ROLLED_BACK",
+    "revision": 1,
+    "active": 0,
+    "backlog": 1,
+    "available_bytes": 102943412224,
+    "rollback": "1.1",
+    "queue_schema": 12,
+    "simulation": true,
+    "signature": "SIM_VERIFIED",
+    "matched": true,
+    "restorable": true,
+    "queue_hash": "a1d1a84d2784d7935f26046624724ec42d3c1854b67893060c552579c80adeac",
+    "asset_count": 7,
+    "reason": "PROBE_FAILED",
+    "checks": {
+      "event_log": "930a5511f58f573fb5524238e78bc6b14d62123f2be533610a046e1814bdbc7f",
+      "local_weight": "0358af07eab728e073ed2b97633450780b41edd770146ebc4e8cf4df6dc6c45d",
+      "sealed_manifest": "014a9bba47014ed7a4902dd152565c6cf8f3b4d401920a1811e608c7ae28fccb",
+      "transfer": "87cb8650856576cb213a7d9a48159d47e8fd5b458bbdfc0100caa88c5b86c93e",
+      "local_asset": "bc23a82c6334bffe0a5c78f6b30cbf008009f4e756014a883fe1a28bc3e5dbb2",
+      "saved_part": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "resumed": true
+}

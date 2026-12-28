@@ -1,0 +1,218 @@
+{
+  "intake": {
+    "intake_id": "69437ddc-b6f9-4d06-b77c-0ec9f85dd752",
+    "case_version": 2,
+    "return_id": "R-01",
+    "local_ticket_id": "BOX-RET",
+    "received_at": "2026-12-04T01:00:20.000Z"
+  },
+  "inspection": {
+    "inspect_id": "7230d7cc-3b87-4bc6-aa33-eeafc64bae83",
+    "return_id": "R-01",
+    "input_version": 1,
+    "status": "MANUAL",
+    "accepted_at": "2026-12-26T09:03:54.606Z",
+    "deadline_at": null,
+    "ocr_tracking_no": null,
+    "ocr_seal_code": null,
+    "tracking_matched": null,
+    "clip_similarity_shipment": null,
+    "clip_similarity_batch_sample": null,
+    "yolo_defects": null,
+    "alert_flags": [
+      "MISSING_MEDIA"
+    ],
+    "model_version": null,
+    "source_asset_id": null,
+    "revision": 1,
+    "case_version": 3,
+    "space_id": null,
+    "batch_sample_count": null
+  },
+  "case": {
+    "return_id": "R-01",
+    "version": 3,
+    "round_no": 1,
+    "status": "IN_REVIEW",
+    "deadline_at": "2026-12-06T04:00:00.000Z",
+    "missing_items": [
+      "FRAME",
+      "GAPS",
+      "MISSING_MEDIA",
+      "POLICY_UNAPPROVED",
+      "RETURN_OPEN",
+      "SEAL",
+      "UNVERIFIED",
+      "VIDEO_SIDE",
+      "VIDEO_TOP",
+      "WEIGHT_REVIEW",
+      "WEIGHT_UNAVAILABLE"
+    ],
+    "order_id": "O-2601",
+    "latest_eval": {
+      "stage": "AFTER_INSPECTION",
+      "checks": [
+        {
+          "code": "W01",
+          "reason": "缺少温区、品类或冰袋记录",
+          "outcome": "MISSING"
+        },
+        {
+          "code": "T01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "S01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "C01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "G01",
+          "reason": "一期未启用关联分析",
+          "outcome": "NOT_APPLICABLE"
+        }
+      ],
+      "eval_id": "b3258031-2feb-43c5-99bb-71c59e2065e1",
+      "decision": "MANUAL_REVIEW",
+      "fact_ids": [],
+      "order_id": "O-2601",
+      "cutoff_at": "2026-12-26T09:03:54.609Z",
+      "return_id": "R-01",
+      "rule_hits": [],
+      "human_label": null,
+      "input_sha256": "6f935d1232f69ef282448af4934d4435b63a72130803d28fc2b2f0e859d9d651",
+      "reason_codes": [
+        "FRAME",
+        "GAPS",
+        "MISSING_MEDIA",
+        "POLICY_UNAPPROVED",
+        "RETURN_OPEN",
+        "SEAL",
+        "UNVERIFIED",
+        "VIDEO_SIDE",
+        "VIDEO_TOP",
+        "WEIGHT_REVIEW",
+        "WEIGHT_UNAVAILABLE",
+        "OVERDUE"
+      ],
+      "graph_metrics": {
+        "truncated": false,
+        "snapshot_at": "2026-12-26T09:03:54.609Z",
+        "cluster_size": null,
+        "shared_device_accounts": null,
+        "shared_addr_accounts_7d": null
+      },
+      "iforest_score": null,
+      "model_version": null,
+      "is_shadow_mode": false,
+      "policy_version": "DEMO-OFF-1",
+      "lgbm_fraud_prob": null,
+      "final_risk_score": 0
+    },
+    "inspection_ids": [
+      "7230d7cc-3b87-4bc6-aa33-eeafc64bae83"
+    ],
+    "active_receipts": [
+      "69437ddc-b6f9-4d06-b77c-0ec9f85dd752"
+    ]
+  },
+  "review": {
+    "return_id": "R-01",
+    "version": 4,
+    "round_no": 1,
+    "status": "NEED_INFO",
+    "deadline_at": "2026-12-06T04:00:00.000Z",
+    "missing_items": [
+      "FRAME",
+      "GAPS",
+      "MISSING_MEDIA",
+      "POLICY_UNAPPROVED",
+      "RETURN_OPEN",
+      "SEAL",
+      "UNVERIFIED",
+      "VIDEO_SIDE",
+      "VIDEO_TOP",
+      "WEIGHT_REVIEW",
+      "WEIGHT_UNAVAILABLE"
+    ],
+    "order_id": "O-2601",
+    "latest_eval": {
+      "stage": "AFTER_INSPECTION",
+      "checks": [
+        {
+          "code": "W01",
+          "reason": "缺少温区、品类或冰袋记录",
+          "outcome": "MISSING"
+        },
+        {
+          "code": "T01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "S01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "C01",
+          "reason": "没有有效双人确认事实",
+          "outcome": "NOT_APPLICABLE"
+        },
+        {
+          "code": "G01",
+          "reason": "一期未启用关联分析",
+          "outcome": "NOT_APPLICABLE"
+        }
+      ],
+      "eval_id": "b3258031-2feb-43c5-99bb-71c59e2065e1",
+      "decision": "MANUAL_REVIEW",
+      "fact_ids": [],
+      "order_id": "O-2601",
+      "cutoff_at": "2026-12-26T09:03:54.609Z",
+      "return_id": "R-01",
+      "rule_hits": [],
+      "human_label": null,
+      "input_sha256": "6f935d1232f69ef282448af4934d4435b63a72130803d28fc2b2f0e859d9d651",
+      "reason_codes": [
+        "FRAME",
+        "GAPS",
+        "MISSING_MEDIA",
+        "POLICY_UNAPPROVED",
+        "RETURN_OPEN",
+        "SEAL",
+        "UNVERIFIED",
+        "VIDEO_SIDE",
+        "VIDEO_TOP",
+        "WEIGHT_REVIEW",
+        "WEIGHT_UNAVAILABLE",
+        "OVERDUE"
+      ],
+      "graph_metrics": {
+        "truncated": false,
+        "snapshot_at": "2026-12-26T09:03:54.609Z",
+        "cluster_size": null,
+        "shared_device_accounts": null,
+        "shared_addr_accounts_7d": null
+      },
+      "iforest_score": null,
+      "model_version": null,
+      "is_shadow_mode": false,
+      "policy_version": "DEMO-OFF-1",
+      "lgbm_fraud_prob": null,
+      "final_risk_score": 0
+    },
+    "inspection_ids": [
+      "7230d7cc-3b87-4bc6-aa33-eeafc64bae83"
+    ],
+    "active_receipts": [
+      "69437ddc-b6f9-4d06-b77c-0ec9f85dd752"
+    ]
+  }
+}

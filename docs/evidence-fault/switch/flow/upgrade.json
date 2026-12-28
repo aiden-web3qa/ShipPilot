@@ -1,0 +1,113 @@
+{
+  "report": {
+    "id": "bf4c0186609c44338d377151a7b7397d",
+    "kind": "upgrade",
+    "actor": "rootadmin",
+    "reviewer": "secondadmin",
+    "at": "2026-12-27T11:48:49.076Z",
+    "reason": "核对工位待传和签收完整性",
+    "approval": "核对工位待传和签收完整性",
+    "status": "APPLIED",
+    "error": "",
+    "seconds": 3.25,
+    "before": {
+      "service": "v1",
+      "ST-03": "v1",
+      "RC-02": "v1"
+    },
+    "target": {
+      "service": "v2",
+      "ST-03": "v2",
+      "RC-02": "v2"
+    },
+    "after": {
+      "service": "v2",
+      "ST-03": "v2",
+      "RC-02": "v2"
+    },
+    "differences": 0,
+    "items": [],
+    "backup_id": "44f8c3aea9b84d96924c319eafa23d05",
+    "trigger": "approval",
+    "origin_id": "",
+    "at_request": "2026-12-27T11:48:44.540Z",
+    "at_attempt": "2026-12-27T11:48:47.319Z",
+    "fault": "none",
+    "before_digest": "050017e8368b6222924ab4a626b75eecfce1db0d11c2e226546bf5cf6475ade6",
+    "after_digest": "050017e8368b6222924ab4a626b75eecfce1db0d11c2e226546bf5cf6475ade6",
+    "counts": {
+      "orders": 1,
+      "cases": 1,
+      "evidence": 0,
+      "receipts": 0,
+      "assets": 0,
+      "holds": 0,
+      "exports": 0,
+      "edge": 1,
+      "recording": 0,
+      "sealed": 1,
+      "pending": 1,
+      "unverified": 0,
+      "verified": 0,
+      "quarantined": 0,
+      "waiting": 0,
+      "uncertain": 0,
+      "handoffs": 0,
+      "jobs": 4,
+      "running": 0,
+      "failed": 0,
+      "outbox": 4,
+      "tasks": 0,
+      "timeproof": 0,
+      "bindings": 0,
+      "corrections": 0,
+      "uploads": 0,
+      "unsigned": 0,
+      "audit": 4,
+      "readers": 0,
+      "custody": 0,
+      "unpack": 0,
+      "permits": 0,
+      "grants": 0
+    },
+    "stations": [
+      {
+        "station": "ST-03",
+        "recording": 0,
+        "sealed": 1,
+        "pending": 1,
+        "unverified": 0,
+        "verified": 0,
+        "quarantined": 0,
+        "waiting": 0
+      },
+      {
+        "station": "RC-02",
+        "recording": 0,
+        "sealed": 0,
+        "pending": 0,
+        "unverified": 0,
+        "verified": 0,
+        "quarantined": 0,
+        "waiting": 0
+      }
+    ],
+    "paused": [
+      "ST-03"
+    ],
+    "installation": "588a241784d147f995d77b06f4aef255",
+    "generation": "d11e9d69f51046b5815f28116b33da9f",
+    "source": "cc7cf00ae78a6a2b7a98b5681f72eec3f1f1baeaa80a103a499186c71543d4be",
+    "destination": "3dc0c07dfd04af0f9bfc62c80d39018596502a241a3044af7bfe5a6823d08bce",
+    "format": "switch/1",
+    "simulated": true,
+    "production_open": false,
+    "field_signed": false
+  },
+  "sha256": "f0312e4579303e95f7d383bcfce0abe3a125e3195e94d3817a34f56cc2fa38b6",
+  "signature": "1da856a3cd0b64fd3701f36a348d8d54442420ef0fb13d44aa4c07739a725d853c53bbb8672dbf40623ffd01a0e316c27d0fa7cd835ea1a4a4c683744f9d2a00",
+  "public_key": "f3f6b61750ef55f7e9cbeda6db067b9e8057e750d2acaccc4a9ee874ece80fdb",
+  "fingerprint": "48c5ed0369958e8f75239aecf1acbb2fdc369aa6809616884592808b96fdce53",
+  "signature_b64": "HahWo80LZP03AfNqNI2NVEQkIO8PsT1EqkwHc5pyXYU8U7u4Zy2/QGI//QGg4xbCfQ+nzYNeoaSkxoN0T50qAA==",
+  "public_key_b64": "8/a2F1DvVffpy+2m2wZ7noBX51DSrKzMSp7odOzoD9s="
+}

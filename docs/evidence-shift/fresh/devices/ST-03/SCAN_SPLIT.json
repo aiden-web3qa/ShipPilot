@@ -1,0 +1,100 @@
+{
+  "station": "ST-03",
+  "scenario": "SCAN_SPLIT",
+  "passed": false,
+  "simulated": true,
+  "issues": [
+    "后单 · 扫码断线，清空缓冲后重新扫码"
+  ],
+  "metrics": {
+    "orders": [
+      {
+        "binding_version": 2,
+        "first_ms": 13,
+        "issues": [],
+        "lock_at_ms": 1002,
+        "locked_g": 1910,
+        "reference_g": 1910,
+        "samples": 10,
+        "scan_ok": true,
+        "station": "ST-03",
+        "streams": {
+          "side": {
+            "bytes": 20116,
+            "frames": 13,
+            "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224",
+            "verified": true
+          },
+          "top": {
+            "bytes": 19552,
+            "frames": 13,
+            "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05",
+            "verified": true
+          }
+        },
+        "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+        "label": "前单",
+        "passed": true,
+        "binding_ok": true,
+        "boundary_ok": true,
+        "manifest_sha256": "b841aa36a140b46c6e48ad8b9a2a7b268698bbad041dbb6511d61f5a7cd35f98",
+        "seal": {
+          "binding_version": 2,
+          "first_ms": 13,
+          "identity": "9bce9421712bf307f1b8e410b20a6a7648ab5ef22657da0a6f4cf683cc434ab5",
+          "issues": [],
+          "lock_at_ms": 1002,
+          "locked_g": 1910,
+          "reference_g": 1910,
+          "samples": 10,
+          "scan_ok": true,
+          "station": "ST-03",
+          "streams": {
+            "side": {
+              "bytes": 20116,
+              "frames": 13,
+              "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224"
+            },
+            "top": {
+              "bytes": 19552,
+              "frames": 13,
+              "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05"
+            }
+          },
+          "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+        },
+        "lock_error_ms": 2,
+        "verified_files": 2
+      },
+      {
+        "label": "后单",
+        "passed": false,
+        "issues": [
+          "扫码断线，清空缓冲后重新扫码"
+        ],
+        "streams": {},
+        "binding_ok": false,
+        "boundary_ok": false,
+        "verified_files": 0,
+        "scan_ok": false,
+        "first_ms": null,
+        "reference_g": null,
+        "locked_g": null,
+        "binding_version": null,
+        "manifest_sha256": null
+      }
+    ],
+    "quarantined": [
+      "后单"
+    ],
+    "boundary_ok": false,
+    "binding_ok": false,
+    "binding_version": 2,
+    "files_ok": false,
+    "verified_files": 2,
+    "expected_files": 4,
+    "worst_first_ms": 13,
+    "clock_limit_ms": 200
+  },
+  "summary": "保持停单，隔离异常材料，核对绑定与设备后重新试录。"
+}

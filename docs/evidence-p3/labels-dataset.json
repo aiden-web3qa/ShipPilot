@@ -1,0 +1,395 @@
+{
+  "sku": "SIM-CITRUS",
+  "guide": "SIM-CITRUS-G1",
+  "items": [
+    {
+      "day": 1,
+      "near": "13a7e082aa4e19d786b6bddb015b7b9cc89a2a2666420f03d08cfed3fcbbb044",
+      "batch": "B01",
+      "image": "images/train/A01.jpg",
+      "label": "labels/train/A01.txt",
+      "order": "ORD-A01",
+      "video": "SIM-A01",
+      "width": 1000,
+      "height": 800,
+      "rights": "SIM-LICENSE-1",
+      "station": "RC-02",
+      "asset_id": "A01",
+      "negative": false,
+      "physical": "FRUIT-A01",
+      "revision": 6,
+      "edit_hash": "4637b5f2b83fa53228ab6f85e2fc565678361a65d00db75327b3621fe700373e",
+      "transform": {
+        "crop": [
+          0,
+          0,
+          1000,
+          800
+        ],
+        "scale": [
+          0.64,
+          0.64
+        ],
+        "source": [
+          1000,
+          800
+        ],
+        "padding": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "resized": [
+          640,
+          512
+        ],
+        "version": "SIM-BOX-1",
+        "rotation": 0
+      },
+      "label_hash": "9177a97ab855804310c65d527998333eab076e37ffcdb8629c3db49ac8ff3ad0",
+      "source_hash": "af41f3cefade1ae42701698ee94df3c53cc83f3f4f6044fed71b028571676419",
+      "source_version": 1
+    },
+    {
+      "day": 2,
+      "near": "362b19ca0bc27d92d94ae209c54df79ae702e01abfc8137dc849134665a9b19d",
+      "batch": "B01",
+      "image": "images/train/A02.jpg",
+      "label": "labels/train/A02.txt",
+      "order": "ORD-A02",
+      "video": "SIM-A02",
+      "width": 1000,
+      "height": 800,
+      "rights": "SIM-LICENSE-1",
+      "station": "RC-02",
+      "asset_id": "A02",
+      "negative": false,
+      "physical": "FRUIT-A02",
+      "revision": 3,
+      "edit_hash": "301a6a5a3819fa325c596cc0f38678def5577cb781bb564544067e8a471a95c5",
+      "transform": {
+        "crop": [
+          0,
+          0,
+          1000,
+          800
+        ],
+        "scale": [
+          0.64,
+          0.64
+        ],
+        "source": [
+          1000,
+          800
+        ],
+        "padding": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "resized": [
+          640,
+          512
+        ],
+        "version": "SIM-BOX-1",
+        "rotation": 0
+      },
+      "label_hash": "56dda0d9138dea25dd8f2d53eb0bb4c78f293553de23e70a4a7f0c56362ab5da",
+      "source_hash": "ffc966ccc0fb7860949525daa36afdf47890b95c8c287434812c68d6894fad3d",
+      "source_version": 1
+    },
+    {
+      "day": 4,
+      "near": "b43ef156e0e32802448005a7c08c5eb3a0726a34b81d21475539337875141edf",
+      "batch": "B02",
+      "image": "images/train/A04.jpg",
+      "label": "labels/train/A04.txt",
+      "order": "ORD-A04",
+      "video": "SIM-A04",
+      "width": 1000,
+      "height": 800,
+      "rights": "SIM-LICENSE-1",
+      "station": "RC-02",
+      "asset_id": "A04",
+      "negative": false,
+      "physical": "FRUIT-A04",
+      "revision": 2,
+      "edit_hash": "e6cb8576d531e32e801078e8574cf1ec1be50d6b47f8ab4c384c2e434a236a06",
+      "transform": {
+        "crop": [
+          0,
+          0,
+          1000,
+          800
+        ],
+        "scale": [
+          0.64,
+          0.64
+        ],
+        "source": [
+          1000,
+          800
+        ],
+        "padding": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "resized": [
+          640,
+          512
+        ],
+        "version": "SIM-BOX-1",
+        "rotation": 0
+      },
+      "label_hash": "b39248bf2be9a8c2e1436bd8bf1722b2ceee1de334875afaa3ef576b4d6c83d3",
+      "source_hash": "a4c5581282793f58c632163f6d1eff54f7097dd3a7580030913e21b65ba887bc",
+      "source_version": 1
+    },
+    {
+      "day": 6,
+      "near": "0c4aba0e62e4eb2d6aabffdb35f8751b3f710c81122fad4edf39f5eafff5f0f1",
+      "batch": "B03",
+      "image": "images/train/A06.jpg",
+      "label": "labels/train/A06.txt",
+      "order": "ORD-A06",
+      "video": "SIM-A06",
+      "width": 1000,
+      "height": 800,
+      "rights": "SIM-LICENSE-1",
+      "station": "RC-02",
+      "asset_id": "A06",
+      "negative": true,
+      "physical": "FRUIT-A06",
+      "revision": 2,
+      "edit_hash": "4150a48790693ef4c720f466877b25f13a1cbf2f71329cf0a211dbd559805151",
+      "transform": {
+        "crop": [
+          0,
+          0,
+          1000,
+          800
+        ],
+        "scale": [
+          0.64,
+          0.64
+        ],
+        "source": [
+          1000,
+          800
+        ],
+        "padding": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "resized": [
+          640,
+          512
+        ],
+        "version": "SIM-BOX-1",
+        "rotation": 0
+      },
+      "label_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_hash": "be9f45b0b896984b2337b155ea0f617e02e89675f8bb2375bcac1b902d931f5e",
+      "source_version": 1
+    },
+    {
+      "day": 9,
+      "near": "0953bd8d91e7a83a230b0b163f4c9e33942ee703990fddfedf95b6554c330734",
+      "batch": "B05",
+      "image": "images/valid/A09.jpg",
+      "label": "labels/valid/A09.txt",
+      "order": "ORD-A09",
+      "video": "SIM-A09",
+      "width": 1000,
+      "height": 800,
+      "rights": "SIM-LICENSE-1",
+      "station": "RC-02",
+      "asset_id": "A09",
+      "negative": false,
+      "physical": "FRUIT-A09",
+      "revision": 2,
+      "edit_hash": "093a0e4b44614b3460661345e535374c8ddc39da2d41f0e638b613cba583d4b9",
+      "transform": {
+        "crop": [
+          0,
+          0,
+          1000,
+          800
+        ],
+        "scale": [
+          0.64,
+          0.64
+        ],
+        "source": [
+          1000,
+          800
+        ],
+        "padding": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "resized": [
+          640,
+          512
+        ],
+        "version": "SIM-BOX-1",
+        "rotation": 0
+      },
+      "label_hash": "2fdd90b0a81fcac7a5c90c4ee10975cdf9c28ad5739f269bff6a6b2fd941aea1",
+      "source_hash": "75f634940cd28b461db994f58d9a4c55387ed59290f27a387ef8c525393a5159",
+      "source_version": 1
+    },
+    {
+      "day": 11,
+      "near": "63144004eedb36bb2158f4476f8c90c09f834d664e053a624a7390efb1bded03",
+      "batch": "B06",
+      "image": "images/test/A11.jpg",
+      "label": "labels/test/A11.txt",
+      "order": "ORD-A11",
+      "video": "SIM-A11",
+      "width": 1000,
+      "height": 800,
+      "rights": "SIM-LICENSE-1",
+      "station": "NEW",
+      "asset_id": "A11",
+      "negative": false,
+      "physical": "FRUIT-A11",
+      "revision": 2,
+      "edit_hash": "2e4c1d99d2293e049426e9909151bcca74216f1905100ac624666c76336fa15b",
+      "transform": {
+        "crop": [
+          0,
+          0,
+          1000,
+          800
+        ],
+        "scale": [
+          0.64,
+          0.64
+        ],
+        "source": [
+          1000,
+          800
+        ],
+        "padding": [
+          0,
+          64,
+          0,
+          64
+        ],
+        "resized": [
+          640,
+          512
+        ],
+        "version": "SIM-BOX-1",
+        "rotation": 0
+      },
+      "label_hash": "1d6bd7cbee3e61fe58c32c56d4a9af8d1d4b48a9387526c45a0ae7a07adcd8d6",
+      "source_hash": "be4d90fa10162c0b7b7353348f1e096b04f6dbac4fb132f744d9adb2d8a16dc6",
+      "source_version": 1
+    }
+  ],
+  "split": {
+    "test": [
+      "A11"
+    ],
+    "train": [
+      "A01",
+      "A02",
+      "A04",
+      "A06"
+    ],
+    "valid": [
+      "A09"
+    ],
+    "groups": [
+      {
+        "ids": [
+          "A01",
+          "A02"
+        ],
+        "split": "train"
+      },
+      {
+        "ids": [
+          "A03",
+          "A04"
+        ],
+        "split": "train"
+      },
+      {
+        "ids": [
+          "A05",
+          "A06"
+        ],
+        "split": "train"
+      },
+      {
+        "ids": [
+          "A07",
+          "A08"
+        ],
+        "split": "valid"
+      },
+      {
+        "ids": [
+          "A09",
+          "A10"
+        ],
+        "split": "valid"
+      },
+      {
+        "ids": [
+          "A11",
+          "A12"
+        ],
+        "split": "test"
+      }
+    ],
+    "policy": {
+      "test_day": 11,
+      "unseen_station": "NEW",
+      "validation_day": 8
+    },
+    "excluded": {
+      "A03": "NO_RIGHT",
+      "A05": "UNCONFIRMED",
+      "A07": "UNCONFIRMED",
+      "A08": "UNCONFIRMED",
+      "A10": "UNCONFIRMED",
+      "A12": "NO_RIGHT"
+    }
+  },
+  "counts": {
+    "test": 1,
+    "total": 6,
+    "train": 4,
+    "valid": 1,
+    "negative": 1
+  },
+  "classes": [
+    "疑似霉斑",
+    "压伤",
+    "破损",
+    "可见异物",
+    "自然纹理",
+    "无法判读"
+  ],
+  "stations": {
+    "NEW": 1,
+    "RC-02": 5
+  },
+  "simulated": true,
+  "created_by": "lead",
+  "dataset_id": "ae899649-7f45-4bf2-a4c2-2f1d119572ad",
+  "augmentation": "none",
+  "training_eligible": true
+}

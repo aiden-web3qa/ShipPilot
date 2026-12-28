@@ -1,0 +1,52 @@
+{
+  "checked": 7,
+  "next_ids": {
+    "audit_log.log_id": "60",
+    "p3_shadow_event.seq": "4"
+  },
+  "stopped": {
+    "manual_tasks": 1,
+    "stopped_deliveries": 2,
+    "withdrawn_vectors": 1,
+    "invalidated": 1,
+    "stopped_projections": 1,
+    "revoked_graphs": 1,
+    "restricted_frames": 1,
+    "stopped_shadow": 1,
+    "stopped_tsa": 1
+  },
+  "timeproofs": 1,
+  "packages": 1,
+  "blocked_evidence": [],
+  "unrecoverable_receipts": [],
+  "wrong_objects": 0,
+  "receipts": 1,
+  "isolated": true,
+  "differences": [],
+  "unresolved": [],
+  "ledger_time": "2026-12-26T15:19:41.925Z",
+  "head_agrees": true,
+  "anchored": 59,
+  "old_grants_enabled": false,
+  "revoked_scopes": 1,
+  "restored_holds": 1,
+  "revocations": 1,
+  "tables": 78,
+  "scenario": "T18-03 / T18-05",
+  "simulation": true,
+  "phase": [
+    1,
+    2,
+    3
+  ],
+  "generated": [],
+  "recovery_point": "2026-12-26T15:19:39.786Z",
+  "outage": "2026-12-26T15:19:44.085Z",
+  "isolated_ready": "2026-12-26T15:19:51.787Z",
+  "rpo_seconds": 4.3,
+  "isolated_recovery_seconds": 7.702,
+  "business_rto_seconds": null,
+  "reopened": false,
+  "approved_targets": null,
+  "limitation": "仅计至隔离库对账完成。未获业务复工授权，未测复工后的完整接单时长。"
+}

@@ -1,0 +1,1946 @@
+{
+  "meta": {
+    "cases": 97,
+    "replays": 79,
+    "bad": 11,
+    "bad_rows": [
+      {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 1,
+          "uplink_mbps": 18,
+          "free_gb": 400,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 60,
+        "opened": 25,
+        "verified": 25,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 45000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 1,
+          "uplink_mbps": 21,
+          "free_gb": 400,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 70,
+        "opened": 25,
+        "verified": 25,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 45000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 1,
+          "uplink_mbps": 24,
+          "free_gb": 400,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 80,
+        "opened": 25,
+        "verified": 25,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 45000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 50,
+          "uplink_mbps": 24,
+          "free_gb": 200,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 80,
+        "opened": 1516,
+        "verified": 1516,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 45000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 50,
+          "uplink_mbps": 24,
+          "free_gb": 1000,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 80,
+        "opened": 1516,
+        "verified": 1516,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 45000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "RC-02",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 1,
+          "uplink_mbps": 18,
+          "free_gb": 400,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 45,
+        "opened": 25,
+        "verified": 25,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 60000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "RC-02",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 1,
+          "uplink_mbps": 20,
+          "free_gb": 400,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 50,
+        "opened": 25,
+        "verified": 25,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 60000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "RC-02",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 1,
+          "uplink_mbps": 22,
+          "free_gb": 400,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 55,
+        "opened": 25,
+        "verified": 25,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 60000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "RC-02",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 1,
+          "uplink_mbps": 24,
+          "free_gb": 400,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 60,
+        "opened": 25,
+        "verified": 25,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 60000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "RC-02",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 50,
+          "uplink_mbps": 24,
+          "free_gb": 200,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 60,
+        "opened": 1662,
+        "verified": 1662,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 60000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      },
+      {
+        "station": "RC-02",
+        "scenario": "NORMAL",
+        "plan": {
+          "orders_per_hour": 50,
+          "uplink_mbps": 24,
+          "free_gb": 1000,
+          "review_per_hour": 200
+        },
+        "trial": true,
+        "recommended": 60,
+        "opened": 1662,
+        "verified": 1662,
+        "pending_bytes": 0,
+        "replay": false,
+        "replay_pending": 60000000,
+        "replay_issues": [
+          "复网观察期结束仍有待传，不能判定追赶完成"
+        ]
+      }
+    ],
+    "source": "ad3f95f274b0a8a0bedffb2876408a9877d11c73631b36f5d2717140df4cd7fd"
+  },
+  "rows": [
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 1,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 3,
+      "opened": 27,
+      "verified": 27,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 2,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 6,
+      "opened": 26,
+      "verified": 26,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 3,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 10,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 4,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 13,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 6,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 20,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 12,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 40,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 15,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 50,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 17,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 56,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 18,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 60,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 45000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 19,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 63,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 20,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 66,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 21,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 70,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 45000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 22,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 73,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 23,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 76,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 24,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 80,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 45000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 25,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 80,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 100,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 80,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 2,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 0,
+      "verified": 0,
+      "pending_bytes": 0
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 10,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 0,
+      "verified": 0,
+      "pending_bytes": 0
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 11,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 23,
+      "verified": 23,
+      "pending_bytes": 0
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 12,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 45,
+      "verified": 45,
+      "pending_bytes": 0
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 13,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 1,
+      "opened": 67,
+      "verified": 67,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 14,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 1,
+      "opened": 89,
+      "verified": 89,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 20,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 4,
+      "opened": 223,
+      "verified": 223,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 40,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 14,
+      "opened": 667,
+      "verified": 667,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 60,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 23,
+      "opened": 1112,
+      "verified": 1112,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 79,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 32,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 80,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 33,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 81,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 33,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 100,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 42,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 159,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 70,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 71,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 200,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 80,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 45000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 1000,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 80,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 45000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NO_RENEWAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 127,
+      "verified": 127,
+      "pending_bytes": 0
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NO_HANDOVER",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 1011,
+      "verified": 1011,
+      "pending_bytes": 0
+    },
+    {
+      "station": "ST-03",
+      "scenario": "LOW_DISK",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 2,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 0,
+      "verified": 0,
+      "pending_bytes": 0
+    },
+    {
+      "station": "ST-03",
+      "scenario": "SLOW_UPLINK",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 1,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 3,
+      "opened": 1800,
+      "verified": 120,
+      "pending_bytes": 75600000000,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "UNDERSTAFFED",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 30
+      },
+      "trial": false,
+      "recommended": 30,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "WRONG_RECEIPT",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 1516,
+      "verified": 1514,
+      "pending_bytes": 90000000
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 120,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 71,
+      "opened": 1920,
+      "verified": 1920,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 0
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 1
+      },
+      "trial": true,
+      "recommended": 1,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 2,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 1
+      },
+      "trial": false,
+      "recommended": 1,
+      "opened": 49,
+      "verified": 49,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 7,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 7
+      },
+      "trial": true,
+      "recommended": 7,
+      "opened": 174,
+      "verified": 174,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 7,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 6
+      },
+      "trial": false,
+      "recommended": 6,
+      "opened": 174,
+      "verified": 174,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 50
+      },
+      "trial": true,
+      "recommended": 50,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 49
+      },
+      "trial": false,
+      "recommended": 49,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "ST-03",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 51
+      },
+      "trial": true,
+      "recommended": 51,
+      "opened": 1516,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 1,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 2,
+      "opened": 28,
+      "verified": 28,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 2,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 5,
+      "opened": 26,
+      "verified": 26,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 4,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 10,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 6,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 15,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 12,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 30,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 16,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 40,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 17,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 42,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 18,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 45,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 60000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 19,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 47,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 20,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 50,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 60000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 21,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 52,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 22,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 55,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 60000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 23,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 57,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 24,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 60,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 60000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 25,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 60,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 100,
+        "free_gb": 400,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 60,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 2,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 0,
+      "verified": 0,
+      "pending_bytes": 0
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 10,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 0,
+      "verified": 0,
+      "pending_bytes": 0
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 11,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 17,
+      "verified": 17,
+      "pending_bytes": 0
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 12,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 34,
+      "verified": 34,
+      "pending_bytes": 0
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 13,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 1,
+      "opened": 50,
+      "verified": 50,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 14,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 1,
+      "opened": 67,
+      "verified": 67,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 20,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 3,
+      "opened": 167,
+      "verified": 167,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 40,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 10,
+      "opened": 500,
+      "verified": 500,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 60,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 17,
+      "opened": 834,
+      "verified": 834,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 79,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 24,
+      "opened": 1150,
+      "verified": 1150,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 80,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 24,
+      "opened": 1167,
+      "verified": 1167,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 81,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 25,
+      "opened": 1184,
+      "verified": 1184,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 100,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 32,
+      "opened": 1500,
+      "verified": 1500,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 159,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 53,
+      "opened": 1662,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 53,
+      "opened": 1662,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 200,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 60,
+      "opened": 1662,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 60000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 1000,
+        "review_per_hour": 200
+      },
+      "trial": true,
+      "recommended": 60,
+      "opened": 1662,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "replay": false,
+      "replay_pending": 60000000,
+      "replay_issues": [
+        "复网观察期结束仍有待传，不能判定追赶完成"
+      ]
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NO_RENEWAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 139,
+      "verified": 139,
+      "pending_bytes": 0
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NO_HANDOVER",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 1108,
+      "verified": 1108,
+      "pending_bytes": 0
+    },
+    {
+      "station": "RC-02",
+      "scenario": "LOW_DISK",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 2,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 0,
+      "verified": 0,
+      "pending_bytes": 0
+    },
+    {
+      "station": "RC-02",
+      "scenario": "SLOW_UPLINK",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 1,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 2,
+      "opened": 1800,
+      "verified": 90,
+      "pending_bytes": 102600000000,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "UNDERSTAFFED",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 30
+      },
+      "trial": false,
+      "recommended": 30,
+      "opened": 1662,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "WRONG_RECEIPT",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 1662,
+      "verified": 1660,
+      "pending_bytes": 120000000
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 120,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 200
+      },
+      "trial": false,
+      "recommended": 53,
+      "opened": 2160,
+      "verified": 2159,
+      "pending_bytes": 60000000,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 0
+      },
+      "trial": false,
+      "recommended": 0,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 1,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 1
+      },
+      "trial": true,
+      "recommended": 1,
+      "opened": 25,
+      "verified": 25,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 2,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 1
+      },
+      "trial": false,
+      "recommended": 1,
+      "opened": 49,
+      "verified": 49,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 7,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 7
+      },
+      "trial": true,
+      "recommended": 7,
+      "opened": 175,
+      "verified": 175,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 7,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 6
+      },
+      "trial": false,
+      "recommended": 6,
+      "opened": 175,
+      "verified": 175,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 50
+      },
+      "trial": true,
+      "recommended": 50,
+      "opened": 1662,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 49
+      },
+      "trial": false,
+      "recommended": 49,
+      "opened": 1662,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    },
+    {
+      "station": "RC-02",
+      "scenario": "NORMAL",
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 51
+      },
+      "trial": true,
+      "recommended": 51,
+      "opened": 1662,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "replay": true,
+      "replay_pending": 0,
+      "replay_issues": []
+    }
+  ]
+}

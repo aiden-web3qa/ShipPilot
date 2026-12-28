@@ -1,0 +1,39 @@
+{
+  "simulated": true,
+  "generation": 0,
+  "as_of": "2026-12-26T10:48:41.044246Z",
+  "age_s": 0,
+  "nodes": [
+    {
+      "id": "a0",
+      "kind": "account",
+      "label": "本案账号",
+      "target": true,
+      "public": false
+    }
+  ],
+  "edges": [],
+  "metrics": {
+    "address_accounts": null,
+    "device_accounts": null,
+    "device_nodes": [],
+    "component_size": 1,
+    "ratio": {
+      "numerator": null,
+      "denominator": null,
+      "value": null
+    }
+  },
+  "truncated": true,
+  "reason": "TIMEOUT",
+  "g01": {
+    "eligible": false,
+    "points": 0,
+    "reason": "查询范围不完整，转人工复核"
+  },
+  "batch": "演练批次 A，先核查同批损耗",
+  "logistics": "演练线路 1，请复查运输条件",
+  "history": [],
+  "window_start": "2026-12-19T10:48:41.044246Z",
+  "elapsed_ms": 61.024
+}

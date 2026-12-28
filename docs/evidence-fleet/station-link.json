@@ -1,0 +1,40 @@
+{
+  "simulated": true,
+  "production_open": false,
+  "attempts": 0,
+  "records": [
+    {
+      "state": "READY",
+      "seq": 20,
+      "epoch": 0,
+      "stages": {}
+    },
+    {
+      "state": "OFFLINE",
+      "seq": 21,
+      "epoch": 3,
+      "stages": {
+        "ST-03": "HOLD",
+        "RC-02": "CAPTURING"
+      }
+    },
+    {
+      "state": "READY",
+      "seq": 22,
+      "epoch": 4,
+      "stages": {
+        "ST-03": "HOLD",
+        "RC-02": "CAPTURING"
+      }
+    },
+    {
+      "state": "STOPPED",
+      "seq": 23,
+      "epoch": 4,
+      "stages": {
+        "ST-03": "HOLD",
+        "RC-02": "CAPTURING"
+      }
+    }
+  ]
+}

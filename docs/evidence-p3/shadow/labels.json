@@ -1,0 +1,20 @@
+[
+  {
+    "revision": 1,
+    "label": null,
+    "platform": "REFUND_GRANTED",
+    "reason": "APPEAL_OPEN",
+    "reference": "",
+    "actor": "evaluator",
+    "effective_at": "2026-12-26T11:43:08.209906+00:00"
+  },
+  {
+    "revision": 2,
+    "label": "LOGISTICS_DAMAGE",
+    "platform": "REFUND_GRANTED",
+    "reason": "CONFIRMED",
+    "reference": "QC-01",
+    "actor": "evaluator",
+    "effective_at": "2026-12-26T11:43:08.738148+00:00"
+  }
+]

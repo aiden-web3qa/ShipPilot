@@ -1,0 +1,4 @@
+No broken requirements found.
+All checks passed!
+342 files already formatted
+Success: no issues found in 224 source files

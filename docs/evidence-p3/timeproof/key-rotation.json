@@ -1,0 +1,6 @@
+{
+  "original": "VALID",
+  "wrong": "INVALID_SIGNATURE",
+  "unknown": "UNTRUSTED_KEY",
+  "uncertain": "KEY_INTERVAL_UNKNOWN"
+}

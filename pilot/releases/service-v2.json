@@ -1,0 +1,1 @@
+{"component":"service","format":"ship-pilot/component/1","manifests":["1.0","1.1"],"min_disk_bytes":33554432,"peers":["v1","v2"],"pg":[13],"programs":{"1":["allow-visible-rows"],"2":["allow-visible-rows","summarize-receipts"]},"queue":[12],"version":"v2","wire":[1,2]}

@@ -1,0 +1,235 @@
+{
+  "routes": [
+    "GET /pilot/state",
+    "GET /pilot/report",
+    "POST /pilot/actions"
+  ],
+  "environment": "loopback-only",
+  "authentication": [
+    "Authorization: Bearer <lab user>",
+    "X-Contract-Version: 1.1"
+  ],
+  "write_header": "Idempotency-Key: UUID",
+  "stations": [
+    "ST-03",
+    "RC-02"
+  ],
+  "shop": "SHOP-A",
+  "warehouse": "WH1",
+  "query": {
+    "GET /pilot/state": [
+      "station"
+    ],
+    "GET /pilot/report": [
+      "station"
+    ]
+  },
+  "required": [
+    "action",
+    "station",
+    "revision"
+  ],
+  "revision": "integer >= 0; use latest state",
+  "roles": {
+    "VIEW": "REVIEWER",
+    "ANSWER": "REVIEWER",
+    "default": "SUPERVISOR"
+  },
+  "actions": {
+    "ARM": {
+      "limit": "integer 1..5"
+    },
+    "CHECK": {
+      "group": [
+        "all",
+        "equipment",
+        "capacity",
+        "documents",
+        "archive"
+      ],
+      "scenario": "one of scenarios[group]",
+      "options?": "all or capacity only"
+    },
+    "REQUEST": {},
+    "APPROVE": {
+      "constraint": "different actor from requester"
+    },
+    "STOP": {
+      "batch?": "current batch id for a stop tolerant of concurrent scans"
+    },
+    "VIEW": {
+      "participant": "integer 1..10"
+    },
+    "ANSWER": {
+      "token": "uuid from VIEW",
+      "participant": "same as VIEW",
+      "topic": [
+        "WEIGHT",
+        "DAMAGE",
+        "OTHER"
+      ],
+      "delta": "integer 0..99999 grams",
+      "basis": [
+        "NET",
+        "GROSS",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "scenarios": {
+    "all": [
+      "NORMAL"
+    ],
+    "archive": [
+      "NORMAL"
+    ],
+    "equipment": [
+      "NORMAL",
+      "PORT_SWAP",
+      "WRONG_DEVICE",
+      "OCCLUDED",
+      "FOREIGN_FRAME",
+      "CAMERA_GAP",
+      "SCALE_DRIFT",
+      "SCALE_DISCONNECT",
+      "SCAN_SPLIT"
+    ],
+    "documents": [
+      "NORMAL",
+      "MISREAD",
+      "DUPLICATE",
+      "MASK_LEAK",
+      "WRONG_HASH",
+      "WRONG_TARGET",
+      "REVOKED",
+      "WRONG_RECEIPT"
+    ],
+    "capacity": [
+      "NORMAL",
+      "NO_RENEWAL",
+      "NO_HANDOVER",
+      "LOW_DISK",
+      "SLOW_UPLINK",
+      "UNDERSTAFFED",
+      "WRONG_RECEIPT"
+    ]
+  },
+  "options_integer_min_max_default": {
+    "orders_per_hour": [
+      1,
+      120,
+      50
+    ],
+    "uplink_mbps": [
+      1,
+      100,
+      24
+    ],
+    "free_gb": [
+      2,
+      1000,
+      160
+    ],
+    "review_per_hour": [
+      0,
+      200,
+      60
+    ]
+  },
+  "modes": [
+    "TRAINING",
+    "CHECKING",
+    "PENDING",
+    "LIMITED",
+    "EXHAUSTED",
+    "EXPIRED",
+    "STOPPED"
+  ],
+  "invariants": {
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false
+  },
+  "examples": [
+    {
+      "station": "ST-03",
+      "action": "ARM",
+      "revision": 0,
+      "limit": 1
+    },
+    {
+      "station": "ST-03",
+      "action": "CHECK",
+      "revision": 1,
+      "group": "all",
+      "scenario": "NORMAL"
+    },
+    {
+      "station": "ST-03",
+      "action": "REQUEST",
+      "revision": 3
+    },
+    {
+      "station": "ST-03",
+      "action": "APPROVE",
+      "revision": 4
+    }
+  ],
+  "errors": {
+    "403": [
+      "NO_SCOPE",
+      "INDEPENDENT_APPROVAL"
+    ],
+    "404": [
+      "NOT_VISIBLE"
+    ],
+    "409": [
+      "STALE_REVISION",
+      "KEY_REUSED",
+      "WAIT_SEAL",
+      "STOP_FIRST",
+      "NOT_READY",
+      "PILOT_CLOSED",
+      "PILOT_SCOPE",
+      "PILOT_EXPIRED",
+      "STILL_VISIBLE",
+      "TRIAL_EXPIRED",
+      "WRONG_TRIAL",
+      "USED_TRIAL",
+      "REPORT_CHANGED",
+      "RECHECK_REQUIRED"
+    ],
+    "422": [
+      "FIELDS",
+      "STATION",
+      "OPTIONS",
+      "BAD_SCENARIO",
+      "GROUP",
+      "LIMIT",
+      "ACTION"
+    ],
+    "503": [
+      "GATE_CLOSED"
+    ]
+  },
+  "pause": {
+    "scope": "SHOP-A",
+    "control": "POST /lab/gates",
+    "affected": [
+      "ST-03",
+      "RC-02"
+    ],
+    "on_pause": "reject new scans and new approvals, allow scoped STOP and in-flight sealing",
+    "on_reopen": "restore original TRAINING only, never reactivate a former batch"
+  },
+  "device_status": {
+    "via": "GET /lab/device",
+    "field": "admission",
+    "fields": [
+      "mode",
+      "allowed",
+      "remaining"
+    ],
+    "authority": "eligibility is checked again during scan transaction"
+  }
+}

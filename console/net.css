@@ -1,0 +1,111 @@
+.net-health { display:grid; grid-template-columns:auto repeat(3,1fr); align-items:center; gap:10px 20px; padding:12px 16px; background:#f2f8f7; border:1px solid #d5e9e4; border-radius:8px; margin-bottom:12px; color:#175952; font-size:13px }
+.net-health.paused { background:#fff8ea; border-color:#ebd6aa; color:#7c480b }
+.net-health strong { display:flex; align-items:center; gap:8px }
+.net-health i { width:8px; height:8px; border-radius:50%; background:currentColor }
+.net-health b { display:block; color:#163644; margin-top:3px; font-weight:600 }
+.net-health p { grid-column:1/-1 }
+@media (max-width:1050px) { .net-health { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media (max-width:540px) { .net-health { grid-template-columns:minmax(0,1fr) } .net-health span { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px } }
+.netdesk {
+  color:#173643;
+  min-width:0;
+  font-size:14px;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+.netdesk p { font-size:13px; line-height:1.65; margin:4px 0 0 }
+.netdesk p.warning, .netdesk p.notice { margin-top:14px }
+.netdesk button, .netdesk input, .netdesk select { font:inherit; min-height:40px; max-width:100%; min-width:0 }
+.netdesk button { padding:7px 12px }
+.netdesk input[type=checkbox] { min-height:16px; flex:none }
+.netdesk h3 { margin:0 }
+.net-row, .net-actions, .net-title, .net-cols, .net-tabs { display:flex; align-items:center; flex-wrap:wrap; min-width:0; gap:8px }
+.net-row { justify-content:space-between }
+.net-title { flex-wrap:nowrap; gap:12px }
+.net-title svg { flex:none }
+.net-title p { margin:0 }
+.net-time { margin:14px 0 10px; color:#526873; font-size:13px; gap:4px 12px }
+.net-overview, .net-stations { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0 }
+.net-overview { padding:12px 0; background:#153c49; border-radius:8px; color:white; gap:8px 0 }
+.net-overview div { padding:0 16px; border-left:1px solid #34606c }
+.net-overview div:first-child { border-left:0 }
+.net-overview dt { color:#c4dade; font-size:13px }
+.net-overview dd { font-size:18px; font-weight:650; line-height:1.5; margin:2px 0 0 }
+.net-overview .net-flag { color:#ffd59c }
+.net-stations { gap:9px; margin:14px 0 }
+.netdesk .net-site {
+  display:grid;
+  text-align:left;
+  align-content:space-between;
+  padding:12px 14px;
+  gap:6px;
+  font-size:13px;
+  color:#516975;
+  border-color:#cadbdf;
+}
+.net-site strong { font:600 18px Consolas,monospace; color:#163646 }
+.netdesk .net-site[aria-pressed=true] {
+  color:#2a5c59;
+  background:#eff9f7;
+  box-shadow:inset 0 0 0 1px var(--teal);
+  border-color:var(--teal);
+}
+.net-status { display:flex; align-items:center; gap:7px; color:var(--teal); font-weight:650; font-size:15px }
+.net-status i { width:8px; height:8px; background:currentColor; border-radius:50%; flex:none }
+.net-warn, .netdesk p.net-warn { color:#97400b }
+.net-muted { color:#546977 }
+.net-current {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(300px,1fr);
+  align-items:center;
+  padding:15px 16px;
+  border:1px solid #d4e2e5;
+  border-radius:8px;
+  gap:14px;
+}
+.net-assign { border-left:1px solid var(--edge); padding-left:16px; min-width:0 }
+.net-assign label { display:block; font-weight:600; margin-bottom:6px }
+.netdesk .net-assign input { flex:1 1 170px }
+.net-tabs { border-bottom:1px solid var(--edge); margin:10px 0; gap:0 20px }
+.net-tabs button, .net-tabs button[aria-pressed=true] {
+  border:0;
+  background:transparent;
+  border-bottom:3px solid transparent;
+  border-radius:0;
+  padding:10px 0 8px;
+}
+.net-tabs button[aria-pressed=true] { color:var(--teal); border-bottom-color:currentColor; font-weight:650 }
+.net-record { padding:12px 0; border-bottom:1px solid var(--edge) }
+.net-record:last-child { border:0; padding-bottom:0 }
+.net-record strong { font-size:15px }
+.net-record code { font-size:13px }
+.net-stage { border-radius:4px; padding:3px 8px; background:#e4f3f0; color:#086456; font-size:13px }
+.net-stage.net-warn { color:#92420c; background:#fff0de }
+.net-check { padding:14px 16px; border-radius:8px; border:1px solid #cfdfdf; background:#f2f8f7; margin:10px 0; display:grid; gap:10px; grid-template-columns:minmax(0,1fr) }
+.net-check .net-cols { flex-wrap:nowrap; align-items:flex-start }
+.net-check .net-cols input { margin-top:4px }
+.net-extra { margin-top:12px }
+@media(max-width:1100px) {
+  .net-overview, .net-stations { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .net-overview div:nth-child(odd) { border-left:0 }
+}
+@media(max-width:785px) {
+  .net-current { grid-template-columns:minmax(0,1fr) }
+  .net-assign { border:0; border-top:1px solid var(--edge); padding:12px 0 0 }
+}
+@media(max-width:560px) {
+  .net-title { gap:8px }
+  .net-row > .net-actions { width:100% }
+  .net-actions > button { flex:1 1 auto }
+  .net-overview div { padding:0 11px }
+  .net-overview dd { font-size:15px }
+  .net-stations { gap:7px }
+  .netdesk .net-site { padding:10px; gap:4px; font-size:12px }
+  .net-site strong { font-size:16px }
+  .net-site .net-row { gap:2px 6px }
+  .net-status { font-size:14px }
+  .net-current, .net-check { padding:12px }
+  .net-tabs { gap:6px; justify-content:space-between }
+  .net-tabs button { font-size:13px }
+  .netdesk .net-assign input, .net-assign button { flex-basis:100%; width:100% }
+}

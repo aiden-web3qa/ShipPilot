@@ -1,0 +1,72 @@
+added 52 packages in 18s
+PASS offline preparation
+试点模拟临时环境启动通过 local
+PASS new environment
+试点模拟临时环境启动通过 local
+PASS second launch
+PASS fleet-packer-hidden
+PASS fleet-logout-in-flight
+PASS fleet-opt-in
+PASS fleet-retained
+PASS fleet-boundary
+PASS fleet-4-stations
+PASS fleet-initial-ready
+PASS fleet-available-standbys
+PASS fleet-device-view
+PASS fleet-bad-label
+PASS fleet-created
+PASS fleet-occupied
+PASS fleet-selection-reset
+PASS fleet-cross-role-duplicate
+PASS fleet-retry-lock
+PASS fleet-retry-identical
+PASS fleet-retry-single
+PASS fleet-parallel-types
+PASS fleet-same-kind-standby
+PASS fleet-board-1360
+PASS fleet-board-768
+PASS fleet-board-360
+PASS fleet-board-320
+PASS fleet-capturing
+PASS fleet-isolated-interruption
+PASS fleet-hold-no-move
+PASS fleet-camera-stop
+PASS fleet-incident-summary
+PASS fleet-review-locked
+PASS fleet-review-reconfirm
+PASS fleet-reviewed
+PASS fleet-confirm-destination
+PASS fleet-moved
+PASS fleet-no-bounce
+PASS fleet-resumed-on-spare
+PASS fleet-warning-not-interruption
+PASS fleet-warning-finish
+PASS fleet-alerts-visible
+PASS fleet-owner
+PASS fleet-live-no-close
+PASS fleet-alerts-1360
+PASS fleet-alerts-768
+PASS fleet-alerts-360
+PASS fleet-alerts-320
+PASS fleet-recovery-pending
+PASS fleet-stop-resolved
+PASS fleet-no-active-alerts
+PASS fleet-audit
+PASS fleet-heartbeat-timeout
+PASS fleet-frozen-heartbeat
+PASS fleet-merged-alert
+PASS fleet-reconnected
+PASS fleet-stale-no-overwrite
+PASS fleet-refresh-reconciles
+PASS fleet-collapsed
+PASS fleet-reopen
+PASS fleet-mixed-feed
+PASS fleet-unknown-feed
+PASS fleet-no-background-requests
+PASS fleet-no-storage
+PASS fleet-scope
+PASS fleet-http
+PASS fleet-script
+PASS fleet browser 63 layouts 8
+PASS independent UI
+PASS optional serial driver import

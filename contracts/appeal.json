@@ -1,0 +1,153 @@
+{
+  "format": "appeal-rehearsal/1",
+  "routes": [
+    "GET /appeal/cases",
+    "GET /appeal/state",
+    "GET /appeal/report",
+    "GET /appeal/preview",
+    "GET /appeal/download/{token}",
+    "POST /appeal/actions",
+    "POST /appeal/reading",
+    "POST /appeal/grant"
+  ],
+  "common": [
+    "case_id",
+    "revision"
+  ],
+  "actions": {
+    "BUILD": [
+      "compact",
+      "mark",
+      "mask",
+      "note",
+      "platform",
+      "positions",
+      "x",
+      "y"
+    ],
+    "REQUEST": [],
+    "APPROVE": [
+      "reviewed_sha256"
+    ],
+    "REJECT": [],
+    "REVOKE": [],
+    "SUBMIT": [
+      "scenario"
+    ],
+    "RECONCILE": [],
+    "CORRECT": []
+  },
+  "reading": {
+    "START": [
+      "participant"
+    ],
+    "ANSWER": [
+      "basis",
+      "delta",
+      "participant",
+      "token",
+      "topic"
+    ],
+    "CANCEL": [
+      "participant",
+      "token"
+    ]
+  },
+  "grant": [
+    "name"
+  ],
+  "stages": {
+    "BUILD": [
+      "DRAFT",
+      "PREVIEW",
+      "REVOKED"
+    ],
+    "REQUEST": [
+      "PREVIEW"
+    ],
+    "APPROVE": [
+      "PENDING"
+    ],
+    "REJECT": [
+      "PENDING"
+    ],
+    "REVOKE": [
+      "PENDING",
+      "APPROVED",
+      "SUBMITTED"
+    ],
+    "SUBMIT": [
+      "APPROVED"
+    ],
+    "RECONCILE": [
+      "UNCERTAIN"
+    ],
+    "CORRECT": [
+      "CORRECTION"
+    ]
+  },
+  "stations": [
+    "ST-03",
+    "RC-02"
+  ],
+  "platforms": {
+    "SIM": {
+      "label": "模拟平台 · 材料包",
+      "mode": "ZIP",
+      "max_files": 7,
+      "max_bytes": 12582912,
+      "max_total": 33554432,
+      "version": "SIM-1",
+      "expires_at": "2030-01-01T00:00:00.000Z",
+      "allowed": true,
+      "reason": ""
+    },
+    "IMAGES": {
+      "label": "模拟平台 · 逐图提交",
+      "mode": "IMAGES",
+      "max_files": 4,
+      "max_bytes": 3145728,
+      "max_total": 8388608,
+      "version": "IMAGES-1",
+      "expires_at": "2030-01-01T00:00:00.000Z",
+      "allowed": true,
+      "reason": ""
+    },
+    "TAOBAO": {
+      "label": "淘宝",
+      "mode": "BLOCKED",
+      "allowed": false,
+      "reason": "平台规则未核实，仅可内部预览。",
+      "version": "UNVERIFIED",
+      "expires_at": null,
+      "max_files": 0,
+      "max_bytes": 0,
+      "max_total": 0
+    },
+    "PDD": {
+      "label": "拼多多",
+      "mode": "BLOCKED",
+      "allowed": false,
+      "reason": "平台规则未核实，仅可内部预览。",
+      "version": "UNVERIFIED",
+      "expires_at": null,
+      "max_files": 0,
+      "max_bytes": 0,
+      "max_total": 0
+    },
+    "DOUDIAN": {
+      "label": "抖店",
+      "mode": "BLOCKED",
+      "allowed": false,
+      "reason": "平台规则未核实，仅可内部预览。",
+      "version": "UNVERIFIED",
+      "expires_at": null,
+      "max_files": 0,
+      "max_bytes": 0,
+      "max_total": 0
+    }
+  },
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false
+}

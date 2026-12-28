@@ -1,0 +1,1503 @@
+{
+  "note": "按 step 读每步 body 与 response。仅用模拟称重 JSON 作为真实字节，未上传影像，签名只证明这两份合成轨迹。身份由本地测试替身提供，勿访问占位域。",
+  "config": {
+    "profile": "DEMO-G1"
+  },
+  "exchanges": [
+    {
+      "step": 1,
+      "operationId": "pushOrder",
+      "method": "POST",
+      "path": "/v1/orders/events",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-01"
+      },
+      "expected_http": 200,
+      "response": {
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "status": "APPLIED",
+        "source_version": 1
+      },
+      "body": {
+        "external_order_no": "EXT-O-01",
+        "event_id": "00000000-0000-4000-8000-000000000001",
+        "source": "SYNTHETIC",
+        "platform": "DEMO",
+        "shop_id": "SHOP-A",
+        "order_id": "O-2601",
+        "source_version": 1,
+        "occurred_at": "2026-11-30T10:00:00.000Z",
+        "packages": [
+          {
+            "package_id": "P-01",
+            "carrier": "TEST",
+            "tracking_no": "OUT-0081",
+            "lines": [
+              {
+                "package_line_id": "L-01",
+                "sku_id": "B01",
+                "sku_category": "BERRY",
+                "batch_id": "DEMO-1",
+                "quantity": 1,
+                "unit": "BOX"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "step": 2,
+      "operationId": "registerEvidence",
+      "method": "POST",
+      "path": "/v1/evidence",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-02"
+      },
+      "expected_http": 201,
+      "response": {
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "version": 1,
+        "mapping_version": 1,
+        "return_id": null,
+        "package_id": "P-01",
+        "binding": "BOUND",
+        "integrity": "REGISTERED",
+        "completeness": "PARTIAL",
+        "time_proof": "PENDING",
+        "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be",
+        "receipt": null,
+        "shipment": {
+          "evidence_id": "00000000-0000-4000-8000-000000000002",
+          "order_id": "O-2601",
+          "package_id": "P-01",
+          "tracking_no": "OUT-0081",
+          "sku_category": "BERRY",
+          "gross_weight_g": 2280,
+          "net_weight_g": 1800,
+          "has_ice_pack": true,
+          "weighing_trace_json": [
+            {
+              "ts_ms": 1796086798800,
+              "weight_g": 2251,
+              "stable": false,
+              "mono_ms": 10800,
+              "device_seq": 1,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 1
+            },
+            {
+              "ts_ms": 1796086798900,
+              "weight_g": 2306,
+              "stable": false,
+              "mono_ms": 10900,
+              "device_seq": 2,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 2
+            },
+            {
+              "ts_ms": 1796086799000,
+              "weight_g": 2268,
+              "stable": false,
+              "mono_ms": 11000,
+              "device_seq": 3,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 3
+            },
+            {
+              "ts_ms": 1796086799100,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11100,
+              "device_seq": 4,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 4
+            },
+            {
+              "ts_ms": 1796086799200,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11200,
+              "device_seq": 5,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 5
+            },
+            {
+              "ts_ms": 1796086799300,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11300,
+              "device_seq": 6,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 6
+            },
+            {
+              "ts_ms": 1796086799400,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11400,
+              "device_seq": 7,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 7
+            },
+            {
+              "ts_ms": 1796086799500,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11500,
+              "device_seq": 8,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 8
+            },
+            {
+              "ts_ms": 1796086799600,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11600,
+              "device_seq": 9,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 9
+            },
+            {
+              "ts_ms": 1796086799700,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11700,
+              "device_seq": 10,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 10
+            },
+            {
+              "ts_ms": 1796086799800,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11800,
+              "device_seq": 11,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 11
+            },
+            {
+              "ts_ms": 1796086799900,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11900,
+              "device_seq": 12,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 12
+            },
+            {
+              "ts_ms": 1796086800000,
+              "weight_g": 2280,
+              "stable": true,
+              "mono_ms": 12000,
+              "device_seq": 13,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 13
+            }
+          ],
+          "video_object_key": null,
+          "keyframe_keys": [],
+          "embedding_vector": null,
+          "video_sha256": null,
+          "tsa_token_key": null,
+          "station_id": "ST-03",
+          "operator_id": "OP-01",
+          "recorded_at": "2026-12-01T00:59:48.000Z"
+        },
+        "missing_items": [
+          "VIDEO",
+          "FRAME",
+          "SEAL"
+        ]
+      },
+      "body": {
+        "return_id": null,
+        "parent_evidence_id": null,
+        "manifest": {
+          "evidence_id": "00000000-0000-4000-8000-000000000002",
+          "session_id": "00000000-0000-4000-8000-000000000032",
+          "local_ticket_id": "BOX-OUT",
+          "boot_id": "00000000-0000-4000-8000-000000000042",
+          "config_sha256": "0de1dbbde1874750742ee1907175ae6492cfc2a8c42f10ee697fb3b5d47a386e",
+          "unreadable_reason": null,
+          "shift_ticket_id": "00000000-0000-4000-8000-000000000052",
+          "schema_version": "1.1",
+          "purpose": "SHIPMENT",
+          "station_id": "ST-03",
+          "operator_id": "OP-01",
+          "manifest_version": 1,
+          "scan_value": "OUT-0081",
+          "recorded_at": "2026-12-01T00:59:48.000Z",
+          "clock_status": "SYNCED",
+          "assets": [
+            {
+              "asset_id": "00000000-0000-4000-8000-000000000003",
+              "role": "TRACE",
+              "media_type": "application/json",
+              "bytes": 1724,
+              "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+              "seq": 1,
+              "captured_at": "2026-12-01T01:00:00.000Z",
+              "source_asset_id": null,
+              "view": null,
+              "clock": null
+            }
+          ],
+          "weight": {
+            "weight_version": 1,
+            "lock_seq": 13,
+            "tare_record_id": "TARE-01",
+            "gross_weight_g": 2280,
+            "packaging_g": 180,
+            "ice_g": 300,
+            "other_tare_g": 0,
+            "net_weight_g": 1800,
+            "has_ice_pack": true,
+            "weighed_at": "2026-12-01T01:00:00.000Z",
+            "tare_source": "MEASURED",
+            "weighing_trace_json": [
+              {
+                "ts_ms": 1796086798800,
+                "weight_g": 2251,
+                "stable": false,
+                "mono_ms": 10800,
+                "device_seq": 1,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 1
+              },
+              {
+                "ts_ms": 1796086798900,
+                "weight_g": 2306,
+                "stable": false,
+                "mono_ms": 10900,
+                "device_seq": 2,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 2
+              },
+              {
+                "ts_ms": 1796086799000,
+                "weight_g": 2268,
+                "stable": false,
+                "mono_ms": 11000,
+                "device_seq": 3,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 3
+              },
+              {
+                "ts_ms": 1796086799100,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11100,
+                "device_seq": 4,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 4
+              },
+              {
+                "ts_ms": 1796086799200,
+                "weight_g": 2281,
+                "stable": false,
+                "mono_ms": 11200,
+                "device_seq": 5,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 5
+              },
+              {
+                "ts_ms": 1796086799300,
+                "weight_g": 2279,
+                "stable": false,
+                "mono_ms": 11300,
+                "device_seq": 6,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 6
+              },
+              {
+                "ts_ms": 1796086799400,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11400,
+                "device_seq": 7,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 7
+              },
+              {
+                "ts_ms": 1796086799500,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11500,
+                "device_seq": 8,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 8
+              },
+              {
+                "ts_ms": 1796086799600,
+                "weight_g": 2281,
+                "stable": false,
+                "mono_ms": 11600,
+                "device_seq": 9,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 9
+              },
+              {
+                "ts_ms": 1796086799700,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11700,
+                "device_seq": 10,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 10
+              },
+              {
+                "ts_ms": 1796086799800,
+                "weight_g": 2279,
+                "stable": false,
+                "mono_ms": 11800,
+                "device_seq": 11,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 11
+              },
+              {
+                "ts_ms": 1796086799900,
+                "weight_g": 2280,
+                "stable": false,
+                "mono_ms": 11900,
+                "device_seq": 12,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 12
+              },
+              {
+                "ts_ms": 1796086800000,
+                "weight_g": 2280,
+                "stable": true,
+                "mono_ms": 12000,
+                "device_seq": 13,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 13
+              }
+            ]
+          },
+          "gaps": [
+            "DEMO_NO_MEDIA"
+          ]
+        },
+        "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be",
+        "order_id": "O-2601",
+        "package_id": "P-01",
+        "mapping_version": 1
+      }
+    },
+    {
+      "step": 3,
+      "operationId": "startUpload",
+      "method": "POST",
+      "path": "/v1/uploads",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-03"
+      },
+      "expected_http": 201,
+      "response": {
+        "upload_id": "00000000-0000-4000-8000-000000000011",
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "asset_id": "00000000-0000-4000-8000-000000000003",
+        "mode": "SINGLE",
+        "status": "OPEN",
+        "part_bytes": 1724,
+        "parts": [],
+        "version_id": null,
+        "next_cursor": null
+      },
+      "body": {
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "asset_id": "00000000-0000-4000-8000-000000000003",
+        "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be"
+      }
+    },
+    {
+      "step": 4,
+      "operationId": "authorizePart",
+      "method": "POST",
+      "path": "/v1/uploads/00000000-0000-4000-8000-000000000011/parts",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-04"
+      },
+      "expected_http": 200,
+      "response": {
+        "number": 1,
+        "method": "PUT",
+        "url": "https://upload.example.invalid/task/11",
+        "expires_at": "2026-12-02T01:20:00.000Z",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "body": {
+        "number": 1,
+        "bytes": 1724,
+        "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520"
+      },
+      "mock_storage": "直传替身，仅用规范化轨迹字节模拟 PUT。记录下一个请求使用的测试 ETag，不能向此域名发送数据。"
+    },
+    {
+      "step": 5,
+      "operationId": "finishUpload",
+      "method": "POST",
+      "path": "/v1/uploads/00000000-0000-4000-8000-000000000011/complete",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-05"
+      },
+      "expected_http": 202,
+      "response": {
+        "upload_id": "00000000-0000-4000-8000-000000000011",
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "asset_id": "00000000-0000-4000-8000-000000000003",
+        "mode": "SINGLE",
+        "status": "MERGING",
+        "part_bytes": 1724,
+        "parts": [
+          {
+            "number": 1,
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "etag": "DEMO-ETAG-11"
+          }
+        ],
+        "version_id": null,
+        "next_cursor": null
+      },
+      "body": {
+        "parts": [
+          {
+            "number": 1,
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "etag": "DEMO-ETAG-11"
+          }
+        ],
+        "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be"
+      }
+    },
+    {
+      "step": 6,
+      "operationId": "readUpload",
+      "method": "GET",
+      "path": "/v1/uploads/00000000-0000-4000-8000-000000000011",
+      "headers": {
+        "X-Contract-Version": "1.1"
+      },
+      "expected_http": 200,
+      "response": {
+        "upload_id": "00000000-0000-4000-8000-000000000011",
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "asset_id": "00000000-0000-4000-8000-000000000003",
+        "mode": "SINGLE",
+        "status": "STORED",
+        "part_bytes": 1724,
+        "parts": [
+          {
+            "number": 1,
+            "bytes": 1724,
+            "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+            "etag": "DEMO-ETAG-11"
+          }
+        ],
+        "version_id": "v-test-11",
+        "next_cursor": null
+      }
+    },
+    {
+      "step": 7,
+      "operationId": "getEvidence",
+      "method": "GET",
+      "path": "/v1/evidence/00000000-0000-4000-8000-000000000002",
+      "headers": {
+        "X-Contract-Version": "1.1"
+      },
+      "expected_http": 200,
+      "response": {
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "version": 2,
+        "mapping_version": 1,
+        "return_id": null,
+        "package_id": "P-01",
+        "binding": "BOUND",
+        "integrity": "VERIFIED",
+        "completeness": "PARTIAL",
+        "time_proof": "SERVER_SIGNED",
+        "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be",
+        "receipt": {
+          "body": {
+            "tenant_id": "DEMO",
+            "receipt_id": "00000000-0000-4000-8000-000000000081",
+            "evidence_id": "00000000-0000-4000-8000-000000000002",
+            "manifest_version": 1,
+            "manifest_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be",
+            "objects": [
+              {
+                "asset_id": "00000000-0000-4000-8000-000000000003",
+                "object_ref": "object-11",
+                "version_id": "v-test-11",
+                "sha256": "bbb8ba7df8167d9c7b621a9d9f4bb3d879416070803c2f182433899e9480b520",
+                "bytes": 1724
+              }
+            ],
+            "received_at": "2026-12-02T01:10:00.000Z",
+            "algorithm": "Ed25519",
+            "key_id": "demo-693899a0313362b5"
+          },
+          "signature_b64": "GkubiKKeHm12vgT5nX3xFIuh+V2n3Liuk3SEjgGmAd3xP0HpUw1d9qnBlDX31RNIlGqF36aFJFyL6w2rH0VrBQ=="
+        },
+        "shipment": {
+          "evidence_id": "00000000-0000-4000-8000-000000000002",
+          "order_id": "O-2601",
+          "package_id": "P-01",
+          "tracking_no": "OUT-0081",
+          "sku_category": "BERRY",
+          "gross_weight_g": 2280,
+          "net_weight_g": 1800,
+          "has_ice_pack": true,
+          "weighing_trace_json": [
+            {
+              "ts_ms": 1796086798800,
+              "weight_g": 2251,
+              "stable": false,
+              "mono_ms": 10800,
+              "device_seq": 1,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 1
+            },
+            {
+              "ts_ms": 1796086798900,
+              "weight_g": 2306,
+              "stable": false,
+              "mono_ms": 10900,
+              "device_seq": 2,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 2
+            },
+            {
+              "ts_ms": 1796086799000,
+              "weight_g": 2268,
+              "stable": false,
+              "mono_ms": 11000,
+              "device_seq": 3,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 3
+            },
+            {
+              "ts_ms": 1796086799100,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11100,
+              "device_seq": 4,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 4
+            },
+            {
+              "ts_ms": 1796086799200,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11200,
+              "device_seq": 5,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 5
+            },
+            {
+              "ts_ms": 1796086799300,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11300,
+              "device_seq": 6,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 6
+            },
+            {
+              "ts_ms": 1796086799400,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11400,
+              "device_seq": 7,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 7
+            },
+            {
+              "ts_ms": 1796086799500,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11500,
+              "device_seq": 8,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 8
+            },
+            {
+              "ts_ms": 1796086799600,
+              "weight_g": 2281,
+              "stable": false,
+              "mono_ms": 11600,
+              "device_seq": 9,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 9
+            },
+            {
+              "ts_ms": 1796086799700,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11700,
+              "device_seq": 10,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 10
+            },
+            {
+              "ts_ms": 1796086799800,
+              "weight_g": 2279,
+              "stable": false,
+              "mono_ms": 11800,
+              "device_seq": 11,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 11
+            },
+            {
+              "ts_ms": 1796086799900,
+              "weight_g": 2280,
+              "stable": false,
+              "mono_ms": 11900,
+              "device_seq": 12,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 12
+            },
+            {
+              "ts_ms": 1796086800000,
+              "weight_g": 2280,
+              "stable": true,
+              "mono_ms": 12000,
+              "device_seq": 13,
+              "device_stable": null,
+              "window_epoch": 1,
+              "seq": 13
+            }
+          ],
+          "video_object_key": null,
+          "keyframe_keys": [],
+          "embedding_vector": null,
+          "video_sha256": null,
+          "tsa_token_key": null,
+          "station_id": "ST-03",
+          "operator_id": "OP-01",
+          "recorded_at": "2026-12-01T00:59:48.000Z"
+        },
+        "missing_items": [
+          "VIDEO",
+          "FRAME",
+          "SEAL"
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "operationId": "openReturn",
+      "method": "POST",
+      "path": "/v1/returns",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-08"
+      },
+      "expected_http": 201,
+      "response": {
+        "round_no": 1,
+        "active_receipts": [],
+        "return_id": "R-01",
+        "order_id": "O-2601",
+        "version": 1,
+        "status": "WAIT_RETURN",
+        "deadline_at": "2026-12-06T04:00:00.000Z",
+        "latest_eval": null,
+        "missing_items": [
+          "VIDEO",
+          "FRAME",
+          "SEAL"
+        ],
+        "inspection_ids": []
+      },
+      "body": {
+        "external_return_no": "EXT-R-01",
+        "return_id": "R-01",
+        "order_id": "O-2601",
+        "shop_id": "SHOP-A",
+        "platform": "DEMO",
+        "kind": "RETURN_REFUND",
+        "reason_code": "QUANTITY",
+        "lines": [
+          {
+            "package_line_id": "L-01",
+            "quantity": 1
+          }
+        ],
+        "expected_tracking": [
+          "IN-9016"
+        ],
+        "deadline_at": "2026-12-06T04:00:00.000Z",
+        "event_id": "00000000-0000-4000-8000-000000000004",
+        "occurred_at": "2026-12-02T09:00:00.000Z"
+      }
+    },
+    {
+      "step": 9,
+      "operationId": "registerEvidence",
+      "method": "POST",
+      "path": "/v1/evidence",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-09"
+      },
+      "expected_http": 201,
+      "response": {
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "version": 1,
+        "mapping_version": 1,
+        "return_id": "R-01",
+        "package_id": "P-01",
+        "binding": "BOUND",
+        "integrity": "REGISTERED",
+        "completeness": "PARTIAL",
+        "time_proof": "PENDING",
+        "manifest_sha256": "c00c280fe0bb4c95b0d47b7e94b28b91c3c8cb6259a16c1cba79addc5d112278",
+        "receipt": null,
+        "shipment": null,
+        "missing_items": [
+          "RETURN_OPEN",
+          "SEAL"
+        ]
+      },
+      "body": {
+        "return_id": "R-01",
+        "parent_evidence_id": null,
+        "manifest": {
+          "evidence_id": "00000000-0000-4000-8000-000000000005",
+          "session_id": "00000000-0000-4000-8000-000000000035",
+          "local_ticket_id": "BOX-RET",
+          "boot_id": "00000000-0000-4000-8000-000000000045",
+          "config_sha256": "0de1dbbde1874750742ee1907175ae6492cfc2a8c42f10ee697fb3b5d47a386e",
+          "unreadable_reason": null,
+          "shift_ticket_id": "00000000-0000-4000-8000-000000000055",
+          "schema_version": "1.1",
+          "purpose": "RETURN",
+          "station_id": "RC-02",
+          "operator_id": "OP-02",
+          "manifest_version": 1,
+          "scan_value": "IN-9016",
+          "recorded_at": "2026-12-04T00:59:48.000Z",
+          "clock_status": "SYNCED",
+          "assets": [
+            {
+              "asset_id": "00000000-0000-4000-8000-000000000006",
+              "role": "TRACE",
+              "media_type": "application/json",
+              "bytes": 1322,
+              "sha256": "9dcb541fb8330e2d1a1ad725837517cdd2f027be7afcf7f359314b61fdbc7f76",
+              "seq": 1,
+              "captured_at": "2026-12-04T01:00:00.000Z",
+              "source_asset_id": null,
+              "view": null,
+              "clock": null
+            }
+          ],
+          "weight": {
+            "weight_version": 1,
+            "lock_seq": 10,
+            "tare_record_id": "TARE-02",
+            "gross_weight_g": 1910,
+            "packaging_g": 160,
+            "ice_g": 0,
+            "other_tare_g": 0,
+            "net_weight_g": 1750,
+            "has_ice_pack": false,
+            "weighed_at": "2026-12-04T01:00:00.000Z",
+            "tare_source": "MEASURED",
+            "weighing_trace_json": [
+              {
+                "ts_ms": 1796345999100,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11100,
+                "device_seq": 1,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 1
+              },
+              {
+                "ts_ms": 1796345999200,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11200,
+                "device_seq": 2,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 2
+              },
+              {
+                "ts_ms": 1796345999300,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11300,
+                "device_seq": 3,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 3
+              },
+              {
+                "ts_ms": 1796345999400,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11400,
+                "device_seq": 4,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 4
+              },
+              {
+                "ts_ms": 1796345999500,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11500,
+                "device_seq": 5,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 5
+              },
+              {
+                "ts_ms": 1796345999600,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11600,
+                "device_seq": 6,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 6
+              },
+              {
+                "ts_ms": 1796345999700,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11700,
+                "device_seq": 7,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 7
+              },
+              {
+                "ts_ms": 1796345999800,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11800,
+                "device_seq": 8,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 8
+              },
+              {
+                "ts_ms": 1796345999900,
+                "weight_g": 1910,
+                "stable": false,
+                "mono_ms": 11900,
+                "device_seq": 9,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 9
+              },
+              {
+                "ts_ms": 1796346000000,
+                "weight_g": 1910,
+                "stable": true,
+                "mono_ms": 12000,
+                "device_seq": 10,
+                "device_stable": null,
+                "window_epoch": 1,
+                "seq": 10
+              }
+            ]
+          },
+          "gaps": [
+            "DEMO_NO_MEDIA"
+          ]
+        },
+        "manifest_sha256": "c00c280fe0bb4c95b0d47b7e94b28b91c3c8cb6259a16c1cba79addc5d112278",
+        "order_id": "O-2601",
+        "package_id": "P-01",
+        "mapping_version": 1
+      }
+    },
+    {
+      "step": 10,
+      "operationId": "startUpload",
+      "method": "POST",
+      "path": "/v1/uploads",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-10"
+      },
+      "expected_http": 201,
+      "response": {
+        "upload_id": "00000000-0000-4000-8000-000000000012",
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "asset_id": "00000000-0000-4000-8000-000000000006",
+        "mode": "SINGLE",
+        "status": "OPEN",
+        "part_bytes": 1322,
+        "parts": [],
+        "version_id": null,
+        "next_cursor": null
+      },
+      "body": {
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "asset_id": "00000000-0000-4000-8000-000000000006",
+        "manifest_sha256": "c00c280fe0bb4c95b0d47b7e94b28b91c3c8cb6259a16c1cba79addc5d112278"
+      }
+    },
+    {
+      "step": 11,
+      "operationId": "authorizePart",
+      "method": "POST",
+      "path": "/v1/uploads/00000000-0000-4000-8000-000000000012/parts",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-11"
+      },
+      "expected_http": 200,
+      "response": {
+        "number": 1,
+        "method": "PUT",
+        "url": "https://upload.example.invalid/task/12",
+        "expires_at": "2026-12-04T01:12:00.000Z",
+        "headers": {
+          "Content-Type": "application/json"
+        }
+      },
+      "body": {
+        "number": 1,
+        "bytes": 1322,
+        "sha256": "9dcb541fb8330e2d1a1ad725837517cdd2f027be7afcf7f359314b61fdbc7f76"
+      },
+      "mock_storage": "直传替身，仅用规范化轨迹字节模拟 PUT。记录下一个请求使用的测试 ETag，不能向此域名发送数据。"
+    },
+    {
+      "step": 12,
+      "operationId": "finishUpload",
+      "method": "POST",
+      "path": "/v1/uploads/00000000-0000-4000-8000-000000000012/complete",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-12"
+      },
+      "expected_http": 202,
+      "response": {
+        "upload_id": "00000000-0000-4000-8000-000000000012",
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "asset_id": "00000000-0000-4000-8000-000000000006",
+        "mode": "SINGLE",
+        "status": "MERGING",
+        "part_bytes": 1322,
+        "parts": [
+          {
+            "number": 1,
+            "bytes": 1322,
+            "sha256": "9dcb541fb8330e2d1a1ad725837517cdd2f027be7afcf7f359314b61fdbc7f76",
+            "etag": "DEMO-ETAG-12"
+          }
+        ],
+        "version_id": null,
+        "next_cursor": null
+      },
+      "body": {
+        "parts": [
+          {
+            "number": 1,
+            "bytes": 1322,
+            "sha256": "9dcb541fb8330e2d1a1ad725837517cdd2f027be7afcf7f359314b61fdbc7f76",
+            "etag": "DEMO-ETAG-12"
+          }
+        ],
+        "manifest_sha256": "c00c280fe0bb4c95b0d47b7e94b28b91c3c8cb6259a16c1cba79addc5d112278"
+      }
+    },
+    {
+      "step": 13,
+      "operationId": "readUpload",
+      "method": "GET",
+      "path": "/v1/uploads/00000000-0000-4000-8000-000000000012",
+      "headers": {
+        "X-Contract-Version": "1.1"
+      },
+      "expected_http": 200,
+      "response": {
+        "upload_id": "00000000-0000-4000-8000-000000000012",
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "asset_id": "00000000-0000-4000-8000-000000000006",
+        "mode": "SINGLE",
+        "status": "STORED",
+        "part_bytes": 1322,
+        "parts": [
+          {
+            "number": 1,
+            "bytes": 1322,
+            "sha256": "9dcb541fb8330e2d1a1ad725837517cdd2f027be7afcf7f359314b61fdbc7f76",
+            "etag": "DEMO-ETAG-12"
+          }
+        ],
+        "version_id": "v-test-12",
+        "next_cursor": null
+      }
+    },
+    {
+      "step": 14,
+      "operationId": "getEvidence",
+      "method": "GET",
+      "path": "/v1/evidence/00000000-0000-4000-8000-000000000005",
+      "headers": {
+        "X-Contract-Version": "1.1"
+      },
+      "expected_http": 200,
+      "response": {
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "version": 2,
+        "mapping_version": 1,
+        "return_id": "R-01",
+        "package_id": "P-01",
+        "binding": "BOUND",
+        "integrity": "VERIFIED",
+        "completeness": "PARTIAL",
+        "time_proof": "SERVER_SIGNED",
+        "manifest_sha256": "c00c280fe0bb4c95b0d47b7e94b28b91c3c8cb6259a16c1cba79addc5d112278",
+        "receipt": {
+          "body": {
+            "tenant_id": "DEMO",
+            "receipt_id": "00000000-0000-4000-8000-000000000082",
+            "evidence_id": "00000000-0000-4000-8000-000000000005",
+            "manifest_version": 1,
+            "manifest_sha256": "c00c280fe0bb4c95b0d47b7e94b28b91c3c8cb6259a16c1cba79addc5d112278",
+            "objects": [
+              {
+                "asset_id": "00000000-0000-4000-8000-000000000006",
+                "object_ref": "object-12",
+                "version_id": "v-test-12",
+                "sha256": "9dcb541fb8330e2d1a1ad725837517cdd2f027be7afcf7f359314b61fdbc7f76",
+                "bytes": 1322
+              }
+            ],
+            "received_at": "2026-12-04T01:00:15.000Z",
+            "algorithm": "Ed25519",
+            "key_id": "demo-693899a0313362b5"
+          },
+          "signature_b64": "eD+kCjgeKognZOmTrqINEXKwDdpiCIoDNzMauYGTshZ3596sWkV4eBoYCoMk5E7JiAplMqc+jUO6TYld7XYSBA=="
+        },
+        "shipment": null,
+        "missing_items": [
+          "RETURN_OPEN",
+          "SEAL"
+        ]
+      }
+    },
+    {
+      "step": 15,
+      "operationId": "receiveReturn",
+      "method": "POST",
+      "path": "/v1/returns/R-01/receipts",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-15"
+      },
+      "expected_http": 201,
+      "response": {
+        "intake_id": "00000000-0000-4000-8000-000000000019",
+        "case_version": 2,
+        "return_id": "R-01",
+        "local_ticket_id": "BOX-RET",
+        "received_at": "2026-12-04T01:00:20.000Z"
+      },
+      "body": {
+        "case_version": 1,
+        "local_ticket_id": "BOX-RET",
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "mapping_version": 1,
+        "received_at": "2026-12-04T01:00:20.000Z",
+        "storage_slot": "DEMO-B",
+        "hand_off_id": "DEMO-H"
+      }
+    },
+    {
+      "step": 16,
+      "operationId": "submitInspection",
+      "method": "POST",
+      "path": "/v1/returns/R-01/inspections",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-16"
+      },
+      "expected_http": 202,
+      "response": {
+        "revision": 1,
+        "case_version": 3,
+        "space_id": null,
+        "batch_sample_count": null,
+        "inspect_id": "00000000-0000-4000-8000-000000000007",
+        "return_id": "R-01",
+        "input_version": 1,
+        "status": "MANUAL",
+        "accepted_at": "2026-12-04T01:01:00.000Z",
+        "deadline_at": null,
+        "ocr_tracking_no": null,
+        "ocr_seal_code": null,
+        "tracking_matched": null,
+        "clip_similarity_shipment": null,
+        "clip_similarity_batch_sample": null,
+        "yolo_defects": null,
+        "alert_flags": [
+          "MISSING_MEDIA"
+        ],
+        "model_version": null,
+        "source_asset_id": null
+      },
+      "body": {
+        "case_version": 2,
+        "intake_id": "00000000-0000-4000-8000-000000000019",
+        "weight_version": 1,
+        "input_version": 1,
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "asset_ids": [
+          "00000000-0000-4000-8000-000000000006"
+        ],
+        "observed_tracking": "IN-9016",
+        "observed_seal": "F-28",
+        "scope": "FULL",
+        "condition_notes": [
+          "仅有称量轨迹，影像缺失，转人工。"
+        ]
+      }
+    },
+    {
+      "step": 17,
+      "operationId": "getInspection",
+      "method": "GET",
+      "path": "/v1/inspections/00000000-0000-4000-8000-000000000007",
+      "headers": {
+        "X-Contract-Version": "1.1"
+      },
+      "expected_http": 200,
+      "response": {
+        "revision": 1,
+        "case_version": 3,
+        "space_id": null,
+        "batch_sample_count": null,
+        "inspect_id": "00000000-0000-4000-8000-000000000007",
+        "return_id": "R-01",
+        "input_version": 1,
+        "status": "MANUAL",
+        "accepted_at": "2026-12-04T01:01:00.000Z",
+        "deadline_at": null,
+        "ocr_tracking_no": null,
+        "ocr_seal_code": null,
+        "tracking_matched": null,
+        "clip_similarity_shipment": null,
+        "clip_similarity_batch_sample": null,
+        "yolo_defects": null,
+        "alert_flags": [
+          "MISSING_MEDIA"
+        ],
+        "model_version": null,
+        "source_asset_id": null
+      }
+    },
+    {
+      "step": 18,
+      "operationId": "getReturn",
+      "method": "GET",
+      "path": "/v1/returns/R-01",
+      "headers": {
+        "X-Contract-Version": "1.1"
+      },
+      "expected_http": 200,
+      "response": {
+        "round_no": 1,
+        "active_receipts": [
+          "00000000-0000-4000-8000-000000000019"
+        ],
+        "return_id": "R-01",
+        "order_id": "O-2601",
+        "version": 3,
+        "status": "IN_REVIEW",
+        "deadline_at": "2026-12-06T04:00:00.000Z",
+        "latest_eval": {
+          "fact_ids": [],
+          "checks": [
+            {
+              "code": "W01",
+              "outcome": "UNAPPROVED",
+              "reason": "试验分组未批准"
+            }
+          ],
+          "eval_id": "00000000-0000-4000-8000-000000000008",
+          "return_id": "R-01",
+          "order_id": "O-2601",
+          "stage": "AFTER_INSPECTION",
+          "cutoff_at": "2026-12-04T01:02:00.000Z",
+          "input_sha256": "3280ab2080084646ae5709d88997bb854cc765fbcc6fc9d29de32df5acb58fc2",
+          "policy_version": "DEMO-OFF-1",
+          "model_version": null,
+          "rule_hits": [],
+          "graph_metrics": {
+            "cluster_size": null,
+            "shared_addr_accounts_7d": null,
+            "shared_device_accounts": null,
+            "truncated": false,
+            "snapshot_at": null
+          },
+          "iforest_score": null,
+          "lgbm_fraud_prob": null,
+          "final_risk_score": 0,
+          "decision": "MANUAL_REVIEW",
+          "is_shadow_mode": false,
+          "human_label": null,
+          "reason_codes": [
+            "WEIGHT_POLICY_UNAPPROVED",
+            "MISSING_MEDIA"
+          ]
+        },
+        "missing_items": [
+          "VIDEO",
+          "FRAME",
+          "SEAL"
+        ],
+        "inspection_ids": [
+          "00000000-0000-4000-8000-000000000007"
+        ]
+      }
+    },
+    {
+      "step": 19,
+      "operationId": "reviewCase",
+      "method": "POST",
+      "path": "/v1/returns/R-01/reviews",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-19"
+      },
+      "expected_http": 200,
+      "response": {
+        "round_no": 1,
+        "active_receipts": [
+          "00000000-0000-4000-8000-000000000019"
+        ],
+        "return_id": "R-01",
+        "order_id": "O-2601",
+        "version": 4,
+        "status": "NEED_INFO",
+        "deadline_at": "2026-12-06T04:00:00.000Z",
+        "latest_eval": {
+          "fact_ids": [],
+          "checks": [
+            {
+              "code": "W01",
+              "outcome": "UNAPPROVED",
+              "reason": "试验分组未批准"
+            }
+          ],
+          "eval_id": "00000000-0000-4000-8000-000000000008",
+          "return_id": "R-01",
+          "order_id": "O-2601",
+          "stage": "AFTER_INSPECTION",
+          "cutoff_at": "2026-12-04T01:02:00.000Z",
+          "input_sha256": "3280ab2080084646ae5709d88997bb854cc765fbcc6fc9d29de32df5acb58fc2",
+          "policy_version": "DEMO-OFF-1",
+          "model_version": null,
+          "rule_hits": [],
+          "graph_metrics": {
+            "cluster_size": null,
+            "shared_addr_accounts_7d": null,
+            "shared_device_accounts": null,
+            "truncated": false,
+            "snapshot_at": null
+          },
+          "iforest_score": null,
+          "lgbm_fraud_prob": null,
+          "final_risk_score": 0,
+          "decision": "MANUAL_REVIEW",
+          "is_shadow_mode": false,
+          "human_label": null,
+          "reason_codes": [
+            "WEIGHT_POLICY_UNAPPROVED",
+            "MISSING_MEDIA"
+          ]
+        },
+        "missing_items": [
+          "VIDEO",
+          "FRAME",
+          "SEAL"
+        ],
+        "inspection_ids": [
+          "00000000-0000-4000-8000-000000000007"
+        ]
+      },
+      "body": {
+        "case_version": 3,
+        "eval_id": "00000000-0000-4000-8000-000000000008",
+        "action": "REQUEST_INFO",
+        "reason": "请求核实视频和封签来源，不以毛重差裁定。",
+        "evidence_ids": [
+          "00000000-0000-4000-8000-000000000002",
+          "00000000-0000-4000-8000-000000000005"
+        ]
+      }
+    },
+    {
+      "step": 20,
+      "operationId": "requestExport",
+      "method": "POST",
+      "path": "/v1/exports",
+      "headers": {
+        "X-Contract-Version": "1.1",
+        "Idempotency-Key": "demo-request-20"
+      },
+      "expected_http": 202,
+      "response": {
+        "version": 1,
+        "export_id": "00000000-0000-4000-8000-000000000009",
+        "status": "QUEUED",
+        "snapshot_id": "00000000-0000-4000-8000-000000000010",
+        "zip_sha256": null,
+        "blocking_reasons": [],
+        "expires_at": null
+      },
+      "body": {
+        "approval_id": null,
+        "return_id": "R-01",
+        "case_version": 4,
+        "purpose": "INTERNAL",
+        "platform": "GENERIC",
+        "template_version": "DEMO-PREVIEW-1",
+        "dispute": "核对称量范围与缺失材料",
+        "evidence_ids": [
+          "00000000-0000-4000-8000-000000000002",
+          "00000000-0000-4000-8000-000000000005"
+        ],
+        "redaction_version": "DEMO-1"
+      }
+    },
+    {
+      "step": 21,
+      "operationId": "getExport",
+      "method": "GET",
+      "path": "/v1/exports/00000000-0000-4000-8000-000000000009",
+      "headers": {
+        "X-Contract-Version": "1.1"
+      },
+      "expected_http": 200,
+      "response": {
+        "version": 1,
+        "export_id": "00000000-0000-4000-8000-000000000009",
+        "status": "PREVIEW_ONLY",
+        "snapshot_id": "00000000-0000-4000-8000-000000000010",
+        "zip_sha256": null,
+        "blocking_reasons": [
+          "MISSING_MEDIA",
+          "PLATFORM_NOT_VERIFIED"
+        ],
+        "expires_at": null
+      }
+    }
+  ],
+  "input_snapshot": {
+    "order_id": "O-2601",
+    "return_id": "R-01",
+    "shipment_sha256": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be",
+    "return_sha256": "c00c280fe0bb4c95b0d47b7e94b28b91c3c8cb6259a16c1cba79addc5d112278",
+    "inspect_id": "00000000-0000-4000-8000-000000000007",
+    "input_version": 1,
+    "policy_version": "DEMO-OFF-1",
+    "cutoff_at": "2026-12-04T01:02:00.000Z",
+    "missing": [
+      "VIDEO",
+      "FRAME",
+      "SEAL"
+    ]
+  },
+  "audit_chain": [
+    {
+      "command_id": "00000000-0000-4000-8000-000000000201",
+      "log_id": "1",
+      "tenant_id": "DEMO",
+      "chain_id": "DEMO-CHAIN",
+      "chain_seq": "1",
+      "format_version": "1.1",
+      "actor_id": "QA-7",
+      "action": "REVIEW_CASE",
+      "resource_id": "R-01",
+      "payload_json": {
+        "case_version": 4,
+        "action": "REQUEST_INFO"
+      },
+      "created_at": "2026-12-04T01:05:00.000Z",
+      "request_id": "00000000-0000-4000-8000-000000000101",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "row_hash": "276ad6dfb98df48a7d410cb3d7be85eaa068798666d4a2b54f06b3067b4b76c5"
+    },
+    {
+      "command_id": "00000000-0000-4000-8000-000000000202",
+      "log_id": "2",
+      "tenant_id": "DEMO",
+      "chain_id": "DEMO-CHAIN",
+      "chain_seq": "2",
+      "format_version": "1.1",
+      "actor_id": "CX-3",
+      "action": "EXPORT_APPEAL_PACK",
+      "resource_id": "00000000-0000-4000-8000-000000000009",
+      "payload_json": {
+        "mode": "INTERNAL",
+        "status": "PREVIEW_ONLY"
+      },
+      "created_at": "2026-12-04T01:06:00.000Z",
+      "request_id": "00000000-0000-4000-8000-000000000102",
+      "prev_hash": "276ad6dfb98df48a7d410cb3d7be85eaa068798666d4a2b54f06b3067b4b76c5",
+      "row_hash": "d344fc6bad508dc71b7e2c467e7a5ec706470f5fddc08885b9f8b25ef3bac80b"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+___________________ test_E14_ledger_head_tamper_is_detected ___________________
+tests\rig_gate.py:360: in test_E14_ledger_head_tamper_is_detected
+    assert get(line, route="report", status=409)["code"] == "RIG_CHAIN"
+E   AssertionError: assert 'RIG_CHANGED' == 'RIG_CHAIN'
+E     - RIG_CHAIN
+E     + RIG_CHANGED
+FAILED tests/rig_gate.py::test_E14_ledger_head_tamper_is_detected - Assertion...
+1 failed, 23 passed in 38.27s

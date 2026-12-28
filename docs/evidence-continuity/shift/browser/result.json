@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    {
+      "event": "archive-seven-steps",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "alert-blocks-only-affected-station-in-other-window",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "bad-main-stream-prevents-restart",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "expanded-check-and-archive-at-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "owner-cannot-self-approve",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "same-incident-requires-new-check",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "independent-supervisor-restores-training",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "handover-pauses-until-withdrawn",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "new-owner-must-claim-and-recheck",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "return-backlog-receipt-mismatch-and-clean-replay",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "site-history-and-owner-isolation",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "signed-shift-export",
+      "ok": true,
+      "info": {
+        "revision": 22
+      }
+    },
+    {
+      "event": "no-client-or-http-errors",
+      "ok": true,
+      "info": {}
+    }
+  ],
+  "events": [
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/shift/actions",
+      "status": 200
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "overflow": 0,
+      "outside": [],
+      "open": 3
+    },
+    {
+      "width": 360,
+      "overflow": 0,
+      "outside": [],
+      "open": 3
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "outside": [],
+      "open": 3
+    },
+    {
+      "width": 1360,
+      "overflow": 0,
+      "outside": [],
+      "open": 3
+    }
+  ],
+  "errors": [],
+  "fingerprint": "8ad43e54e8d03ac6a904f9503aaa968d1d4270242be07096b969238e2bc084b9"
+}

@@ -1,0 +1,12 @@
+{
+  "OCR": {
+    "status": "READY",
+    "ms": 362.842,
+    "attempts": 1
+  },
+  "COMPARE": {
+    "status": "READY",
+    "ms": 362.55,
+    "attempts": 1
+  }
+}

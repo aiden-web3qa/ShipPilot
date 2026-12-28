@@ -1,0 +1,172 @@
+{
+  "report": {
+    "format": "trial/1",
+    "at": "2026-12-27T12:15:25.451Z",
+    "scope": [
+      "DEMO",
+      "SHOP-A",
+      "WH1"
+    ],
+    "simulated": true,
+    "production_open": false,
+    "field_signed": false,
+    "batch": {
+      "station": "ST-03",
+      "limit": 1,
+      "backup": "trial_backup",
+      "reviewers": [
+        "trial_service"
+      ],
+      "start": "2026-12-27T12:15:00.000Z",
+      "minutes": 10,
+      "end": "2026-12-27T14:15:00.000Z",
+      "reserve": 20,
+      "primary": "trial_first",
+      "id": "415f646bff4b4569a6c454113d5e4d9c",
+      "actor": "trial_lead",
+      "reviewer": "trial_peer",
+      "operator": "trial_backup",
+      "reason": "仅限白班已导入的一笔试点订单",
+      "approval": "核对两名工位人员与本班人工余量",
+      "paused_by": "",
+      "status": "CLOSED",
+      "created": "2026-12-27T12:15:07.438Z",
+      "approved": "2026-12-27T12:15:09.356Z",
+      "closed": "2026-12-27T12:15:23.768Z",
+      "signed_in": "2026-12-27T12:15:15.034Z",
+      "head": "312aeac15728e817282334e020be6a771aece64201e374aecf53910458a79b8b",
+      "at_approval": {
+        "remaining": 1,
+        "used": 0,
+        "capacity": 9,
+        "required": 2,
+        "metrics": {
+          "arrived": 0,
+          "completed": 0,
+          "pending": 1,
+          "oldest_minutes": 0,
+          "due_soon": 0,
+          "overdue": 0
+        },
+        "busy": false,
+        "blockers": []
+      },
+      "before_hand": "ACTIVE",
+      "remaining": 0,
+      "used": 1,
+      "capacity": 9,
+      "required": 1,
+      "metrics": {
+        "arrived": 0,
+        "completed": 0,
+        "pending": 1,
+        "oldest_minutes": 0,
+        "due_soon": 0,
+        "overdue": 0
+      },
+      "busy": false,
+      "blockers": [
+        "TRIAL_LIMIT"
+      ],
+      "order_count": 1,
+      "expired": false,
+      "early": false,
+      "orders_sha256": "1c37a0718ea5dc9bcd23e6af06a083cf7a9d667e3f478bec6ec6e51b27fcec59"
+    },
+    "events": [
+      {
+        "action": "create",
+        "id": "415f646bff4b4569a6c454113d5e4d9c",
+        "actor": "trial_lead",
+        "reason": "仅限白班已导入的一笔试点订单",
+        "at": "2026-12-27T12:15:07.438Z",
+        "revision": 1,
+        "status": "PENDING",
+        "previous": "",
+        "state": "7059ae4afc57dffc4788feb0d7969293b234f3f5d2b279bb4b57de5150ad0c37"
+      },
+      {
+        "action": "approve",
+        "id": "415f646bff4b4569a6c454113d5e4d9c",
+        "actor": "trial_peer",
+        "reason": "核对两名工位人员与本班人工余量",
+        "at": "2026-12-27T12:15:09.356Z",
+        "revision": 2,
+        "status": "APPROVED",
+        "previous": "0d49d224a555918064aa62275afbab3a0174729999fcfe3cb925664683bcc465",
+        "state": "0eb2c3d3655583d283a2e7cec7d0afcda896c9a05251ffb62f8baafe49479b89"
+      },
+      {
+        "action": "checkin",
+        "id": "415f646bff4b4569a6c454113d5e4d9c",
+        "actor": "trial_first",
+        "reason": "确认本人到岗并核对发货台",
+        "at": "2026-12-27T12:15:10.646Z",
+        "revision": 3,
+        "status": "ACTIVE",
+        "previous": "81a9e943f6b59353e9b91c00ab456280dc1365a3094d3529ec9abc04413214d6",
+        "state": "e17c915a9738009816d3d84fa64e49e2bf0e2fe1d34e7f59209246a35c7b874a"
+      },
+      {
+        "action": "pause",
+        "id": "415f646bff4b4569a6c454113d5e4d9c",
+        "actor": "trial_lead",
+        "reason": "暂缓新单并核实当班人",
+        "at": "2026-12-27T12:15:11.119Z",
+        "revision": 4,
+        "status": "PAUSED",
+        "previous": "f8a19b17428023bb865abad0e9cc649c3af5ff31c9bae896c10db2470b044fe4",
+        "state": "b92e32ff5a9c7c8936291fdd6300baabf967c29572a4d06b26e5aa7225706825"
+      },
+      {
+        "action": "resume",
+        "id": "415f646bff4b4569a6c454113d5e4d9c",
+        "actor": "trial_peer",
+        "reason": "复核暂缓原因已解除",
+        "at": "2026-12-27T12:15:12.408Z",
+        "revision": 5,
+        "status": "ACTIVE",
+        "previous": "41f4ee6ab48cc5ef65644b59e46dd0e357338cce7b97d001f8ce847f7f8e89c9",
+        "state": "e17c915a9738009816d3d84fa64e49e2bf0e2fe1d34e7f59209246a35c7b874a"
+      },
+      {
+        "action": "handover",
+        "id": "415f646bff4b4569a6c454113d5e4d9c",
+        "actor": "trial_lead",
+        "reason": "主班离岗前已核对工位",
+        "at": "2026-12-27T12:15:13.224Z",
+        "revision": 6,
+        "status": "HANDOVER",
+        "previous": "2407babaa6aa2ed15967213f5da24b0dea541ca0528f6aa53f337fc20fbb892f",
+        "state": "da9b999e908eb00316e1d722eb13b50c4bd2824fd932799edb3d041940668ecf"
+      },
+      {
+        "action": "takeover",
+        "id": "415f646bff4b4569a6c454113d5e4d9c",
+        "actor": "trial_backup",
+        "reason": "核对实物和剩余批量后接班",
+        "at": "2026-12-27T12:15:15.034Z",
+        "revision": 7,
+        "status": "ACTIVE",
+        "previous": "1d0c3698907264b05a45da9cd8a42b16e12bd276f6e90213fa79b0b06c58ab27",
+        "state": "bb521c9972d8f94175201189064687719af5d62d4e8dcb4b58ab6800c31247e9"
+      },
+      {
+        "action": "close",
+        "id": "415f646bff4b4569a6c454113d5e4d9c",
+        "actor": "trial_lead",
+        "reason": "工位已签收，待办已安排交接",
+        "at": "2026-12-27T12:15:23.768Z",
+        "revision": 8,
+        "status": "CLOSED",
+        "previous": "28290facfdc94b19f179602547860a6e67ea88200aacf6e1c82f14e03cf9959f",
+        "state": "ebe694123d0a73817bfc6714e03d6c2cafc25799089dcd4190330f3a7966a3d0"
+      }
+    ],
+    "revision": 8
+  },
+  "sha256": "509e4791a7d9de4faec7f5da73e4f3e29c1b8e4a9d01c8dfd9f647ebeb7cc0c5",
+  "signature": "0a67c1f4556afb4cbffa89e65b4fa4051403c9b436c50b59b913db28f569d3f543ab2440cc23eaa85f5c3fd850924d9b63891a9e5569fad8890644161f4edb00",
+  "public_key": "5990528bb818a34ce680236794734325aeb9dd37f43d0fd2d24211d4841a92ce",
+  "fingerprint": "601b669b6d1a1dda9d353588c4d22119e044dda9d89f6a0947b5de3261973b49"
+}

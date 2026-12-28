@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>交班逐单核对 · 发货留证</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:26px 5%;max-width:1150px;color:#12353e;background:#f3f7f7;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #becfcf;padding-bottom:14px;color:#09695f;font-weight:700}
+h1{font-size:28px;margin-bottom:0}h2{font-size:20px}p{margin:6px 0 15px}small{display:block;font-weight:400}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+label,section{border:1px solid #c6d8d6;background:white;padding:18px;border-radius:10px;min-width:0}label{font-weight:bold}
+textarea{display:block;width:100%;min-height:165px;margin-top:12px;resize:vertical;padding:10px;border:1px solid #809d9d;border-radius:5px;font:14px/1.6 Consolas,monospace;white-space:pre;tab-size:12}
+button{background:white;color:#15514f;font-size:15px;cursor:pointer;border-radius:7px;border:1px solid #98b7b7;min-height:44px;padding:8px 15px;margin:14px 5px 8px 0}
+button:first-child{background:#08695e;color:white;border-color:#08695e;font-weight:700}
+section{margin-top:14px;border-top:5px solid #126958}section.blocked{border-top-color:#be4716}h2{margin:0}.blocked h2{color:#963511}
+article{padding:12px 0;border-top:1px solid #cadada;overflow-wrap:anywhere}article b{display:block}summary{cursor:pointer}
+@media print{.grid,nav,details,#hint,button{display:none}article{break-inside:avoid}body{font-size:11pt;padding:0}}
+</style>
+<header><span>发货留证　/　WH1</span><span>离线复核</span></header>
+<h1>交班逐单核对</h1>
+<p id="hint">按同一班次、同一工位分别粘贴两份独立台账。每行一件包裹，依次填写包裹编号、原件编号、回执编号，三列用制表符隔开。未签收时第三列填 <b>待签收</b>。不要粘贴姓名、手机号或地址。</p>
+<div class="grid">
+<label>① 工位封存台账<small>从表格复制三列数据，不含表头</small><textarea id="left" autocomplete="off" spellcheck="false" placeholder="请粘贴本班封存记录"></textarea></label>
+<label>② 中央签收台账<small>使用相同的包裹范围，行序可以不同</small><textarea id="right" autocomplete="off" spellcheck="false" placeholder="请粘贴独立取得的回执记录"></textarea></label>
+</div>
+<nav><button id="go">逐单核对</button><button id="demo">载入两单错绑样例</button><button id="clear">清空并交班</button></nav>
+<details><summary>适用范围与处置原则</summary><p>只适用于约定每个包裹对应一个封存原件编号和一个回执编号的批次。多机位请分别按同一口径导出，或使用封存包编号。保留前导零及大小写。编号允许中英文、数字和常用分隔符。每侧最多 10,000 行。重复引用、缺件、未签收、编号不一致都需要人工核查。</p>
+<p>此页仅在本机对照文本，不访问数据库，不上传或主动保存记录。打印件按仓库制度保管。不能证明两份来源独立、原件可播放或签名有效。请另查原件摘要、交接记录及相邻包裹。结束后清空页面和系统剪贴板。</p></details>
+<section id="report" hidden aria-live="polite"><h2 id="status"></h2><p id="totals"></p><div id="list"></div><button id="print">打印核对记录</button></section>
+<script>
+'use strict'
+const el=id=>document.getElementById(id)
+const left=el('left'),right=el('right'),report=el('report'),list=el('list')
+const pending='待签收'
+let simulated=false
+function reset(){
+ report.hidden=true
+ list.replaceChildren()
+ el('totals').textContent=el('status').textContent=''
+}
+function clearForm(){
+ left.value=right.value=''
+ simulated=false
+ reset()
+}
+function read(field,label,issues){
+ const rows=new Map(),used=[new Map(),new Map()]
+ if(field.value.length>5000000)throw Error(label+'文本过长，请分批核对。')
+ const lines=field.value.replace(/\r/g,'').replace(/\n+$/,'').split('\n')
+ if(!field.value.trim()||lines.length>10000)throw Error(label+'须有 1 至 10,000 行。')
+ for(const [index,line] of lines.entries()){
+   const fields=line.split('\t')
+   if(fields.length!==3||fields.some(x=>!/^[-A-Za-z0-9_.:/\u4e00-\u9fff]{1,160}$/.test(x))||fields.slice(0,2).includes(pending)||['包裹编号','包裹号','parcel','parcel_id'].includes(fields[0])){
+     throw Error(label+'第 '+(index+1)+' 行有误。请检查表头、空行、三列编号及制表符，去掉多余空格。')
+   }
+   const [parcel,object,receipt]=fields
+   if(rows.has(parcel))throw Error(label+'第 '+(index+1)+' 行包裹号重复，请先核查重复行和拆分件。')
+   rows.set(parcel,[object,receipt])
+   if(receipt===pending)issues(parcel,label+'待签收')
+   for(const [i,key] of [object,receipt].entries()){
+     if(key===pending)continue
+     const other=used[i].get(key)
+     const reason=label+(i?'回执':'原件')+'重复引用'
+     if(other){issues(other,reason);issues(parcel,reason)}
+     else used[i].set(key,parcel)
+   }
+ }
+ return rows
+}
+function run(){
+ reset()
+ report.hidden=false
+ report.className='blocked'
+ el('print').hidden=true
+ const failures=new Map()
+ const mark=(id,reason)=>{
+   if(!failures.has(id))failures.set(id,new Set())
+   failures.get(id).add(reason)
+ }
+ try{
+   const a=read(left,'工位',mark),b=read(right,'中央',mark)
+   for(const [id,x] of a){
+     const y=b.get(id)
+     if(!y){mark(id,'中央缺记录');continue}
+     if(x[0]!==y[0])mark(id,'原件不符')
+     if(x[1]!==y[1])mark(id,'回执不符')
+   }
+   for(const id of b.keys())if(!a.has(id))mark(id,'工位缺记录')
+   const diff=failures.size
+   report.className=diff?'blocked':''
+   el('status').textContent=(simulated?'模拟样例 · ':'')+(diff?'暂停相关包裹交付，逐单复查':'两份清单逐行一致，仍需人工复核')
+   el('totals').textContent='工位 '+a.size+' 件　中央 '+b.size+' 件　需复查 '+diff+' 件。'+
+      (diff?'隔离实物，保留原件和两侧台账，核查相邻单据。':'核对签名、原件和实物后按权限签认。')+'　'+new Date().toLocaleString('zh-CN')
+   for(const [id,reasons] of failures){
+     const row=document.createElement('article'),title=document.createElement('b')
+     title.textContent=id+'　'+[...reasons].join('、')
+     row.append(title,'工位　'+(a.get(id)?.join(' / ')||'缺失'),'　　中央　'+(b.get(id)?.join(' / ')||'缺失'))
+     list.append(row)
+   }
+   el('print').hidden=false
+ }catch(e){
+   el('status').textContent='未完成核对'
+   el('totals').textContent=e.message
+ }
+}
+left.oninput=right.oninput=reset
+for(const field of [left,right]){
+ field.addEventListener('paste',event=>{
+   const data=event.clipboardData?.getData('text/plain')
+   if(!data||data.length<4000)return
+   event.preventDefault()
+   const a=field.selectionStart,b=field.selectionEnd
+   field.value=field.value.slice(0,a)+data+field.value.slice(b)
+   field.scrollTop=0
+   reset()
+ })
+}
+el('clear').onclick=clearForm
+el('go').onclick=run
+el('print').onclick=()=>window.print()
+el('demo').onclick=()=>{
+ if(left.value||right.value){report.hidden=false;report.className='blocked';el('status').textContent='请先清空已有台账，样例不会覆盖当前内容。';el('totals').textContent='';list.replaceChildren();el('print').hidden=true;return}
+ simulated=true
+ left.value='SIM-01\tFILE-A\tR-01\nSIM-02\tFILE-B\tR-02'
+ right.value='SIM-01\tFILE-B\tR-01\nSIM-02\tFILE-A\tR-02'
+ run()
+}
+window.addEventListener('pagehide',clearForm)
+</script>
+</html>

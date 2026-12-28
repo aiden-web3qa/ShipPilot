@@ -1,0 +1,2 @@
+PASS H06 original order, case, receipt and backup
+PASS H06 store opened by H07, backup verified, v1 to v2 to v1, original receipt and generation unchanged

@@ -1,0 +1,21 @@
+{
+  "group": "floor",
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    "ship-dual-video",
+    "ship-locked-net",
+    "ship-signed-receipt",
+    "offline-no-order-import",
+    "online-order-source-restored",
+    "dialog-isolates-scanner",
+    "restore-active-session",
+    "aborted-session-releases-station",
+    "separate-archives",
+    "floor-no-uncaught-errors",
+    "floor-no-http-errors"
+  ],
+  "layouts": [],
+  "errors": [],
+  "http": []
+}

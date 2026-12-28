@@ -1,0 +1,15 @@
+BEGIN IMMEDIATE;
+CREATE TABLE IF NOT EXISTS capture_meta(tenant TEXT,evidence_id TEXT,asset_id TEXT,description TEXT NOT NULL,PRIMARY KEY(tenant,evidence_id,asset_id), FOREIGN KEY(tenant,evidence_id,asset_id) REFERENCES local_asset);
+CREATE TABLE IF NOT EXISTS capture_rate(evidence_id TEXT PRIMARY KEY,write_bps INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS recovery_log(boot TEXT,station TEXT,evidence_id TEXT,asset_id TEXT,path TEXT,reason TEXT,at TEXT,derived TEXT);
+CREATE TABLE IF NOT EXISTS trusted_receipt(tenant TEXT,evidence_id TEXT,packet TEXT,objects TEXT,at TEXT,PRIMARY KEY(tenant,evidence_id),FOREIGN KEY(tenant,evidence_id) REFERENCES transfer);
+CREATE TABLE IF NOT EXISTS retry_log(evidence_id TEXT,asset_id TEXT,epoch INTEGER,detail TEXT,at TEXT);
+CREATE TRIGGER IF NOT EXISTS protect_manifest BEFORE UPDATE ON sealed_manifest BEGIN SELECT RAISE(ABORT,'IMMUTABLE_MANIFEST'); END;
+CREATE TRIGGER IF NOT EXISTS preserve_manifest BEFORE DELETE ON sealed_manifest BEGIN SELECT RAISE(ABORT,'PRESERVE_MANIFEST'); END;
+CREATE TRIGGER IF NOT EXISTS no_asset_append BEFORE INSERT ON local_asset WHEN EXISTS(SELECT 1 FROM sealed_manifest WHERE tenant=new.tenant AND evidence_id=new.evidence_id) BEGIN SELECT RAISE(ABORT,'ALREADY_SEALED'); END;
+CREATE TRIGGER IF NOT EXISTS preserve_hash BEFORE UPDATE OF asset_id,file_size,sha256,rel_path,seq ON local_asset WHEN old.state='HASHED' BEGIN SELECT RAISE(ABORT,'IMMUTABLE_ASSET'); END;
+CREATE TABLE IF NOT EXISTS released_copy(tenant TEXT,evidence_id TEXT,asset_id TEXT,batch TEXT,bytes INTEGER NOT NULL,at TEXT,PRIMARY KEY(tenant,evidence_id,asset_id),FOREIGN KEY(tenant,evidence_id,batch) REFERENCES cleanup_intent);
+CREATE TABLE IF NOT EXISTS local_reader(evidence_id TEXT,reader TEXT PRIMARY KEY,boot TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS custody_outbox(ticket TEXT PRIMARY KEY,station TEXT,body TEXT,recorded TEXT,result TEXT);
+CREATE TABLE IF NOT EXISTS unpack_queue(seq INTEGER PRIMARY KEY AUTOINCREMENT,ticket TEXT,kind TEXT,body TEXT,operation_key TEXT UNIQUE,result TEXT);
+COMMIT;

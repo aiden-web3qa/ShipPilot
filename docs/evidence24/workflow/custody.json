@@ -1,0 +1,13 @@
+{
+  "task": {
+    "owner_id": "both",
+    "reason": "取消后到货，请核实处置",
+    "slot": "D-3",
+    "state": "REVIEW"
+  },
+  "receipt": {
+    "local_ticket_id": "late-1",
+    "state": "REVIEW",
+    "work_id": "5e8ec9d2-838a-482f-a896-1c2116ce69d8"
+  }
+}

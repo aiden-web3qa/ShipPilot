@@ -1,0 +1,2789 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "一期配套增补接口 · 待实现",
+    "version": "1.1.0-p1.1",
+    "description": "独立于 base/openapi.json。/edge/ 只供受控工位通道，/v1/ 交由业务服务。身份来自可信上下文，禁止数值化单号。"
+  },
+  "servers": [
+    {
+      "url": "https://phase1.example.invalid"
+    }
+  ],
+  "paths": {
+    "/v1/shifts": {
+      "post": {
+        "summary": "签发班次许可",
+        "description": "员工与设备双重校验。服务端确定授权范围、许可期限、操作者和班次。",
+        "operationId": "issueShift",
+        "security": [
+          {
+            "user": [],
+            "device": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "签发班次许可",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/issueShiftResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/issueShiftBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/shifts/{ticket_id}": {
+      "get": {
+        "summary": "复核签发与撤销区间",
+        "description": "复核签发与撤销区间",
+        "operationId": "recheckShift",
+        "security": [
+          {
+            "device": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "ticket_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "复核签发与撤销区间",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/recheckShiftResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/parcels/lookup": {
+      "post": {
+        "summary": "按授权范围查候选",
+        "description": "按权限和用途查正向或逆向单号。候选多于一个或被截断禁止自动绑定。结果只在请求链内使用。",
+        "operationId": "lookupParcel",
+        "security": [
+          {
+            "user": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按授权范围查候选",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/lookupParcelResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/lookupParcelBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edge/v1/station": {
+      "get": {
+        "summary": "读取工位状态",
+        "description": "读取工位状态",
+        "operationId": "readStation",
+        "security": [
+          {
+            "local": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "读取工位状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/readStationResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edge/v1/scans": {
+      "post": {
+        "summary": "登记条码或无号实物",
+        "description": "scan_value 与 unreadable_reason 恰有一项非空。无号只用于手工保管退件。既有会话时异码等待。",
+        "operationId": "submitScan",
+        "security": [
+          {
+            "local": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "登记条码或无号实物",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/submitScanResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/submitScanBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edge/v1/scans/{scan_id}/accept": {
+      "post": {
+        "summary": "核实待处理实物后开录",
+        "description": "仅空闲工位，复核条码、实物和交接号。保留初次扫描时间与等待时长，单列确认至首帧时间。",
+        "operationId": "acceptWaiting",
+        "security": [
+          {
+            "local": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "scan_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "核实待处理实物后开录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/acceptWaitingResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/acceptWaitingBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edge/v1/sessions/{session_id}/commands": {
+      "post": {
+        "summary": "重称、分项、封箱或中止",
+        "description": "必须核对版本和控制世代。补拍产生新清单。封签记录作为独立封签图与已核对事件写入，不能凭任意字符串判断冲突。",
+        "operationId": "sessionCommand",
+        "security": [
+          {
+            "local": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "重称、分项、封箱或中止",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sessionCommandResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/sessionCommandBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/edge/v1/sessions/{session_id}": {
+      "get": {
+        "summary": "读取本单和机位状态",
+        "description": "读取本单和机位状态",
+        "operationId": "readSession",
+        "security": [
+          {
+            "local": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "读取本单和机位状态",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/readSessionResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/evidence/{evidence_id}/holds": {
+      "post": {
+        "summary": "建立或解除冻结",
+        "description": "HOLD 必填复核时间且无需预置编号。RELEASE 必须指定未解除的冻结并由获准的另一人执行。仍有其他冻结时 frozen 为真。",
+        "operationId": "setHold",
+        "security": [
+          {
+            "user": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "evidence_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "建立或解除冻结",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/setHoldResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/setHoldBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/custody": {
+      "post": {
+        "summary": "登记未认领实物",
+        "description": "幂等登记到达事实。分拣子件带原交接号，核对物品分摊，不得复用整箱重量。",
+        "operationId": "recordCustody",
+        "security": [
+          {
+            "user": [],
+            "device": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "登记未认领实物",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/recordCustodyResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/recordCustodyBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/returns/{return_id}/facts": {
+      "post": {
+        "summary": "登记或复核人工事实",
+        "description": "首次提交 fact_id 为空。复核或失效时带原号。C01 和数量分摊需独立复核，服务从身份取审批人。变动推进案件版本并立即作废旧评估。",
+        "operationId": "recordFact",
+        "security": [
+          {
+            "user": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "return_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "登记或复核人工事实",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/recordFactResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/recordFactBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/work/{task_id}/actions": {
+      "post": {
+        "summary": "转派或结束待办",
+        "description": "只处理已存在的待办，不能代替案件决定。补证结束时核对实际证据。",
+        "operationId": "assignWork",
+        "security": [
+          {
+            "user": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "task_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "转派或结束待办",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/assignWorkResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/assignWorkBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/work/search": {
+      "post": {
+        "summary": "按负责人查询待办",
+        "description": "只查有权队列。按期限与标识分页，范围变化时旧游标失效。",
+        "operationId": "listWork",
+        "security": [
+          {
+            "user": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "按负责人查询待办",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/listWorkResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/listWorkBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/returns/{return_id}/materials": {
+      "get": {
+        "summary": "查看授权材料索引",
+        "description": "从当前案件与包裹行限定集合。只返回获准摘要，读取原件需独立许可，不返回对象路径。",
+        "operationId": "readCaseMaterials",
+        "security": [
+          {
+            "user": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "return_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查看授权材料索引",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/readCaseMaterialsResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exports/{export_id}/deliveries": {
+      "post": {
+        "summary": "记录实际外发回执",
+        "description": "登记既成事实，不发起外发。逐项核对实际提交物。状态改变后才收到回执要保留并进入更正复核。",
+        "operationId": "recordDelivery",
+        "security": [
+          {
+            "user": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "export_id",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "in": "path"
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "description": "工位命令以同一个 command_id 的字符串为键。云端写请求保持业务重试键不变。"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "记录实际外发回执",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/recordDeliveryResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "401/403 身份，404 范围外，409 版本冲突，422 字段错误，503 依赖暂不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/recordDeliveryBody"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "field": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "current_version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id",
+          "retryable",
+          "field",
+          "current_version"
+        ],
+        "additionalProperties": false
+      },
+      "issueShiftResult": {
+        "type": "object",
+        "properties": {
+          "body": {
+            "type": "object",
+            "properties": {
+              "tenant_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "warehouse_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "station_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "actor_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "shift_ticket_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "not_before": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "config_sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              },
+              "allowed_actions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "CAPTURE",
+                    "REWEIGH",
+                    "SEAL",
+                    "VIEW_SHIFT",
+                    "ABORT"
+                  ]
+                },
+                "minItems": 1
+              },
+              "key_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "tenant_id",
+              "warehouse_id",
+              "station_id",
+              "actor_id",
+              "shift_ticket_id",
+              "not_before",
+              "expires_at",
+              "config_sha256",
+              "allowed_actions",
+              "key_id"
+            ],
+            "additionalProperties": false
+          },
+          "signature_b64": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "body",
+          "signature_b64",
+          "server_time"
+        ],
+        "additionalProperties": false
+      },
+      "issueShiftBody": {
+        "type": "object",
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "config_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "boot_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "station_id",
+          "config_sha256",
+          "boot_id"
+        ],
+        "additionalProperties": false
+      },
+      "recheckShiftResult": {
+        "type": "object",
+        "properties": {
+          "shift_ticket_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "VALID",
+              "REVOKED",
+              "EXPIRED"
+            ]
+          },
+          "revoked_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "not_before": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "expires_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "shift_ticket_id",
+          "status",
+          "revoked_at",
+          "not_before",
+          "expires_at",
+          "server_time"
+        ],
+        "additionalProperties": false
+      },
+      "lookupParcelResult": {
+        "type": "object",
+        "properties": {
+          "truncated": {
+            "type": "boolean"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "order_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "package_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "return_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "scan_tail": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "source_version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "order_id",
+                "package_id",
+                "return_id",
+                "scan_tail",
+                "source_version"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "truncated",
+          "candidates"
+        ],
+        "additionalProperties": false
+      },
+      "lookupParcelBody": {
+        "type": "object",
+        "properties": {
+          "scan_value": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "carrier": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "shop_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "SHIPMENT",
+              "RETURN"
+            ]
+          }
+        },
+        "required": [
+          "scan_value",
+          "carrier",
+          "shop_id",
+          "purpose"
+        ],
+        "additionalProperties": false
+      },
+      "readStationResult": {
+        "type": "object",
+        "properties": {
+          "station_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "boot_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "controller_epoch": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "station_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "UNREADY",
+              "READY",
+              "BUSY",
+              "PAUSED"
+            ]
+          },
+          "online": {
+            "type": "boolean"
+          },
+          "expires_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "available_bytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "backlog": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pending_scan_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0
+          },
+          "active_session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "problems": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "station_id",
+          "boot_id",
+          "controller_epoch",
+          "station_version",
+          "state",
+          "online",
+          "expires_at",
+          "available_bytes",
+          "backlog",
+          "pending_scan_ids",
+          "active_session_id",
+          "problems"
+        ],
+        "additionalProperties": false
+      },
+      "submitScanResult": {
+        "type": "object",
+        "properties": {
+          "scan_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "session_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "station_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "STARTING",
+              "DUPLICATE",
+              "WAITING"
+            ]
+          }
+        },
+        "required": [
+          "scan_id",
+          "session_id",
+          "station_version",
+          "outcome"
+        ],
+        "additionalProperties": false
+      },
+      "submitScanBody": {
+        "type": "object",
+        "properties": {
+          "command_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "station_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "shift_ticket_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "GUN",
+              "PAIRED",
+              "MANUAL"
+            ]
+          },
+          "purpose": {
+            "type": "string",
+            "enum": [
+              "SHIPMENT",
+              "RETURN"
+            ]
+          },
+          "scan_value": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "unreadable_reason": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "local_ticket_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "command_id",
+          "station_version",
+          "shift_ticket_id",
+          "source",
+          "purpose",
+          "scan_value",
+          "unreadable_reason",
+          "local_ticket_id"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "properties": {
+              "scan_value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "unreadable_reason": {
+                "type": "null"
+              }
+            }
+          },
+          {
+            "properties": {
+              "scan_value": {
+                "type": "null"
+              },
+              "unreadable_reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "purpose": {
+                "const": "RETURN"
+              },
+              "source": {
+                "const": "MANUAL"
+              }
+            }
+          }
+        ]
+      },
+      "acceptWaitingResult": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "station_version": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "session_id",
+          "station_version"
+        ],
+        "additionalProperties": false
+      },
+      "acceptWaitingBody": {
+        "type": "object",
+        "properties": {
+          "command_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "station_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "shift_ticket_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "confirmed_ticket": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "command_id",
+          "station_version",
+          "shift_ticket_id",
+          "confirmed_ticket"
+        ],
+        "additionalProperties": false
+      },
+      "sessionCommandResult": {
+        "type": "object",
+        "properties": {
+          "session_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "STARTING",
+              "RECORDING",
+              "CLOSING",
+              "SEALED",
+              "ABORTED",
+              "QUARANTINED"
+            ]
+          }
+        },
+        "required": [
+          "session_version",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "sessionCommandBody": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "command_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "session_version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "controller_epoch": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "shift_ticket_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "REWEIGH",
+                  "ABORT"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "command_id",
+              "session_version",
+              "controller_epoch",
+              "shift_ticket_id",
+              "action",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "command_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "session_version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "controller_epoch": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "shift_ticket_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "SEAL"
+                ]
+              },
+              "weight_version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "seal_ref": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "command_id",
+              "session_version",
+              "controller_epoch",
+              "shift_ticket_id",
+              "action",
+              "weight_version",
+              "seal_ref"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "command_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "session_version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "controller_epoch": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "shift_ticket_id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "SET_TARE"
+                ]
+              },
+              "packaging_g": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "multipleOf": 0.001
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "ice_g": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "multipleOf": 0.001
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "other_tare_g": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "multipleOf": 0.001
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "tare_record_id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              }
+            },
+            "required": [
+              "command_id",
+              "session_version",
+              "controller_epoch",
+              "shift_ticket_id",
+              "action",
+              "packaging_g",
+              "ice_g",
+              "other_tare_g",
+              "tare_record_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "readSessionResult": {
+        "type": "object",
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "session_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "STARTING",
+              "RECORDING",
+              "CLOSING",
+              "SEALED",
+              "ABORTED",
+              "QUARANTINED"
+            ]
+          },
+          "weight_version": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reading_g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "multipleOf": 0.001
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "locked_g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "multipleOf": 0.001
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "net_g": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "multipleOf": 0.001
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "seal_ref": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "camera_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "writing": {
+                  "type": "boolean"
+                },
+                "last_frame_ms": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "camera_id",
+                "writing",
+                "last_frame_ms"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "gaps": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "session_id",
+          "session_version",
+          "state",
+          "weight_version",
+          "reading_g",
+          "locked_g",
+          "net_g",
+          "seal_ref",
+          "views",
+          "gaps",
+          "issues"
+        ],
+        "additionalProperties": false
+      },
+      "setHoldResult": {
+        "type": "object",
+        "properties": {
+          "hold_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "evidence_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "frozen": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "hold_id",
+          "evidence_version",
+          "frozen"
+        ],
+        "additionalProperties": false
+      },
+      "setHoldBody": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "HOLD",
+              "RELEASE"
+            ]
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "hold_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "review_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "expected_version",
+          "hold_id",
+          "reason",
+          "review_at"
+        ],
+        "additionalProperties": false
+      },
+      "recordCustodyResult": {
+        "type": "object",
+        "properties": {
+          "local_ticket_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "HELD",
+              "ASSIGNED",
+              "SPLIT",
+              "REVIEW"
+            ]
+          },
+          "work_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "local_ticket_id",
+          "state",
+          "work_id"
+        ],
+        "additionalProperties": false
+      },
+      "recordCustodyBody": {
+        "type": "object",
+        "properties": {
+          "local_ticket_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "station_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "hand_off_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "slot": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "arrival_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evidence_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "parent_ticket": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "local_ticket_id",
+          "station_id",
+          "hand_off_id",
+          "slot",
+          "arrival_at",
+          "evidence_id",
+          "parent_ticket"
+        ],
+        "additionalProperties": false
+      },
+      "recordFactResult": {
+        "type": "object",
+        "properties": {
+          "fact_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "valid": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "fact_id",
+          "case_version",
+          "valid"
+        ],
+        "additionalProperties": false
+      },
+      "recordFactBody": {
+        "type": "object",
+        "properties": {
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "RECORD",
+              "CONFIRM",
+              "VOID"
+            ]
+          },
+          "fact_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "T01",
+              "S01",
+              "C01",
+              "ALLOCATION"
+            ]
+          },
+          "source_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "evidence_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "package_line_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "package_line_id",
+                "quantity"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "case_version",
+          "action",
+          "fact_id",
+          "code",
+          "source_ref",
+          "evidence_ids",
+          "reason",
+          "lines"
+        ],
+        "additionalProperties": false
+      },
+      "assignWorkResult": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "DONE"
+            ]
+          }
+        },
+        "required": [
+          "task_id",
+          "version",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "assignWorkBody": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "REASSIGN",
+              "COMPLETE"
+            ]
+          },
+          "owner_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "due_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "required": [
+          "version",
+          "action",
+          "owner_id",
+          "due_at",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "listWorkResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "return_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "local_ticket_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "owner_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "task_id",
+                "return_id",
+                "local_ticket_id",
+                "due_at",
+                "owner_id",
+                "state",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "items",
+          "next_cursor"
+        ],
+        "additionalProperties": false
+      },
+      "listWorkBody": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "DONE"
+            ]
+          }
+        },
+        "required": [
+          "cursor",
+          "limit",
+          "state"
+        ],
+        "additionalProperties": false
+      },
+      "readCaseMaterialsResult": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "evidence_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "mapping_version": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "completeness": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "assets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "asset_id": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "asset_version": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 256
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "role": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 256
+                      },
+                      "captured_at": {
+                        "type": "string",
+                        "format": "date-time"
+                      },
+                      "available": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "asset_id",
+                      "asset_version",
+                      "role",
+                      "captured_at",
+                      "available"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "minItems": 0
+                },
+                "weight_version": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "gross_g": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.001
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "net_g": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.001
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "packaging_g": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.001
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "ice_g": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.001
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "other_tare_g": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "minimum": 0,
+                      "multipleOf": 0.001
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "missing": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 256
+                  },
+                  "minItems": 0
+                }
+              },
+              "required": [
+                "evidence_id",
+                "mapping_version",
+                "completeness",
+                "assets",
+                "weight_version",
+                "gross_g",
+                "net_g",
+                "packaging_g",
+                "ice_g",
+                "other_tare_g",
+                "missing"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "pending": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "return_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "local_ticket_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 256
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "due_at": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "owner_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "state": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "version": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "task_id",
+                "return_id",
+                "local_ticket_id",
+                "due_at",
+                "owner_id",
+                "state",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          },
+          "expected_tracking_masked": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256
+            },
+            "minItems": 0
+          },
+          "active_fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "return_id",
+          "case_version",
+          "items",
+          "pending",
+          "expected_tracking_masked",
+          "active_fact_ids"
+        ],
+        "additionalProperties": false
+      },
+      "recordDeliveryResult": {
+        "type": "object",
+        "properties": {
+          "delivery_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "correction_due": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "delivery_id",
+          "correction_due"
+        ],
+        "additionalProperties": false
+      },
+      "recordDeliveryBody": {
+        "type": "object",
+        "properties": {
+          "export_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "submitted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "recipient_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 256
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              },
+              "required": [
+                "name",
+                "sha256"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          }
+        },
+        "required": [
+          "export_version",
+          "reference",
+          "submitted_at",
+          "recipient_ref",
+          "files"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "securitySchemes": {
+      "user": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "device": {
+        "type": "mutualTLS"
+      },
+      "local": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "经本机受控配对签发，非云端凭据。"
+      }
+    }
+  }
+}

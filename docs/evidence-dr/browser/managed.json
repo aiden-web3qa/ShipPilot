@@ -1,0 +1,66 @@
+{
+  "simulated": true,
+  "notes": [
+    "RUNNING",
+    "RUNNING-dates",
+    "RUNNING-1360",
+    "RUNNING-768",
+    "RUNNING-360",
+    "RUNNING-320",
+    "STARTING",
+    "STALE",
+    "STOPPED",
+    "FAILED",
+    "UNKNOWN",
+    "DEGRADED",
+    "DEGRADED-dates",
+    "DEGRADED-1360",
+    "DEGRADED-768",
+    "DEGRADED-360",
+    "DEGRADED-320",
+    "invalid",
+    "original"
+  ],
+  "widths": [
+    {
+      "state": "RUNNING",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "state": "RUNNING",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "state": "RUNNING",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "state": "RUNNING",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "state": "DEGRADED",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "state": "DEGRADED",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "state": "DEGRADED",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "state": "DEGRADED",
+      "width": 320,
+      "overflow": 0
+    }
+  ]
+}

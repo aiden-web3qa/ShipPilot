@@ -1,0 +1,41 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "suites": {
+    "一期常规": 184,
+    "一期扩展": 4,
+    "二期": 56,
+    "三期": 36,
+    "试点专项": 47
+  },
+  "passed": 327,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "auxiliary": {
+    "shop_checks": 30,
+    "configuration_trials": 97,
+    "nonzero_replays": 79,
+    "layout_combinations": 76,
+    "compatibility_versions": [
+      "D24",
+      "P3"
+    ],
+    "cold_warm_media_samples": 400
+  },
+  "signed_reports": {
+    "gate.json": {
+      "key": "067193cc00542fd48ff25ed4b53b77078c002786e1d834bb88831b0ce4b497f2",
+      "sha256": "e6df948d65f3caa9356b5b87bcde496eeb9dc38087338e65be2f1e565c9d7d04"
+    },
+    "browser/export.json": {
+      "key": "131277ee837ebbebd4398dcc94ff263ff5116602ca9021e96f4b03c6ee1e3787",
+      "sha256": "ac1824feea67f89b0f2265fa029fa397f31398f9389146190b3a19d133343b2a"
+    },
+    "station/batch.json": {
+      "key": "8e4ad259ec0f1edf6ec814fec798491f37e5b2724f09d84e83ac1992bceb6f9e",
+      "sha256": "f2fb04c2f439899994e1acd9cb6235125867f172a4b06fff911e10d06c5902ce"
+    }
+  }
+}

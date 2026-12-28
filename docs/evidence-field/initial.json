@@ -1,0 +1,11 @@
+{
+  "name": "test_D29_parallel_manual",
+  "suite": "v30",
+  "passed": 183,
+  "failed": 1,
+  "error": "httpx.ReadError [WinError 10054]",
+  "operation": "POST /v1/orders/events",
+  "root_cause_confirmed": false,
+  "standalone_repeats_passed": 3,
+  "suite_repeat_passed": 184
+}

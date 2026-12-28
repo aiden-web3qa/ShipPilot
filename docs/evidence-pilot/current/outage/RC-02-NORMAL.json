@@ -1,0 +1,180 @@
+{
+  "station": "RC-02",
+  "scenario": "NORMAL",
+  "simulated": true,
+  "passed": true,
+  "summary": "虚拟断网、跨班补传和人工容量检查通过。",
+  "metrics": {
+    "h03_passed": true,
+    "h08_passed": true,
+    "plan": {
+      "orders_per_hour": 50,
+      "uplink_mbps": 24,
+      "free_gb": 160,
+      "review_per_hour": 60
+    },
+    "station": "RC-02",
+    "duration_s": 60,
+    "segment_count": 3324,
+    "offline_seconds": 86400,
+    "network_verified": false,
+    "current_ticket_seconds": 7200,
+    "simulated_permits": 12,
+    "outage_count": 1200,
+    "outage_bytes": 72000000000,
+    "initial_free_bytes": 160000000000,
+    "min_free_bytes": 60280000000,
+    "longest_bytes": 120000000,
+    "reserve_bytes": 67108864,
+    "planned_with_margin_bytes": 93787108864,
+    "alerts": {},
+    "shifts": [
+      {
+        "number": 1,
+        "opened": 400,
+        "rejected": 0,
+        "waiting": 400
+      },
+      {
+        "number": 2,
+        "opened": 400,
+        "rejected": 0,
+        "waiting": 800
+      },
+      {
+        "number": 3,
+        "opened": 400,
+        "rejected": 0,
+        "waiting": 1200
+      }
+    ],
+    "manual": {
+      "shifts": [
+        {
+          "shift": 1,
+          "carried": 0,
+          "arrivals": 400,
+          "completed": 400,
+          "pending": 0,
+          "oldest_s": 0,
+          "max_age_s": 60,
+          "due_15m": 0,
+          "overdue": 0
+        },
+        {
+          "shift": 2,
+          "carried": 0,
+          "arrivals": 400,
+          "completed": 400,
+          "pending": 0,
+          "oldest_s": 0,
+          "max_age_s": 60,
+          "due_15m": 0,
+          "overdue": 0
+        },
+        {
+          "shift": 3,
+          "carried": 0,
+          "arrivals": 400,
+          "completed": 400,
+          "pending": 0,
+          "oldest_s": 0,
+          "max_age_s": 60,
+          "due_15m": 0,
+          "overdue": 0
+        }
+      ],
+      "deadline_minutes": 60,
+      "per_hour": 60,
+      "deficit_per_hour": 0,
+      "pending": 0,
+      "ok": true
+    },
+    "blocked": {},
+    "opened": 1662,
+    "verified": 1662,
+    "recovery_new": 462,
+    "quarantined": [],
+    "awaiting": 0,
+    "pending_bytes": 0,
+    "uploaded_bytes": 99720000000,
+    "predicted_clear_s": 33231,
+    "first_empty_s": 33220,
+    "net_bytes_s": 2166666,
+    "recovery": [
+      {
+        "hour": 1,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 64200000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 2,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 56400000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 3,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 48600000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 4,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 40800000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 5,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 33000000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 6,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 25200000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 7,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 17400000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 8,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 9600000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 9,
+        "bytes_sent": 10800000000,
+        "added_bytes": 3000000000,
+        "pending_bytes": 1800000000,
+        "net_drain": 7800000000
+      },
+      {
+        "hour": 10,
+        "bytes_sent": 2520000000,
+        "added_bytes": 720000000,
+        "pending_bytes": 0,
+        "net_drain": 1800000000
+      }
+    ],
+    "recommended_per_hour": 53,
+    "field_approved": false
+  },
+  "issues": []
+}

@@ -1,0 +1,81 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "suites": {
+    "一期常规": {
+      "passed": 184,
+      "failed": 0,
+      "skipped": 0,
+      "report": "regression/v30.xml"
+    },
+    "一期扩展": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "report": "regression/extra30.xml"
+    },
+    "二期": {
+      "passed": 56,
+      "failed": 0,
+      "skipped": 0,
+      "report": "regression/p2.xml"
+    },
+    "三期": {
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "report": "regression/p3.xml"
+    },
+    "试点": {
+      "passed": 43,
+      "failed": 0,
+      "skipped": 0,
+      "report": "current/pilot.xml"
+    }
+  },
+  "total": 323,
+  "failed": 0,
+  "skipped": 0,
+  "repeat_not_counted": 12,
+  "virtual_day": {
+    "ST-03": {
+      "outage_count": 1200,
+      "outage_bytes": 54000000000,
+      "recovery_new": 316,
+      "verified": 1516,
+      "pending_bytes": 0,
+      "first_empty_s": 22725,
+      "worst_first_ms": 13.069
+    },
+    "RC-02": {
+      "outage_count": 1200,
+      "outage_bytes": 72000000000,
+      "recovery_new": 462,
+      "verified": 1662,
+      "pending_bytes": 0,
+      "first_empty_s": 33220,
+      "worst_first_ms": 15.027
+    }
+  },
+  "signatures": {
+    "gate.json": {
+      "fingerprint": "f3436c2dfb5409b964e8c3ba610e7cc7d4712149fae4f5e6c9b2e85e138832a7",
+      "report_sha256": "631a1574a4f374c1963360a185fa7efb8c3b4e8164cb49ed1c22e50b2cdd49cb"
+    },
+    "browser/export.json": {
+      "fingerprint": "ed011e77a35fb65ee6b99745e2670e51fdfc7ce5e33ef42495fd49466484d958",
+      "report_sha256": "3429ac016b5cb8e0a1a4854904eb634722685c75f66c8702b3bca61ecb0ae160"
+    }
+  },
+  "combined_browser": [
+    1,
+    2,
+    3
+  ],
+  "archived_checks": [
+    "H06",
+    "H07",
+    "H09"
+  ]
+}

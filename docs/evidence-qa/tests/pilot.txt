@@ -1,0 +1,32 @@
+No broken requirements found.
+All checks passed!
+Success: no issues found in 28 source files
+✓ 66 modules transformed.
+✓ built in 1.86s
+47 passed in 125.50s (0:02:05)
+PASS inventory acceptance-pilot.json 47
+试点模拟临时环境启动通过 local
+PASS wrong device prevents approval
+PASS damaged acknowledgment requires reconciliation
+PASS pending edits prevent approval
+PASS timed reading 5424 ms, separate scores
+PASS dual confirmation, limited mode and stop
+PASS export, station isolation and resume
+PASS navigation, desktop and mobile layouts
+PASS blocked-at-preflight { enabled: false, saysReady: 0 }
+PASS recording-survives-reload-and-stop
+PASS blocked-after-stop { enabled: false, saysReady: 0 }
+PASS sealed-delivery
+PASS other-station-not-blocked
+PASS blocked-on-return { enabled: false, saysReady: 0 }
+PASS one-start-and-no-production
+PASS shop-paused-on-other-window { enabled: false, saysReady: 0 }
+PASS training-restored
+PASS old-batch-not-restored { enabled: false, saysReady: 0 }
+PASS all-pages
+PASS no-client-errors []
+PASS no-unexpected-http-errors 6
+PASS signed export gate.json e6df948d65f3caa9356b5b87bcde496eeb9dc38087338e65be2f1e565c9d7d04
+PASS signed export browser/export.json ac1824feea67f89b0f2265fa029fa397f31398f9389146190b3a19d133343b2a
+PASS signed export station/batch.json f2fb04c2f439899994e1acd9cb6235125867f172a4b06fff911e10d06c5902ce
+PASS pilot with browser

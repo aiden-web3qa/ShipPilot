@@ -1,0 +1,44 @@
+[
+  {
+    "file": "01-top-VIDEO.ts",
+    "asset_id": "6e841277-aa6b-4a25-a342-13eddfdc9b3d",
+    "source": null,
+    "size": 14476
+  },
+  {
+    "file": "02-top-VIDEO-mark.ts",
+    "asset_id": "41be78b7-71dc-43ea-99c9-ea1047ca227b",
+    "source": "6e841277-aa6b-4a25-a342-13eddfdc9b3d",
+    "size": 21056
+  },
+  {
+    "file": "03-side-VIDEO.ts",
+    "asset_id": "04aeaa8e-736b-4738-a06a-06ab72ac2da0",
+    "source": null,
+    "size": 14476
+  },
+  {
+    "file": "04-side-VIDEO-mark.ts",
+    "asset_id": "7730adb1-d003-46f0-9f7b-d7ed25e54faa",
+    "source": "04aeaa8e-736b-4738-a06a-06ab72ac2da0",
+    "size": 21244
+  },
+  {
+    "file": "05-top-FRAME.png",
+    "asset_id": "240e535c-0a42-49b3-b6d0-ec3719ebe6a6",
+    "source": "6e841277-aa6b-4a25-a342-13eddfdc9b3d",
+    "size": 12461
+  },
+  {
+    "file": "06-top-SEAL.png",
+    "asset_id": "d61165c1-6d07-4290-812e-d3377f4f7425",
+    "source": "6e841277-aa6b-4a25-a342-13eddfdc9b3d",
+    "size": 12297
+  },
+  {
+    "file": "07-session-TRACE.json",
+    "asset_id": "a0318ad6-3c9e-43a3-bc53-5ff52d724e2a",
+    "source": null,
+    "size": 15850
+  }
+]

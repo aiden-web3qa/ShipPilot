@@ -1,0 +1,26 @@
+{
+  "group": "login",
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    "login-loads-only-entry",
+    "state-error-fails-closed",
+    "reconnect-with-current-session",
+    "incomplete-exit-blocks-return",
+    "exit-retry-clears-login",
+    "recipient-starts-empty",
+    "explicit-recipient-enabled",
+    "manager-control-small-width",
+    "handover-to-selected-manager",
+    "new-owner-accepts-no-implicit-return",
+    "login-no-uncaught-errors",
+    "login-no-http-errors"
+  ],
+  "layouts": [],
+  "errors": [],
+  "http": [],
+  "loginAssets": [
+    "/assets/index-E-TUdeCP.js",
+    "/assets/index-CJGxXXFi.css"
+  ]
+}

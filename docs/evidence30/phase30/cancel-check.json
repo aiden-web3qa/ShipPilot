@@ -1,0 +1,13 @@
+{
+  "state": "CANCELLED",
+  "version": 2,
+  "task": {
+    "owner_id": "both",
+    "reason": "取消后到货，请核实处置",
+    "slot": "D-3",
+    "state": "REVIEW"
+  },
+  "inspection_http": 409,
+  "reason": "NOT_INSPECTABLE",
+  "inspections": 0
+}

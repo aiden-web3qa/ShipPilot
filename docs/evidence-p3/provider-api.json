@@ -1,0 +1,49 @@
+{
+  "canary": {
+    "graph": {
+      "generation": 1,
+      "cursor": 1,
+      "revision": 1,
+      "selected": "projection",
+      "reason": null,
+      "cutoff": "2026-12-26T03:40:28.819944-08:00",
+      "truncated": false,
+      "equal": true,
+      "baseline": {
+        "address_accounts": 2,
+        "device_accounts": null,
+        "device_nodes": [],
+        "component_size": 2,
+        "ratio": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        }
+      },
+      "candidate": {
+        "address_accounts": 2,
+        "device_accounts": null,
+        "device_nodes": [],
+        "component_size": 2,
+        "ratio": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        }
+      },
+      "node_count": 5,
+      "edge_count": 5,
+      "elapsed_ms": 36.671
+    }
+  },
+  "rollback": {
+    "graph": {
+      "selected": "networkx",
+      "revision": 2,
+      "cursor": 1,
+      "equal": false,
+      "reason": null,
+      "stopped": true
+    }
+  }
+}

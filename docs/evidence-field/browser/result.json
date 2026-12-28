@@ -1,0 +1,82 @@
+{
+  "group": "field",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "field-packer-no-access",
+    "field-supervisor-access",
+    "field-site-warning",
+    "field-blank-locked",
+    "field-file-alone-locked",
+    "field-ok-verdict",
+    "field-measured-parcel",
+    "field-both-first-writes",
+    "field-receipt",
+    "field-ok-1360",
+    "field-ok-768",
+    "field-ok-360",
+    "field-ok-320",
+    "field-pin-edit-hides-result",
+    "field-substituted-pin",
+    "field-correct-pin-recovers",
+    "field-file-change-hides-result",
+    "field-failed-verdict",
+    "field-actionable-issues",
+    "field-failed-1360",
+    "field-failed-768",
+    "field-failed-360",
+    "field-failed-320",
+    "field-changed-file-original-pin",
+    "field-changed-file-replaced-pin",
+    "field-broken-json",
+    "field-clear",
+    "field-no-storage",
+    "field-no-upload",
+    "field-no-http-errors",
+    "field-no-script-errors"
+  ],
+  "layouts": [
+    {
+      "p": "ok",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "ok",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "ok",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "ok",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "failed",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "failed",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "failed",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "failed",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "errors": []
+}

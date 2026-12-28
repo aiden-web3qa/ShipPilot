@@ -1,0 +1,218 @@
+[
+  {
+    "return_id": "Rparallel0",
+    "http": [
+      409,
+      409,
+      200
+    ],
+    "winner": "both",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel1",
+    "http": [
+      409,
+      409,
+      200
+    ],
+    "winner": "both",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel2",
+    "http": [
+      200,
+      409,
+      409
+    ],
+    "winner": "reviewer",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel3",
+    "http": [
+      409,
+      200,
+      409
+    ],
+    "winner": "lead",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel4",
+    "http": [
+      200,
+      409,
+      409
+    ],
+    "winner": "reviewer",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel5",
+    "http": [
+      200,
+      409,
+      409
+    ],
+    "winner": "reviewer",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel6",
+    "http": [
+      409,
+      200,
+      409
+    ],
+    "winner": "lead",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel7",
+    "http": [
+      409,
+      409,
+      200
+    ],
+    "winner": "both",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel8",
+    "http": [
+      200,
+      409,
+      409
+    ],
+    "winner": "reviewer",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel9",
+    "http": [
+      200,
+      409,
+      409
+    ],
+    "winner": "reviewer",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel10",
+    "http": [
+      409,
+      200,
+      409
+    ],
+    "winner": "lead",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  },
+  {
+    "return_id": "Rparallel11",
+    "http": [
+      409,
+      409,
+      200
+    ],
+    "winner": "both",
+    "review_version": 2,
+    "open_after_replay": 1,
+    "applied": 1,
+    "final_version": 3,
+    "balance": [
+      1,
+      0,
+      0
+    ]
+  }
+]

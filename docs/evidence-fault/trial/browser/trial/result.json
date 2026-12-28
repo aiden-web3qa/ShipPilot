@@ -1,0 +1,207 @@
+{
+  "group": "trial",
+  "fingerprint": "601b669b6d1a1dda9d353588c4d22119e044dda9d89f6a0947b5de3261973b49",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "trial-admin-separated",
+    "trial-service-intake",
+    "trial-service-no-entry",
+    "trial-service-no-roster",
+    "trial-worker-empty",
+    "trial-worker-no-plan",
+    "trial-standby-entry",
+    "trial-manager-entry",
+    "trial-local-only",
+    "trial-original-ungated",
+    "trial-roster-scope",
+    "trial-store-orders",
+    "trial-key-visible",
+    "trial-empty-invalid",
+    "trial-return-only",
+    "trial-backup-must-differ",
+    "trial-search-empty",
+    "trial-order-chosen",
+    "trial-limit-bounded",
+    "trial-reserve-bounded",
+    "trial-capacity-warning",
+    "trial-capacity-estimate",
+    "trial-duration-bounded",
+    "trial-plan-1360",
+    "trial-plan-1024",
+    "trial-plan-768",
+    "trial-plan-360",
+    "trial-plan-320",
+    "trial-short-reason",
+    "trial-locked-plan",
+    "trial-clear-reason",
+    "trial-consent-required",
+    "trial-prepared",
+    "trial-beijing-window",
+    "trial-capacity-real",
+    "trial-primary-backup",
+    "trial-independent-approval",
+    "trial-approval-visible",
+    "trial-approval-load",
+    "trial-approval-whitelist",
+    "trial-persistent-warning",
+    "trial-approval-1360",
+    "trial-approval-1024",
+    "trial-approval-768",
+    "trial-approval-360",
+    "trial-approval-320",
+    "trial-approved",
+    "trial-only-shipping",
+    "trial-stale-blocked",
+    "trial-stale-reload",
+    "trial-no-early-takeover",
+    "trial-worker-privacy",
+    "trial-worker-restricted",
+    "trial-before-signin",
+    "trial-checked-in",
+    "trial-stop",
+    "trial-no-self-resume",
+    "trial-floor-paused",
+    "trial-resume-same-shift",
+    "trial-requested-relief",
+    "trial-waiting-blocked",
+    "trial-shift-1360",
+    "trial-shift-1024",
+    "trial-shift-768",
+    "trial-shift-360",
+    "trial-shift-320",
+    "trial-relief-only",
+    "trial-prior-operator-blocked",
+    "trial-live-recording",
+    "trial-receipt-after-quota",
+    "trial-no-overflow",
+    "trial-slot-charged",
+    "trial-closed",
+    "trial-no-more-actions",
+    "trial-event-trace",
+    "trial-history-retained",
+    "trial-control-retained",
+    "trial-closed-1360",
+    "trial-closed-1024",
+    "trial-closed-768",
+    "trial-closed-360",
+    "trial-closed-320",
+    "trial-download-bound",
+    "trial-download-key",
+    "trial-download-audit",
+    "trial-download-redacted",
+    "trial-no-page-errors",
+    "trial-stale-only",
+    "trial-no-http-errors"
+  ],
+  "layouts": [
+    {
+      "width": 1360,
+      "p": "plan",
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "p": "plan",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "p": "plan",
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "p": "plan",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "p": "plan",
+      "overflow": 0
+    },
+    {
+      "width": 1360,
+      "p": "approval",
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "p": "approval",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "p": "approval",
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "p": "approval",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "p": "approval",
+      "overflow": 0
+    },
+    {
+      "width": 1360,
+      "p": "shift",
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "p": "shift",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "p": "shift",
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "p": "shift",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "p": "shift",
+      "overflow": 0
+    },
+    {
+      "width": 1360,
+      "p": "closed",
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "p": "closed",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "p": "closed",
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "p": "closed",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "p": "closed",
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "expected": [
+    [
+      409,
+      "/trial/actions"
+    ]
+  ],
+  "errors": []
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "action": "NORMAL",
+    "total": 10000000000,
+    "free": 5000000000,
+    "used_percent": 50.0,
+    "reserve": 67108864,
+    "longest": 90000000,
+    "backlog_bytes": 190000000,
+    "write_bps": 2000000,
+    "seconds_left": 2421
+  },
+  {
+    "action": "NORMAL",
+    "total": 10000000000,
+    "free": 3100000000,
+    "used_percent": 69.0,
+    "reserve": 67108864,
+    "longest": 90000000,
+    "backlog_bytes": 190000000,
+    "write_bps": 2000000,
+    "seconds_left": 1471
+  },
+  {
+    "action": "CLEAR_PREVIEW",
+    "total": 10000000000,
+    "free": 3000000000,
+    "used_percent": 70.0,
+    "reserve": 67108864,
+    "longest": 90000000,
+    "backlog_bytes": 190000000,
+    "write_bps": 2000000,
+    "seconds_left": 1421
+  },
+  {
+    "action": "CLEAR_PREVIEW",
+    "total": 10000000000,
+    "free": 1600000000,
+    "used_percent": 84.0,
+    "reserve": 67108864,
+    "longest": 90000000,
+    "backlog_bytes": 190000000,
+    "write_bps": 2000000,
+    "seconds_left": 721
+  },
+  {
+    "action": "REQUEST_RELEASE",
+    "total": 10000000000,
+    "free": 1500000000,
+    "used_percent": 85.0,
+    "reserve": 67108864,
+    "longest": 90000000,
+    "backlog_bytes": 190000000,
+    "write_bps": 2000000,
+    "seconds_left": 671
+  },
+  {
+    "action": "REQUEST_RELEASE",
+    "total": 10000000000,
+    "free": 600000000,
+    "used_percent": 94.0,
+    "reserve": 67108864,
+    "longest": 90000000,
+    "backlog_bytes": 190000000,
+    "write_bps": 2000000,
+    "seconds_left": 221
+  },
+  {
+    "action": "STOP",
+    "total": 10000000000,
+    "free": 500000000,
+    "used_percent": 95.0,
+    "reserve": 67108864,
+    "longest": 90000000,
+    "backlog_bytes": 190000000,
+    "write_bps": 2000000,
+    "seconds_left": 171
+  },
+  {
+    "action": "STOP",
+    "total": 10000000000,
+    "free": 100000000,
+    "used_percent": 99.0,
+    "reserve": 67108864,
+    "longest": 90000000,
+    "backlog_bytes": 190000000,
+    "write_bps": 2000000,
+    "seconds_left": 0
+  }
+]

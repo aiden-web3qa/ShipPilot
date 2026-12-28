@@ -1,0 +1,22 @@
+{
+  "group": "manage",
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    "csv-scoped",
+    "device-test-ST-03",
+    "device-test-RC-02",
+    "staff-filter",
+    "two-person-handover",
+    "no-self-release",
+    "two-person-resume",
+    "pause-needs-consent",
+    "gate-restored",
+    "audit-operator",
+    "manage-no-uncaught-errors",
+    "manage-no-http-errors"
+  ],
+  "layouts": [],
+  "errors": [],
+  "http": []
+}

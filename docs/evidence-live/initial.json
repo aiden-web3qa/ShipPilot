@@ -1,0 +1,11 @@
+{
+  "name": "test_D24_approved_sandbox_decision",
+  "suite": "v30",
+  "passed": 183,
+  "failed": 1,
+  "error": "MANUAL_REVIEW",
+  "expected": "AUTO_APPROVE",
+  "root_cause_confirmed": false,
+  "standalone_repeats_passed": 1,
+  "suite_repeat_passed": 184
+}

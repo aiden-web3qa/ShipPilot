@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="54" time="56.687" timestamp="2026-12-25T10:51:37.856869-08:00">
+    <testcase classname="tests.test_final" name="test_D03_edge_supplied_examples" time="0.016" />
+    <testcase classname="tests.test_final" name="test_D03_read_only_inventory" time="0.056" />
+    <testcase classname="tests.test_final" name="test_D05_different_resources_same_key" time="15.346" />
+    <testcase classname="tests.test_final" name="test_D05_stale_replay_never_picks_different_parcel" time="0.069" />
+    <testcase classname="tests.test_final" name="test_D05_authoritative_denial_and_atomic_failure" time="0.467" />
+    <testcase classname="tests.test_final" name="test_D05_signer_outside_sql_transaction" time="0.327" />
+    <testcase classname="tests.test_final" name="test_D06_shopper_cannot_forge_source" time="0.029" />
+    <testcase classname="tests.test_final" name="test_D06_initial_quantity" time="0.160" />
+    <testcase classname="tests.test_lab" name="test_D01_walk_scenarios" time="0.180" />
+    <testcase classname="tests.test_lab" name="test_D04_no_unverified_certs" time="0.001" />
+    <testcase classname="tests.test_lab" name="test_D04_cached_state_expiry_and_reboot" time="0.051" />
+    <testcase classname="tests.test_permissions" name="test_D04_dual_identity_and_lifetime" time="0.088" />
+    <testcase classname="tests.test_permissions" name="test_D04_revoke_offline_sessions" time="0.298" />
+    <testcase classname="tests.test_permissions" name="test_D04_reject_bad_jwt[override0]" time="0.005" />
+    <testcase classname="tests.test_permissions" name="test_D04_reject_bad_jwt[override1]" time="0.005" />
+    <testcase classname="tests.test_permissions" name="test_D04_reject_bad_jwt[override2]" time="0.004" />
+    <testcase classname="tests.test_permissions" name="test_D04_reject_bad_jwt[override3]" time="0.004" />
+    <testcase classname="tests.test_permissions" name="test_D04_reject_cross_warehouse_or_replay" time="0.184" />
+    <testcase classname="tests.test_permissions" name="test_D05_lease_takeover_and_limits" time="1.164" />
+    <testcase classname="tests.test_permissions" name="test_D05_external_anchor_and_chain_tail" time="0.502" />
+    <testcase classname="tests.test_pilot" name="test_D01_seal_visibility_and_missing_original" time="0.015" />
+    <testcase classname="tests.test_pilot" name="test_D02_replay_and_receipt_tamper" time="0.016" />
+    <testcase classname="tests.test_pilot" name="test_D02_devices_are_replayable" time="0.008" />
+    <testcase classname="tests.test_pilot" name="test_D03_edge_backup_upgrade_and_bad_fk" time="0.130" />
+    <testcase classname="tests.test_pilot" name="test_D03_postgres_live" time="13.047" />
+    <testcase classname="tests.test_recovery" name="test_D03_inventory_backup_and_dry_run" time="0.165" />
+    <testcase classname="tests.test_recovery" name="test_D03_failed_preview_does_not_touch_source" time="0.105" />
+    <testcase classname="tests.test_recovery" name="test_D04_recheck_follows_role_revocation" time="0.212" />
+    <testcase classname="tests.test_recovery" name="test_D04_handover_evidence_and_automatic_freeze" time="0.208" />
+    <testcase classname="tests.test_recovery" name="test_D05_private_anchor_detects_damaged_chain_head" time="0.332" />
+    <testcase classname="tests.test_recovery" name="test_D05_lost_external_anchor_fails_and_recovers" time="14.605" />
+    <testcase classname="tests.test_recovery" name="test_D06_order_adapter_scope_and_code" time="0.014" />
+    <testcase classname="tests.test_regressions" name="test_D02_baseline_checker" time="2.043" />
+    <testcase classname="tests.test_regressions" name="test_D03_unfinished_session_stops_upgrade" time="0.053" />
+    <testcase classname="tests.test_regressions" name="test_D02_production_refuses_substitute" time="0.001" />
+    <testcase classname="tests.test_regressions" name="test_D02_contract_only_describes_live_routes" time="0.168" />
+    <testcase classname="tests.test_regressions" name="test_D04_ticket_cannot_be_restarted_or_extended" time="0.048" />
+    <testcase classname="tests.test_regressions" name="test_D05_chain_anchor_job_and_scheduling" time="1.247" />
+    <testcase classname="tests.test_regressions" name="test_D05_torn_atomic_command" time="0.187" />
+    <testcase classname="tests.test_regressions" name="test_D06_two_parcels_reverse_lookup" time="0.251" />
+    <testcase classname="tests.test_regressions" name="test_D06_snapshot_omission_and_replay_after_change" time="0.094" />
+    <testcase classname="tests.test_regressions" name="test_D06_isolation_rejects_ambiguous_barcodes" time="0.049" />
+    <testcase classname="tests.test_retry" name="test_D04_retry_does_not_require_resigning" time="0.056" />
+    <testcase classname="tests.test_retry" name="test_D04_restore_online_revokes_cached_access_once_scope_lost" time="0.194" />
+    <testcase classname="tests.test_service" name="test_D03_real_migration_and_permissions" time="0.529" />
+    <testcase classname="tests.test_service" name="test_D03_quota_and_rollback" time="0.183" />
+    <testcase classname="tests.test_service" name="test_D06_import_contract_and_second_box" time="0.208" />
+    <testcase classname="tests.test_service" name="test_D06_shop_and_tenant_scope" time="0.138" />
+    <testcase classname="tests.test_service" name="test_D06_versions_history_tombstone_and_quota" time="0.326" />
+    <testcase classname="tests.test_service" name="test_D05_concurrent_idempotency" time="0.230" />
+    <testcase classname="tests.test_service" name="test_D05_concurrent_events_and_rollback" time="0.534" />
+    <testcase classname="tests.test_service" name="test_D06_bad_frames" time="0.048" />
+    <testcase classname="tests.test_service" name="test_D06_contract_metadata" time="0.007" />
+    <testcase classname="tests.test_signing" name="test_D04_shift_signs_before_transaction_and_rechecks_scopes" time="1.686" />
+  </testsuite>
+</testsuites>

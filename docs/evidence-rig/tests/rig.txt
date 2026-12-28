@@ -1,0 +1,21 @@
+All checks passed!
+Success: no issues found in 68 source files
+No broken requirements found.
+✓ built in 2.10s
+103 passed in 69.52s (0:01:09)
+PASS inventory acceptance-rig.json 103
+PASS 6 1ea724cb7ac2174de955d4545626cf0dc10b3d28eff8e70a60cac9d235b9815b
+PASS equipment-hold-on-one-station-only
+PASS scale-drift-and-frame-gap-prevent-review
+PASS valid-fragment-reassembly-cannot-replace-normal-test
+PASS normal-checks-and-unsaved-scenario-guard
+PASS expanded-evidence-four-widths
+PASS independent-approval-and-live-station-release
+PASS two-channel-return-trial-keeps-outbound-approval
+PASS stop-revokes-old-station-access
+PASS three-channel-retest-does-not-reuse-prior-results
+PASS signed-export-keeps-failed-trials
+PASS no-client-or-http-errors
+PASS signed equipment report station.json dd32f993097c985ea56e232bc9e6f0162dfefe2e3cf31ec5d71a596e9e12dbd1
+PASS signed equipment report browser/export.json 61bedd474a040680a0f4c515863741d86d445ecf30766cc13ed7c24b8ad94899
+PASS rig 103 with browser

@@ -1,0 +1,9 @@
+{
+  "simulated": true,
+  "pending": "TSA_PENDING",
+  "restored": "VERIFIED_SIMULATION",
+  "attempts": 2,
+  "same_request": true,
+  "automatic_retry": false,
+  "third_party": false
+}

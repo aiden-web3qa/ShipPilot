@@ -1,0 +1,147 @@
+{
+  "station": "RC-02",
+  "scenario": "FOREIGN_FRAME",
+  "passed": false,
+  "simulated": true,
+  "issues": [
+    "后单 · 混入相邻包裹画面",
+    "后单 · 无法在两路完整录像中定位锁重时刻"
+  ],
+  "metrics": {
+    "orders": [
+      {
+        "binding_version": 2,
+        "first_ms": 13,
+        "issues": [],
+        "lock_at_ms": 1002,
+        "locked_g": 1910,
+        "reference_g": 1910,
+        "samples": 10,
+        "scan_ok": true,
+        "station": "RC-02",
+        "streams": {
+          "side": {
+            "bytes": 20680,
+            "frames": 13,
+            "sha256": "6939de340a8b23b697ca8bd928c7a1782676f0edb188f9a0234475ac8017424a",
+            "verified": true
+          },
+          "top": {
+            "bytes": 19928,
+            "frames": 13,
+            "sha256": "7b9c3c0dc62ee8a925c0ee73dc2633b54abf210ba5b51a2bcf0982a169950bee",
+            "verified": true
+          }
+        },
+        "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+        "label": "前单",
+        "passed": true,
+        "binding_ok": true,
+        "boundary_ok": true,
+        "manifest_sha256": "ef0d9ffcfbf310ccfc1778a6a7bc049f1562de409da2a84d7c4a801666b9b05d",
+        "seal": {
+          "binding_version": 2,
+          "first_ms": 13,
+          "identity": "b451892dfb82ae191c6d03e69d01bfe787f736c37738f83368a6f22755821207",
+          "issues": [],
+          "lock_at_ms": 1002,
+          "locked_g": 1910,
+          "reference_g": 1910,
+          "samples": 10,
+          "scan_ok": true,
+          "station": "RC-02",
+          "streams": {
+            "side": {
+              "bytes": 20680,
+              "frames": 13,
+              "sha256": "6939de340a8b23b697ca8bd928c7a1782676f0edb188f9a0234475ac8017424a"
+            },
+            "top": {
+              "bytes": 19928,
+              "frames": 13,
+              "sha256": "7b9c3c0dc62ee8a925c0ee73dc2633b54abf210ba5b51a2bcf0982a169950bee"
+            }
+          },
+          "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+        },
+        "lock_error_ms": 2,
+        "verified_files": 2
+      },
+      {
+        "binding_version": 2,
+        "first_ms": 12,
+        "issues": [
+          "混入相邻包裹画面",
+          "无法在两路完整录像中定位锁重时刻"
+        ],
+        "lock_at_ms": 1002,
+        "locked_g": 2280,
+        "reference_g": 2280,
+        "samples": 10,
+        "scan_ok": true,
+        "station": "RC-02",
+        "streams": {
+          "side": {
+            "bytes": 20868,
+            "frames": 13,
+            "sha256": "9ebdb41dceb5cbdcfc1beb30f76e0e0a9acd3f46227a54636108e120b05c03eb",
+            "verified": true
+          },
+          "top": {
+            "bytes": 22560,
+            "frames": null,
+            "sha256": "d3b62031f3ba3a096d8b517b98a9c2049e7b3b0e9c7a3f1b7695a8814da5bfff",
+            "verified": false
+          }
+        },
+        "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029",
+        "label": "后单",
+        "passed": false,
+        "binding_ok": true,
+        "boundary_ok": false,
+        "manifest_sha256": "296d5821818489f87ca05ce6bdd38cfd5925435059970feb993fa74d6d1ff9a7",
+        "seal": {
+          "binding_version": 2,
+          "first_ms": 12,
+          "identity": "46b47f4a1e112a9022b330c40ad1a784b69f529be844ad36c44286540599506f",
+          "issues": [
+            "混入相邻包裹画面"
+          ],
+          "lock_at_ms": 1002,
+          "locked_g": 2280,
+          "reference_g": 2280,
+          "samples": 10,
+          "scan_ok": true,
+          "station": "RC-02",
+          "streams": {
+            "side": {
+              "bytes": 20868,
+              "frames": 13,
+              "sha256": "9ebdb41dceb5cbdcfc1beb30f76e0e0a9acd3f46227a54636108e120b05c03eb"
+            },
+            "top": {
+              "bytes": 22560,
+              "frames": null,
+              "sha256": "d3b62031f3ba3a096d8b517b98a9c2049e7b3b0e9c7a3f1b7695a8814da5bfff"
+            }
+          },
+          "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029"
+        },
+        "lock_error_ms": null,
+        "verified_files": 1
+      }
+    ],
+    "quarantined": [
+      "后单"
+    ],
+    "boundary_ok": false,
+    "binding_ok": true,
+    "binding_version": 2,
+    "files_ok": false,
+    "verified_files": 3,
+    "expected_files": 4,
+    "worst_first_ms": 13,
+    "clock_limit_ms": 200
+  },
+  "summary": "保持停单，隔离异常材料，核对绑定与设备后重新试录。"
+}

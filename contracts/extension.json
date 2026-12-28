@@ -1,0 +1,1059 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "农特产品电商发货留证与退货风控系统 · 核心业务接口",
+    "version": "1.1.0",
+    "description": "设计稿，未绑定运行环境。服务器为不可用的占位域，仅供静态导入和联调约定。"
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/v1/returns/{id}/settlements": {
+      "post": {
+        "operationId": "applySettlement",
+        "summary": "授权来源的撤销、整案履约与显式更正",
+        "description": "扩展入口，按来源回执去重。",
+        "tags": [
+          "returns"
+        ],
+        "responses": {
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReturnCase"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Settlement"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/weights/check": {
+      "post": {
+        "operationId": "checkWeight",
+        "summary": "提交前校验称量",
+        "description": "独立校验接口，不创建证据或修改重量。",
+        "tags": [
+          "orders"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeightResult"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "400 或 422 参数有误，401/403 授权异常，404 未找到，409 幂等或版本冲突，429/503 限流或暂不可用。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "幂等、租约或业务版本冲突。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "字段或组合语义无效。",
+            "headers": {
+              "X-Request-ID": {
+                "schema": {
+                  "type": "string",
+                  "minLength": 1,
+                  "format": "uuid"
+                },
+                "description": "本次请求号"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "const": "1.1"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 128
+            },
+            "description": "幂等作用域包括主体、操作与目标资源。"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Weight"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "request_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "current_version": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          }
+        },
+        "additionalProperties": false,
+        "description": "错误正文不返回敏感字段原值。",
+        "required": [
+          "code",
+          "message",
+          "request_id",
+          "retryable",
+          "field",
+          "current_version"
+        ]
+      },
+      "ReturnCase": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OPEN",
+              "WAIT_RETURN",
+              "IN_REVIEW",
+              "NEED_INFO",
+              "DECIDED",
+              "CLOSED",
+              "CANCELLED"
+            ]
+          },
+          "deadline_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "latest_eval": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ProductionEvaluation"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "missing_items": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "inspection_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 0
+          },
+          "round_no": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "active_receipts": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "format": "uuid"
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "受理成功不表示实物已收到。生产评估尚未齐全时可为空，前端进入人工待办。",
+        "required": [
+          "return_id",
+          "order_id",
+          "version",
+          "status",
+          "deadline_at",
+          "latest_eval",
+          "missing_items",
+          "inspection_ids",
+          "round_no",
+          "active_receipts"
+        ]
+      },
+      "Settlement": {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "CANCEL",
+              "FULFILL",
+              "COMPENSATE"
+            ]
+          },
+          "reference": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "event_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "expected_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "action",
+          "reference",
+          "event_id",
+          "expected_version",
+          "reason"
+        ]
+      },
+      "WeightResult": {
+        "type": "object",
+        "properties": {
+          "disposition": {
+            "enum": [
+              "OK",
+              "MANUAL_REVIEW"
+            ]
+          },
+          "net_g": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "net_g",
+          "disposition"
+        ]
+      },
+      "Weight": {
+        "type": "object",
+        "properties": {
+          "gross_weight_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "packaging_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "ice_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "other_tare_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "net_weight_g": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "has_ice_pack": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "weighed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "tare_source": {
+            "type": "string",
+            "enum": [
+              "MEASURED",
+              "UNKNOWN",
+              "NOT_APPLICABLE"
+            ]
+          },
+          "weighing_trace_json": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Point"
+            },
+            "minItems": 0
+          },
+          "weight_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "lock_seq": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "tare_record_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "克数非负且至多三位小数。组合值按整数毫克复算，未知不得被减成零。没有有效锁定事件的手工称量需要单独审核。",
+        "required": [
+          "gross_weight_g",
+          "packaging_g",
+          "ice_g",
+          "other_tare_g",
+          "net_weight_g",
+          "has_ice_pack",
+          "weighed_at",
+          "tare_source",
+          "weighing_trace_json",
+          "weight_version",
+          "lock_seq",
+          "tare_record_id"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "has_ice_pack": {
+                  "const": false
+                }
+              },
+              "required": [
+                "has_ice_pack"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ice_g": {
+                  "const": 0
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "has_ice_pack": {
+                  "const": true
+                }
+              },
+              "required": [
+                "has_ice_pack"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ice_g": {
+                  "anyOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "has_ice_pack": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "has_ice_pack"
+              ]
+            },
+            "then": {
+              "properties": {
+                "ice_g": {
+                  "type": "null"
+                },
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "gross_weight_g": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "gross_weight_g"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "packaging_g": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "packaging_g"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "ice_g": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "ice_g"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "other_tare_g": {
+                  "type": "null"
+                }
+              },
+              "required": [
+                "other_tare_g"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "tare_source": {
+                  "const": "UNKNOWN"
+                }
+              },
+              "required": [
+                "tare_source"
+              ]
+            },
+            "then": {
+              "properties": {
+                "net_weight_g": {
+                  "type": "null"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "Point": {
+        "type": "object",
+        "properties": {
+          "ts_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "weight_g": {
+            "type": "number"
+          },
+          "stable": {
+            "type": "boolean"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "device_seq": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "mono_ms": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "device_stable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "window_epoch": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "seq 为会话顺序。mono_ms 只在同一启动世代可比较。无稳定标志的设备填 null。stable 是软件状态，不能反过来作为硬件稳定输入。",
+        "required": [
+          "ts_ms",
+          "weight_g",
+          "stable",
+          "seq",
+          "device_seq",
+          "mono_ms",
+          "device_stable",
+          "window_epoch"
+        ]
+      },
+      "ProductionEvaluation": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/ReturnRiskEvaluation"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "is_shadow_mode": {
+                "const": false
+              }
+            }
+          }
+        ],
+        "description": "正式查询、缓存与通知必须拒绝影子投影。"
+      },
+      "ReturnRiskEvaluation": {
+        "type": "object",
+        "properties": {
+          "eval_id": {
+            "type": "string",
+            "minLength": 1,
+            "format": "uuid"
+          },
+          "return_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "order_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "APPLICATION",
+              "ARRIVAL",
+              "AFTER_INSPECTION"
+            ]
+          },
+          "cutoff_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "input_sha256": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "policy_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "model_version": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1
+          },
+          "rule_hits": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RuleHit"
+            },
+            "minItems": 0
+          },
+          "graph_metrics": {
+            "$ref": "#/components/schemas/GraphMetrics"
+          },
+          "iforest_score": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "lgbm_fraud_prob": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          },
+          "final_risk_score": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "AUTO_APPROVE",
+              "MANUAL_REVIEW",
+              "INSPECT_FIRST"
+            ],
+            "description": "仅建议。默认不调用平台执行。"
+          },
+          "is_shadow_mode": {
+            "type": "boolean"
+          },
+          "human_label": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "NORMAL",
+              "SWAP_FRAUD",
+              "REFUND_ONLY_ABUSE",
+              "LOGISTICS_DAMAGE",
+              null
+            ]
+          },
+          "reason_codes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outcome": {
+                  "type": "string",
+                  "enum": [
+                    "CHECKED",
+                    "NOT_APPLICABLE",
+                    "MISSING",
+                    "UNAPPROVED"
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "code",
+                "outcome",
+                "reason"
+              ]
+            },
+            "minItems": 0
+          },
+          "fact_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 0,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "对外审核接口只提供生产评估，影子记录单独授权读取。",
+        "required": [
+          "eval_id",
+          "return_id",
+          "order_id",
+          "stage",
+          "cutoff_at",
+          "input_sha256",
+          "policy_version",
+          "model_version",
+          "rule_hits",
+          "graph_metrics",
+          "iforest_score",
+          "lgbm_fraud_prob",
+          "final_risk_score",
+          "decision",
+          "is_shadow_mode",
+          "human_label",
+          "reason_codes",
+          "checks",
+          "fact_ids"
+        ]
+      },
+      "RuleHit": {
+        "type": "object",
+        "properties": {
+          "rule_code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          },
+          "score_delta": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "rule_code",
+          "reason",
+          "score_delta"
+        ]
+      },
+      "GraphMetrics": {
+        "type": "object",
+        "properties": {
+          "cluster_size": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "shared_addr_accounts_7d": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "shared_device_accounts": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "snapshot_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "minLength": 1,
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false,
+        "description": "未启用不填零。截断时不加图分。",
+        "required": [
+          "cluster_size",
+          "shared_addr_accounts_7d",
+          "shared_device_accounts",
+          "truncated",
+          "snapshot_at"
+        ]
+      }
+    }
+  }
+}

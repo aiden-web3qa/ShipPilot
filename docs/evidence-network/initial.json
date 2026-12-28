@@ -1,0 +1,21 @@
+{
+  "fleet_browser_http": [
+    [
+      401,
+      "/lab/state"
+    ]
+  ],
+  "previous_browser_passed": false,
+  "logout_race_retested": true,
+  "sole_cause_confirmed": false,
+  "single_sync_initial": "A one-off poll did not lease the job. Original timing not recorded.",
+  "continuous_node_retest": "PASS",
+  "delayed_poll_retest": "Offline after 11 s without heartbeat. Pickup after heartbeat and supervisor closure.",
+  "installed_first_run": "203 passed, 1 NET_DIRECTORY during simultaneous SQLite access",
+  "sidecar_regression_tests": 6,
+  "installed_second_run": "209 passed, 1 invalid JSON in unknown-route check",
+  "transport_regression_tests": 3,
+  "early_exchange_error": "Missing store.verify during integration",
+  "retake": "tests/network.xml",
+  "test_fixture": "Corrected the initial node readiness check for an empty error field"
+}

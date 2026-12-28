@@ -1,0 +1,8 @@
+{
+  "simulated": true,
+  "passed": true,
+  "action": "SIMULATED_INTERRUPTION",
+  "reclosed": true,
+  "anchored": 63,
+  "production_open": false
+}

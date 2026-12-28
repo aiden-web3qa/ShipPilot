@@ -1,0 +1,40 @@
+{
+  "evidence_id": "915124b7-6cd1-4c49-8807-a9b876044d3b",
+  "staged_at_interruption": 2,
+  "restored": [
+    {
+      "evidence_id": "915124b7-6cd1-4c49-8807-a9b876044d3b",
+      "station": "*",
+      "reason": "CLEANUP_RESTORED",
+      "previous": "STAGED"
+    }
+  ],
+  "restarted": [
+    {
+      "evidence_id": "915124b7-6cd1-4c49-8807-a9b876044d3b",
+      "station": "*",
+      "reason": "CLEANUP_FINISHED",
+      "previous": "CONFIRMED"
+    }
+  ],
+  "ledger": [
+    {
+      "batch": "4d7223e9-6de3-4a42-a8d8-f6a30f41be75",
+      "state": "CANCELLED"
+    },
+    {
+      "batch": "b472c992-11e1-4688-8bae-43ec22cc56d7",
+      "state": "FINISHED"
+    }
+  ],
+  "released_bytes": 68432,
+  "remaining": [
+    false,
+    false,
+    false,
+    false,
+    true,
+    true,
+    true
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "version": "shift-v1",
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "routes": [
+    "GET /shift/state",
+    "GET /shift/report",
+    "GET /shift/chain",
+    "POST /shift/actions"
+  ],
+  "scope": [
+    "DEMO",
+    "SHOP-A",
+    "WH1"
+  ],
+  "stations": [
+    "ST-03",
+    "RC-02"
+  ],
+  "roles": [
+    "SUPERVISOR"
+  ],
+  "action_keys": [
+    "station",
+    "revision",
+    "action"
+  ],
+  "actions": {
+    "ALERT": [
+      "kind"
+    ],
+    "CLAIM": [],
+    "CHECK": [
+      "scenario"
+    ],
+    "RESUME": [],
+    "HANDOVER": [],
+    "ACCEPT": [],
+    "CANCEL": []
+  },
+  "kinds": [
+    "CAMERA",
+    "BINDING",
+    "BACKLOG"
+  ],
+  "ttl_s": 300,
+  "archive_sha256": "5bfd4c1cc2b84a5a114cbb2ec1386d0987c112cd462acfdb2932195c241f34bb"
+}

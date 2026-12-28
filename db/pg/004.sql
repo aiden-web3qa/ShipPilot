@@ -1,0 +1,22 @@
+-- D16-D18. Manifest and binding have separate lifetimes.
+BEGIN;
+SET LOCAL search_path=ship_p1,pg_catalog;
+ALTER TABLE evidence ADD COLUMN issue jsonb;
+ALTER TABLE receipt ADD COLUMN frozen_version bigint NOT NULL DEFAULT 1;
+CREATE UNIQUE INDEX evidence_session ON evidence (tenant_id, station_id, (manifest->>'session_id'));
+CREATE INDEX active_stage ON upload(tenant_id,evidence_id,asset_id,state);
+CREATE UNIQUE INDEX chosen_stage ON upload(tenant_id,asset_id) WHERE state='STORED';
+ALTER TABLE upload_part ADD COLUMN piece_id uuid;
+GRANT SELECT,INSERT ON evidence,binding,asset,upload,upload_part TO ship_api;
+GRANT SELECT ON receipt TO ship_api;
+GRANT UPDATE(integrity,issue) ON evidence TO ship_api;
+GRANT UPDATE(version_id,object_ref) ON asset TO ship_api;
+GRANT UPDATE(state,version_id) ON upload TO ship_api;
+GRANT UPDATE(etag,n_bytes,sha256,piece_id) ON upload_part TO ship_api;
+GRANT SELECT ON evidence,asset,upload,receipt TO ship_worker;
+GRANT UPDATE(integrity,version,issue) ON evidence TO ship_worker;
+GRANT UPDATE(verified_at) ON asset TO ship_worker;
+GRANT INSERT, UPDATE(signature_b64,signed_at) ON receipt TO ship_worker;
+GRANT INSERT ON outbox,job TO ship_worker;
+GRANT EXECUTE ON FUNCTION audit_prepare(),audit_append(bytea,text) TO ship_worker;
+COMMIT;

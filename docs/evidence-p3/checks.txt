@@ -1,0 +1,77 @@
+[regress3]
+PASS schema and FK
+PASS device sequence
+PASS one current weight
+PASS net mismatch
+PASS unknown tare
+PASS T04-01/02
+PASS T04-04
+PASS T04-05
+PASS tie up
+PASS 9 local examples. No device used.
+184 passed in 263.62s (0:04:23)
+PASS required case inventory 184
+PASS [('D01', 2), ('D02', 5), ('D03', 9), ('D04', 15), ('D05', 12), ('D06', 11), ('D07', 7), ('D08', 8), ('D09', 5), ('D10', 10), ('D11', 9), ('D12', 6), ('D13', 2), ('D14', 7), ('D15', 8), ('D16', 5), ('D17', 4), ('D18', 5), ('D19', 5), ('D20', 3), ('D21', 3), ('D22', 1), ('D23', 22), ('D24', 5), ('D25', 2), ('D26', 4), ('D27', 2), ('D28', 2), ('D29', 3), ('D30', 2)]
+PASS | RC-02 return receipt, BOUND, PARTIAL, RETURN_OPEN, verified, no horizontal overflow
+PASS | two browser contexts | receive v2, inspect v3, NEED_INFO v4, stale 409, hold
+PASS | damage, custody, opening, reweigh, unbound, dual approval
+PASS | event received, next page request interrupted, replayed on retry
+PASS | scoped feed, interrupted draft, review, preview PDF, revoke, switch shop, monitor
+PASS | Chrome 1360x900 / 375x812 | orders, lookup, two stations, offline/reconnect, walkthrough, replay 18/21, anchor, refresh, overflow, capture, tare, sealing, upload, receipt, refund and cancellation
+PASS trace [201, 409] [1800.0, None, 2100.0] 22 events
+cold1 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 8.3505, 'p95_ms': 9.637, 'max_ms': 14.014}
+cold2 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 15.7335, 'p95_ms': 18.028, 'max_ms': 20.338}
+warm1 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 3.9530000000000003, 'p95_ms': 5.207, 'max_ms': 6.272}
+warm2 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 8.0975, 'p95_ms': 10.314, 'max_ms': 26.165}
+4 passed in 63.75s (0:01:03)
+PASS inventory acceptance-extra30.json 4
+56 passed in 84.74s (0:01:24)
+PASS inventory acceptance-p2.json 56
+PASS 创建一期退件，收到推送，查询七日比例
+PASS 双字段一致，原图与局部放大
+PASS 独立双路比图及桌面宽度
+PASS 封签不同，保留人工意见
+PASS 窄屏关系来源及公共节点更正
+PASS 撤回留样并隐藏相关分值与图像
+PASS 重新载入后按快照还原人工意见及撤回状态
+PASS 补拍期间断开推送，轮询后恢复连接
+PASS 丢失 202 后原键查回，新版未沿用旧结论
+PASS 独立超时与停用分析后的人工入口
+PASS 本机 JPEG 上传，主动查看历史人工意见
+PASS 一期另窗撤销退件，二期同步清除封签、照片和历史视图
+PASS phase 2 with browser
+[legacy3done]
+PASS 创建一期退件，收到推送，查询七日比例
+PASS 双字段一致，原图与局部放大
+PASS 独立双路比图及桌面宽度
+PASS 封签不同，保留人工意见
+PASS 窄屏关系来源及公共节点更正
+PASS 撤回留样并隐藏相关分值与图像
+PASS 重新载入后按快照还原人工意见及撤回状态
+PASS 补拍期间断开推送，轮询后恢复连接
+PASS 丢失 202 后原键查回，新版未沿用旧结论
+PASS 独立超时与停用分析后的人工入口
+PASS 本机 JPEG 上传，主动查看历史人工意见
+PASS 一期另窗撤销退件，二期同步清除封签、照片和历史视图
+PASS | RC-02 return receipt, BOUND, PARTIAL, RETURN_OPEN, verified, no horizontal overflow
+PASS | two browser contexts | receive v2, inspect v3, NEED_INFO v4, stale 409, hold
+PASS | damage, custody, opening, reweigh, unbound, dual approval
+PASS | event received, next page request interrupted, replayed on retry
+PASS | scoped feed, interrupted draft, review, preview PDF, revoke, switch shop, monitor
+PASS | Chrome 1360x900 / 375x812 | orders, lookup, two stations, offline/reconnect, walkthrough, replay 18/21, anchor, refresh, overflow, capture, tare, sealing, upload, receipt, refund and cancellation
+[final3]
+36 passed in 210.93s (0:03:30)
+PASS inventory acceptance-p3.json 36
+PASS 创建模拟退件，复核页显示实时推送与同址比例 2 / 3
+PASS 手动画框、删框、采纳模型候选并提交初审
+PASS 独立复核不显示前一人的输入，分歧由品控主管裁定
+PASS 标注快照冻结，浏览器下载包含清单、图片和 YOLO 标签的 ZIP
+PASS 离线对照展示三组指标、分类召回、复现条件与未发布提示
+PASS 影子配对、登记待定标签、正式分值保持不变，模拟报告暂不放行
+PASS 停用影子仍保留旧结果，退出评估岗清空页面
+PASS 旧版清单签时超时，原签收有效，重试后模拟凭证核验通过
+PASS 复验同一凭证，拒绝错误摘要，原清单未变，可下载模拟验证包
+PASS 试用读取器、主动回退、新版启动失败回退，待传数量保持不变
+PASS 关系同窗核对、单案投影试读与旧读回退
+PASS 五个三期页签在 1360 和 390 像素宽度均无整页横向溢出，无浏览器错误或警告
+PASS phase 3 with browser

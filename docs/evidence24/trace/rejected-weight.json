@@ -1,0 +1,8 @@
+{
+  "code": "WEIGHT_MISMATCH",
+  "message": "WEIGHT_MISMATCH",
+  "field": "net_weight_g",
+  "request_id": "a8f12647-e46b-4a74-ba8b-447b080e14bb",
+  "retryable": false,
+  "current_version": null
+}

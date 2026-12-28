@@ -1,0 +1,1673 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "二期辅助复核接口",
+    "version": "2.0.0",
+    "description": "本机模拟环境。调用需传一期身份和 1.1 合同头。WebSocket 消息使用 Events。"
+  },
+  "security": [
+    {
+      "bearer": []
+    }
+  ],
+  "paths": {
+    "/v2/returns/{rid}/assist": {
+      "get": {
+        "operationId": "snapshot",
+        "summary": "查询任务与历史摘要",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询任务与历史摘要",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Snapshot"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/returns/{rid}/assist/events": {
+      "get": {
+        "operationId": "events",
+        "summary": "读取变更",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "required": false
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "读取变更",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Events"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/returns/{rid}/assist/photos": {
+      "post": {
+        "operationId": "submitPhoto",
+        "summary": "提交照片",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "已受理。收货岗或失效版本重试仅返回 Record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/Task"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Record"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Photo"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/returns/{rid}/assist/photos/{tid}": {
+      "get": {
+        "operationId": "photo",
+        "summary": "申请读取当前原图",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "tid",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "申请读取当前原图",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/returns/{rid}/assist/confirm": {
+      "post": {
+        "operationId": "confirm",
+        "summary": "保存人工核对记录",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "保存人工核对记录",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Task"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Confirm"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/returns/{rid}/assist/history/{tid}": {
+      "get": {
+        "operationId": "history",
+        "summary": "主管查阅历史分析",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "tid",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "主管查阅历史分析",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/History"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/returns/{rid}/assist/graph": {
+      "get": {
+        "operationId": "queryGraph",
+        "summary": "查询两跳关系",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "查询两跳关系",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Graph"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "correctGraph",
+        "summary": "登记更正",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "登记更正",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Graph"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Correction"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/returns/{rid}/assist/withdraw": {
+      "post": {
+        "operationId": "withdraw",
+        "summary": "撤回同店同批留样",
+        "parameters": [
+          {
+            "name": "rid",
+            "in": "path",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "X-Contract-Version",
+            "in": "header",
+            "schema": {
+              "const": "1.1",
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "required": true
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "撤回同店同批留样",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Withdrawn"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Withdraw"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Record": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "inspect_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "enum": [
+              "OCR",
+              "COMPARE"
+            ]
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "input_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "round_no": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "model_version": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deadline_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "elapsed_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "READY",
+              "FAILED",
+              "AI_TIMEOUT",
+              "MANUAL",
+              "SUPERSEDED"
+            ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "task_id",
+          "inspect_id",
+          "kind",
+          "case_version",
+          "input_version",
+          "round_no",
+          "revision",
+          "source_hash",
+          "model_version",
+          "attempts",
+          "accepted_at",
+          "deadline_at",
+          "elapsed_ms",
+          "status",
+          "reason"
+        ],
+        "additionalProperties": false
+      },
+      "Task": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "inspect_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "enum": [
+              "OCR",
+              "COMPARE"
+            ]
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "input_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "round_no": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "source_hash": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "model_version": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "accepted_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deadline_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "elapsed_ms": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "PENDING",
+              "READY",
+              "FAILED",
+              "AI_TIMEOUT",
+              "MANUAL",
+              "SUPERSEDED"
+            ]
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "manual": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "tracking": {
+                    "type": "string"
+                  },
+                  "seal": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "actor",
+                  "at",
+                  "reason",
+                  "tracking",
+                  "seal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OCR"
+              },
+              {
+                "$ref": "#/components/schemas/Comparison"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "picture": {
+            "type": "string"
+          },
+          "status_url": {
+            "type": "string"
+          },
+          "source": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "task_id",
+          "inspect_id",
+          "kind",
+          "case_version",
+          "input_version",
+          "round_no",
+          "revision",
+          "source_hash",
+          "model_version",
+          "attempts",
+          "accepted_at",
+          "deadline_at",
+          "elapsed_ms",
+          "status",
+          "reason",
+          "manual",
+          "result",
+          "picture",
+          "status_url",
+          "source"
+        ],
+        "if": {
+          "properties": {
+            "status": {
+              "const": "READY"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "result": {
+              "type": "object"
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "result": {
+              "type": "null"
+            }
+          }
+        }
+      },
+      "Snapshot": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "server_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "queue": {
+            "type": "string"
+          },
+          "paused": {
+            "type": "boolean"
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Record"
+            }
+          },
+          "OCR": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Task"
+              },
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "COMPARE": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Task"
+              },
+              {
+                "$ref": "#/components/schemas/Record"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "invalidations": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "return_id",
+          "seq",
+          "case_version",
+          "server_time",
+          "enabled",
+          "queue",
+          "paused",
+          "history",
+          "OCR",
+          "COMPARE",
+          "invalidations"
+        ]
+      },
+      "Events": {
+        "type": "object",
+        "properties": {
+          "return_id": {
+            "type": "string"
+          },
+          "seq": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "task_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "seq": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "task_id",
+                "seq",
+                "revision"
+              ]
+            }
+          }
+        },
+        "required": [
+          "return_id",
+          "seq",
+          "case_version",
+          "events"
+        ]
+      },
+      "Photo": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "enum": [
+              "OCR",
+              "COMPARE"
+            ]
+          },
+          "case_version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "previous": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "demo": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string",
+            "contentEncoding": "base64",
+            "minLength": 1,
+            "maxLength": 5592408
+          },
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "minItems": 4,
+            "maxItems": 4
+          },
+          "reference_seal": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "case_version",
+          "previous"
+        ],
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "demo"
+            ]
+          },
+          {
+            "required": [
+              "image"
+            ]
+          }
+        ],
+        "if": {
+          "properties": {
+            "kind": {
+              "const": "COMPARE"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "demo": {
+              "const": "product"
+            }
+          },
+          "not": {
+            "required": [
+              "reference_seal"
+            ]
+          }
+        },
+        "else": {
+          "properties": {
+            "demo": {
+              "enum": [
+                "match",
+                "mismatch",
+                "blur",
+                "glare",
+                "uncertain",
+                "flipped",
+                "leading"
+              ]
+            }
+          },
+          "not": {
+            "required": [
+              "box"
+            ]
+          }
+        }
+      },
+      "OCR": {
+        "type": "object",
+        "properties": {
+          "tracking": {
+            "$ref": "#/components/schemas/Field"
+          },
+          "seal": {
+            "$ref": "#/components/schemas/Field"
+          },
+          "quality": {
+            "type": "string"
+          },
+          "carrier": {
+            "type": "string"
+          },
+          "model_version": {
+            "type": "string"
+          },
+          "format_version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tracking",
+          "seal",
+          "quality",
+          "carrier",
+          "model_version",
+          "format_version"
+        ]
+      },
+      "Field": {
+        "type": "object",
+        "properties": {
+          "raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "barcode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "matched": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "reason": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "box": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "crop": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "raw",
+          "barcode",
+          "value",
+          "candidates",
+          "matched",
+          "confidence",
+          "reason",
+          "source",
+          "box",
+          "crop"
+        ]
+      },
+      "Comparison": {
+        "type": "object",
+        "properties": {
+          "comparison_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "space_id": {
+            "type": "string"
+          },
+          "source": {
+            "const": "SIMULATED"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "batch_id": {
+            "type": "string"
+          },
+          "packaging": {
+            "type": "string"
+          },
+          "shipment": {
+            "$ref": "#/components/schemas/Route"
+          },
+          "batch": {
+            "$ref": "#/components/schemas/Route"
+          },
+          "withdrawn": {
+            "type": "boolean"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        },
+        "required": [
+          "comparison_id",
+          "space_id",
+          "source",
+          "sku",
+          "batch_id",
+          "packaging",
+          "shipment",
+          "batch",
+          "withdrawn",
+          "images"
+        ]
+      },
+      "Route": {
+        "type": "object",
+        "properties": {
+          "cosine": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": -1,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "score": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sample_id": {
+                  "type": "string"
+                },
+                "cosine": {
+                  "type": "number"
+                },
+                "views": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "sources": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              },
+              "required": [
+                "sample_id",
+                "cosine",
+                "views",
+                "sources"
+              ]
+            }
+          }
+        },
+        "required": [
+          "cosine",
+          "score",
+          "count",
+          "reason",
+          "samples"
+        ]
+      },
+      "Graph": {
+        "type": "object",
+        "properties": {
+          "generation": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "simulated": {
+            "const": true
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "window_start": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "metrics": {
+            "type": "object"
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "public": {
+                  "type": "boolean"
+                },
+                "target": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "label",
+                "public",
+                "target"
+              ]
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": "string"
+                },
+                "source_group": {
+                  "type": "string"
+                },
+                "first": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "last": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "date-time"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "orders": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "source",
+                "target",
+                "source_group",
+                "first",
+                "last",
+                "orders"
+              ]
+            }
+          },
+          "g01": {
+            "type": "object",
+            "properties": {
+              "eligible": {
+                "type": "boolean"
+              },
+              "points": {
+                "const": 0
+              },
+              "reason": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "eligible",
+              "points",
+              "reason"
+            ]
+          }
+        },
+        "required": [
+          "generation",
+          "simulated",
+          "as_of",
+          "window_start",
+          "truncated",
+          "metrics",
+          "nodes",
+          "edges",
+          "g01"
+        ]
+      },
+      "Correction": {
+        "type": "object",
+        "properties": {
+          "node_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "action": {
+            "enum": [
+              "PUBLIC",
+              "WRONG",
+              "BATCH"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "node_id",
+          "action",
+          "reason"
+        ]
+      },
+      "Confirm": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "tracking": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "seal": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "task_id",
+          "revision",
+          "tracking",
+          "seal",
+          "reason"
+        ]
+      },
+      "Withdraw": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "sample_id",
+          "reason"
+        ]
+      },
+      "Withdrawn": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string"
+          },
+          "withdrawn": {
+            "const": true
+          }
+        },
+        "required": [
+          "sample_id",
+          "withdrawn"
+        ]
+      },
+      "History": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "$ref": "#/components/schemas/Record"
+          },
+          "analysis": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "outcome": {
+                    "type": "string"
+                  },
+                  "payload": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/OCR"
+                      },
+                      {
+                        "$ref": "#/components/schemas/Comparison"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "outcome",
+                  "payload"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "manual": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "actor": {
+                    "type": "string"
+                  },
+                  "at": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "reason": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "tracking": {
+                    "type": "string"
+                  },
+                  "seal": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "actor",
+                  "at",
+                  "reason",
+                  "tracking",
+                  "seal"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "record",
+          "analysis",
+          "manual"
+        ]
+      },
+      "Problem": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "code",
+          "request_id"
+        ]
+      }
+    }
+  }
+}

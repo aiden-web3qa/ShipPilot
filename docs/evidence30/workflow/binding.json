@@ -1,0 +1,36 @@
+{
+  "result": {
+    "binding_request_id": "de0c9efb-1650-4705-a43e-18e91859bc7f",
+    "version": 2,
+    "evidence_id": "00000000-0000-4000-8000-000000000050",
+    "status": "RESOLVED",
+    "mapping_version": 1,
+    "applicant_ref": "lead",
+    "proposed": {
+      "reason": "查实破损面单",
+      "to_order_id": "O-2601",
+      "to_return_id": "R-01",
+      "to_package_id": "P-01",
+      "evidence_version": 1,
+      "from_mapping_version": null
+    },
+    "affected_returns": [
+      "R-01"
+    ],
+    "affected_exports": [
+      "11cf9d24-06d1-426f-bc60-9c430536b040"
+    ]
+  },
+  "export": {
+    "status": "REVOKED",
+    "export_id": "11cf9d24-06d1-426f-bc60-9c430536b040"
+  },
+  "delivery": {
+    "delivery_id": "b92b5f71-43a1-4c9a-b989-0457f902c608",
+    "correction_due": true
+  },
+  "grant": {
+    "grant_id": "9ab53ff7-a4be-4224-8b9a-0e934e471834",
+    "revoked_at": "2026-12-26 01:04:23.570086-08:00"
+  }
+}

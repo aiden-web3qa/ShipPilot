@@ -1,0 +1,49 @@
+{
+  "original": {
+    "address_accounts": 2,
+    "device_accounts": null,
+    "device_nodes": [],
+    "component_size": 2,
+    "ratio": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6666666666666666
+    }
+  },
+  "public": {
+    "address_accounts": null,
+    "device_accounts": null,
+    "device_nodes": [],
+    "component_size": 1,
+    "ratio": {
+      "numerator": null,
+      "denominator": null,
+      "value": null
+    }
+  },
+  "withdrawn": {
+    "address_accounts": null,
+    "device_accounts": null,
+    "device_nodes": [],
+    "component_size": 1,
+    "ratio": {
+      "numerator": null,
+      "denominator": null,
+      "value": null
+    }
+  },
+  "history": [
+    {
+      "action": "WRONG",
+      "at": "2026-12-26T10:48:40.742Z"
+    },
+    {
+      "action": "PUBLIC",
+      "at": "2026-12-26T10:48:40.760Z"
+    },
+    {
+      "action": "WITHDRAW",
+      "at": "2026-12-26T10:48:40.773Z"
+    }
+  ]
+}

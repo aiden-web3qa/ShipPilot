@@ -1,0 +1,145 @@
+{
+  "station": "ST-03",
+  "scenario": "SCALE_DRIFT",
+  "passed": false,
+  "simulated": true,
+  "issues": [
+    "后单 · 锁重偏差超限"
+  ],
+  "metrics": {
+    "orders": [
+      {
+        "binding_version": 2,
+        "first_ms": 13,
+        "issues": [],
+        "lock_at_ms": 1002,
+        "locked_g": 1910,
+        "reference_g": 1910,
+        "samples": 10,
+        "scan_ok": true,
+        "station": "ST-03",
+        "streams": {
+          "side": {
+            "bytes": 20116,
+            "frames": 13,
+            "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224",
+            "verified": true
+          },
+          "top": {
+            "bytes": 19552,
+            "frames": 13,
+            "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05",
+            "verified": true
+          }
+        },
+        "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+        "label": "前单",
+        "passed": true,
+        "binding_ok": true,
+        "boundary_ok": true,
+        "manifest_sha256": "b841aa36a140b46c6e48ad8b9a2a7b268698bbad041dbb6511d61f5a7cd35f98",
+        "seal": {
+          "binding_version": 2,
+          "first_ms": 13,
+          "identity": "9bce9421712bf307f1b8e410b20a6a7648ab5ef22657da0a6f4cf683cc434ab5",
+          "issues": [],
+          "lock_at_ms": 1002,
+          "locked_g": 1910,
+          "reference_g": 1910,
+          "samples": 10,
+          "scan_ok": true,
+          "station": "ST-03",
+          "streams": {
+            "side": {
+              "bytes": 20116,
+              "frames": 13,
+              "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224"
+            },
+            "top": {
+              "bytes": 19552,
+              "frames": 13,
+              "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05"
+            }
+          },
+          "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+        },
+        "lock_error_ms": 2,
+        "verified_files": 2
+      },
+      {
+        "binding_version": 2,
+        "first_ms": 13,
+        "issues": [
+          "锁重偏差超限"
+        ],
+        "lock_at_ms": 1002,
+        "locked_g": 2285,
+        "reference_g": 2280,
+        "samples": 10,
+        "scan_ok": true,
+        "station": "ST-03",
+        "streams": {
+          "side": {
+            "bytes": 20304,
+            "frames": 13,
+            "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7",
+            "verified": true
+          },
+          "top": {
+            "bytes": 20116,
+            "frames": 13,
+            "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243",
+            "verified": true
+          }
+        },
+        "trace_sha256": "296a2435cf64d38e09e78ed00a0fc24ed3b87bf29adf4922d85255fd2c19df0d",
+        "label": "后单",
+        "passed": false,
+        "binding_ok": true,
+        "boundary_ok": true,
+        "manifest_sha256": "8cd207a80d30f3604690987c14285d82cda3046dd1c8d663b57af5796bec8abe",
+        "seal": {
+          "binding_version": 2,
+          "first_ms": 13,
+          "identity": "e8cceaa4b1e6dc0c4609663c88c0b7a32c3ff463a57e5933c5c625dfa1e9ccfe",
+          "issues": [
+            "锁重偏差超限"
+          ],
+          "lock_at_ms": 1002,
+          "locked_g": 2285,
+          "reference_g": 2280,
+          "samples": 10,
+          "scan_ok": true,
+          "station": "ST-03",
+          "streams": {
+            "side": {
+              "bytes": 20304,
+              "frames": 13,
+              "sha256": "52031d53c3dcba4c805fea12fd04bc2dae081b6c0943f7f0675a731b5ad4d4f7"
+            },
+            "top": {
+              "bytes": 20116,
+              "frames": 13,
+              "sha256": "3a9b9bf564131dea0515cfb6e89e822a95fa1ffa4912d4c3c8580d00f146c243"
+            }
+          },
+          "trace_sha256": "296a2435cf64d38e09e78ed00a0fc24ed3b87bf29adf4922d85255fd2c19df0d"
+        },
+        "lock_error_ms": 2,
+        "verified_files": 2
+      }
+    ],
+    "quarantined": [
+      "后单"
+    ],
+    "boundary_ok": true,
+    "binding_ok": true,
+    "binding_version": 2,
+    "files_ok": true,
+    "verified_files": 4,
+    "expected_files": 4,
+    "worst_first_ms": 13,
+    "clock_limit_ms": 200
+  },
+  "summary": "保持停单，隔离异常材料，核对绑定与设备后重新试录。"
+}

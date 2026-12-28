@@ -1,0 +1,115 @@
+{
+  "group": "network",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "net-admin-hidden",
+    "net-opt-in",
+    "net-retains-local",
+    "net-scope",
+    "net-online",
+    "net-affected",
+    "net-bound",
+    "net-empty",
+    "net-offline-block",
+    "net-change-clears-input",
+    "net-invalid-label",
+    "net-assign",
+    "net-busy",
+    "net-no-cross-role-repeat",
+    "net-uncertain-lock",
+    "net-retry-identical",
+    "net-retry-single",
+    "net-transfer-target",
+    "net-board-1360",
+    "net-board-768",
+    "net-board-360",
+    "net-board-320",
+    "net-explicit-move",
+    "net-reason-required",
+    "net-reconfirm",
+    "net-move",
+    "net-independent-return",
+    "net-offline-incident",
+    "net-inspect-station",
+    "net-claim",
+    "net-no-early-close",
+    "net-alerts-1360",
+    "net-alerts-768",
+    "net-alerts-360",
+    "net-alerts-320",
+    "net-audit",
+    "net-no-false-receipt",
+    "net-stale-revision",
+    "net-concurrent-result",
+    "net-collapsed",
+    "net-no-poll-when-closed",
+    "net-reopen",
+    "net-view-leased",
+    "net-view-recording",
+    "net-view-hold",
+    "net-view-release",
+    "net-view-protection",
+    "net-view-receipt",
+    "net-view-unbound",
+    "net-view-pending",
+    "net-view-recovered",
+    "net-view-invalid",
+    "net-view-disabled",
+    "net-view-restored",
+    "net-private",
+    "net-gateway-only",
+    "net-http",
+    "net-script"
+  ],
+  "layouts": [
+    {
+      "p": "board",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "board",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "board",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "board",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "alerts",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "alerts",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "alerts",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "alerts",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "expected": [
+    [
+      409,
+      "/network/actions"
+    ]
+  ],
+  "errors": []
+}

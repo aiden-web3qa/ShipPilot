@@ -1,0 +1,38 @@
+[
+  {
+    "first_byte": 0,
+    "last_byte": 173126,
+    "bytes_sent": 173127,
+    "outcome": "DONE"
+  },
+  {
+    "first_byte": 10,
+    "last_byte": 93,
+    "bytes_sent": 84,
+    "outcome": "DONE"
+  },
+  {
+    "first_byte": 173077,
+    "last_byte": 173126,
+    "bytes_sent": 50,
+    "outcome": "DONE"
+  },
+  {
+    "first_byte": 51,
+    "last_byte": 173126,
+    "bytes_sent": 173076,
+    "outcome": "DONE"
+  },
+  {
+    "first_byte": 0,
+    "last_byte": 14663,
+    "bytes_sent": 14664,
+    "outcome": "DONE"
+  },
+  {
+    "first_byte": 0,
+    "last_byte": 173126,
+    "bytes_sent": 65536,
+    "outcome": "STOPPED"
+  }
+]

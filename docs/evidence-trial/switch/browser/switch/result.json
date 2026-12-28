@@ -1,0 +1,193 @@
+{
+  "group": "switch",
+  "fingerprint": "fb09bc97c87a624e36672ed6dcd42eebadd4a1c10ec05bbadc063f371f9e5e2e",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "switch-admin-entry",
+    "switch-second-entry",
+    "switch-service-no-entry",
+    "switch-state-denied",
+    "switch-pause-denied",
+    "switch-resume-denied",
+    "switch-plan-denied",
+    "switch-apply-denied",
+    "switch-cancel-denied",
+    "switch-rollback-denied",
+    "switch-report-denied",
+    "switch-recover-denied",
+    "switch-simulated-exclusive",
+    "switch-pinned",
+    "switch-all-original",
+    "switch-ready",
+    "switch-health",
+    "switch-stations",
+    "switch-unchanged-disabled",
+    "switch-no-fallback-yet",
+    "switch-no-report-yet",
+    "switch-second-same-revision",
+    "switch-cleared",
+    "switch-lock-choice",
+    "switch-invalid-short",
+    "switch-invalid-space",
+    "switch-invalid-line",
+    "switch-confirm-required",
+    "switch-halt-all",
+    "switch-subordinate-limited",
+    "switch-business-blocked",
+    "switch-business-reason",
+    "switch-stale-rejected",
+    "switch-stale-locked",
+    "switch-refresh-retry",
+    "switch-resume-all",
+    "switch-new-case",
+    "switch-case-visible",
+    "switch-local-pause",
+    "switch-failure-explained",
+    "switch-failure-auto-reset",
+    "switch-before-cancel",
+    "switch-after-cancel",
+    "switch-selection-1360",
+    "switch-selection-1024",
+    "switch-selection-768",
+    "switch-selection-360",
+    "switch-selection-320",
+    "switch-before-review",
+    "switch-plan-checkpoint",
+    "switch-mixed-target",
+    "switch-self-hidden",
+    "switch-halt-during-plan",
+    "switch-self-denied",
+    "switch-review-shared",
+    "switch-review-readonly",
+    "switch-review-target",
+    "switch-review-1360",
+    "switch-review-1024",
+    "switch-review-768",
+    "switch-review-360",
+    "switch-review-320",
+    "switch-applied",
+    "switch-before-preserved",
+    "switch-after-verified",
+    "switch-after-gates",
+    "switch-after-review",
+    "switch-report-enabled",
+    "switch-after-service",
+    "switch-after-ST-03",
+    "switch-after-RC-02",
+    "switch-new-business",
+    "switch-new-order-visible",
+    "switch-rollback-preserves-plan",
+    "switch-rollback-applied",
+    "switch-new-order-survives",
+    "switch-manual-retained",
+    "switch-manual-resumed",
+    "switch-simulation-explicit",
+    "switch-review-failure-known",
+    "switch-failed-candidate",
+    "switch-automatically-reverted",
+    "switch-failure-displayed",
+    "switch-failure-no-new-data-loss",
+    "switch-trace-preserved",
+    "switch-fallback-1360",
+    "switch-fallback-1024",
+    "switch-fallback-768",
+    "switch-fallback-360",
+    "switch-fallback-320",
+    "switch-report-signature",
+    "switch-report-bound",
+    "switch-report-no-secret",
+    "switch-no-uncaught-errors",
+    "switch-expected-conflicts",
+    "switch-no-unexpected-http-errors"
+  ],
+  "layouts": [
+    {
+      "p": "selection",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "selection",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "p": "selection",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "selection",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "selection",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "fallback",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "fallback",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "p": "fallback",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "fallback",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "fallback",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "expected": [
+    [
+      409,
+      "/v1/orders/events"
+    ],
+    [
+      409,
+      "/switch/actions"
+    ]
+  ],
+  "errors": []
+}

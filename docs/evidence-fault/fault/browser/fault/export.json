@@ -1,0 +1,138 @@
+{
+  "report": {
+    "revision": 5,
+    "isolated": [],
+    "alerts": [],
+    "pending": null,
+    "last": {
+      "components": [
+        "queue",
+        "model",
+        "graph",
+        "stamp"
+      ],
+      "at": "2026-12-27T12:17:21.392Z",
+      "checks": {
+        "queue": true,
+        "model": true,
+        "graph": true,
+        "stamp": true
+      },
+      "ok": true
+    },
+    "events": [
+      {
+        "action": "isolate",
+        "actor": "fault_admin",
+        "reason": "联动演练，暂停派发并转人工复核",
+        "at": "2026-12-27T12:17:07.287Z",
+        "components": [
+          "queue",
+          "model",
+          "graph",
+          "stamp"
+        ],
+        "checks": {},
+        "revision": 1,
+        "id": "",
+        "previous": ""
+      },
+      {
+        "action": "probe",
+        "actor": "fault_admin",
+        "reason": "单独核实本机模拟签时服务",
+        "at": "2026-12-27T12:17:14.813Z",
+        "components": [
+          "stamp"
+        ],
+        "checks": {
+          "stamp": true
+        },
+        "revision": 2,
+        "id": "042ed841c327494f8b5952ac75382771",
+        "previous": "0688c7598ada9eb64712a61f9703d0b5ede04509382419765ede04c8bfa44f9f"
+      },
+      {
+        "action": "cancel",
+        "actor": "fault_admin",
+        "reason": "保留隔离，待其他组件合并核查",
+        "at": "2026-12-27T12:17:15.103Z",
+        "components": [
+          "stamp"
+        ],
+        "checks": {},
+        "revision": 3,
+        "id": "042ed841c327494f8b5952ac75382771",
+        "previous": "137b300590075ffff2b0b5bbe36d880c3d31b7eef4ef19be05bb91d5052e526d"
+      },
+      {
+        "action": "probe",
+        "actor": "fault_admin",
+        "reason": "核对积压、人工补证和组件运行结果",
+        "at": "2026-12-27T12:17:18.457Z",
+        "components": [
+          "queue",
+          "model",
+          "graph",
+          "stamp"
+        ],
+        "checks": {
+          "queue": true,
+          "model": true,
+          "graph": true,
+          "stamp": true
+        },
+        "revision": 4,
+        "id": "4ebac0633aa74e769f873540587b1ded",
+        "previous": "896b1831ec376b3e4bebcff4c86df1166edf58425c668812aa955f9c88e9e499"
+      },
+      {
+        "action": "recover",
+        "actor": "fault_peer",
+        "reason": "复核人工处理记录与探测结果，逐项恢复",
+        "at": "2026-12-27T12:17:21.392Z",
+        "components": [
+          "queue",
+          "model",
+          "graph",
+          "stamp"
+        ],
+        "checks": {
+          "queue": true,
+          "model": true,
+          "graph": true,
+          "stamp": true
+        },
+        "revision": 5,
+        "id": "4ebac0633aa74e769f873540587b1ded",
+        "previous": "2cacf3371ca61fd59266c92b95d288af367cd9aa45a296f4cf474aea14170d9c"
+      }
+    ],
+    "format": "fault/1",
+    "scope": [
+      "DEMO",
+      "SHOP-A",
+      "WH1"
+    ],
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false,
+    "at": "2026-12-27T12:17:22.345Z",
+    "metrics": {
+      "available": true,
+      "waiting": 1,
+      "overdue": 0,
+      "due_soon": 0,
+      "oldest_minutes": 0,
+      "pending": 0,
+      "manual": 0,
+      "stamps": 0
+    },
+    "blockers": [],
+    "head": "9af699c95130ac73ee9d9f1c596bc2487f964bf4626685b9ea30ffbf8d716082"
+  },
+  "sha256": "efcddd23bedcac73ef48442800ab12a809187a07349218922721232f46951214",
+  "signature": "4c0f1ab8e234c4db53a73fa81f9514717a1a1cfadfdf117344ee49b66a3718e6e932bc186a932648f31f8473ba5401e74e3c16da7f330489c6b6d65877ad8e08",
+  "public_key": "647c2626711b4fcd96020ccdb80165ccb12615ac0992f81f20290b4d56169151",
+  "fingerprint": "5e178fd1d62006de7a7cf5d467145cd98c474481fdfca6a512dec07973f636cf"
+}

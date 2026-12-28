@@ -1,0 +1,41 @@
+{
+  "accepted": true,
+  "source": {
+    "schema_version": "1.0",
+    "manifest_version": 1,
+    "manifest_sha256": "c5b3ca9254d425c4b348066343a217525faf735bec86938d4b36cbb0979dd0c4",
+    "evidence_id": "ea559da5-9d98-423e-ad2e-bc9191cecea3",
+    "captured_at": "2026-12-24T11:33:18.776Z",
+    "clock_status": "UNKNOWN",
+    "received_at": "2026-12-25T11:43:18.776Z",
+    "receipt_id": "273d13f1-fe1d-4220-a920-5eb7b03a1cd6",
+    "key_id": "retired-1",
+    "receipt_type": "SERVER_SIGNED",
+    "receipt_verified": true,
+    "projection_version": "1.1",
+    "monotonic_known": null,
+    "gap_count": null,
+    "station_id": "ST-03",
+    "purpose": "SHIPMENT"
+  },
+  "proof": {
+    "simulated": true,
+    "issuer": "Ship Simulation Timestamp",
+    "policy": "1.3.6.1.4.1.32473.17.1",
+    "type": "SIMULATED_RFC3161",
+    "root_sha256": "8fe8c19dd8d567649d32925060514533cd3be6f75a47eabfdcde0080cd0bfc62",
+    "cert_sha256": "8e6d975d37531008e87f97638f2a814e7424de851346fb2c064526e580020e25",
+    "crl_next": "2027-01-02T11:43:18.000Z",
+    "verified_at": "2026-12-26T11:43:19.482Z",
+    "issued_at": "2026-12-26T11:43:19.442Z",
+    "serial": "340160824401330457743624388167165766823713541674",
+    "request_sha256": "b75c6a5798ca00b7b01e1477bb0fee987cca31a0dbe37ee73de4d47c71b7380d",
+    "response_sha256": "1df7d1add616bdda65b98858b9437e82db8d8834c33374a93c40558df277e15a",
+    "manifest_sha256": "c5b3ca9254d425c4b348066343a217525faf735bec86938d4b36cbb0979dd0c4",
+    "algorithm": "sha256",
+    "verified": true,
+    "third_party": false
+  },
+  "openssl": true,
+  "wrong_query": false
+}

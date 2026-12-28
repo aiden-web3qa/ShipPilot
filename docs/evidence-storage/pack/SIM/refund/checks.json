@@ -1,0 +1,64 @@
+{
+  "archive_pin": "54f51fc3d93d1519502bc60638fc37638822b6cc9f4ccfcc3af4d3613d0fc9d0",
+  "receiver_pin": "b2d1943b0780c590f2f14d34684be5458b81adafb2fd2ab96bde6a404c30abb7",
+  "meta": {
+    "simulation": true,
+    "production_open": false,
+    "field_signed": false,
+    "reference": "AB12C3D4",
+    "revision": 3,
+    "platform": "SIM",
+    "version": "SIM-1",
+    "expires_at": "2030-01-01T00:00:00.000Z",
+    "mode": "ZIP",
+    "files": [
+      {
+        "name": "00-summary.pdf",
+        "source": "SUMMARY",
+        "mime": "application/pdf",
+        "bytes": 177790,
+        "sha256": "1ca3ee65fb0266b939395fecbfe6927affbc024c462586b0d6a179c9a7937573"
+      },
+      {
+        "name": "00-summary.png",
+        "source": "SUMMARY",
+        "mime": "image/png",
+        "bytes": 248506,
+        "sha256": "14a865386842b87a27eed29f50bf3c02532161b8b036e6ed13f5029d5f42f331"
+      },
+      {
+        "name": "01-shipment/ship.png",
+        "source": "SHIP_WEIGHT",
+        "mime": "image/png",
+        "bytes": 15428,
+        "sha256": "8fc523b5636ae3bb5e486dd671223b44a9e6d0762488b744dfb1f10615579aa5"
+      },
+      {
+        "name": "01-shipment/seal.png",
+        "source": "SHIP_SEAL",
+        "mime": "image/png",
+        "bytes": 2024,
+        "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+      },
+      {
+        "name": "01-shipment/ship.mp4",
+        "source": "SHIP_VIDEO",
+        "mime": "video/mp4",
+        "bytes": 18134,
+        "sha256": "fa252d080a40f1216278c0176e63d1621733695b66a1b502cf270f65c1b42d23"
+      }
+    ],
+    "sha256": "b3b74f01977a82cd65fe67a45eb51169135e5145f5cf95a8b2e0db1b170aac82",
+    "bytes": 463941,
+    "manifest_sha256": "61147d116453655d4b78bdfb055ddd024d6ec9e7a8b2252a922ef0a394e8e1f7",
+    "fingerprint": "54f51fc3d93d1519502bc60638fc37638822b6cc9f4ccfcc3af4d3613d0fc9d0",
+    "rule_sha256": "3793ed42e78f378adfe5c4d37dd43081b750cbe2dc7e66a7844e3b6f8c80d091",
+    "deliver": [
+      {
+        "name": "submission.zip",
+        "bytes": 463941,
+        "sha256": "b3b74f01977a82cd65fe67a45eb51169135e5145f5cf95a8b2e0db1b170aac82"
+      }
+    ]
+  }
+}

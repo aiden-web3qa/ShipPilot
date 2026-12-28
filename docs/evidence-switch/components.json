@@ -1,0 +1,104 @@
+[
+  {
+    "component": "service",
+    "manifests": [
+      "1.0",
+      "1.1"
+    ],
+    "min_disk_bytes": 33554432,
+    "peers": [
+      "v1",
+      "v2"
+    ],
+    "pg": [
+      13
+    ],
+    "queue": [
+      12
+    ],
+    "version": "v1",
+    "wire": [
+      1
+    ],
+    "sha256": "bf2509f5ccc8ed5d6a9bbbd9350fa417124b5134c8be9bb9d05bdec59ab0cb14",
+    "signer": "7b4bf7c218057ce4e06f7380aab57b92af81790c2530779b372142a7deb59a20",
+    "ok": true
+  },
+  {
+    "component": "service",
+    "manifests": [
+      "1.0",
+      "1.1"
+    ],
+    "min_disk_bytes": 33554432,
+    "peers": [
+      "v1",
+      "v2"
+    ],
+    "pg": [
+      13
+    ],
+    "queue": [
+      12
+    ],
+    "version": "v2",
+    "wire": [
+      1,
+      2
+    ],
+    "sha256": "d74e375500a62406399075a22e257218ce6c37932dbb73ce23071aa12a53400e",
+    "signer": "7b4bf7c218057ce4e06f7380aab57b92af81790c2530779b372142a7deb59a20",
+    "ok": true
+  },
+  {
+    "component": "edge",
+    "manifests": [
+      "1.0",
+      "1.1"
+    ],
+    "min_disk_bytes": 33554432,
+    "peers": [
+      "v1",
+      "v2"
+    ],
+    "pg": [
+      13
+    ],
+    "queue": [
+      12
+    ],
+    "version": "v1",
+    "wire": [
+      1
+    ],
+    "sha256": "3e04e4721010c61061b1865af67d2e568c5d858561e2fcfaa35a90deabb4479b",
+    "signer": "7b4bf7c218057ce4e06f7380aab57b92af81790c2530779b372142a7deb59a20",
+    "ok": true
+  },
+  {
+    "component": "edge",
+    "manifests": [
+      "1.0",
+      "1.1"
+    ],
+    "min_disk_bytes": 33554432,
+    "peers": [
+      "v1",
+      "v2"
+    ],
+    "pg": [
+      13
+    ],
+    "queue": [
+      12
+    ],
+    "version": "v2",
+    "wire": [
+      1,
+      2
+    ],
+    "sha256": "9bd66be5d7f6c151348c8270783de80ba81795453f442418994a5c78db4512c2",
+    "signer": "7b4bf7c218057ce4e06f7380aab57b92af81790c2530779b372142a7deb59a20",
+    "ok": true
+  }
+]

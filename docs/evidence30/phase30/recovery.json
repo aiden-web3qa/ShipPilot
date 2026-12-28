@@ -1,0 +1,19 @@
+{
+  "checked": 7,
+  "receipts": 1,
+  "isolated": true,
+  "differences": [],
+  "unresolved": [],
+  "ledger_time": "2026-12-26T09:01:58.370Z",
+  "head_agrees": true,
+  "anchored": 41,
+  "old_grants_enabled": false,
+  "revoked_scopes": 1,
+  "restored_holds": 1,
+  "revocations": 1,
+  "tables": 47,
+  "backup_at": "2026-12-26T09:01:57.053Z",
+  "failure": "2026-12-26T09:01:58.392Z",
+  "isolated_ready": "2026-12-26T09:02:04.979Z",
+  "duration": 6.587
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "scenario": "W1",
+    "net": 1750,
+    "delta": 50.0,
+    "signed": 50.0,
+    "threshold": 82.0,
+    "points": 0,
+    "outcome": "CHECKED",
+    "reason": "未超过阈值"
+  },
+  {
+    "scenario": "W2",
+    "net": null,
+    "delta": null,
+    "signed": null,
+    "threshold": null,
+    "points": 0,
+    "outcome": "MISSING",
+    "reason": "缺少可复核净重"
+  },
+  {
+    "scenario": "W3",
+    "net": 1750,
+    "delta": 50.0,
+    "signed": 50.0,
+    "threshold": null,
+    "points": 0,
+    "outcome": "UNAPPROVED",
+    "reason": "没有唯一获准的分组"
+  },
+  {
+    "scenario": "W4",
+    "net": 1718,
+    "delta": 82.0,
+    "signed": 82.0,
+    "threshold": 82.0,
+    "points": 0,
+    "outcome": "CHECKED",
+    "reason": "未超过阈值"
+  },
+  {
+    "scenario": "W5",
+    "net": 1717,
+    "delta": 83.0,
+    "signed": 83.0,
+    "threshold": 82.0,
+    "points": 25,
+    "outcome": "CHECKED",
+    "reason": "减少量超过阈值"
+  },
+  {
+    "scenario": "W6",
+    "net": 1820,
+    "delta": 0.0,
+    "signed": -20.0,
+    "threshold": 82.0,
+    "points": 0,
+    "outcome": "CHECKED",
+    "reason": "退回净重增加，请核实原因"
+  },
+  {
+    "scenario": "W7",
+    "net": 940,
+    "delta": null,
+    "signed": null,
+    "threshold": null,
+    "points": 0,
+    "outcome": "NOT_APPLICABLE",
+    "reason": "范围不同，按行核查"
+  },
+  {
+    "scenario": "W8",
+    "net": null,
+    "delta": null,
+    "signed": null,
+    "threshold": null,
+    "points": 0,
+    "outcome": "NOT_APPLICABLE",
+    "reason": "仅退款无退件"
+  },
+  {
+    "scenario": "W9",
+    "net": 0,
+    "delta": 1800.0,
+    "signed": 1800.0,
+    "threshold": null,
+    "points": 0,
+    "outcome": "MISSING",
+    "reason": "空箱或无效净重，请核实"
+  },
+  {
+    "scenario": "W10",
+    "net": 1750,
+    "delta": 50.0,
+    "signed": 50.0,
+    "threshold": null,
+    "points": 0,
+    "outcome": "MISSING",
+    "reason": "必要影像缺失，只展示差额"
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "format": "endurance-rehearsal/1",
+  "stations": [
+    "ST-03",
+    "RC-02"
+  ],
+  "routes": [
+    "GET /endurance/state",
+    "GET /endurance/report",
+    "POST /endurance/actions"
+  ],
+  "roles": [
+    "SUPERVISOR"
+  ],
+  "common": [
+    "station",
+    "revision",
+    "action"
+  ],
+  "actions": {
+    "MODEL": [
+      "options",
+      "scenario"
+    ],
+    "SAMPLES": [
+      "scenario"
+    ],
+    "LEDGER": [],
+    "ALERT": [
+      "shift_revision"
+    ]
+  },
+  "limits": {
+    "orders_per_hour": [
+      1,
+      100
+    ],
+    "uplink_mbps": [
+      1,
+      100
+    ],
+    "free_gb": [
+      2,
+      1000
+    ]
+  },
+  "scenarios": {
+    "model": {
+      "NORMAL": "正常补传",
+      "FLAPPING": "复网后多次断连",
+      "LOW_DISK": "可用空间不足",
+      "SLOW_UPLINK": "上行不足",
+      "WRONG_RECEIPT": "回执错绑",
+      "SHIFT_GAP": "换班许可中断"
+    },
+    "samples": {
+      "NORMAL": "正常记录",
+      "MISSING_LINK": "缺少网络记录",
+      "SAMPLE_GAP": "采样缺口",
+      "COUNTER_RESET": "累计计数回退",
+      "NO_DRAIN": "积压未下降",
+      "LINK_FLAP": "断网期间短暂复网",
+      "CLOCK_JUMP": "系统时钟跳变",
+      "BYTE_MISMATCH": "字节收支不符"
+    }
+  },
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false
+}

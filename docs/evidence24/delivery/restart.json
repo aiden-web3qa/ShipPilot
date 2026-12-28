@@ -1,0 +1,335 @@
+[
+  {
+    "phase": "write",
+    "exit": 86,
+    "files": [
+      {
+        "asset_id": "5cd5f6b6-cd05-489d-a543-e1e146ad27d3",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/d5db7122-0131-46ee-a7d1-9203ebafcb8b/5cd5f6b6-cd05-489d-a543-e1e146ad27d3/5cd5f6b6-cd05-489d-a543-e1e146ad27d3.ts"
+      },
+      {
+        "asset_id": "0d7d085d-bc3c-4e6d-8c0c-bb56017a9110",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/d5db7122-0131-46ee-a7d1-9203ebafcb8b/0d7d085d-bc3c-4e6d-8c0c-bb56017a9110/0d7d085d-bc3c-4e6d-8c0c-bb56017a9110.ts"
+      },
+      {
+        "asset_id": "987b6b0f-6ea9-4496-8c5f-e3539fc30859",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/d5db7122-0131-46ee-a7d1-9203ebafcb8b/987b6b0f-6ea9-4496-8c5f-e3539fc30859/987b6b0f-6ea9-4496-8c5f-e3539fc30859.ts"
+      },
+      {
+        "asset_id": "9e18e2af-135c-4939-9783-f6a48cd1aa7f",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/d5db7122-0131-46ee-a7d1-9203ebafcb8b/9e18e2af-135c-4939-9783-f6a48cd1aa7f/9e18e2af-135c-4939-9783-f6a48cd1aa7f.ts"
+      }
+    ],
+    "issues": [
+      {
+        "station": "ST-03",
+        "evidence_id": "d5db7122-0131-46ee-a7d1-9203ebafcb8b",
+        "asset_id": "5cd5f6b6-cd05-489d-a543-e1e146ad27d3",
+        "path": "recordings/DEMO/ST-03/d5db7122-0131-46ee-a7d1-9203ebafcb8b/5cd5f6b6-cd05-489d-a543-e1e146ad27d3/5cd5f6b6-cd05-489d-a543-e1e146ad27d3.ts",
+        "reason": "RESIDUAL",
+        "derived": "5cd5f6b6-cd05-489d-a543-e1e146ad27d3.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "d5db7122-0131-46ee-a7d1-9203ebafcb8b",
+        "asset_id": "0d7d085d-bc3c-4e6d-8c0c-bb56017a9110",
+        "path": "recordings/DEMO/ST-03/d5db7122-0131-46ee-a7d1-9203ebafcb8b/0d7d085d-bc3c-4e6d-8c0c-bb56017a9110/0d7d085d-bc3c-4e6d-8c0c-bb56017a9110.ts",
+        "reason": "RESIDUAL",
+        "derived": "0d7d085d-bc3c-4e6d-8c0c-bb56017a9110.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "d5db7122-0131-46ee-a7d1-9203ebafcb8b",
+        "asset_id": "987b6b0f-6ea9-4496-8c5f-e3539fc30859",
+        "path": "recordings/DEMO/ST-03/d5db7122-0131-46ee-a7d1-9203ebafcb8b/987b6b0f-6ea9-4496-8c5f-e3539fc30859/987b6b0f-6ea9-4496-8c5f-e3539fc30859.ts",
+        "reason": "MISSING",
+        "derived": null
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "d5db7122-0131-46ee-a7d1-9203ebafcb8b",
+        "asset_id": "9e18e2af-135c-4939-9783-f6a48cd1aa7f",
+        "path": "recordings/DEMO/ST-03/d5db7122-0131-46ee-a7d1-9203ebafcb8b/9e18e2af-135c-4939-9783-f6a48cd1aa7f/9e18e2af-135c-4939-9783-f6a48cd1aa7f.ts",
+        "reason": "MISSING",
+        "derived": null
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "d5db7122-0131-46ee-a7d1-9203ebafcb8b",
+        "asset_id": null,
+        "path": null,
+        "reason": "INTERRUPTED",
+        "derived": null
+      }
+    ],
+    "state": "QUARANTINED",
+    "transfers": 0
+  },
+  {
+    "phase": "close",
+    "exit": 86,
+    "files": [
+      {
+        "asset_id": "6ed47771-5805-4fa4-9724-3cdf21b7d0cd",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/2ab7ca93-ee7a-48bb-877e-f745c08d4b5a/6ed47771-5805-4fa4-9724-3cdf21b7d0cd/6ed47771-5805-4fa4-9724-3cdf21b7d0cd.ts"
+      },
+      {
+        "asset_id": "39b23ce4-dff4-49e4-ade9-fadd50aed9b2",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/2ab7ca93-ee7a-48bb-877e-f745c08d4b5a/39b23ce4-dff4-49e4-ade9-fadd50aed9b2/39b23ce4-dff4-49e4-ade9-fadd50aed9b2.ts"
+      },
+      {
+        "asset_id": "6790b84d-9ff8-4f96-a3ce-6730482087da",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/2ab7ca93-ee7a-48bb-877e-f745c08d4b5a/6790b84d-9ff8-4f96-a3ce-6730482087da/6790b84d-9ff8-4f96-a3ce-6730482087da.ts"
+      },
+      {
+        "asset_id": "973716d1-8a8d-46dd-abe6-520af5df3869",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/2ab7ca93-ee7a-48bb-877e-f745c08d4b5a/973716d1-8a8d-46dd-abe6-520af5df3869/973716d1-8a8d-46dd-abe6-520af5df3869.ts"
+      }
+    ],
+    "issues": [
+      {
+        "station": "ST-03",
+        "evidence_id": "2ab7ca93-ee7a-48bb-877e-f745c08d4b5a",
+        "asset_id": "6ed47771-5805-4fa4-9724-3cdf21b7d0cd",
+        "path": "recordings/DEMO/ST-03/2ab7ca93-ee7a-48bb-877e-f745c08d4b5a/6ed47771-5805-4fa4-9724-3cdf21b7d0cd/6ed47771-5805-4fa4-9724-3cdf21b7d0cd.ts",
+        "reason": "RESIDUAL",
+        "derived": "6ed47771-5805-4fa4-9724-3cdf21b7d0cd.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "2ab7ca93-ee7a-48bb-877e-f745c08d4b5a",
+        "asset_id": "39b23ce4-dff4-49e4-ade9-fadd50aed9b2",
+        "path": "recordings/DEMO/ST-03/2ab7ca93-ee7a-48bb-877e-f745c08d4b5a/39b23ce4-dff4-49e4-ade9-fadd50aed9b2/39b23ce4-dff4-49e4-ade9-fadd50aed9b2.ts",
+        "reason": "RESIDUAL",
+        "derived": "39b23ce4-dff4-49e4-ade9-fadd50aed9b2.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "2ab7ca93-ee7a-48bb-877e-f745c08d4b5a",
+        "asset_id": "6790b84d-9ff8-4f96-a3ce-6730482087da",
+        "path": "recordings/DEMO/ST-03/2ab7ca93-ee7a-48bb-877e-f745c08d4b5a/6790b84d-9ff8-4f96-a3ce-6730482087da/6790b84d-9ff8-4f96-a3ce-6730482087da.ts",
+        "reason": "RESIDUAL",
+        "derived": "6790b84d-9ff8-4f96-a3ce-6730482087da.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "2ab7ca93-ee7a-48bb-877e-f745c08d4b5a",
+        "asset_id": "973716d1-8a8d-46dd-abe6-520af5df3869",
+        "path": "recordings/DEMO/ST-03/2ab7ca93-ee7a-48bb-877e-f745c08d4b5a/973716d1-8a8d-46dd-abe6-520af5df3869/973716d1-8a8d-46dd-abe6-520af5df3869.ts",
+        "reason": "RESIDUAL",
+        "derived": "973716d1-8a8d-46dd-abe6-520af5df3869.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "2ab7ca93-ee7a-48bb-877e-f745c08d4b5a",
+        "asset_id": null,
+        "path": null,
+        "reason": "INTERRUPTED",
+        "derived": null
+      }
+    ],
+    "state": "QUARANTINED",
+    "transfers": 0
+  },
+  {
+    "phase": "rename",
+    "exit": 86,
+    "files": [
+      {
+        "asset_id": "70ea2f9e-bf2d-437b-89eb-4b7ea7fd25ea",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/d4be8b17-c5ae-4934-afa8-164945272921/70ea2f9e-bf2d-437b-89eb-4b7ea7fd25ea/70ea2f9e-bf2d-437b-89eb-4b7ea7fd25ea.ts"
+      },
+      {
+        "asset_id": "2c1028c2-5629-4122-b5cc-04388c782fe6",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/d4be8b17-c5ae-4934-afa8-164945272921/2c1028c2-5629-4122-b5cc-04388c782fe6/2c1028c2-5629-4122-b5cc-04388c782fe6.ts"
+      },
+      {
+        "asset_id": "056d9119-61ee-4332-89f5-99f5438a5e50",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/d4be8b17-c5ae-4934-afa8-164945272921/056d9119-61ee-4332-89f5-99f5438a5e50/056d9119-61ee-4332-89f5-99f5438a5e50.ts"
+      },
+      {
+        "asset_id": "5aedcf80-a547-4b15-8daa-7fda16cc6004",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/d4be8b17-c5ae-4934-afa8-164945272921/5aedcf80-a547-4b15-8daa-7fda16cc6004/5aedcf80-a547-4b15-8daa-7fda16cc6004.ts"
+      }
+    ],
+    "issues": [
+      {
+        "station": "ST-03",
+        "evidence_id": "d4be8b17-c5ae-4934-afa8-164945272921",
+        "asset_id": "70ea2f9e-bf2d-437b-89eb-4b7ea7fd25ea",
+        "path": "recordings/DEMO/ST-03/d4be8b17-c5ae-4934-afa8-164945272921/70ea2f9e-bf2d-437b-89eb-4b7ea7fd25ea/70ea2f9e-bf2d-437b-89eb-4b7ea7fd25ea.ts",
+        "reason": "REHASHED_UNSEALED",
+        "derived": null
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "d4be8b17-c5ae-4934-afa8-164945272921",
+        "asset_id": "2c1028c2-5629-4122-b5cc-04388c782fe6",
+        "path": "recordings/DEMO/ST-03/d4be8b17-c5ae-4934-afa8-164945272921/2c1028c2-5629-4122-b5cc-04388c782fe6/2c1028c2-5629-4122-b5cc-04388c782fe6.ts",
+        "reason": "RESIDUAL",
+        "derived": "2c1028c2-5629-4122-b5cc-04388c782fe6.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "d4be8b17-c5ae-4934-afa8-164945272921",
+        "asset_id": "056d9119-61ee-4332-89f5-99f5438a5e50",
+        "path": "recordings/DEMO/ST-03/d4be8b17-c5ae-4934-afa8-164945272921/056d9119-61ee-4332-89f5-99f5438a5e50/056d9119-61ee-4332-89f5-99f5438a5e50.ts",
+        "reason": "RESIDUAL",
+        "derived": "056d9119-61ee-4332-89f5-99f5438a5e50.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "d4be8b17-c5ae-4934-afa8-164945272921",
+        "asset_id": "5aedcf80-a547-4b15-8daa-7fda16cc6004",
+        "path": "recordings/DEMO/ST-03/d4be8b17-c5ae-4934-afa8-164945272921/5aedcf80-a547-4b15-8daa-7fda16cc6004/5aedcf80-a547-4b15-8daa-7fda16cc6004.ts",
+        "reason": "RESIDUAL",
+        "derived": "5aedcf80-a547-4b15-8daa-7fda16cc6004.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "d4be8b17-c5ae-4934-afa8-164945272921",
+        "asset_id": null,
+        "path": null,
+        "reason": "INTERRUPTED",
+        "derived": null
+      }
+    ],
+    "state": "QUARANTINED",
+    "transfers": 0
+  },
+  {
+    "phase": "hash",
+    "exit": 86,
+    "files": [
+      {
+        "asset_id": "26e523d6-08bd-44fc-98fe-517a315c09b5",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/705fc84e-d13d-476d-99a5-899da0e61fa2/26e523d6-08bd-44fc-98fe-517a315c09b5/26e523d6-08bd-44fc-98fe-517a315c09b5.ts"
+      },
+      {
+        "asset_id": "846c2290-106b-4ddd-a665-e2d961ce189a",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/705fc84e-d13d-476d-99a5-899da0e61fa2/846c2290-106b-4ddd-a665-e2d961ce189a/846c2290-106b-4ddd-a665-e2d961ce189a.ts"
+      },
+      {
+        "asset_id": "0be5b699-f715-4c83-940a-a429f524ee18",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/705fc84e-d13d-476d-99a5-899da0e61fa2/0be5b699-f715-4c83-940a-a429f524ee18/0be5b699-f715-4c83-940a-a429f524ee18.ts"
+      },
+      {
+        "asset_id": "6d894eff-ed63-4b7d-a1da-d777c33b21ab",
+        "state": "EXPECTED",
+        "rel_path": "recordings/DEMO/ST-03/705fc84e-d13d-476d-99a5-899da0e61fa2/6d894eff-ed63-4b7d-a1da-d777c33b21ab/6d894eff-ed63-4b7d-a1da-d777c33b21ab.ts"
+      }
+    ],
+    "issues": [
+      {
+        "station": "ST-03",
+        "evidence_id": "705fc84e-d13d-476d-99a5-899da0e61fa2",
+        "asset_id": "26e523d6-08bd-44fc-98fe-517a315c09b5",
+        "path": "recordings/DEMO/ST-03/705fc84e-d13d-476d-99a5-899da0e61fa2/26e523d6-08bd-44fc-98fe-517a315c09b5/26e523d6-08bd-44fc-98fe-517a315c09b5.ts",
+        "reason": "REHASHED_UNSEALED",
+        "derived": null
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "705fc84e-d13d-476d-99a5-899da0e61fa2",
+        "asset_id": "846c2290-106b-4ddd-a665-e2d961ce189a",
+        "path": "recordings/DEMO/ST-03/705fc84e-d13d-476d-99a5-899da0e61fa2/846c2290-106b-4ddd-a665-e2d961ce189a/846c2290-106b-4ddd-a665-e2d961ce189a.ts",
+        "reason": "RESIDUAL",
+        "derived": "846c2290-106b-4ddd-a665-e2d961ce189a.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "705fc84e-d13d-476d-99a5-899da0e61fa2",
+        "asset_id": "0be5b699-f715-4c83-940a-a429f524ee18",
+        "path": "recordings/DEMO/ST-03/705fc84e-d13d-476d-99a5-899da0e61fa2/0be5b699-f715-4c83-940a-a429f524ee18/0be5b699-f715-4c83-940a-a429f524ee18.ts",
+        "reason": "RESIDUAL",
+        "derived": "0be5b699-f715-4c83-940a-a429f524ee18.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "705fc84e-d13d-476d-99a5-899da0e61fa2",
+        "asset_id": "6d894eff-ed63-4b7d-a1da-d777c33b21ab",
+        "path": "recordings/DEMO/ST-03/705fc84e-d13d-476d-99a5-899da0e61fa2/6d894eff-ed63-4b7d-a1da-d777c33b21ab/6d894eff-ed63-4b7d-a1da-d777c33b21ab.ts",
+        "reason": "RESIDUAL",
+        "derived": "6d894eff-ed63-4b7d-a1da-d777c33b21ab.ts.part.recovered.png"
+      },
+      {
+        "station": "ST-03",
+        "evidence_id": "705fc84e-d13d-476d-99a5-899da0e61fa2",
+        "asset_id": null,
+        "path": null,
+        "reason": "INTERRUPTED",
+        "derived": null
+      }
+    ],
+    "state": "QUARANTINED",
+    "transfers": 0
+  },
+  {
+    "phase": "commit",
+    "exit": 86,
+    "files": [
+      {
+        "asset_id": "7c054737-4d4a-4a0a-bcd1-d45dc51788c0",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/9fbfda5b-c3a9-40f4-8025-3c61a46bd94e/7c054737-4d4a-4a0a-bcd1-d45dc51788c0/7c054737-4d4a-4a0a-bcd1-d45dc51788c0.ts"
+      },
+      {
+        "asset_id": "8a8ae21f-e98d-4bd3-a97d-9f4174a5e968",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/9fbfda5b-c3a9-40f4-8025-3c61a46bd94e/8a8ae21f-e98d-4bd3-a97d-9f4174a5e968/8a8ae21f-e98d-4bd3-a97d-9f4174a5e968.ts"
+      },
+      {
+        "asset_id": "f71869bd-2dcb-4062-bc45-42030182ddff",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/9fbfda5b-c3a9-40f4-8025-3c61a46bd94e/f71869bd-2dcb-4062-bc45-42030182ddff/f71869bd-2dcb-4062-bc45-42030182ddff.ts"
+      },
+      {
+        "asset_id": "eeba7aa1-5f95-4f3f-a88f-1f851809ea2c",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/9fbfda5b-c3a9-40f4-8025-3c61a46bd94e/eeba7aa1-5f95-4f3f-a88f-1f851809ea2c/eeba7aa1-5f95-4f3f-a88f-1f851809ea2c.ts"
+      },
+      {
+        "asset_id": "06215ea8-a05e-4704-bc25-16fd99c7ed3c",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/9fbfda5b-c3a9-40f4-8025-3c61a46bd94e/06215ea8-a05e-4704-bc25-16fd99c7ed3c/06215ea8-a05e-4704-bc25-16fd99c7ed3c.png"
+      },
+      {
+        "asset_id": "5eda21a9-df1a-480a-bbd1-9d610059c42d",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/9fbfda5b-c3a9-40f4-8025-3c61a46bd94e/5eda21a9-df1a-480a-bbd1-9d610059c42d/5eda21a9-df1a-480a-bbd1-9d610059c42d.png"
+      },
+      {
+        "asset_id": "c0560340-007a-4e70-9ae0-e302e355298d",
+        "state": "HASHED",
+        "rel_path": "recordings/DEMO/ST-03/9fbfda5b-c3a9-40f4-8025-3c61a46bd94e/c0560340-007a-4e70-9ae0-e302e355298d/c0560340-007a-4e70-9ae0-e302e355298d.json"
+      }
+    ],
+    "issues": [
+      {
+        "station": "ST-03",
+        "evidence_id": "9fbfda5b-c3a9-40f4-8025-3c61a46bd94e",
+        "asset_id": null,
+        "path": null,
+        "reason": "INTERRUPTED",
+        "derived": null
+      }
+    ],
+    "state": "QUARANTINED",
+    "transfers": 0
+  }
+]

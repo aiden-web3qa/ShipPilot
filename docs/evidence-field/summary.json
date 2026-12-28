@@ -1,0 +1,55 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "passed": 1877,
+  "regression": 1692,
+  "added": 185,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": {
+    "v30": 184,
+    "extra30": 4,
+    "p2": 56,
+    "p3": 36,
+    "pilot": 47,
+    "shift": 49,
+    "rig": 103,
+    "endurance": 133,
+    "appeal": 149,
+    "workbench": 65,
+    "identity": 130,
+    "storage": 152,
+    "continuity": 149,
+    "switch": 152,
+    "trial": 106,
+    "fault": 119,
+    "readiness": 58,
+    "field": 185
+  },
+  "browser": {
+    "field": 31,
+    "identity": 129,
+    "manage": 12,
+    "layout": 25
+  },
+  "trial_inventory": "two synthetic cameras, serial simulation, no physical ports opened",
+  "reports": {
+    "ok": "60298567d7df3e482dd1e40419690074880818a307e1f07ca7c74afdcddd3830",
+    "failed": "66fa9d49c07ee4616db330db2b1f12c2e449a8e644837b85798e85a8abd328d1",
+    "drift": "d5111e3e396810714fd90fa5ee1ccee6542ef882a0bad493bd2a4a82acc80fcf"
+  },
+  "initial": {
+    "name": "test_D29_parallel_manual",
+    "suite": "v30",
+    "passed": 183,
+    "failed": 1,
+    "error": "httpx.ReadError [WinError 10054]",
+    "operation": "POST /v1/orders/events",
+    "root_cause_confirmed": false,
+    "standalone_repeats_passed": 3,
+    "suite_repeat_passed": 184
+  },
+  "installation_checked": true
+}

@@ -1,0 +1,206 @@
+{
+  "simulated": true,
+  "hubs": 4,
+  "checks": [
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    },
+    {
+      "business": "SKIP",
+      "hub": "PASS",
+      "hub-work": "PASS",
+      "hub-cert": "PASS",
+      "hub-backup": "PASS",
+      "hub-runtime": "PASS",
+      "hub-scm": "WARN",
+      "node": "SKIP"
+    }
+  ]
+}

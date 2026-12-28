@@ -1,0 +1,54 @@
+{
+  "version": "equipment-rehearsal/1",
+  "scope": [
+    "DEMO",
+    "SHOP-A",
+    "WH1"
+  ],
+  "stations": [
+    "ST-03",
+    "RC-02"
+  ],
+  "role": "SUPERVISOR",
+  "routes": [
+    "GET /rig/state",
+    "GET /rig/report",
+    "POST /rig/actions"
+  ],
+  "headers": {
+    "X-Contract-Version": "1.1",
+    "Idempotency-Key": "UUID for POST"
+  },
+  "keys": [
+    "station",
+    "revision",
+    "action"
+  ],
+  "actions": {
+    "ARM": [
+      "channels"
+    ],
+    "CHECK": [
+      "group",
+      "scenario"
+    ],
+    "REQUEST": [],
+    "APPROVE": [],
+    "STOP": [
+      "batch"
+    ]
+  },
+  "channels": [
+    2,
+    3,
+    4
+  ],
+  "ttl_s": 900,
+  "required": [
+    "io:NORMAL",
+    "video:NORMAL"
+  ],
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false
+}

@@ -1,0 +1,6 @@
+{
+  "key_id": "demo-693899a0313362b5",
+  "algorithm": "Ed25519",
+  "public_key_b64": "i/i91t3xcSLos3C2iB96SXWuHRz6tah1U2xF/j28WyQ=",
+  "description": "仅用于本版合成轨迹。此随包公钥不能用于业务验真或独立确定信任。"
+}

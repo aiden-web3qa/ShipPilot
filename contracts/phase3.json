@@ -1,0 +1,191 @@
+{
+  "version": "1.1",
+  "scope": {
+    "tenant": "DEMO",
+    "shop": "SHOP-A",
+    "warehouse": "WH1",
+    "simulation": true
+  },
+  "headers": {
+    "Authorization": "Bearer <role-token>",
+    "X-Contract-Version": "1.1",
+    "Idempotency-Key": "UUID for POST"
+  },
+  "routes": {
+    "GET /v3/labels": {
+      "roles": [
+        "REVIEWER",
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": "trial and datasets are supervisor-only"
+    },
+    "POST /v3/labels/samples": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": ""
+    },
+    "POST /v3/labels/policy": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [
+        "station",
+        "sku",
+        "revision",
+        "enabled",
+        "reason"
+      ],
+      "notes": ""
+    },
+    "POST /v3/labels/snapshots": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": ""
+    },
+    "GET /v3/labels/snapshots/{sid}.zip": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": "ZIP, re-checks source rights and revision"
+    },
+    "GET /v3/labels/{aid}": {
+      "roles": [
+        "REVIEWER",
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": ""
+    },
+    "POST /v3/labels/{aid}/hints": {
+      "roles": [
+        "REVIEWER"
+      ],
+      "body": [
+        "revision"
+      ],
+      "notes": ""
+    },
+    "POST /v3/labels/{aid}/corrections": {
+      "roles": [
+        "REVIEWER",
+        "SUPERVISOR"
+      ],
+      "body": [
+        "revision",
+        "action",
+        "reason"
+      ],
+      "notes": "SUBMIT by reviewer or RESOLVE by supervisor also require asset_id, source_version, source_hash, transform_id, boxes, whole, negative. Optional hint_id and elapsed_ms. REOPEN by supervisor."
+    },
+    "POST /v3/labels/{aid}/withdraw": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [
+        "revision",
+        "reason"
+      ],
+      "notes": ""
+    },
+    "GET /v3/quality": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": ""
+    },
+    "GET /v3/shadow": {
+      "roles": [
+        "EVALUATOR"
+      ],
+      "body": [],
+      "notes": ""
+    },
+    "POST /v3/shadow/labels": {
+      "roles": [
+        "EVALUATOR"
+      ],
+      "body": [
+        "eval_id",
+        "previous",
+        "label",
+        "reason",
+        "reference",
+        "platform"
+      ],
+      "notes": ""
+    },
+    "POST /v3/shadow/capture": {
+      "roles": [
+        "EVALUATOR"
+      ],
+      "body": [],
+      "notes": ""
+    },
+    "POST /v3/shadow/control": {
+      "roles": [
+        "EVALUATOR"
+      ],
+      "body": [
+        "action",
+        "revision"
+      ],
+      "notes": "STOP | SHADOW. ADVANCE returns 409."
+    },
+    "GET /v3/shadow/report": {
+      "roles": [
+        "EVALUATOR"
+      ],
+      "body": [],
+      "notes": ""
+    },
+    "GET /v3/timeproof": {
+      "roles": [
+        "REVIEWER",
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": "Optional query evidence_id, default legacy-10"
+    },
+    "POST /v3/timeproof": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [
+        "action",
+        "evidence_id"
+      ],
+      "notes": "submit | timeout | retry | verify | mismatch"
+    },
+    "GET /v3/timeproof/{eid}/bundle": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": "ZIP, verified simulation only"
+    },
+    "GET /v3/migration": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [],
+      "notes": ""
+    },
+    "POST /v3/migration": {
+      "roles": [
+        "SUPERVISOR"
+      ],
+      "body": [
+        "action",
+        "revision"
+      ],
+      "notes": "TRY | FAIL | ROLLBACK. COMPARE | CANARY | ROLLBACK_GRAPH also require rid."
+    }
+  }
+}

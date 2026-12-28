@@ -1,0 +1,28 @@
+{
+  "group": "floor",
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    "floor-scan-invalid",
+    "floor-long-frame-no-submit",
+    "floor-cancel-safe",
+    "floor-scanner-rearmed",
+    "floor-seal-reconciled",
+    "floor-new-box-rescan",
+    "floor-verified-after-drop",
+    "floor-lookup-receipt",
+    "floor-bounded-dom",
+    "floor-next-twelve",
+    "floor-find-outside-page",
+    "floor-receipts-locked",
+    "floor-receipts-same-request",
+    "floor-inspections-locked",
+    "floor-inspections-same-request",
+    "floor-inspection-once",
+    "floor-no-uncaught-errors",
+    "floor-no-http-errors"
+  ],
+  "layouts": [],
+  "errors": [],
+  "http": []
+}

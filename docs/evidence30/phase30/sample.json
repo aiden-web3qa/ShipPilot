@@ -1,0 +1,103 @@
+{
+  "summary": {
+    "return_id": "R-01",
+    "case_version": 4,
+    "expected_tracking_masked": [
+      "***016"
+    ],
+    "items": [
+      {
+        "evidence_id": "00000000-0000-4000-8000-000000000002",
+        "mapping_version": 1,
+        "completeness": "PARTIAL",
+        "assets": [
+          {
+            "asset_id": "00000000-0000-4000-8000-000000000003",
+            "asset_version": null,
+            "role": "TRACE",
+            "captured_at": "2026-12-01T01:00:00.000Z",
+            "available": false
+          }
+        ],
+        "missing": [
+          "FRAME",
+          "SEAL",
+          "VIDEO_TOP",
+          "VIDEO_SIDE",
+          "WEIGHT_REVIEW",
+          "GAPS"
+        ],
+        "gross_g": 2280,
+        "net_g": 1800,
+        "weight_version": 1,
+        "packaging_g": 180,
+        "ice_g": 300,
+        "other_tare_g": 0
+      },
+      {
+        "evidence_id": "00000000-0000-4000-8000-000000000005",
+        "mapping_version": 1,
+        "completeness": "PARTIAL",
+        "assets": [
+          {
+            "asset_id": "00000000-0000-4000-8000-000000000006",
+            "asset_version": null,
+            "role": "TRACE",
+            "captured_at": "2026-12-04T01:00:00.000Z",
+            "available": false
+          }
+        ],
+        "missing": [
+          "FRAME",
+          "SEAL",
+          "VIDEO_TOP",
+          "VIDEO_SIDE",
+          "RETURN_OPEN",
+          "WEIGHT_REVIEW",
+          "GAPS"
+        ],
+        "gross_g": 1910,
+        "net_g": 1750,
+        "weight_version": 1,
+        "packaging_g": 160,
+        "ice_g": 0,
+        "other_tare_g": 0
+      }
+    ],
+    "pending": [
+      {
+        "task_id": "9d978da2-2524-47f5-875b-2ca223f7280c",
+        "return_id": "R-01",
+        "local_ticket_id": null,
+        "due_at": "2026-12-06T04:00:00.000Z",
+        "owner_id": "reviewer",
+        "state": "OPEN",
+        "version": 1
+      }
+    ],
+    "active_fact_ids": []
+  },
+  "job": {
+    "export_id": "b8db72fd-d048-4798-be82-bc5c4ea7c4fc",
+    "snapshot_id": "a0adc475-acfb-43c4-86de-f9cb65dd5384",
+    "status": "QUEUED",
+    "zip_sha256": null,
+    "version": 1,
+    "blocking_reasons": [],
+    "expires_at": null
+  },
+  "result": {
+    "export_id": "b8db72fd-d048-4798-be82-bc5c4ea7c4fc",
+    "snapshot_id": "a0adc475-acfb-43c4-86de-f9cb65dd5384",
+    "status": "PREVIEW_ONLY",
+    "zip_sha256": null,
+    "version": 3,
+    "blocking_reasons": [
+      "MISSING_MEDIA",
+      "NEED_INFO",
+      "PLATFORM_NOT_VERIFIED",
+      "UNVERIFIED"
+    ],
+    "expires_at": "2026-12-27T09:01:15.256Z"
+  }
+}

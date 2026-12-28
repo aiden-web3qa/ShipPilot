@@ -1,0 +1,37 @@
+﻿手册编号,测试文件,测试函数,本机模拟结果,耗时（秒）
+T15-01,tests/p3_labels.py,test_T15_01_invalid_and_uncertain_cannot_train,通过,2.175
+T15-01,tests/p3_labels.py,test_T15_01_rotation_crop_and_yolo,通过,0.003
+T15-02,tests/p3_labels.py,test_T15_02_deleted_box_not_negative,通过,8.523
+T15-03,tests/p3_labels.py,test_T15_03_rights_split_withdraw_and_model_switch,通过,1.254
+T15-03,tests/p3_labels.py,test_T15_03_transitive_closure_and_holdout,通过,0.003
+T15-03,tests/p3_quality.py,test_T15_03_candidate_from_pixels,通过,0.336
+T15-03,tests/p3_quality.py,test_T15_03_rebuild_without_touching_live_files,通过,2.188
+T15-03,tests/p3_quality.py,test_T15_03_untrusted_model_and_rollback,通过,0.003
+T15-04,tests/p3_labels.py,test_T15_04_letterbox_and_invalid,通过,0.003
+T15-04,tests/p3_quality.py,test_T15_04_independent_onnx_parity,通过,2.139
+T15-05,tests/p3_labels.py,test_T15_05_two_writers_then_dispute,通过,0.274
+T16-01 / T16-05,tests/p3_shadow.py,test_T16_01_and_T16_05_high_shadow_only,通过,12.783
+T16-02,tests/p3_shadow.py,test_T16_02_cutoff_and_model,通过,0.459
+T16-02,tests/p3_shadow.py,test_T16_02_label_revisions,通过,1.321
+T16-02,tests/p3_shadow.py,test_T16_02_matrix_and_sampling,通过,0.187
+T16-03,tests/p3_shadow.py,test_T16_03_rollback_and_continue,通过,0.932
+T16-03,tests/p3_shadow.py,test_T16_03_stable_cohorts_and_failure,通过,0.008
+T16-03,tests/p3_shadow.py,test_T16_03_stop_before_switch_and_missing_values,通过,1.942
+T16-04,tests/p3_shadow.py,test_T16_04_incomplete_evidence,通过,0.582
+T16-04,tests/p3_shadow.py,test_T16_04_unreviewed_and_mismatched_cases,通过,0.189
+T17-01,tests/p3_timeproof.py,test_T17_01_bad_provider_answers,通过,0.359
+T17-01,tests/p3_timeproof.py,test_T17_01_delayed_recover_and_export,通过,7.644
+T17-02,tests/p3_migration.py,test_T17_02_preflight_and_recovery,通过,12.612
+T17-02,tests/p3_migration.py,test_T17_02_release_signature_and_queue_preservation,通过,5.898
+T17-03,tests/p3_migration.py,test_T17_03_failure_disables_pilot_and_emergency_stop,通过,2.394
+T17-03,tests/p3_migration.py,test_T17_03_graph_parity_with_retractions,通过,0.273
+T17-03,tests/p3_migration.py,test_T17_03_switch_and_rollback_http,通过,0.274
+T17-04,tests/p3_timeproof.py,test_T17_04_bound_phase1_receipt,通过,4.005
+T17-04,tests/p3_timeproof.py,test_T17_04_legacy_bytes_unchanged,通过,0.004
+T17-05,tests/p3_timeproof.py,test_T17_05_rotation,通过,1.874
+T18-01,tests/p3_runtime.py,test_T18_01_offline_to_signed_internal_export,通过,18.638
+T18-02,tests/p3_runtime.py,test_T18_02_clean_background_and_stop,通过,19.519
+T18-02,tests/p3_runtime.py,test_T18_02_queue_graph_model_tsa_outage,通过,25.951
+T18-03,tests/p3_recovery.py,test_T18_03_phase2_only,通过,16.680
+T18-03 / T18-05,tests/p3_recovery.py,test_T18_03_05_isolated_restore,通过,29.408
+T18-04,tests/p3_recovery.py,test_T18_04_swapped_references,通过,27.431

@@ -1,0 +1,24 @@
+{
+  "thursday": {
+    "address_accounts": 1,
+    "device_accounts": null,
+    "device_nodes": [],
+    "component_size": 3,
+    "ratio": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    }
+  },
+  "saturday": {
+    "address_accounts": 1,
+    "device_accounts": null,
+    "device_nodes": [],
+    "component_size": 2,
+    "ratio": {
+      "numerator": 1,
+      "denominator": 2,
+      "value": 0.5
+    }
+  }
+}
