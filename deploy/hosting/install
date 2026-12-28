@@ -1,0 +1,44 @@
+#!/bin/bash
+# Root-owned, verified release directory. No changes to other sites, ports or PostgreSQL clusters.
+set -euo pipefail
+umask 022
+app=/opt/shippilot
+cfg=/etc/shippilot
+cd "$(dirname "$0")/../.."
+here=$(pwd -P)
+[ "$(id -u)" = 0 ] && [[ "$here" =~ ^/opt/shippilot/releases/[0-9a-f]{12,40}$ ]] || exit 10
+for cmd in nginx ffprobe systemctl curl openssl runuser;do command -v "$cmd" >/dev/null;done
+[ -z "$(find "$here" \( ! -user root -o -perm /022 -o -type l \) -print -quit)" ] || exit 11
+[ -x "$2/initdb" ] && [[ "$2" =~ ^/usr/lib/postgresql/[0-9]+/bin$ ]] || exit 12
+[ -x /usr/bin/ffprobe ]
+"$1" -c 'import sys;assert sys.version_info[:2]==(3,12)'
+if [ ! -L "$app/current" ];then
+    [ ! -e "$app/current" ] && [ ! -e "$cfg" ] && [ ! -e /var/lib/shippilot ] && [ ! -e /etc/nginx/conf.d/shippilot.conf ] && [ ! -e /etc/systemd/system/shippilot.service ] || exit 13
+    if id shippilot &>/dev/null || ss -Htl 'sport = :17651' | grep -q .;then exit 14;fi
+    [[ "$3" =~ ^[a-z0-9.-]+$ ]]
+fi
+"$1" -m venv .venv
+.venv/bin/python -m pip install --disable-pip-version-check --only-binary=:all: -r requirements.lock
+.venv/bin/python -m pip check
+.venv/bin/python -B -c 'from pilot.hosted import domain;import sys;print(domain(sys.argv[1]))' "$3"
+chmod 0755 deploy/hosting/{control,reload}
+if [ -L "$app/current" ];then
+    echo "Candidate staged. Check the database version and backup before switching."
+    exit 0
+fi
+useradd --system --user-group --home-dir /var/lib/shippilot --shell /usr/sbin/nologin shippilot
+install -d -o root -g shippilot -m 0750 "$cfg"
+install -d -o shippilot -g shippilot -m 0700 /var/lib/shippilot
+install -d -m 0755 /var/lib/shippilot-acme
+umask 077
+openssl rand -hex 32 >"$cfg/guard"
+printf 'proxy_set_header X-Ship-Guard %s;\n' "$(cat "$cfg/guard")" >"$cfg/upstream.inc"
+printf 'disabled\n' >"$cfg/astra"
+printf 'P1_PG_BIN=%s\nP1_FFPROBE=/usr/bin/ffprobe\n' "$2" >"$cfg/runtime"
+printf '{"domain":"%s","daily":30,"allow":[],"tariff":null}\n' "$3" >"$cfg/site.json"
+chgrp shippilot "$cfg/site.json"
+chmod 0640 "$cfg/site.json"
+ln -s "$here" "$app/current"
+install -m 0644 deploy/hosting/shippilot{.service,-health.timer,-health.service} /etc/systemd/system/
+systemctl daemon-reload
+echo "Staged, not exposed. Review site.json, run control init and verify locally before enabling HTTPS."

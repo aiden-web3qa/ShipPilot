@@ -3,6 +3,7 @@ import {deferred} from "./deferred"
 import {computed,ref,onMounted,onUnmounted,watch} from 'vue'
 import {request,type Lab} from './session'
 import {desks,allowed,available,go,route,type Desk} from './workbench'
+const HostingDesk=deferred(()=>import('./HostingDesk.vue'))
 const OrderDesk=deferred(()=>import('./OrderDesk.vue'))
 const FloorDesk=deferred(()=>import('./FloorDesk.vue'))
 const ChainDesk=deferred(()=>import('./ChainDesk.vue'))
@@ -147,11 +148,12 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
         <p v-else>{{tips[desk]}}</p>
         <p>交接单只转交核对任务。未收到回执时先查原单，再决定是否补办。</p>
       </details>
-      <p v-if="offline" role="alert" class="warning" data-testid="wh-offline">浏览器报告网络已断开。本机服务可能仍可用，请核对待传与签收记录，保留原件。</p>
+      <p v-if="offline" role="alert" class="warning" data-testid="wh-offline">浏览器报告网络已断开。请核对待传与签收记录，保留原件。</p>
       <p v-if="connection"  role="alert" class="warning">{{connection}}</p>
       <FaultNotice v-if="secure&&lab.faults&&(can('service')||can('risk')||can('approve'))&&(desk==='service'||desk==='risk')" :desk="desk" :panel="panel"/>
       <div class="work-body" :key="visitId" :data-work="desk+'-'+panel">
-        <OrderDesk v-if="panel==='orders'&&secure&&lab.storage" :key="desk" :desk="desk" :lab="lab"/>
+        <HostingDesk v-if="lab.hosted&&desk==='manage'&&panel==='hosting'" />
+        <OrderDesk v-else-if="panel==='orders'&&secure&&lab.storage" :key="desk" :desk="desk" :lab="lab"/>
         <ChainDesk v-else-if="panel==='chain'&&secure&&lab.chain&&(desk==='shipping'||desk==='returns'||desk==='manage')" :key="desk" :lab="lab" :desk="desk"/>
         <TrialDesk v-else-if="panel==='trial'&&secure&&lab.trial" :key="desk" :desk="desk" @capture="change('capture')"/>
         <StampDesk v-else-if="desk==='manage'&&panel==='stamp'&&secure&&lab.storage&&lab.faults&&can('approve')"/>
@@ -163,6 +165,7 @@ onUnmounted(()=>{serial++;window.removeEventListener('online',linkState);window.
         <ManageDesk v-else :lab="lab" :panel="panel" @open="jump"/>
       </div>
       <footer v-if="panel==='chain'">仅用于隔离试运行。请勿录入个人信息或拍摄真实面单，离开工位前请退出登录。</footer>
+      <footer v-else-if="lab.hosted">业务记录与原件保存在服务器。设备及订单均为模拟数据，请勿录入个人信息。</footer>
       <footer v-else-if="lab.storage">业务记录与原件保存在本机。设备及订单为模拟数据，请勿录入个人信息。</footer>
       <footer v-else>模拟订单与设备仅供本机演练。关闭启动程序后清空业务数据，请勿录入个人信息。</footer>
     </main>

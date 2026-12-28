@@ -95,7 +95,7 @@ async function run(){
     const reveal=ai('reveal')
     await ai('frame').or(reveal).first().waitFor()
     if(await reveal.isVisible())await reveal.click()
-    check('local-barcode',(await ai('frame').innerText()).includes('本机条码'))
+    check('local-barcode',(await ai('frame').innerText()).includes('服务端条码'))
     check('no-product-guess',!(await ai('frame').innerText()).includes('品类'))
     await logout()
     await login('manage');await open();await expand()

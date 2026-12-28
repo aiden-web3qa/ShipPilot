@@ -24,6 +24,7 @@ type Route = {desk:Desk,panel:string,focusId?:string}
 export const roles = Object.keys(desks) as Desk[]
 export const route = ref<Route>()
 export const trialEnabled=ref(false)
+export const hosted=ref(false)
 export const chainEnabled=ref(false)
 export const chainStation=ref('')
 export const stampEnabled=ref(false)
@@ -46,6 +47,7 @@ export function available(d:Desk){
    if((d==='shipping'||d==='returns')&&can(d))panels.trial='我的班次'
  }
  if(stampEnabled.value&&d==='manage'&&can('approve'))panels.stamp='签收与签时'
+ if(hosted.value&&d==='manage'&&(can('manage')||can('ops')))panels.hosting='服务与费用'
  return panels
 }
 export function allowed(){return roles.filter(d=>Object.keys(available(d)).length)}

@@ -25,6 +25,7 @@ export const names:Record<string,string>={
  INTERRUPTED:'任务中断，未自动重发',FAILED:'识别未完成',USE:'与原图相符',CORRECT:'需要纠正',DISMISS:'不采用'
 }
 const hints:Record<string,string>={
+ MODEL_MISMATCH:'返回的模型不一致，本次结果未采用。',EFFORT_MISMATCH:'推理等级不符，本次结果未采用。',AI_COST:'月度预算不足或有待核对费用，请联系运维。',
  ...problems,AI_FIELDS:'请核对选择的图片与说明。',AI_CROP:'请调整裁剪范围，保留足够的画面。',AI_BUSY:'该售后已有识别任务，请稍后刷新。',
  AI_PREVIEW:'图片预览已变化，请重新选图。',AI_DENIED:'当前岗位没有此项权限。',AI_DISABLED:'云端识别未启用，可继续人工复核。',
  AI_PHOTO:'图片无法读取，请核对原件。',AI_IMAGE:'图片不在当前授权范围内。',AI_LIMIT:'图片过大，请减少选图或裁剪后重试。',

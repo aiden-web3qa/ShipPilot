@@ -1,0 +1,18 @@
+#!/bin/bash
+# Read only. Do not print any credentials, nginx configuration or unrelated site names.
+set -eu
+. /etc/os-release
+printf 'OS %s %s %s uid=%s\n' "$ID" "$VERSION_ID" "$(uname -m)" "$(id -u)"
+free -m | head -n 2
+df -h /opt /var/lib
+for name in nginx caddy apache2 docker traefik certbot python3 python3.12 uv ffprobe;do
+    command -v "$name" || true
+done
+for svc in nginx caddy apache2 docker shippilot certbot.timer;do
+    echo "$svc $(systemctl is-active "$svc" 2>/dev/null || :)"
+done
+for file in /opt/shippilot /etc/shippilot /var/lib/shippilot /etc/nginx/conf.d/shippilot.conf /usr/lib/postgresql/*/bin/initdb;do
+    if [ -e "$file" ];then echo "existing: $file";fi
+done
+ss -Htlpn '( sport = :80 or sport = :443 or sport = :17651 )' | cut -c1-135
+if [ "$(id -u)" != 0 ] && sudo -n true 2>/dev/null;then echo 'sudo available';fi

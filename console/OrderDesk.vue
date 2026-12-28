@@ -118,7 +118,7 @@ onMounted(()=>refresh())
    <form v-if="can('manage')" @submit.prevent="submit({action:'generate',seed,end_day:day})">
     <label>历史截止日期<input v-model="day" type="date" min="2020-01-01" :max="summary.day" required></label>
     <label>样本种子<input v-model.number="seed" type="number" min="1" max="999999" required></label>
-    <label class="consent"><input type="checkbox" v-model="generation" data-testid="trade-accept" required>已确认工位空闲，仅写入本机演练库</label>
+    <label class="consent"><input type="checkbox" v-model="generation" data-testid="trade-accept" required>已确认工位空闲，仅写入当前演练库</label>
     <button class="primary" data-testid="trade-generate" :disabled="busy||!generation||!!pending">生成 10 万笔订单</button>
    </form>
    <p v-else>请联系仓库主管首次生成数据，或切换到工位订单。</p>

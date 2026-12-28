@@ -162,13 +162,13 @@ def test_restore_including_feedback(desk, tmp_path):
 
 @pytest.fixture(autouse=True)
 def offline(monkeypatch):
-    monkeypatch.delenv("DEEPSEEK_API_KEY", raising=False)
+    monkeypatch.setattr(model,"_CREDENTIALS",None)
     monkeypatch.delenv("SHIP_AI_CLOUD", raising=False)
     monkeypatch.delenv("SHIP_AI_DAILY", raising=False)
 
 
 def activate(monkeypatch, daily="200"):
-    monkeypatch.setenv("DEEPSEEK_API_KEY", "local-fake")
+    monkeypatch.setattr(model,"_CREDENTIALS",("https://astra.invalid/v1/chat/completions","local-fake"))
     monkeypatch.setenv("SHIP_AI_CLOUD", "1")
     monkeypatch.setenv("SHIP_AI_DAILY", daily)
 
@@ -477,10 +477,10 @@ def test_bad_quota(monkeypatch, limit):
 
 def test_disabled(monkeypatch):
     assert model.settings()["limit"] == 30
-    monkeypatch.setenv("DEEPSEEK_API_KEY", "local-fake")
+    monkeypatch.setattr(model,"_CREDENTIALS",("https://astra.invalid/v1/chat/completions","local-fake"))
     assert not model.settings()["enabled"]
     monkeypatch.setenv("SHIP_AI_CLOUD", "1")
-    monkeypatch.delenv("DEEPSEEK_API_KEY")
+    monkeypatch.setattr(model,"_CREDENTIALS",None)
     with pytest.raises(model.ProviderError, match="DISABLED"):
         model.cloud([b"png"])
 
@@ -632,13 +632,14 @@ def test_wire_contains_only_previews(monkeypatch):
     assert result["tokens"] == 800 and result["frames"] == [good()]
     assert len(sent) == 1 and opts[0]["trust_env"] is False and opts[0]["follow_redirects"] is False
     req = sent[0]
-    assert req.method == "POST" and str(req.url) == "https://api.deepseek.com/chat/completions"
+    assert req.method == "POST" and str(req.url) == "https://astra.invalid/v1/chat/completions"
     assert req.headers["Authorization"] == "Bearer local-fake"
     payload = json.loads(req.content)
     system, query = payload["messages"]
     assert system == dict(role="system", content=model.SYSTEM)
     assert payload["model"] == model.MODEL and not payload["stream"]
-    assert set(payload) == {"model", "messages", "thinking", "response_format", "max_tokens", "stream"}
+    assert payload["model"]=="gpt-6.3-astra" and payload["reasoning_effort"]=="xhigh"
+    assert set(payload) == {"model", "messages", "reasoning_effort", "response_format", "max_tokens", "stream"}
     label, picture = query["content"]
     assert label == dict(type="text", text="共 1 图，按顺序只返回 JSON。")
     assert picture == dict(

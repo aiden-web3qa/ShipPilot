@@ -150,12 +150,12 @@ onUnmounted(()=>{live=false;clearTimeout(timer);clearPhotos()})
    <div class="vision-row">
     <label>识别方式<select v-model="mode" data-testid="ai-mode" :disabled="locked||reading" @change="agree=false">
      <option value="DEMO">本机模拟</option>
-     <option v-if="data.policy.authorized" value="CLOUD" :disabled="!data.policy.enabled">云端识别 · DeepSeek</option>
+     <option v-if="data.policy.authorized" value="CLOUD" :disabled="!data.policy.enabled">云端识别 · 6.3Astra</option>
     </select></label>
-    <small v-if="data.policy.authorized">{{data.policy.enabled?'今日云端已受理 '+data.policy.used+' / '+data.policy.limit+' 次':'云端未启用'}}</small>
+    <small v-if="data.policy.authorized">{{data.policy.enabled?'今日云端已受理 '+data.policy.used+' / '+data.policy.limit+' 次':'云端未启用或额度不足'}}</small>
    </div>
-   <p v-if="mode==='DEMO'" class="origin" data-testid="ai-demo">仅在本机检查亮度和读取演练条码，不会联网，也不判断品类和瑕疵。</p>
-   <p v-else class="origin">使用 {{data.policy.model}}。仅发送下方预览图，云端调用可能产生费用。请裁掉姓名、电话、地址、人脸和真实面单。</p>
+   <p v-if="mode==='DEMO'" class="origin" data-testid="ai-demo">仅核对亮度和演练条码，不调用云端模型，也不判断品类和瑕疵。</p>
+   <p v-else class="origin">使用 {{data.policy.model}}，推理等级极高。仅发送下方预览图，云端调用可能产生费用。请裁掉姓名、电话、地址、人脸和真实面单。</p>
    <label>本笔材料<select v-model="choice" data-testid="ai-photo" :disabled="locked||reading" @change="area=[0,0,100,100]">
     <option v-for="p in data.photos" :value="p.id" :key="p.id">{{names[p.origin]}} · {{p.label}} · 记录 {{p.version}}</option>
    </select></label>
@@ -177,7 +177,7 @@ onUnmounted(()=>{live=false;clearTimeout(timer);clearPhotos()})
     </figure>
    </div>
    <img v-if="focus" class="vision-focus" :src="focus" alt="当前预览图" data-testid="ai-image">
-   <label v-if="mode==='CLOUD'" class="vision-consent"><input v-model="agree" type="checkbox" data-testid="ai-consent" :disabled="locked||reading">我已逐图确认不含个人信息，授权本次发送这些预览图给 DeepSeek。</label>
+   <label v-if="mode==='CLOUD'" class="vision-consent"><input v-model="agree" type="checkbox" data-testid="ai-consent" :disabled="locked||reading">我已逐图确认不含个人信息，授权本次发送这些预览图给 6.3Astra。</label>
    <div class="vision-row">
     <button class="primary" data-testid="ai-start" :disabled="!canStart" @click="submit('start')">{{mode==='DEMO'?'开始本机模拟':'发送已确认图片'}}</button>
     <span v-if="busy" role="status">正在核对…</span>
@@ -207,7 +207,7 @@ onUnmounted(()=>{live=false;clearTimeout(timer);clearPhotos()})
       <p>表面 {{names[f.mark]}}{{f.zone!=='UNKNOWN'?'（'+names[f.zone]+'）':''}}　包装 {{names[f.package]}}</p>
       <p>可能原因 {{names[f.defect]}}　云端读码 {{f.code||'未可靠读出'}}</p>
      </template>
-     <p>本机条码 {{f.barcode||(f.scan==='MULTIPLE'?'多个条码，请裁剪':f.scan==='UNSUPPORTED'?'不支持此格式':'未可靠读出')}}</p>
+     <p>服务端条码 {{f.barcode||(f.scan==='MULTIPLE'?'多个条码，请裁剪':f.scan==='UNSUPPORTED'?'不支持此格式':'未可靠读出')}}</p>
      <button type="button" data-testid="ai-inspect" v-if="data.available&&data.photos.some(p=>p.id===entry?.sources[i].id)" @click="inspect(i)" :disabled="locked">核对图 {{i+1}} 的选区</button>
      <template v-if="zoom&&zoomIndex===i">
       <img class="vision-focus" :src="zoom.url" data-testid="ai-zoom" alt="当次识别所用的选区">

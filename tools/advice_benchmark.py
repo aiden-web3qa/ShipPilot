@@ -80,15 +80,12 @@ def measure(infer):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--cloud", action="store_true", help="Use three real provider requests with synthetic fixtures only"
-    )
-    args = parser.parse_args()
+    parser.parse_args()
     try:
-        result = measure(model.cloud if args.cloud else model.simulate)
+        result = measure(model.simulate)
     except model.ProviderError as exc:
         raise SystemExit(str(exc)) from None
-    print(json.dumps(dict(result, cloud=args.cloud), indent=2))
+    print(json.dumps(dict(result, cloud=False), indent=2))
 
 
 if __name__ == "__main__":

@@ -30,7 +30,7 @@ const headings={setup:'创建首个管理员',password:'设置个人密码',logi
      <p v-if="flow==='login'" class="forgot">忘记密码或账号被锁定，请联系账号管理员。</p>
    </div>
  </main>
- <p class="footnote">本机环境使用模拟订单与设备，请勿录入真实面单。</p>
+ <p class="footnote">当前环境使用模拟订单与设备，请勿录入真实面单。</p>
 </div>
 </template>
 <style scoped>

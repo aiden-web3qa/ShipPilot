@@ -1,0 +1,12 @@
+[Unit]
+Description=Check ShipPilot availability, certificate and local capacity
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/shippilot/current/deploy/hosting/control health
+TimeoutStartSec=50s
+NoNewPrivileges=yes
+ProtectSystem=strict
+PrivateTmp=yes
+ProtectHome=yes

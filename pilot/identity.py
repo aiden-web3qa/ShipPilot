@@ -25,7 +25,7 @@ async def parse(req):
     limit = (
         65536
         if req.url.path.startswith(
-            ("/identity/", "/fleet/", "/network/", "/chain/", "/orders/", "/advice/")
+            ("/identity/", "/hosting/", "/fleet/", "/network/", "/chain/", "/orders/", "/advice/")
         )
         else 12582912
     )
@@ -144,9 +144,16 @@ class Gateway:
         if self.dirty:
             project(self.env)
             self.dirty = False
+        repo = getattr(self.env,"repo",None)
+        hosted=getattr(repo,"site",None)
         if path == "/lab/state" and req.method == "GET":
-            return reply(snapshot(self.env, user))
-        repo = getattr(self.env, "repo", None)
+            state=snapshot(self.env,user)
+            if hosted:
+                state.update(hosted=True,continuity=False,switching=False,trial=False,faults=False)
+            return reply(state)
+        if hosted and path=="/hosting/state":
+            from pilot.hosted import operations
+            return reply(operations(repo,req,user,data))
         if repo and path.startswith("/advice/"):
             from pilot.advice_api import handle as advice
 

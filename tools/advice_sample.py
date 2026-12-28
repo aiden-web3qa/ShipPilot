@@ -1,4 +1,4 @@
-"""Opt-in cloud smoke test. Only the four built-in synthetic fixtures can be sent."""
+"""Offline smoke test. Cloud calls are reserved for the authenticated hosted workflow."""
 
 import argparse
 import base64
@@ -30,21 +30,18 @@ def samples():
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--cloud", action="store_true", help="Send one request of four synthetic images to DeepSeek"
-    )
-    args = parser.parse_args()
+    parser.parse_args()
     images = [model.jpeg(picture(base64.b64encode(raw).decode())[0], [0, 0, 100, 100]) for raw in samples()]
     start = time.monotonic()
     try:
-        result = (model.cloud if args.cloud else model.simulate)(images)
+        result = model.simulate(images)
     except model.ProviderError as error:
         raise SystemExit(str(error)) from None
     print(
         json.dumps(
             dict(
                 result,
-                cloud=args.cloud,
+                cloud=False,
                 simulated_input=True,
                 elapsed_ms=round(1000 * (time.monotonic() - start)),
                 prompt=model.PROMPT,

@@ -39,6 +39,7 @@ export async function request(path:string, auth?:Headers, body?:unknown,idempote
 export type Site = 'ST-03'|'RC-02'
 type Snapshot = {source_version:number,event_id:string, packages:{package_id:string,tracking_no:string,lines:{package_line_id:string}[]}[]}
 export type Lab = {
+  hosted?:boolean
   chain?:boolean,chain_station?:string,
   storage?:boolean,faults?:boolean,trial?:boolean,continuity?:boolean,switching?:boolean,reviewers?:string[],managers?:string[],pilot:boolean,phase3:boolean,phase2:boolean,pg:string,edge:number,orders:number,audit:number,sample:Snapshot,
   tape:{step:number,operationId:string,method:string,path:string,response:object}[],

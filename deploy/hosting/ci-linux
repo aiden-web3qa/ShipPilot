@@ -1,0 +1,39 @@
+#!/bin/bash
+# Only on a fresh GitHub-hosted VM. No DNS change, ACME order, or production credentials.
+set -euo pipefail
+[[ "$1" =~ ^[0-9a-f]{40}$ && "$2" == /opt/hostedtoolcache/Python/*/x64/bin/python* ]]
+[ "$(id -u)" = 0 ] && [ ! -e /etc/shippilot ] && [ ! -e /var/lib/shippilot ] && [ ! -e /opt/shippilot/current ]
+host=ship-ci.example.invalid
+cert=/etc/letsencrypt/live/$host
+[ ! -e "$cert" ]
+self=/opt/shippilot/releases/$1
+cd "$self"
+nginx -t
+systemctl start nginx
+bash deploy/hosting/install "$2" /usr/lib/postgresql/16/bin "$host"
+ctl=deploy/hosting/control
+"$ctl" init
+"$ctl" status
+"$ctl" challenge
+install -d /var/lib/shippilot-acme/.well-known/acme-challenge
+echo example-token >/var/lib/shippilot-acme/.well-known/acme-challenge/test
+curl -fsS --noproxy '*' --resolve "$host:80:127.0.0.1" "http://$host/.well-known/acme-challenge/test" | grep -qx example-token
+install -d -m 0700 "$cert"
+openssl req -x509 -nodes -newkey rsa:2048 -days 20 -subj "/CN=$host" -addext "subjectAltName=DNS:$host" -keyout "$cert/privkey.pem" -out "$cert/fullchain.pem" 2>/dev/null
+cp "$cert/fullchain.pem" "$cert/cert.pem"
+export CURL_CA_BUNDLE=$cert/fullchain.pem
+"$ctl" https
+"$ctl" health
+test "$(curl -sS --noproxy '*' --resolve "$host:80:127.0.0.1" -o /dev/null -w '%{http_code}' "http://$host/")" = 301
+test "$(curl -sS --noproxy '*' --resolve "$host:443:127.0.0.1" -o /dev/null -w '%{http_code}' "https://$host/identity/setup" -X POST)" = 403
+test "$(curl -sS --noproxy '*' -o /dev/null -w '%{http_code}' http://127.0.0.1:17651/)" = 403
+systemctl restart shippilot
+for n in $(seq 1 48);do
+    if "$ctl" health >/dev/null 2>&1;then
+        echo 'PASS Linux service, Nginx, local HTTPS, access control and restart'
+        systemctl stop shippilot-health.timer shippilot
+        exit 0
+    fi
+    sleep 3
+done
+exit 1

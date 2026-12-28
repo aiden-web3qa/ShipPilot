@@ -47,9 +47,8 @@ def walk(output):
     with (
         TemporaryDirectory(prefix="vision-") as folder,
         patch.object(model, "cloud", offline),
-        patch.dict(
-            os.environ, SHIP_AI_CLOUD="1", SHIP_AI_DAILY="1", DEEPSEEK_API_KEY="synthetic-test-only"
-        ),
+        patch.object(model,"_CREDENTIALS",("https://astra.invalid/v1/chat/completions","synthetic-test-only")),
+        patch.dict(os.environ, SHIP_AI_CLOUD="1", SHIP_AI_DAILY="1"),
     ):
         home = Path(folder)
         with locked(home), Repository(home).live() as env, serve(env.app) as url:

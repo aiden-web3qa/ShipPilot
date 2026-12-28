@@ -178,7 +178,7 @@ function record(id:string) {
     </p>
     <template v-if="panel==='overview'">
       <section data-testid="manage-overview">
-        <div class="spread"><h2>本店业务量</h2><span class="sub">{{lab.storage?'本机累计':'本次模拟会话累计'}} · {{localTime(data.at)}} 更新</span></div>
+        <div class="spread"><h2>本店业务量</h2><span class="sub">{{lab.hosted?'服务器累计':lab.storage?'本机累计':'本次模拟会话累计'}} · {{localTime(data.at)}} 更新</span></div>
         <dl class="figures">
           <div v-for="[label,value] in totals" :key="label">
             <dt>{{ label }}</dt><dd>{{ value }}</dd>
@@ -238,7 +238,7 @@ function record(id:string) {
     </template>
     <template v-else-if="panel==='stations'">
       <NetDesk v-if="secure && lab.storage && lab.net_enabled && can('manage')" />
-      <FleetDesk v-if="secure && lab.storage && can('manage')" />
+      <FleetDesk v-if="secure && !lab.hosted && lab.storage && can('manage')" />
       <div class="split">
         <section v-for="post in data.sites" :key="post.station" :data-testid="'device-'+post.station">
           <div class="spread"><h2>{{ sites[post.station] }} · {{ post.station }}</h2>
@@ -257,10 +257,10 @@ function record(id:string) {
           </dl>
         </section>
       </div>
-      <FieldRecord />
-      <LiveRecord v-if="secure && can('manage')" />
+      <FieldRecord v-if="!lab.hosted"/>
+      <LiveRecord v-if="!lab.hosted && secure && can('manage')" />
       <section>
-        <div class="spread"><h2>本机录像空间</h2><strong>{{ advice[data.storage.action] }}</strong></div>
+        <div class="spread"><h2>录像存储空间</h2><strong>{{ advice[data.storage.action] }}</strong></div>
         <p>可用 {{ (data.storage.free/1073741824).toFixed(1) }} GiB　·　已用 {{ data.storage.used_percent }}%</p>
         <p v-if="data.storage.seconds_left!=null">按本次采集峰值 {{ data.storage.write_bps.toLocaleString() }} 字节/秒估算，还可录制 {{ duration(data.storage.seconds_left) }}。已扣除最长一单和保留空间。</p>
         <p v-else>还没有录制速率记录，暂时无法估算剩余时长。</p>

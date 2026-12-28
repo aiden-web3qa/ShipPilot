@@ -1,5 +1,6 @@
 """On-demand, bounded visual checks, separate from the authoritative case workflow."""
 
+import sqlite3
 import threading
 from urllib.parse import urlencode
 from uuid import uuid4
@@ -133,6 +134,11 @@ def state(c, repo, ctx, rights):
             )
         )
     can_cloud = {"manage", "approve"} <= rights
+    meter=getattr(repo,"meter",None)
+    if meter and can_cloud:
+        totals=meter.summary()
+        if totals["blocked"]:
+            config["enabled"]=False
     return dict(
         oid=ctx["scope"][1],
         cid=ctx["scope"][2],
@@ -141,7 +147,7 @@ def state(c, repo, ctx, rights):
         available=allowed(repo) and not ctx["locked"],
         simulated_input=True,
         production_open=False,
-        policy=dict(**config, authorized=can_cloud, used=store.used(c) if can_cloud else None),
+        policy=dict(**config, authorized=can_cloud, used=max(store.used(c), totals["today"] if meter else 0) if can_cloud else None),
         photos=facts.available(ctx["events"], rights) if not ctx["locked"] else [],
         measures=facts.measures(ctx),
         jobs=jobs,
@@ -189,11 +195,23 @@ def work(repo, env, scope, job, mode, photos, token):
                     )
                     repo.change()
                     return
+        meter = getattr(repo,"meter",None) if mode=="CLOUD" else None
         try:
-            outcome = (model.cloud if mode == "CLOUD" else model.simulate)(photos)
+            if meter:
+                meter.book(job,model.settings()["limit"])
+            try:
+                outcome = (model.cloud if mode == "CLOUD" else model.simulate)(photos)
+            except Exception:
+                if meter:
+                    meter.finish(job,None,False)
+                raise
+            if meter:
+                meter.finish(job,outcome.get("usage"),True)
             for row, jpg in zip(outcome["frames"], photos, strict=True):
                 row["barcode"], row["scan"] = model.barcode(jpg)
             result = dict(result=outcome)
+        except Problem as exc:
+            result = dict(issue=exc.code)
         except model.ProviderError as exc:
             result = dict(issue=str(exc))
         except Exception:
@@ -235,6 +253,10 @@ def start_job(c, repo, ctx, events, rights, data):
         require(data["confirm"], 422, "AI_CONSENT")
         config = model.settings()
         require(config["enabled"], 409, "AI_DISABLED")
+        if getattr(repo,"meter",None):
+            totals=repo.meter.summary()
+            require(not totals["blocked"],429,"AI_COST")
+            require(totals["today"]<config["limit"],429,"AI_BUDGET")
         require(store.used(c) < config["limit"], 429, "AI_BUDGET")
     require(ctx["scope"] not in repo.advice_active.values(), 409, "AI_BUSY")
     require(len(repo.advice_active) < MAX_ACTIVE, 429, "AI_OVERLOAD")
@@ -246,6 +268,7 @@ def start_job(c, repo, ctx, events, rights, data):
         if (
             old["basis"] == ctx["basis"]
             and old["mode"] == mode
+            and old["model"]==(model.MODEL if mode=="CLOUD" else "simulator-1")
             and old["inputs"] == inputs
             and old["prompt"] == model.PROMPT
         ):
@@ -391,5 +414,5 @@ def handle(repo, req, user, data):
         return response
     except (ValueError, TypeError, OverflowError, UnicodeError) as exc:
         raise Problem(422, "AI_FIELDS") from exc
-    except (psycopg.Error, OSError, KeyError, RuntimeError) as exc:
+    except (psycopg.Error, sqlite3.Error, OSError, KeyError, RuntimeError) as exc:
         raise Problem(409, "AI_STORAGE") from exc

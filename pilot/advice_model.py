@@ -13,8 +13,10 @@ from PIL import Image, ImageOps, ImageStat
 
 from core.common import decode, require
 
-URL = "https://api.deepseek.com/chat/completions"
-MODEL = "deepseek-flash"
+# Only the server process can bind these credentials at startup. No public adapter or selector.
+MODEL = "gpt-6.3-astra"
+EFFORT = "xhigh"
+_CREDENTIALS = None
 VERSION = "wh1-produce/2"
 PRODUCTS = "APPLE PEAR ORANGE KIWI GRAPE POMELO PEACH MANGO SWEET_POTATO YAM POTATO CHESTNUT HAZELNUT DATE WALNUT CORN LOTUS OTHER MIXED UNKNOWN".split()
 QUALITY = "CLEAR DARK GLARE BLUR BLOCKED UNKNOWN".split()
@@ -80,11 +82,11 @@ class ProviderError(Exception):
 
 
 def settings():
-    key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
+    key = _CREDENTIALS
     daily = os.environ.get("SHIP_AI_DAILY", "30")
     limit = int(daily) if re.fullmatch(r"[1-9][0-9]{0,2}", daily) else 0
     active = os.environ.get("SHIP_AI_CLOUD") == "1" and bool(key) and 0 < limit <= 200
-    return dict(enabled=active, limit=limit if limit <= 200 else 0, model=MODEL, version=VERSION)
+    return dict(enabled=active, limit=limit if limit <= 200 else 0, model=MODEL, version=VERSION,effort=EFFORT)
 
 
 def jpeg(raw, area):
@@ -176,22 +178,22 @@ def cloud(pictures):
     payload = dict(
         model=MODEL,
         messages=[dict(role="system", content=SYSTEM), dict(role="user", content=parts)],
-        thinking=dict(type="disabled"),
+        reasoning_effort=EFFORT,
         response_format=dict(type="json_object"),
-        max_tokens=1100,
+        max_tokens=8192,
         stream=False,
     )
     started = time.monotonic()
     try:
         with httpx.Client(
-            trust_env=False, follow_redirects=False, timeout=httpx.Timeout(24, connect=6)
+            trust_env=False, follow_redirects=False, timeout=httpx.Timeout(85, connect=6)
         ) as client:
             with client.stream(
                 "POST",
-                URL,
+                _CREDENTIALS[0],
                 json=payload,
                 headers={
-                    "Authorization": "Bearer " + os.environ["DEEPSEEK_API_KEY"].strip(),
+                    "Authorization": "Bearer " + _CREDENTIALS[1],
                     "Accept-Encoding": "identity",
                 },
             ) as res:
@@ -208,23 +210,26 @@ def cloud(pictures):
                     )
                 raw = bytearray()
                 for part in res.iter_bytes():
-                    if time.monotonic() - started > 30:
+                    if time.monotonic() - started > 90:
                         raise ProviderError("NETWORK_TIMEOUT")
                     if len(raw) + len(part) > 96000:
                         raise ProviderError("INVALID_OUTPUT")
                     raw.extend(part)
         obj = decode(bytes(raw))
+        if not isinstance(obj.get("model"),str) or not re.fullmatch(r"[a-zA-Z0-9./_-]{1,96}",obj["model"]):
+            raise ProviderError("INVALID_OUTPUT")
+        if obj.get("model") != MODEL:
+            raise ProviderError("MODEL_MISMATCH")
+        if obj.get("reasoning_effort", EFFORT)!=EFFORT:
+            raise ProviderError("EFFORT_MISMATCH")
         (choice,) = obj["choices"]
         if choice["finish_reason"] != "stop" or choice["message"]["role"] != "assistant":
             raise ProviderError("INCOMPLETE")
         frames = parse(choice["message"]["content"], len(pictures))
-        cost = obj.get("usage", {}).get("total_tokens")
-        if type(cost) is not int or not 0 <= cost < 2000000:
-            cost = None
-        actual = obj["model"]
-        if not isinstance(actual, str) or not re.fullmatch("deepseek-[a-zA-Z0-9._-]{1,60}", actual):
-            raise ProviderError("INVALID_OUTPUT")
-        return dict(frames=frames, model=actual, tokens=cost)
+        from pilot.hosting_cost import parts
+        sent,received,cost=parts(obj.get("usage"))
+        return dict(frames=frames, model=MODEL, tokens=cost,effort=EFFORT,
+              usage=dict(prompt_tokens=sent,completion_tokens=received,total_tokens=cost))
     except ProviderError:
         raise
     except httpx.TimeoutException:

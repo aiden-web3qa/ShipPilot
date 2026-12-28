@@ -1,0 +1,113 @@
+#!/bin/bash
+# Run as root on the target. One service, one vhost. Never replace a foreign vhost.
+set -euo pipefail
+umask 077
+app=/opt/shippilot
+cfg=/etc/shippilot
+data=/var/lib/shippilot
+acme=/var/lib/shippilot-acme
+vhost=/etc/nginx/conf.d/shippilot.conf
+cd "$app/current"
+py=$app/current/.venv/bin/python
+host=$("$py" -B -c 'import json;from pilot.hosted import domain;print(domain(json.load(open("/etc/shippilot/site.json"))["domain"]))')
+[ "$(id -u)" = 0 ]
+check_loopback(){
+  "$py" -B - <<'PY'
+import json, http.client
+from pathlib import Path
+base=Path("/etc/shippilot")
+host=json.loads((base/"site.json").read_bytes())["domain"]
+conn=http.client.HTTPConnection("127.0.0.1",17651,timeout=8)
+conn.request("GET","/readyz",headers={"Host":host,"X-Ship-Guard":(base/"guard").read_text().strip(),"X-Ship-IP":"127.0.0.1","X-Forwarded-Proto":"https"})
+r=conn.getresponse()
+if r.status!=200 or json.loads(r.read()).get("ready")!=True:raise SystemExit("NOT_READY")
+PY
+}
+wait_ready(){
+  for n in $(seq 1 48);do
+    if systemctl is-active --quiet shippilot && check_loopback 2>/dev/null;then echo "Backend ready";return;fi
+    sleep 3
+  done
+  return 1
+}
+public_check(){
+  curl --fail --silent --show-error --noproxy '*' --resolve "$host:443:127.0.0.1" --max-time 12 "https://$host/readyz" | "$py" -c 'import sys,json;sys.exit(0 if json.load(sys.stdin).get("ready") is True else 1)'
+}
+update_vhost(){
+  [ ! -L "$vhost" ] || exit 20
+  if [ -e "$vhost" ];then
+    grep -qxF '# ShipPilot managed vhost' "$vhost"
+    grep -qxF "    server_name $host;" "$vhost"
+    if [ "$1" = challenge ] && grep -q 'listen 443' "$vhost";then exit 21;fi
+  else
+    existing=$(nginx -T 2>/dev/null)
+    if grep -F 'server_name ' <<<"$existing" | grep -Fq "$host";then echo 'Domain in use';exit 22;fi
+    unset existing
+  fi
+  work=$(mktemp -d /etc/nginx/conf.d/.ship.XXXXXXXX)
+  trap 'rm -f -- "$work/old" "$work/new"; rmdir "$work"' EXIT
+  if [ -e "$vhost" ];then cp -p "$vhost" "$work/old";fi
+  "$py" -B -m tools.hostproxy "$1" >"$work/new"
+  mv "$work/new" "$vhost"
+  if nginx -t && systemctl reload nginx;then
+    if [ "$1" = challenge ];then return;fi
+    sleep 2
+    if public_check;then return;fi
+  fi
+  if [ -e "$work/old" ];then mv "$work/old" "$vhost";else rm -f -- "$vhost";fi
+  nginx -t && systemctl reload nginx
+  exit 23
+}
+case "$1" in
+  init)
+    [ ! -e "$data/business" ] && [ ! -e "$cfg/initial" ] || exit 24
+    "$py" -B -c 'import secrets;print("shipadmin");print(secrets.token_urlsafe(28)+"1!aB")' >"$cfg/initial"
+    pg=$(sed -n 's/^P1_PG_BIN=//p' "$cfg/runtime")
+    runuser -u shippilot -- env HOME="$data" P1_PG_BIN="$pg" P1_FFPROBE=/usr/bin/ffprobe OPENBLAS_NUM_THREADS=1 "$py" -B -m pilot.hosted init-stdin <"$cfg/initial"
+    systemctl enable --now shippilot.service
+    wait_ready
+    ;;
+  challenge)
+    check_loopback
+    update_vhost challenge
+    ;;
+  certificate)
+    [ ! -e "/etc/letsencrypt/live/$host" ] || exit 25
+    certbot certonly --webroot -w "$acme" --cert-name "$host" -d "$host" --non-interactive --agree-tos --email "$2" --deploy-hook "$app/current/deploy/hosting/reload"
+    ;;
+  https)
+    check_loopback
+    update_vhost https
+    systemctl enable --now shippilot-health.timer
+    ;;
+  status)
+    systemctl show shippilot -p ActiveState -p SubState -p NRestarts -p MemoryCurrent -p TasksCurrent
+    df -h "$data"
+    check_loopback
+    ;;
+  health)
+    check_loopback
+    public_check
+    openssl x509 -in "/etc/letsencrypt/live/$host/cert.pem" -noout -checkend 1209600
+    [ "$(df -Pk "$data" | awk 'NR==2 {print $4}')" -gt 2097152 ]
+    echo 'ShipPilot service, HTTPS, certificate and disk OK'
+    ;;
+  switch)
+    [[ "$2" =~ ^[a-f0-9]{12,40}$ ]] || exit 26
+    next="$app/releases/$2"
+    [ -x "$next/.venv/bin/python" ] && [ -f "$next/pilot/hosted.py" ] || exit 27
+    old=$(readlink -f "$app/current")
+    [ "$next" != "$old" ] || exit 28
+    cd "$app"
+    ln -s "$next" ".switch.$$"
+    mv -T ".switch.$$" current
+    if systemctl restart shippilot && wait_ready;then echo "Activated $2";exit 0;fi
+    ln -s "$old" ".back.$$"
+    mv -T ".back.$$" current
+    systemctl restart shippilot
+    wait_ready
+    echo 'Rolled back to previous code' >&2
+    exit 29
+    ;;
+  *) echo 'init | challenge | certificate email | https | status | health | switch release-id';exit 2;;
+esac

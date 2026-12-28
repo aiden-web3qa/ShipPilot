@@ -12,9 +12,9 @@ const SwitchAdmin=deferred(()=>import('./SwitchAdmin.vue'))
 const FaultAdmin=deferred(()=>import('./FaultAdmin.vue'))
 import {principal,secure,can,iam,pollingAllowed,type Principal} from './identity'
 import {request,type Lab} from './session'
-import {route,restore,allowed,go,trialEnabled,stampEnabled,chainEnabled,chainStation} from './workbench'
+import {route,restore,allowed,go,trialEnabled,stampEnabled,chainEnabled,chainStation,hosted} from './workbench'
 const loaded=ref(false),failure=ref(''),setup=ref(false),message=ref(''),lab=ref<Lab>(),account=ref('')
-const withStorage=computed(()=>can('accounts')&&!!lab.value?.storage)
+const withStorage=computed(()=>can('accounts')&&!hosted.value&&!!lab.value?.storage)
 const withContinuity=computed(()=>withStorage.value&&!!lab.value?.continuity)
 const withSwitch=computed(()=>withStorage.value&&!!lab.value?.switching)
 const withFault=computed(()=>withStorage.value&&!!lab.value?.faults)
@@ -44,6 +44,7 @@ function enter(){
 function reset(msg=''){
  ++serial
  trialEnabled.value=false
+ hosted.value=false
  chainEnabled.value=false
  chainStation.value=''
  stampEnabled.value=false
@@ -70,6 +71,7 @@ async function signed(user:Principal){
    const snapshot:Lab=await request('/lab/state')
    if(batch!==serial)return
    trialEnabled.value=!!snapshot.trial&&!!snapshot.storage
+   hosted.value=!!snapshot.hosted
    chainEnabled.value=!!snapshot.chain
  chainStation.value=snapshot.chain_station||''
    stampEnabled.value=!!snapshot.faults&&!!snapshot.storage
@@ -94,7 +96,7 @@ async function boot(){
      if(status.user)await signed(status.user)
    }
    loaded.value=true
- }catch{failure.value='无法确认登录状态，请检查本机启动窗口。'}
+ }catch{failure.value='无法确认登录状态，请检查工作台连接。'}
 }
 function expired(){reset('登录状态已变化，请重新登录。')}
 async function logout(){
@@ -128,7 +130,7 @@ onUnmounted(()=>{
 </script>
 <template>
  <main v-if="failure" role="alert">{{failure}} <button v-if="!principal||!logoutFailed" data-testid="wh-reconnect" @click="retry">重新连接</button> <button v-if="principal" data-session-exit data-testid="wh-exit" @click="logout">{{logoutFailed?'重新退出':'退出登录'}}</button></main>
- <p v-else-if="!loaded" role="status">正在连接本机工作台…</p>
+ <p v-else-if="!loaded" role="status">正在连接工作台…</p>
  <App v-else-if="!secure"/>
  <IdentityLogin v-else-if="!principal||principal.must_change" :user="principal" :setup="setup" :message="message" @signed="signed" @logout="logout"/>
  <p v-else-if="!lab" role="status">正在载入岗位…</p>
@@ -156,7 +158,8 @@ onUnmounted(()=>{
      <SwitchAdmin v-else-if="withSwitch&&account==='switch'" :user="principal"/>
      <FaultAdmin v-else-if="withFault&&account==='fault'" :user="principal"/>
      <IdentityAdmin v-else :key="account" :panel="account" :user="principal" @signed="signed"/>
-     <footer v-if="lab.storage">账号、业务和安全记录保存在本机。离开工位前请退出登录。</footer>
+     <footer v-if="lab.hosted">账号与业务记录保存在服务器。离开工位前请退出登录。</footer>
+     <footer v-else-if="lab.storage">账号、业务和安全记录保存在本机。离开工位前请退出登录。</footer>
      <footer v-else>本机保留账号、授权和安全记录。模拟业务数据在关闭启动程序后清空。</footer>
     </main>
    </div>
