@@ -1,0 +1,265 @@
+{
+  "simulated": true,
+  "passed": 30,
+  "failed": 0,
+  "checks": [
+    {
+      "case": "preflight_GET_unauthenticated",
+      "actual": 401,
+      "expected": 401,
+      "ok": true
+    },
+    {
+      "case": "role_reviewer",
+      "actual": [
+        403,
+        403
+      ],
+      "expected": [
+        403,
+        403
+      ],
+      "ok": true
+    },
+    {
+      "case": "role_reviewerB",
+      "actual": [
+        403,
+        403
+      ],
+      "expected": [
+        403,
+        403
+      ],
+      "ok": true
+    },
+    {
+      "case": "role_lead",
+      "actual": [
+        200,
+        200
+      ],
+      "expected": [
+        200,
+        200
+      ],
+      "ok": true
+    },
+    {
+      "case": "role_both",
+      "actual": [
+        200,
+        200
+      ],
+      "expected": [
+        200,
+        200
+      ],
+      "ok": true
+    },
+    {
+      "case": "role_inspector",
+      "actual": [
+        403,
+        403
+      ],
+      "expected": [
+        403,
+        403
+      ],
+      "ok": true
+    },
+    {
+      "case": "role_appeal",
+      "actual": [
+        403,
+        403
+      ],
+      "expected": [
+        403,
+        403
+      ],
+      "ok": true
+    },
+    {
+      "case": "read_trial_wrong_shop",
+      "actual": 404,
+      "expected": 404,
+      "ok": true
+    },
+    {
+      "case": "trial_lead_not_reviewer",
+      "actual": 403,
+      "expected": 403,
+      "ok": true
+    },
+    {
+      "case": "bad_site",
+      "actual": 422,
+      "expected": 422,
+      "ok": true
+    },
+    {
+      "case": "no_change_from_denied_operations",
+      "actual": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "case": "stop_during_real_preflight",
+      "actual": [
+        "STOPPED",
+        409,
+        "STOPPED",
+        0
+      ],
+      "expected": [
+        "STOPPED",
+        409,
+        "STOPPED",
+        0
+      ],
+      "ok": true
+    },
+    {
+      "case": "shop_pause_denies_arm",
+      "actual": 503,
+      "expected": 503,
+      "ok": true
+    },
+    {
+      "case": "shop_pause_allows_supervisor_stop",
+      "actual": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "case": "stop_with_shop_paused_changes_state",
+      "actual": "STOPPED",
+      "expected": "STOPPED",
+      "ok": true
+    },
+    {
+      "case": "cannot_open_after_shop_pause_and_stop",
+      "actual": 409,
+      "expected": 409,
+      "ok": true
+    },
+    {
+      "case": "restoring_shop_does_not_restore_batch",
+      "actual": "STOPPED",
+      "expected": "STOPPED",
+      "ok": true
+    },
+    {
+      "case": "same_scan_concurrent_retries",
+      "actual": [
+        202,
+        202
+      ],
+      "expected": [
+        202,
+        202
+      ],
+      "ok": true
+    },
+    {
+      "case": "same_scan_replayed_once",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "case": "waiting_ticket_does_not_consume_quota",
+      "actual": [
+        "WAITING",
+        1
+      ],
+      "expected": [
+        "WAITING",
+        1
+      ],
+      "ok": true
+    },
+    {
+      "case": "stale_stop_with_same_batch_while_recording",
+      "actual": [
+        "STOPPED",
+        1
+      ],
+      "expected": [
+        "STOPPED",
+        1
+      ],
+      "ok": true
+    },
+    {
+      "case": "active_shipment_seals_after_stop",
+      "actual": 1800.0,
+      "expected": 1800,
+      "ok": true
+    },
+    {
+      "case": "cannot_start_waiting_ticket_after_stop",
+      "actual": [
+        409,
+        "PILOT_CLOSED"
+      ],
+      "expected": [
+        409,
+        "PILOT_CLOSED"
+      ],
+      "ok": true
+    },
+    {
+      "case": "waiting_preserved_after_stop",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "case": "failed_accept_no_station_increment",
+      "actual": 7,
+      "expected": 7,
+      "ok": true
+    },
+    {
+      "case": "other_station_unchanged",
+      "actual": "TRAINING",
+      "expected": "TRAINING",
+      "ok": true
+    },
+    {
+      "case": "export_after_faults",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "case": "no_external_actions",
+      "actual": false,
+      "expected": false,
+      "ok": true
+    },
+    {
+      "case": "export_no_raw_codes",
+      "actual": true,
+      "expected": true,
+      "ok": true
+    },
+    {
+      "case": "clean_shutdown",
+      "actual": [
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0
+      ],
+      "ok": true
+    }
+  ]
+}

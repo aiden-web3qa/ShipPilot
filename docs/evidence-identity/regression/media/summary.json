@@ -1,0 +1,48 @@
+{
+  "cold1": {
+    "OK": 100,
+    "TIMEOUT": 0,
+    "DECODE": 0,
+    "FAILED": 0,
+    "p50_ms": 8.2985,
+    "p95_ms": 10.195,
+    "max_ms": 14.348
+  },
+  "cold2": {
+    "OK": 100,
+    "TIMEOUT": 0,
+    "DECODE": 0,
+    "FAILED": 0,
+    "p50_ms": 15.585,
+    "p95_ms": 19.251,
+    "max_ms": 21.317
+  },
+  "warm1": {
+    "OK": 100,
+    "TIMEOUT": 0,
+    "DECODE": 0,
+    "FAILED": 0,
+    "p50_ms": 4.310499999999999,
+    "p95_ms": 5.55,
+    "max_ms": 6.659
+  },
+  "warm2": {
+    "OK": 100,
+    "TIMEOUT": 0,
+    "DECODE": 0,
+    "FAILED": 0,
+    "p50_ms": 8.405999999999999,
+    "p95_ms": 10.414,
+    "max_ms": 12.303
+  },
+  "gop2": {
+    "keyframes": [
+      0,
+      2000,
+      4000
+    ],
+    "before_ms": 10,
+    "after_ms": 1990,
+    "allow_copy": false
+  }
+}

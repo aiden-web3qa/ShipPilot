@@ -1,0 +1,249 @@
+{
+  "result": {
+    "stage": "AFTER_INSPECTION",
+    "checks": [
+      {
+        "code": "W01",
+        "reason": "缺少温区、品类或冰袋记录",
+        "outcome": "MISSING"
+      },
+      {
+        "code": "T01",
+        "reason": "没有有效双人确认事实",
+        "outcome": "NOT_APPLICABLE"
+      },
+      {
+        "code": "S01",
+        "reason": "没有有效双人确认事实",
+        "outcome": "NOT_APPLICABLE"
+      },
+      {
+        "code": "C01",
+        "reason": "没有有效双人确认事实",
+        "outcome": "NOT_APPLICABLE"
+      },
+      {
+        "code": "G01",
+        "reason": "一期未启用关联分析",
+        "outcome": "NOT_APPLICABLE"
+      }
+    ],
+    "eval_id": "b3258031-2feb-43c5-99bb-71c59e2065e1",
+    "decision": "MANUAL_REVIEW",
+    "fact_ids": [],
+    "order_id": "O-2601",
+    "cutoff_at": "2026-12-26T09:03:54.609Z",
+    "return_id": "R-01",
+    "rule_hits": [],
+    "human_label": null,
+    "input_sha256": "6f935d1232f69ef282448af4934d4435b63a72130803d28fc2b2f0e859d9d651",
+    "reason_codes": [
+      "FRAME",
+      "GAPS",
+      "MISSING_MEDIA",
+      "POLICY_UNAPPROVED",
+      "RETURN_OPEN",
+      "SEAL",
+      "UNVERIFIED",
+      "VIDEO_SIDE",
+      "VIDEO_TOP",
+      "WEIGHT_REVIEW",
+      "WEIGHT_UNAVAILABLE",
+      "OVERDUE"
+    ],
+    "graph_metrics": {
+      "truncated": false,
+      "snapshot_at": "2026-12-26T09:03:54.609Z",
+      "cluster_size": null,
+      "shared_device_accounts": null,
+      "shared_addr_accounts_7d": null
+    },
+    "iforest_score": null,
+    "model_version": null,
+    "is_shadow_mode": false,
+    "policy_version": "DEMO-OFF-1",
+    "lgbm_fraud_prob": null,
+    "final_risk_score": 0
+  },
+  "input_snapshot": {
+    "case": "R-01",
+    "temp": null,
+    "facts": [],
+    "hours": 72.0,
+    "lines": [
+      {
+        "qty": 1,
+        "category": "BERRY",
+        "requested": 1,
+        "package_id": "P-01"
+      }
+    ],
+    "order": "O-2601",
+    "round": 1,
+    "rules": {
+      "name": "DEMO-OFF-1",
+      "note": "配置只作字段说明和静态演算，绝不能直接用于生产。示例分组未获准。区间表示建议，自动执行始终关闭。",
+      "bands": [
+        {
+          "max": 24,
+          "min": 0,
+          "suggestion": "AUTO_APPROVE"
+        },
+        {
+          "max": 59,
+          "min": 25,
+          "suggestion": "MANUAL_REVIEW"
+        },
+        {
+          "max": 100,
+          "min": 60,
+          "suggestion": "INSPECT_FIRST"
+        }
+      ],
+      "lock_demo": {
+        "samples": 10,
+        "max_gap_ms": 200,
+        "min_load_g": 20,
+        "min_span_ms": 900,
+        "frequency_hz": 10,
+        "revoke_count": 3,
+        "revoke_over_g": 5,
+        "max_median_drift_g": 1,
+        "scale_resolution_g": 1,
+        "max_abs_deviation_g": 2
+      },
+      "environment": "TEST_ONLY",
+      "weight_rule": {
+        "share": 0.04,
+        "compare": "D > T",
+        "approved": false,
+        "category": "BERRY",
+        "temp_band": "DEMO_COOL",
+        "outbound_ice": true,
+        "when_unknown": "MANUAL_REVIEW",
+        "hours_lower_incl": 48,
+        "hours_upper_excl": 96,
+        "combined_uncertainty_g": 10
+      },
+      "auto_execute": false,
+      "manual_first": [
+        "IDENTITY_CONFLICT",
+        "REQUIRED_DATA_MISSING",
+        "UNAPPROVED_WEIGHT_WHEN_REQUIRED",
+        "POLICY_UNAVAILABLE",
+        "WAIT_NOT_ALLOWED_FOR_HIGH_SCORE"
+      ],
+      "graph_enabled": false,
+      "model_enabled": false,
+      "score_by_code": {
+        "C01": 35,
+        "G01": 10,
+        "S01": 30,
+        "T01": 40,
+        "W01": 25
+      },
+      "allowed_actions": [
+        "MANUAL_REVIEW"
+      ],
+      "production_enabled": false,
+      "all_numbers_are_test_only": true
+    },
+    "scope": "FULL",
+    "stage": "AFTER_INSPECTION",
+    "blocks": [
+      "FRAME",
+      "GAPS",
+      "MISSING_MEDIA",
+      "POLICY_UNAPPROVED",
+      "RETURN_OPEN",
+      "SEAL",
+      "UNVERIFIED",
+      "VIDEO_SIDE",
+      "VIDEO_TOP",
+      "WEIGHT_REVIEW",
+      "WEIGHT_UNAVAILABLE",
+      "OVERDUE"
+    ],
+    "policy": "DEMO-OFF-1",
+    "missing": [
+      "FRAME",
+      "GAPS",
+      "MISSING_MEDIA",
+      "POLICY_UNAPPROVED",
+      "RETURN_OPEN",
+      "SEAL",
+      "UNVERIFIED",
+      "VIDEO_SIDE",
+      "VIDEO_TOP",
+      "WEIGHT_REVIEW",
+      "WEIGHT_UNAVAILABLE"
+    ],
+    "version": 3,
+    "approved": null,
+    "deadline": "2026-12-06T04:00:00.000Z",
+    "revision": 1,
+    "tracking": [
+      "IN-9016"
+    ],
+    "cutoff_at": "2026-12-26T09:03:54.609Z",
+    "materials": [
+      {
+        "id": "00000000-0000-4000-8000-000000000002",
+        "ice": true,
+        "net": 1800,
+        "clock": "SYNCED",
+        "mapping": 1,
+        "version": 1,
+        "manifest": "9cd524ef1c8f9a4d36789a8edb6e8289e53f05fcde157a9d59cbc3c94e5133be",
+        "verified": "REGISTERED",
+        "weighed_at": "2026-12-01T01:00:00.000Z",
+        "weight_version": 1
+      },
+      {
+        "id": "00000000-0000-4000-8000-000000000005",
+        "ice": false,
+        "net": 1750,
+        "clock": "SYNCED",
+        "mapping": 1,
+        "version": 1,
+        "manifest": "c00c280fe0bb4c95b0d47b7e94b28b91c3c8cb6259a16c1cba79addc5d112278",
+        "verified": "REGISTERED",
+        "weighed_at": "2026-12-04T01:00:00.000Z",
+        "weight_version": 1
+      }
+    ],
+    "comparison": {
+      "delta": 50.0,
+      "points": 0,
+      "reason": "缺少温区、品类或冰袋记录",
+      "signed": 50.0,
+      "outcome": "MISSING",
+      "threshold": null
+    },
+    "inspections": [
+      {
+        "id": "7230d7cc-3b87-4bc6-aa33-eeafc64bae83",
+        "body": {
+          "scope": "FULL",
+          "_target": "R-01",
+          "operator": "receiver",
+          "asset_ids": [
+            "00000000-0000-4000-8000-000000000006"
+          ],
+          "intake_id": "69437ddc-b6f9-4d06-b77c-0ec9f85dd752",
+          "evidence_id": "00000000-0000-4000-8000-000000000005",
+          "case_version": 2,
+          "input_version": 1,
+          "observed_seal": "F-28",
+          "weight_version": 1,
+          "condition_notes": [
+            "仅有称量轨迹，影像缺失，转人工。"
+          ],
+          "observed_tracking": "IN-9016"
+        },
+        "intake": "69437ddc-b6f9-4d06-b77c-0ec9f85dd752",
+        "revision": 1
+      }
+    ]
+  }
+}

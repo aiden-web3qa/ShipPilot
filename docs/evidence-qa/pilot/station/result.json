@@ -1,0 +1,583 @@
+{
+  "notes": [
+    {
+      "event": "blocked-at-preflight",
+      "ok": true,
+      "info": [
+        {
+          "enabled": false,
+          "saysReady": 0
+        }
+      ]
+    },
+    {
+      "event": "recording-survives-reload-and-stop",
+      "ok": true,
+      "info": []
+    },
+    {
+      "event": "blocked-after-stop",
+      "ok": true,
+      "info": [
+        {
+          "enabled": false,
+          "saysReady": 0
+        }
+      ]
+    },
+    {
+      "event": "sealed-delivery",
+      "ok": true,
+      "info": []
+    },
+    {
+      "event": "other-station-not-blocked",
+      "ok": true,
+      "info": []
+    },
+    {
+      "event": "blocked-on-return",
+      "ok": true,
+      "info": [
+        {
+          "enabled": false,
+          "saysReady": 0
+        }
+      ]
+    },
+    {
+      "event": "one-start-and-no-production",
+      "ok": true,
+      "info": []
+    },
+    {
+      "event": "shop-paused-on-other-window",
+      "ok": true,
+      "info": [
+        {
+          "enabled": false,
+          "saysReady": 0
+        }
+      ]
+    },
+    {
+      "event": "training-restored",
+      "ok": true,
+      "info": []
+    },
+    {
+      "event": "old-batch-not-restored",
+      "ok": true,
+      "info": [
+        {
+          "enabled": false,
+          "saysReady": 0
+        }
+      ]
+    },
+    {
+      "event": "all-pages",
+      "ok": true,
+      "info": []
+    },
+    {
+      "event": "no-client-errors",
+      "ok": true,
+      "info": [
+        []
+      ]
+    },
+    {
+      "event": "no-unexpected-http-errors",
+      "ok": true,
+      "info": [
+        6
+      ]
+    }
+  ],
+  "events": [
+    {
+      "endpoint": "/pilot/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/pilot/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/pilot/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/pilot/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/edge/v1/scans",
+      "status": 202
+    },
+    {
+      "endpoint": "/pilot/actions",
+      "status": 200
+    }
+  ],
+  "layouts": [
+    {
+      "t": "订单联调",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "订单联调",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "订单联调",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "订单联调",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "工位许可",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "工位许可",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "工位许可",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "工位许可",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "现场走查",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "现场走查",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "现场走查",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "现场走查",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "基准回放",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "基准回放",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "基准回放",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "基准回放",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "审计巡检",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "审计巡检",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "审计巡检",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "审计巡检",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "售后受理",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "售后受理",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "售后受理",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "售后受理",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "工位作业",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "工位作业",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "工位作业",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "工位作业",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "封存与签收",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "封存与签收",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "封存与签收",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "封存与签收",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "认领审批",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "认领审批",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "认领审批",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "认领审批",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "退件复核",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "退件复核",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "退件复核",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "退件复核",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "审核与导出",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "审核与导出",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "审核与导出",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "审核与导出",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "值班台",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "值班台",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "值班台",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "值班台",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "辅助复核",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "辅助复核",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "辅助复核",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "辅助复核",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "质检标注",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "质检标注",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "质检标注",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "质检标注",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "离线对照",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "离线对照",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "离线对照",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "离线对照",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "影子评估",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "影子评估",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "影子评估",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "影子评估",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "时间凭证",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "时间凭证",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "时间凭证",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "时间凭证",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "升级与回退",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "升级与回退",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "升级与回退",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "升级与回退",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "试点演练",
+      "width": 320,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "试点演练",
+      "width": 360,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "试点演练",
+      "width": 768,
+      "overflow": 0,
+      "offenders": []
+    },
+    {
+      "t": "试点演练",
+      "width": 1280,
+      "overflow": 0,
+      "offenders": []
+    }
+  ],
+  "errors": []
+}

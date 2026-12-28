@@ -1,0 +1,108 @@
+All checks passed!
+Success: no issues found in 160 source files
+No broken requirements found.
+✓ built in 3.81s
+119 passed in 152.69s (0:02:32)
+PASS inventory acceptance-fault.json 119
+PASS fault simulated stamp, same request and explicit retry
+PASS fault signed flow 1
+PASS fault-management-entry
+PASS fault-peer-entry
+PASS fault-no-service-admin
+PASS fault-roster-denied
+PASS fault-isolate-denied
+PASS fault-probe-denied
+PASS fault-recover-denied
+PASS fault-cancel-denied
+PASS fault-report-denied
+PASS fault-registered-before-stop
+PASS fault-banner-clear
+PASS fault-simulation-only
+PASS fault-initial-clear
+PASS fault-visible-workload
+PASS fault-visible-pin
+PASS fault-empty-action-locked
+PASS fault-no-false-recovery
+PASS fault-no-empty-export
+PASS fault-overview-1360
+PASS fault-overview-1024
+PASS fault-overview-768
+PASS fault-overview-360
+PASS fault-overview-320
+PASS fault-selective-scope
+PASS fault-incomplete-reason
+PASS fault-frozen-selection
+PASS fault-select-all
+PASS fault-clear-all
+PASS fault-reset-approval
+PASS fault-explicit-confirmation
+PASS fault-isolate-1360
+PASS fault-isolate-1024
+PASS fault-isolate-768
+PASS fault-isolate-360
+PASS fault-isolate-320
+PASS fault-stopped-all
+PASS fault-alert-routing
+PASS fault-recovery-opt-in
+PASS fault-stale-denied
+PASS fault-stale-guard
+PASS fault-sync
+PASS fault-summary-private
+PASS fault-service-alert
+PASS fault-service-retained
+PASS fault-manual-submission
+PASS fault-manual-saved
+PASS fault-no-risk-admin
+PASS fault-risk-guidance
+PASS fault-risk-case
+PASS fault-risk-fallback-graph
+PASS fault-switch-blocker
+PASS fault-stamp-independent
+PASS fault-model-interlock
+PASS fault-limited-probe
+PASS fault-no-self-recover
+PASS fault-cancel-retains-stop
+PASS fault-switch-independent
+PASS fault-inspection
+PASS fault-stop-until-approval
+PASS fault-window
+PASS fault-review-scope
+PASS fault-review-access
+PASS fault-review-locked
+PASS fault-review-1360
+PASS fault-review-1024
+PASS fault-review-768
+PASS fault-review-360
+PASS fault-review-320
+PASS fault-restored-all
+PASS fault-reviewer-confirmed
+PASS fault-history
+PASS fault-review-finished
+PASS fault-service-restored
+PASS fault-action-once
+PASS fault-restored-history
+PASS fault-restored-1360
+PASS fault-restored-1024
+PASS fault-restored-768
+PASS fault-restored-360
+PASS fault-restored-320
+PASS fault-export-bound
+PASS fault-export-signed
+PASS fault-export-scope
+PASS fault-export-trace
+PASS fault-export-private
+PASS fault-stamp-admin-hidden
+PASS fault-stamp-supervisor
+PASS fault-stamp-sample
+PASS fault-stamp-confirmation
+PASS fault-stamp-no-injection
+PASS fault-stamp-request-id
+PASS fault-stamp-verified
+PASS fault-stamp-no-resubmit
+PASS fault-stamp-refresh
+PASS fault-stamp-mobile
+PASS fault-no-page-errors
+PASS fault-no-unexpected-http
+PASS fault-conflict-only
+PASS fault browser checks 98
+PASS fault 119 with browser

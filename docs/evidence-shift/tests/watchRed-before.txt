@@ -1,0 +1,4 @@
+________________ test_W17_last_event_change_invalidates_export ________________
+tests\shift_watch.py:360: in test_W17_last_event_change_invalidates_export
+E   assert 200 == 409
+FAILED tests/shift_watch.py::test_W17_last_event_change_invalidates_export - ...

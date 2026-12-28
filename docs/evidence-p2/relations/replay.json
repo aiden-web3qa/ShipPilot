@@ -1,0 +1,25 @@
+{
+  "before": {
+    "address_accounts": 2,
+    "device_accounts": null,
+    "device_nodes": [],
+    "component_size": 2,
+    "ratio": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6666666666666666
+    }
+  },
+  "after": {
+    "address_accounts": 3,
+    "device_accounts": null,
+    "device_nodes": [],
+    "component_size": 3,
+    "ratio": {
+      "numerator": 2,
+      "denominator": 3,
+      "value": 0.6666666666666666
+    }
+  },
+  "revoked": true
+}

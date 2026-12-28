@@ -1,0 +1,8 @@
+{
+  "cold_smoke": true,
+  "warm_smoke": true,
+  "app_inputs_match": 295,
+  "npm_cached": true,
+  "pip_no_index": true,
+  "warm_reinstalled": false
+}

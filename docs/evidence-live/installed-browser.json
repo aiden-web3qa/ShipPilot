@@ -1,0 +1,91 @@
+{
+  "group": "live",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "live-packer-no-access",
+    "live-supervisor-access",
+    "live-legacy-viewer-retained",
+    "live-site-warning",
+    "live-blank-locked",
+    "live-file-alone-locked",
+    "live-invalid-pin",
+    "live-state-stopped",
+    "live-source-labels",
+    "live-attempt-counts",
+    "live-monitoring",
+    "live-history-length",
+    "live-history-order",
+    "live-summary-1360",
+    "live-summary-768",
+    "live-summary-360",
+    "live-summary-320",
+    "live-proof-identifiers",
+    "live-proof-content",
+    "live-proof-net",
+    "live-blocked-reason",
+    "live-blocked-no-other-receipt",
+    "live-proof-1360",
+    "live-proof-768",
+    "live-proof-360",
+    "live-proof-320",
+    "live-pin-edit-hides-result",
+    "live-substituted-pin",
+    "live-recheck-recovers",
+    "live-file-change-hides-result",
+    "live-tamper-original-pin",
+    "live-tamper-replaced-pin",
+    "live-signature-rejected",
+    "live-invalid-json",
+    "live-large-file",
+    "live-clear",
+    "live-no-storage",
+    "live-no-upload",
+    "live-no-http-errors",
+    "live-no-script-errors"
+  ],
+  "layouts": [
+    {
+      "p": "summary",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "summary",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "summary",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "summary",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "proof",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "proof",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "proof",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "proof",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "errors": []
+}

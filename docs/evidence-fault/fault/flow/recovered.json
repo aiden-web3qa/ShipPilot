@@ -1,0 +1,110 @@
+{
+  "report": {
+    "revision": 3,
+    "isolated": [],
+    "alerts": [],
+    "pending": null,
+    "last": {
+      "components": [
+        "queue",
+        "model",
+        "graph",
+        "stamp"
+      ],
+      "at": "2026-12-27T12:14:34.399Z",
+      "checks": {
+        "queue": true,
+        "model": true,
+        "graph": true,
+        "stamp": true
+      },
+      "ok": true
+    },
+    "events": [
+      {
+        "action": "isolate",
+        "actor": "rootadmin",
+        "reason": "核实本机模拟故障和待处理材料",
+        "at": "2026-12-27T12:14:28.962Z",
+        "components": [
+          "queue",
+          "model",
+          "graph",
+          "stamp"
+        ],
+        "checks": {},
+        "revision": 1,
+        "id": "",
+        "previous": ""
+      },
+      {
+        "action": "probe",
+        "actor": "rootadmin",
+        "reason": "核实本机模拟故障和待处理材料",
+        "at": "2026-12-27T12:14:33.564Z",
+        "components": [
+          "queue",
+          "model",
+          "graph",
+          "stamp"
+        ],
+        "checks": {
+          "queue": true,
+          "model": true,
+          "graph": true,
+          "stamp": true
+        },
+        "revision": 2,
+        "id": "d941a317e6674e55860e0a319676a15d",
+        "previous": "73eff6dea68464868a8042670c496c600966d876c678abe19f66c399b3f66c86"
+      },
+      {
+        "action": "recover",
+        "actor": "secondadmin",
+        "reason": "核实本机模拟故障和待处理材料",
+        "at": "2026-12-27T12:14:34.399Z",
+        "components": [
+          "queue",
+          "model",
+          "graph",
+          "stamp"
+        ],
+        "checks": {
+          "queue": true,
+          "model": true,
+          "graph": true,
+          "stamp": true
+        },
+        "revision": 3,
+        "id": "d941a317e6674e55860e0a319676a15d",
+        "previous": "56517d72bb5369aec78e8780107b5004a9e6acf2c7bd85423352bfe2ed8e693c"
+      }
+    ],
+    "format": "fault/1",
+    "scope": [
+      "DEMO",
+      "SHOP-A",
+      "WH1"
+    ],
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false,
+    "at": "2026-12-27T12:14:34.637Z",
+    "metrics": {
+      "available": true,
+      "waiting": 1,
+      "overdue": 1,
+      "due_soon": 0,
+      "oldest_minutes": 0,
+      "pending": 0,
+      "manual": 0,
+      "stamps": 0
+    },
+    "blockers": [],
+    "head": "6d639c895fe73e2a161146f75aac9a45b5b53a61c93664467407b29852029f5b"
+  },
+  "sha256": "4ed9ee6707e9a29822f91a877a98cbc67c9264774d76046d27ccf59223257d96",
+  "signature": "6b09b0d00aa0e2d067edf0d8bacef90ae1b9cf6e0196acd4302ec13491650a952660ae961ea80545969dd55384c21382bbb7e8f2f3a6e46f845f337e07a25707",
+  "public_key": "77a6dbdeb0877bd87eea5ff9b773f3337f22682af570f7393334f2898277bfed",
+  "fingerprint": "fd01a47f60b85646847f53607fdd2515136996d1937a7643c94f3ba2272aec59"
+}

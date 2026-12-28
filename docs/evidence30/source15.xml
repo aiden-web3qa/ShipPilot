@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="15" time="106.225" timestamp="2026-12-26T01:01:04.821279-08:00">
+    <testcase classname="tests.test_delivery30" name="test_D25_snapshot_and_replay" time="8.184" />
+    <testcase classname="tests.test_delivery30" name="test_D25_late_commit" time="0.094" />
+    <testcase classname="tests.test_delivery30" name="test_D26_sample20_and_21" time="8.322" />
+    <testcase classname="tests.test_delivery30" name="test_D27_authority_and_segments" time="6.475" />
+    <testcase classname="tests.test_delivery30" name="test_D26_reject_extra_files" time="0.002" />
+    <testcase classname="tests.test_delivery30" name="test_D26_multiple_shipments_not_comparable" time="3.568" />
+    <testcase classname="tests.test_operations30" name="test_D28_mismatch_same_size" time="0.040" />
+    <testcase classname="tests.test_operations30" name="test_D28_restore_earlier" time="19.944" />
+    <testcase classname="tests.test_operations30" name="test_D30_shop_pause" time="0.788" />
+    <testcase classname="tests.test_operations30" name="test_D30_rollback_compatibility" time="18.124" />
+    <testcase classname="tests.test_operations30" name="test_D29_disk_observer" time="1.794" />
+    <testcase classname="tests.e2e.test_shift30" name="test_D29_pair_with_backlog" time="19.858" />
+    <testcase classname="tests.e2e.test_shift30" name="test_D29_parallel_manual" time="2.542" />
+    <testcase classname="tests.e2e.test_handoff30" name="test_D27_approved_synthetic_handoff" time="11.562" />
+    <testcase classname="tests.e2e.test_handoff30" name="test_D26_changed_during_render" time="2.175" />
+  </testsuite>
+</testsuites>

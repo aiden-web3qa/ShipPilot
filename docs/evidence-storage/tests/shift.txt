@@ -1,0 +1,24 @@
+All checks passed!
+Success: no issues found in 99 source files
+No broken requirements found.
+✓ built in 3.36s
+49 passed in 59.74s
+PASS inventory acceptance-shift.json 49
+PASS 071fe00428a57047b3b54bf6ec045164441a45eeb61eecc02b8032e9dc6d742c
+PASS archive-seven-steps
+PASS alert-blocks-only-affected-station-in-other-window
+PASS bad-main-stream-prevents-restart
+PASS expanded-check-and-archive-at-four-widths
+PASS owner-cannot-self-approve
+PASS same-incident-requires-new-check
+PASS independent-supervisor-restores-training
+PASS handover-pauses-until-withdrawn
+PASS new-owner-must-claim-and-recheck
+PASS return-backlog-receipt-mismatch-and-clean-replay
+PASS site-history-and-owner-isolation
+PASS signed-shift-export
+PASS no-client-or-http-errors
+PASS bundled example 5bfd4c1cc2b84a5a114cbb2ec1386d0987c112cd462acfdb2932195c241f34bb
+PASS signed shift watch.json c3c98b963e1447763c7c3c9552c6162270cf55bfde5ffe8ac77454ef68744540
+PASS signed shift browser/export.json 6cf0c672b9b8ca6bd16aee3c1fdb4e56f046f430a94fef9e8fda143e6ad4dcdf
+PASS first shift 49 with browser

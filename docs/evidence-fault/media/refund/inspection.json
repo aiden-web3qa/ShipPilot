@@ -1,0 +1,45 @@
+{
+  "simulated": true,
+  "production_open": false,
+  "assets": [
+    {
+      "name": "ship.png",
+      "bytes": 15497,
+      "sha256": "329a2ab6568b735564ce3db913e7e761486c3810864adb1cbf0fd7155075a666",
+      "dimensions": [
+        320,
+        180
+      ]
+    },
+    {
+      "name": "seal.png",
+      "bytes": 2024,
+      "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137",
+      "dimensions": [
+        320,
+        180
+      ]
+    },
+    {
+      "name": "ship.mp4",
+      "bytes": 18134,
+      "sha256": "fa252d080a40f1216278c0176e63d1621733695b66a1b502cf270f65c1b42d23",
+      "duration_ms": 3000,
+      "frames": 30
+    },
+    {
+      "name": "summary.png",
+      "bytes": 279105,
+      "sha256": "2882a6739eee453d17c0a6bce58b84913f6df11e0aa6b80a9dcdf2f7f2006292",
+      "dimensions": [
+        1240,
+        1754
+      ]
+    },
+    {
+      "name": "summary.pdf",
+      "bytes": 310313,
+      "sha256": "532b2fb0f1151befdb51968339242ad5e51323dd154fb574950213c115ca14c3"
+    }
+  ]
+}

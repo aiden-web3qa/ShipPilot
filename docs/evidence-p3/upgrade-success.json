@@ -1,0 +1,53 @@
+{
+  "upgraded": {
+    "signature": "SIM_VERIFIED",
+    "matched": true,
+    "restorable": true,
+    "queue_hash": "8a8832969a4636e6cc544742bb67785764c5b89d1202f96948af0092988cf366",
+    "asset_count": 7,
+    "reason": null,
+    "checks": {
+      "event_log": "0f5bae81ba2a244ecdef020facbe21f62fb1c46d13eab7346970042f7502f18d",
+      "local_weight": "0ed8ed8ab780515915c6a22642f232d94a41600d4f45bc3ef3d2ef2dd71f71f0",
+      "sealed_manifest": "12cfc67e418ba8887322ad62b33d658b5451ef2b901ec5f0f95b510d3fc83e59",
+      "transfer": "076c7422ced77d07f4045604d11aa3dbac018894506b32c05ab885b27504d3cf",
+      "local_asset": "abce731e10fbff08f84497f30f4b4d21abd128735965267a172c8d524adc34d7",
+      "saved_part": "af149f8cf866d569175f1cccf8ae4e931cbdeeababafe77060311f11c532b508"
+    },
+    "version": "1.2",
+    "outcome": "SWITCHED",
+    "revision": 2,
+    "active": 0,
+    "backlog": 0,
+    "available_bytes": 118638403584,
+    "rollback": "1.1",
+    "queue_schema": 12,
+    "simulation": true
+  },
+  "restored": {
+    "signature": "SIM_VERIFIED",
+    "matched": true,
+    "restorable": true,
+    "queue_hash": "e807f5cd79ed9243f0e1ea5745f899b3a672cc120eeb9653889add59ea64337d",
+    "asset_count": 15,
+    "reason": null,
+    "checks": {
+      "event_log": "a55cc14d481a725056ffc440ab4aa62fd223c3a2058e367e007a91c01c4dee3b",
+      "local_weight": "633d9bd5fb9f410b9276ea5860aa1ae31b9c226f53e6100bb8e39dbf233b4aa3",
+      "sealed_manifest": "2a7dddc31afb3ed9ca01ff53beddddfe57021330f4d43248bb5f3730fff60142",
+      "transfer": "f7999c6d96a634b2cb4c88b4beadc5bf4edc835cf318d0b8630451dc1e76c263",
+      "local_asset": "92eb3bc1cb223797c35986beeaeb4465f31059becc6d54bc6829a8b3bdff9e4a",
+      "saved_part": "af149f8cf866d569175f1cccf8ae4e931cbdeeababafe77060311f11c532b508"
+    },
+    "version": "1.1",
+    "outcome": "ROLLED_BACK",
+    "revision": 3,
+    "active": 0,
+    "backlog": 1,
+    "available_bytes": 118701404160,
+    "rollback": "1.1",
+    "queue_schema": 12,
+    "simulation": true
+  },
+  "new_queue_resumed": true
+}

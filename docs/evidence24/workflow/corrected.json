@@ -1,0 +1,66 @@
+{
+  "stage": "AFTER_INSPECTION",
+  "checks": [
+    {
+      "code": "W01",
+      "reason": "缺少可复核净重",
+      "outcome": "MISSING"
+    },
+    {
+      "code": "T01",
+      "reason": "没有有效双人确认事实",
+      "outcome": "NOT_APPLICABLE"
+    },
+    {
+      "code": "S01",
+      "reason": "没有有效双人确认事实",
+      "outcome": "NOT_APPLICABLE"
+    },
+    {
+      "code": "C01",
+      "reason": "没有有效双人确认事实",
+      "outcome": "NOT_APPLICABLE"
+    },
+    {
+      "code": "G01",
+      "reason": "一期未启用关联分析",
+      "outcome": "NOT_APPLICABLE"
+    }
+  ],
+  "eval_id": "c1f50be2-bda4-424e-88ec-4eebf0a11451",
+  "decision": "MANUAL_REVIEW",
+  "fact_ids": [],
+  "order_id": "Orfact24",
+  "cutoff_at": "2026-12-25T21:39:42.451Z",
+  "return_id": "Rfact24",
+  "rule_hits": [],
+  "human_label": null,
+  "input_sha256": "2a4986debd5d9c8ba46c1ded5d80915f0e15db197fcd6a1b7c1dbc2d47a54c09",
+  "reason_codes": [
+    "FRAME",
+    "GAPS",
+    "MISSING_MEDIA",
+    "POLICY_UNAPPROVED",
+    "RETURN_OPEN",
+    "SEAL",
+    "SHIPMENT",
+    "UNVERIFIED",
+    "VIDEO_SIDE",
+    "VIDEO_TOP",
+    "WEIGHT_REVIEW",
+    "WEIGHT_UNAVAILABLE"
+  ],
+  "graph_metrics": {
+    "truncated": false,
+    "snapshot_at": "2026-12-25T21:39:42.451Z",
+    "cluster_size": null,
+    "shared_device_accounts": null,
+    "shared_addr_accounts_7d": null
+  },
+  "iforest_score": null,
+  "model_version": null,
+  "is_shadow_mode": false,
+  "policy_version": "DEMO-OFF-1",
+  "lgbm_fraud_prob": null,
+  "final_risk_score": 0
+}

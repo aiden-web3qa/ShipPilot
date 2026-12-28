@@ -1,0 +1,62 @@
+> python.exe -m ruff format --check core edge lab adapters worker tools tests
+91 files already formatted
+> python.exe -m ruff check core edge lab adapters worker tools tests
+All checks passed!
+> python.exe -m mypy core edge lab adapters worker tools
+Success: no issues found in 68 source files
+> python.exe tests/fixtures/12_check_contract.py
+OpenAPI 通过，操作 30 数据结构 59
+顺序样例 21 次交换，案件版本 4 合成签名与变更检查 2 审计行 2
+应拒绝的反例 18 项按预定层拦截，另通过待认领正例。此脚本未发起网络请求。
+> python.exe tests/fixtures/edge_smoke.py
+PASS schema and FK
+PASS device sequence
+PASS one current weight
+PASS net mismatch
+PASS unknown tare
+PASS T04-01/02
+PASS T04-04
+PASS T04-05
+PASS tie up
+PASS 9 local examples. No device used.
+> npm.cmd run build
+
+> ship-p1-workbench@0.2.0 build
+> npm run typecheck && vite build console --outDir ../public --emptyOutDir
+
+
+> ship-p1-workbench@0.2.0 typecheck
+> vue-tsc --noEmit -p console/tsconfig.json
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 22 modules transformed.
+rendering chunks...
+computing gzip size...
+../public/index.html                   0.43 kB │ gzip:  0.34 kB
+../public/assets/index-BamzdXMs.css    6.71 kB │ gzip:  2.13 kB
+../public/assets/index-DRVJ8ZzF.js   102.81 kB │ gzip: 40.35 kB
+✓ built in 1.59s
+> python.exe -m pytest --tb=short -q --junitxml=artifacts\phase18final\junit.xml
+........................................................................ [ 55%]
+..........................................................               [100%]
+130 passed in 177.04s (0:02:57)
+PASS required case inventory 130
+PASS [('D01', 2), ('D02', 5), ('D03', 9), ('D04', 15), ('D05', 12), ('D06', 11), ('D07', 7), ('D08', 8), ('D09', 5), ('D10', 10), ('D11', 9), ('D12', 6), ('D13', 2), ('D14', 7), ('D15', 8), ('D16', 5), ('D17', 4), ('D18', 5)]
+> python.exe -m lab --ui-test
+正在启动模拟环境。数据仅在本次会话有效。
+Desktop scan click to live indicator (ms): 423
+Desktop station: 首帧 265 ms
+Narrow scan click to live indicator (ms): 394
+Narrow station: 首帧 250 ms
+PASS | Chrome 1360x900 / 375x812 | orders, lookup, two stations, offline/reconnect, walkthrough, replay 18/21, anchor, refresh, overflow, capture, tare, sealing, upload, receipt, refund and cancellation
+> python.exe -m tools.trace_report --dest artifacts\phase18final\trace
+PASS trace [201, 409] [1800.0, None, 2100.0] 22 events
+> python.exe -m tools.delivery_report --dest artifacts\phase18final\delivery
+PASS delivery {'timeline': {'frames': 20, 'delay_injected_ms': 25, 'pts_mismatch': 0, 'visual_mismatch': 0, 'lock_event_ms': 1245, 'loss_event_ms': 1560, 'max_event_to_visible_ms': 80, 'gap_ms': [1500, 1540]}, 'outbound': {'id': '812dd24a-d4f7-4fa1-8e58-c0afd352b4e2', 'seal_ms': 640, 'frames': 18, 'items': 7, 'binding': 'BOUND', 'completeness': 'COMPLETE', 'missing': [], 'integrity': 'VERIFIED', 'version': 2, 'time_proof': 'SERVER_SIGNED', 'gaps': []}, 'return': {'id': '44a1a0a8-b8e8-4ddb-b6fa-4e2ce37d8313', 'seal_ms': 672, 'frames': 14, 'items': 10, 'binding': 'BOUND', 'completeness': 'PARTIAL', 'missing': ['RETURN_OPEN', 'GAPS'], 'integrity': 'VERIFIED', 'version': 2, 'time_proof': 'SERVER_SIGNED', 'gaps': ['side:19780046-19780515:RECONNECT', 'STILL:19779718-19779921']}}
+> python.exe -m tools.media_trials --dest artifacts\phase18final\media
+cold1 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 11.925, 'p95_ms': 14.248, 'max_ms': 18.991}
+cold2 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 18.427500000000002, 'p95_ms': 24.384, 'max_ms': 28.703}
+warm1 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 4.5085, 'p95_ms': 6.531, 'max_ms': 65.587}
+warm2 {'OK': 100, 'TIMEOUT': 0, 'DECODE': 0, 'FAILED': 0, 'p50_ms': 9.534500000000001, 'p95_ms': 12.504, 'max_ms': 14.332}
+验收运行结束。浏览器步骤已执行。

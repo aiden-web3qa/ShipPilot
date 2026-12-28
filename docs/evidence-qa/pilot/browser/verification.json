@@ -1,0 +1,54 @@
+{
+  "checks": [
+    "wrong device prevents approval",
+    "damaged acknowledgment requires reconciliation",
+    "pending edits prevent approval",
+    "timed reading 5424 ms, separate scores",
+    "dual confirmation, limited mode and stop",
+    "export, station isolation and resume",
+    "navigation, desktop and mobile layouts"
+  ],
+  "widths": [
+    {
+      "name": "overview",
+      "expected": 1360,
+      "width": 1360
+    },
+    {
+      "name": "overview",
+      "expected": 390,
+      "width": 390
+    },
+    {
+      "name": "capacity",
+      "expected": 1360,
+      "width": 1360
+    },
+    {
+      "name": "capacity",
+      "expected": 390,
+      "width": 390
+    },
+    {
+      "name": "recovery",
+      "expected": 1360,
+      "width": 1360
+    },
+    {
+      "name": "recovery",
+      "expected": 390,
+      "width": 390
+    },
+    {
+      "name": "limited",
+      "expected": 1360,
+      "width": 1360
+    },
+    {
+      "name": "limited",
+      "expected": 390,
+      "width": 390
+    }
+  ],
+  "errors": []
+}

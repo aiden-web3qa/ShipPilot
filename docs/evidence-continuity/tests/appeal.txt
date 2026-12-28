@@ -1,0 +1,24 @@
+All checks passed!
+Success: no issues found in 103 source files
+No broken requirements found.
+✓ built in 3.50s
+149 passed in 68.63s (0:01:08)
+PASS inventory acceptance-appeal.json 149
+PASS case-preview-and-frame-order-validation
+PASS printable-redacted-summary-matches-digest
+PASS masked-clip-placement-and-regeneration
+PASS editor-at-four-widths
+PASS reading-at-four-widths
+PASS cancel-and-five-second-hidden-recall
+PASS independent-review-return-and-approval
+PASS approved-at-four-widths
+PASS authorized-zip-digest-is-not-receipt
+PASS platform-rejection-and-missing-receipt-recovery
+PASS receipt-at-four-widths
+PASS withdraw-rebuild-reapprove-and-four-per-file-digests
+PASS signed-export-tied-to-corrected-receipt
+PASS missing-footage-and-unverified-platform-previews-only
+PASS refund-only-omits-return-footage
+PASS no-client-or-unexpected-http-errors
+PASS signed appeal reports 6 and individual delivery items
+PASS appeal 149 with browser

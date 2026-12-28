@@ -1,0 +1,9 @@
+added 52 packages in 7s
+No broken requirements found.
+PASS prepare offline
+试点模拟临时环境启动通过 local
+PASS new environment
+试点模拟临时环境启动通过 local
+PASS second launch
+PASS local simulation 4d162d6fed63fb4dc39c59a8b7b0ac6598e3218e63a7f65017e0091cac13302b
+PASS CLI replay

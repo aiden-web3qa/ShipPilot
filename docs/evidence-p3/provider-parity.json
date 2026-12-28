@@ -1,0 +1,132 @@
+{
+  "start": {
+    "generation": 1,
+    "cursor": 1,
+    "revision": 0,
+    "selected": "networkx",
+    "reason": null,
+    "cutoff": "2026-12-26T03:40:28.487188-08:00",
+    "truncated": false,
+    "equal": true,
+    "baseline": {
+      "address_accounts": 2,
+      "device_accounts": null,
+      "device_nodes": [],
+      "component_size": 2,
+      "ratio": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      }
+    },
+    "candidate": {
+      "address_accounts": 2,
+      "device_accounts": null,
+      "device_nodes": [],
+      "component_size": 2,
+      "ratio": {
+        "numerator": 2,
+        "denominator": 3,
+        "value": 0.6666666666666666
+      }
+    },
+    "node_count": 5,
+    "edge_count": 5,
+    "elapsed_ms": 79.655
+  },
+  "lag": {
+    "generation": 2,
+    "cursor": 1,
+    "revision": 0,
+    "selected": "networkx",
+    "reason": "LAG",
+    "cutoff": "2026-12-26T03:40:28.562009-08:00",
+    "truncated": false,
+    "equal": false,
+    "baseline": {
+      "address_accounts": 1,
+      "device_accounts": null,
+      "device_nodes": [],
+      "component_size": 2,
+      "ratio": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      }
+    },
+    "candidate": null,
+    "node_count": 5,
+    "edge_count": 5,
+    "elapsed_ms": 11.072
+  },
+  "after": {
+    "generation": 2,
+    "cursor": 2,
+    "revision": 0,
+    "selected": "networkx",
+    "reason": null,
+    "cutoff": "2026-12-26T03:40:28.573001-08:00",
+    "truncated": false,
+    "equal": true,
+    "baseline": {
+      "address_accounts": 1,
+      "device_accounts": null,
+      "device_nodes": [],
+      "component_size": 2,
+      "ratio": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      }
+    },
+    "candidate": {
+      "address_accounts": 1,
+      "device_accounts": null,
+      "device_nodes": [],
+      "component_size": 2,
+      "ratio": {
+        "numerator": 1,
+        "denominator": 3,
+        "value": 0.3333333333333333
+      }
+    },
+    "node_count": 5,
+    "edge_count": 5,
+    "elapsed_ms": 23.332
+  },
+  "withdrawn": {
+    "generation": 3,
+    "cursor": 3,
+    "revision": 0,
+    "selected": "networkx",
+    "reason": null,
+    "cutoff": "2026-12-26T03:40:28.660882-08:00",
+    "truncated": false,
+    "equal": true,
+    "baseline": {
+      "address_accounts": null,
+      "device_accounts": null,
+      "device_nodes": [],
+      "component_size": 2,
+      "ratio": {
+        "numerator": null,
+        "denominator": null,
+        "value": null
+      }
+    },
+    "candidate": {
+      "address_accounts": null,
+      "device_accounts": null,
+      "device_nodes": [],
+      "component_size": 2,
+      "ratio": {
+        "numerator": null,
+        "denominator": null,
+        "value": null
+      }
+    },
+    "node_count": 3,
+    "edge_count": 2,
+    "elapsed_ms": 12.924
+  }
+}

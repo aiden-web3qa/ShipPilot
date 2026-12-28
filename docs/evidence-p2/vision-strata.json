@@ -1,0 +1,596 @@
+[
+  {
+    "mode": "whole",
+    "light": "dim",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      12.98,
+      13.359,
+      13.57,
+      14.687,
+      13.386,
+      13.385,
+      15.44,
+      16.335
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": 0.543102
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.952643
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": 0.505704
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.95041
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": 0.58005
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.949708
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": 0.508135
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.95058
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  },
+  {
+    "mode": "whole",
+    "light": "neutral",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      15.63,
+      14.071,
+      17.34,
+      13.455,
+      14.982,
+      13.684,
+      13.498,
+      14.293
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": 0.488201
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.994524
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": 0.422374
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.994352
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": 0.535508
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.994455
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": 0.441736
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.988449
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  },
+  {
+    "mode": "whole",
+    "light": "bright",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      13.623,
+      16.02,
+      15.304,
+      16.584,
+      14.657,
+      15.801,
+      15.053,
+      14.14
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": 0.409164
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.981895
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": 0.32536
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.977746
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": 0.467295
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.982135
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": 0.355497
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.97192
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  },
+  {
+    "mode": "crop",
+    "light": "dim",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      5.438,
+      5.273,
+      5.273,
+      5.12,
+      5.444,
+      5.83,
+      5.845,
+      5.517
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": 0.046602
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.907571
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": -0.022418
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.90279
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": 0.112549
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.893714
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": -0.019381
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.89427
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  },
+  {
+    "mode": "crop",
+    "light": "neutral",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      6.312,
+      7.07,
+      5.867,
+      5.982,
+      5.42,
+      5.248,
+      5.262,
+      5.218
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": -0.088016
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.989298
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": -0.179378
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.988153
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": -0.005627
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.981113
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": -0.163564
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.972143
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  },
+  {
+    "mode": "crop",
+    "light": "bright",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      5.874,
+      5.723,
+      6.323,
+      5.298,
+      5.449,
+      5.888,
+      5.538,
+      6.095
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": -0.198138
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.962068
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": -0.278497
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.953209
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": -0.116263
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.957086
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": -0.262324
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.936712
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  },
+  {
+    "mode": "segment",
+    "light": "dim",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      5.907,
+      6.372,
+      6.043,
+      7.29,
+      6.511,
+      6.255,
+      7.214,
+      6.623
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": -0.111576
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.895924
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": -0.188472
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.890668
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": -0.037686
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.880391
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": -0.178876
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.880872
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  },
+  {
+    "mode": "segment",
+    "light": "neutral",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      7.367,
+      7.065,
+      6.845,
+      6.732,
+      6.046,
+      7.161,
+      6.527,
+      6.099
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": -0.2762
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.988742
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": -0.363315
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.987162
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": -0.187979
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.979078
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": -0.347904
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.970255
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  },
+  {
+    "mode": "segment",
+    "light": "bright",
+    "n": 8,
+    "nonmatch": 4,
+    "match": 4,
+    "rejected": 0,
+    "false_match": 0,
+    "miss": 0,
+    "diagnostic_score": 0.85,
+    "ms": [
+      5.934,
+      6.353,
+      6.658,
+      6.182,
+      6.182,
+      6.093,
+      5.996,
+      6.491
+    ],
+    "raw": [
+      {
+        "seed": 13,
+        "other": true,
+        "cosine": -0.378874
+      },
+      {
+        "seed": 13,
+        "other": false,
+        "cosine": 0.95893
+      },
+      {
+        "seed": 14,
+        "other": true,
+        "cosine": -0.44237
+      },
+      {
+        "seed": 14,
+        "other": false,
+        "cosine": 0.948587
+      },
+      {
+        "seed": 15,
+        "other": true,
+        "cosine": -0.299416
+      },
+      {
+        "seed": 15,
+        "other": false,
+        "cosine": 0.952807
+      },
+      {
+        "seed": 16,
+        "other": true,
+        "cosine": -0.432447
+      },
+      {
+        "seed": 16,
+        "other": false,
+        "cosine": 0.930955
+      }
+    ],
+    "false_match_rate": 0.0,
+    "miss_rate": 0.0,
+    "reject_rate": 0.0
+  }
+]

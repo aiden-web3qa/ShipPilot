@@ -1,0 +1,216 @@
+{
+  "group": "fault",
+  "fingerprint": "5e178fd1d62006de7a7cf5d467145cd98c474481fdfca6a512dec07973f636cf",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "fault-management-entry",
+    "fault-peer-entry",
+    "fault-no-service-admin",
+    "fault-roster-denied",
+    "fault-isolate-denied",
+    "fault-probe-denied",
+    "fault-recover-denied",
+    "fault-cancel-denied",
+    "fault-report-denied",
+    "fault-registered-before-stop",
+    "fault-banner-clear",
+    "fault-simulation-only",
+    "fault-initial-clear",
+    "fault-visible-workload",
+    "fault-visible-pin",
+    "fault-empty-action-locked",
+    "fault-no-false-recovery",
+    "fault-no-empty-export",
+    "fault-overview-1360",
+    "fault-overview-1024",
+    "fault-overview-768",
+    "fault-overview-360",
+    "fault-overview-320",
+    "fault-selective-scope",
+    "fault-incomplete-reason",
+    "fault-frozen-selection",
+    "fault-select-all",
+    "fault-clear-all",
+    "fault-reset-approval",
+    "fault-explicit-confirmation",
+    "fault-isolate-1360",
+    "fault-isolate-1024",
+    "fault-isolate-768",
+    "fault-isolate-360",
+    "fault-isolate-320",
+    "fault-stopped-all",
+    "fault-alert-routing",
+    "fault-recovery-opt-in",
+    "fault-stale-denied",
+    "fault-stale-guard",
+    "fault-sync",
+    "fault-summary-private",
+    "fault-service-alert",
+    "fault-service-retained",
+    "fault-manual-submission",
+    "fault-manual-saved",
+    "fault-no-risk-admin",
+    "fault-risk-guidance",
+    "fault-risk-case",
+    "fault-risk-fallback-graph",
+    "fault-switch-blocker",
+    "fault-stamp-independent",
+    "fault-model-interlock",
+    "fault-limited-probe",
+    "fault-no-self-recover",
+    "fault-cancel-retains-stop",
+    "fault-switch-independent",
+    "fault-inspection",
+    "fault-stop-until-approval",
+    "fault-window",
+    "fault-review-scope",
+    "fault-review-access",
+    "fault-review-locked",
+    "fault-review-1360",
+    "fault-review-1024",
+    "fault-review-768",
+    "fault-review-360",
+    "fault-review-320",
+    "fault-restored-all",
+    "fault-reviewer-confirmed",
+    "fault-history",
+    "fault-review-finished",
+    "fault-service-restored",
+    "fault-action-once",
+    "fault-restored-history",
+    "fault-restored-1360",
+    "fault-restored-1024",
+    "fault-restored-768",
+    "fault-restored-360",
+    "fault-restored-320",
+    "fault-export-bound",
+    "fault-export-signed",
+    "fault-export-scope",
+    "fault-export-trace",
+    "fault-export-private",
+    "fault-stamp-admin-hidden",
+    "fault-stamp-supervisor",
+    "fault-stamp-sample",
+    "fault-stamp-confirmation",
+    "fault-stamp-no-injection",
+    "fault-stamp-request-id",
+    "fault-stamp-verified",
+    "fault-stamp-no-resubmit",
+    "fault-stamp-refresh",
+    "fault-stamp-mobile",
+    "fault-no-page-errors",
+    "fault-no-unexpected-http",
+    "fault-conflict-only"
+  ],
+  "layouts": [
+    {
+      "width": 1360,
+      "p": "overview",
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "p": "overview",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "p": "overview",
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "p": "overview",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "p": "overview",
+      "overflow": 0
+    },
+    {
+      "width": 1360,
+      "p": "isolate",
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "p": "isolate",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "p": "isolate",
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "p": "isolate",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "p": "isolate",
+      "overflow": 0
+    },
+    {
+      "width": 1360,
+      "p": "review",
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "p": "review",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "p": "review",
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "p": "review",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "p": "review",
+      "overflow": 0
+    },
+    {
+      "width": 1360,
+      "p": "restored",
+      "overflow": 0
+    },
+    {
+      "width": 1024,
+      "p": "restored",
+      "overflow": 0
+    },
+    {
+      "width": 768,
+      "p": "restored",
+      "overflow": 0
+    },
+    {
+      "width": 360,
+      "p": "restored",
+      "overflow": 0
+    },
+    {
+      "width": 320,
+      "p": "restored",
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "expected": [
+    [
+      409,
+      "/fault/actions"
+    ]
+  ],
+  "errors": []
+}

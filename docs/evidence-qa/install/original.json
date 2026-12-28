@@ -1,0 +1,50 @@
+{
+  "package": "发货留证-试点准备-源码与验收.zip",
+  "sha256": "4f56ae78ef3976045cb895e3be242ff6341eff4900c34372c2ff8c0123efc16e",
+  "bytes": 18183225,
+  "files": 919,
+  "evidence": 50,
+  "local_links": 547,
+  "tested_fresh_path_contains_space": true,
+  "offline_inputs": {
+    "pip_no_index": true,
+    "npm_offline": true,
+    "local_wheels": 87
+  },
+  "python": "3.12.14",
+  "node": "v24.18.0",
+  "venv_local": true,
+  "host_pg_or_ffprobe_configured": false,
+  "application_uses_developer_outputs": false,
+  "python_lock_matched": 87,
+  "npm_win32_x64_lock_matched": 52,
+  "pip_check": "No broken requirements found.",
+  "initdb": "initdb (PostgreSQL) 19.0",
+  "postgres": "postgres (PostgreSQL) 19.0",
+  "pg_ctl": "pg_ctl (PostgreSQL) 19.0",
+  "ffprobe": "ffprobe version 2023-02-13-git-2296078397-essentials_build-www.gyan.dev Copyright (c) 2007-2023 the FFmpeg developers",
+  "local_video_probe": {
+    "top": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "10/1",
+      "frames": 13
+    },
+    "side": {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "10/1",
+      "frames": 13
+    }
+  },
+  "signature_checks": 2,
+  "cold": "Exit 0, elapsed 00:03:41.7777195",
+  "warm": "Exit 0, elapsed 00:00:27.7158108",
+  "warm_install_invoked": false,
+  "temporary_pg_folders_left": 0,
+  "scope": "Windows x64, isolated extract, local wheel and npm caches supplied. No network dependency resolution. No connected hardware."
+}

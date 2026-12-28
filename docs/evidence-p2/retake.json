@@ -1,0 +1,22 @@
+{
+  "old": [
+    {
+      "kind": "OCR",
+      "input_version": 1,
+      "status": "SUPERSEDED",
+      "reason": "INPUT_CHANGED",
+      "revision": 2,
+      "model_version": "LAB-C39-GLYPH-1",
+      "case_version": 1,
+      "round_no": 1,
+      "source_hash": "7709501e1f100fbdbb30a971484697128f5c668672cc38c7a8f8252a3eea98e1",
+      "attempts": 1,
+      "task_id": "8bc52a82-0a88-47f4-b0d9-e24e7968d414",
+      "inspect_id": "8bc52a82-0a88-47f4-b0d9-e24e7968d414",
+      "accepted_at": "2026-12-26T10:49:11.574Z",
+      "deadline_at": "2026-12-26T10:49:16.574Z",
+      "elapsed_ms": 28.551
+    }
+  ],
+  "visible": 2
+}

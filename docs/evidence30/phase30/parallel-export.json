@@ -1,0 +1,11 @@
+{
+  "anchored": 0,
+  "unchecked_tail": 42,
+  "head": "1700ec629b0e8a7d894e02cfcd1f0e5657c99a37740d018e94d7b801eda852cc",
+  "concurrent": 2,
+  "committed": [
+    36,
+    37
+  ],
+  "stale_http": 409
+}

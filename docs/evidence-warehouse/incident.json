@@ -1,0 +1,15 @@
+{
+  "suite": "delivery",
+  "timestamp": "2026-12-27T14:15:11.841107-08:00",
+  "failures": 1,
+  "total": 159,
+  "case": {
+    "classname": "tests.delivery_setup",
+    "name": "test_zip_and_redaction",
+    "time": "6.197"
+  },
+  "trace": "tests\\delivery_setup.py:317: in test_zip_and_redaction\n    assert result[\"ok\"], result\nE   AssertionError: {'format': 'ship-diagnostics/1', 'ok': False, 'at': '2026-12-27T22:16:29.547086+00:00', 'production_open': False, ...}\nE   assert False",
+  "repeat": "tests/delivery.xml",
+  "diagnosis": "首次失败未捕获内部异常，连续检查中出现中央库项目失败。有限重读后早期复测仍有一次异常。",
+  "subsequent": "最终完整回归和四个临时中央库的 20 次诊断均通过。另在并发读取工位看板时执行 30 次，均通过。"
+}

@@ -1,0 +1,83 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "passed": 1692,
+  "regression": 1634,
+  "added": 58,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suites": {
+    "v30": 184,
+    "extra30": 4,
+    "p2": 56,
+    "p3": 36,
+    "pilot": 47,
+    "shift": 49,
+    "rig": 103,
+    "endurance": 133,
+    "appeal": 149,
+    "workbench": 65,
+    "identity": 130,
+    "storage": 152,
+    "continuity": 149,
+    "switch": 152,
+    "trial": 106,
+    "fault": 119,
+    "readiness": 58
+  },
+  "targeted": 104,
+  "browser_steps": 49,
+  "layouts": 8,
+  "identity_browser": 129,
+  "cases_browser": 16,
+  "initial_failures": [
+    "tests.p3_shadow::test_T16_01_and_T16_05_high_shadow_only (409 EXPORT_UNAVAILABLE, original cause unconfirmed, repeated full suite passed)",
+    "tests.review_contention::test_review_and_outcome_contention (inconsistent live module versions during editing, repeated full suite passed)"
+  ],
+  "soak": {
+    "simulated": true,
+    "passed": true,
+    "cycles": 3,
+    "worker_errors": 0,
+    "elapsed_seconds": 148.547,
+    "backup_interval_minutes": 1,
+    "automatic_backup_observed": true,
+    "same_receipt": true,
+    "same_stamp_request": true,
+    "sessions": [
+      {
+        "cycle": 1,
+        "isolated_and_restored": "queue",
+        "poll_rounds": 17,
+        "receipt_count": 1,
+        "timestamp_attempts": 1,
+        "backups_retained": 2,
+        "seconds": 94.343,
+        "running_workers": []
+      },
+      {
+        "cycle": 2,
+        "isolated_and_restored": "model",
+        "poll_rounds": 10,
+        "receipt_count": 1,
+        "timestamp_attempts": 1,
+        "backups_retained": 2,
+        "seconds": 27.25,
+        "running_workers": []
+      },
+      {
+        "cycle": 3,
+        "isolated_and_restored": "stamp",
+        "poll_rounds": 10,
+        "receipt_count": 1,
+        "timestamp_attempts": 1,
+        "backups_retained": 2,
+        "seconds": 26.938,
+        "running_workers": []
+      }
+    ]
+  },
+  "installation_checked": true
+}

@@ -1,0 +1,731 @@
+{
+  "report": {
+    "format": "appeal-rehearsal/1",
+    "at": "2026-12-26T20:21:27.830Z",
+    "scope": [
+      "DEMO",
+      "SHOP-A",
+      "WH1"
+    ],
+    "simulated": true,
+    "production_open": false,
+    "field_signed": false,
+    "state": {
+      "id": "DEMO-FULL",
+      "kind": "RETURN_REFUND",
+      "demo": true,
+      "label": "完整退件 · 净重核查",
+      "simulated": true,
+      "production_open": false,
+      "field_signed": false,
+      "revision": 1,
+      "reference": "6AB7C977",
+      "status": "PREVIEW",
+      "platform": "SIM",
+      "spec": {
+        "ship_g": 2000,
+        "return_g": 1650,
+        "refund_only": false,
+        "comparable": true,
+        "positions": [
+          25,
+          85,
+          55
+        ],
+        "mask": "STANDARD",
+        "mark": "NONE",
+        "x": 50,
+        "y": 50,
+        "note": "WEIGHT",
+        "compact": false,
+        "reference": "6AB7C977"
+      },
+      "clips": {
+        "ship": {
+          "duration_ms": 3000,
+          "frames": 30
+        },
+        "return": {
+          "duration_ms": 3000,
+          "frames": 30
+        }
+      },
+      "frames": [
+        {
+          "ms": 700,
+          "frame": 8
+        },
+        {
+          "ms": 2500,
+          "frame": 26
+        },
+        {
+          "ms": 1600,
+          "frame": 17
+        }
+      ],
+      "issues": [],
+      "files": [
+        {
+          "name": "ship.png",
+          "bytes": 15497,
+          "sha256": "329a2ab6568b735564ce3db913e7e761486c3810864adb1cbf0fd7155075a666"
+        },
+        {
+          "name": "seal.png",
+          "bytes": 2024,
+          "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+        },
+        {
+          "name": "ship.mp4",
+          "bytes": 18134,
+          "sha256": "fa252d080a40f1216278c0176e63d1621733695b66a1b502cf270f65c1b42d23"
+        },
+        {
+          "name": "return.png",
+          "bytes": 12525,
+          "sha256": "307ee97532b63966b0685bd5c0d696ed8bd2b03e6e1a5e8cf356138fbdbf251f"
+        },
+        {
+          "name": "return.mp4",
+          "bytes": 19473,
+          "sha256": "9bb763ad53cec2da2b75c5fe89b274b751230351f130309a52ab99e8fdfaca20"
+        },
+        {
+          "name": "summary.png",
+          "bytes": 267569,
+          "sha256": "2d1807b81501c37628e72622f762165f590a420f359004b058b81d5f261c3869"
+        },
+        {
+          "name": "summary.pdf",
+          "bytes": 301029,
+          "sha256": "2d770e87c8f70eb4bb3a5a019b819852599d05267da78e480f93830ece70e05d"
+        }
+      ],
+      "deliver": [
+        {
+          "name": "submission.zip",
+          "bytes": 638871,
+          "sha256": "2be5110e0fdf0798f79368c85a2956f49c03f511bc7bcf6bedebe08ade420035"
+        }
+      ],
+      "stamp": "878b18dc3c94724cf022151d67e08cbbec0afd830dd280df065deb12705e59a0",
+      "mapping": {
+        "ship": {
+          "sha256": "574fef506799502d0e6dec31859c001808fdd692cdec43f82f2e5fa4684dca04",
+          "sample": true
+        },
+        "return": {
+          "sha256": "878c8e9c7e9289fb44c4336020d1d0a99dde0b69fa9bf6ae3f37cf7d6dcae638",
+          "sample": true
+        }
+      },
+      "meta": {
+        "simulation": true,
+        "production_open": false,
+        "field_signed": false,
+        "reference": "6AB7C977",
+        "revision": 1,
+        "platform": "SIM",
+        "version": "SIM-1",
+        "expires_at": "2030-01-01T00:00:00.000Z",
+        "mode": "ZIP",
+        "files": [
+          {
+            "name": "00-summary.pdf",
+            "source": "SUMMARY",
+            "mime": "application/pdf",
+            "bytes": 301029,
+            "sha256": "2d770e87c8f70eb4bb3a5a019b819852599d05267da78e480f93830ece70e05d"
+          },
+          {
+            "name": "00-summary.png",
+            "source": "SUMMARY",
+            "mime": "image/png",
+            "bytes": 267569,
+            "sha256": "2d1807b81501c37628e72622f762165f590a420f359004b058b81d5f261c3869"
+          },
+          {
+            "name": "01-shipment/ship.png",
+            "source": "SHIP_WEIGHT",
+            "mime": "image/png",
+            "bytes": 15497,
+            "sha256": "329a2ab6568b735564ce3db913e7e761486c3810864adb1cbf0fd7155075a666"
+          },
+          {
+            "name": "01-shipment/seal.png",
+            "source": "SHIP_SEAL",
+            "mime": "image/png",
+            "bytes": 2024,
+            "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+          },
+          {
+            "name": "02-return/return.png",
+            "source": "RETURN_OPEN",
+            "mime": "image/png",
+            "bytes": 12525,
+            "sha256": "307ee97532b63966b0685bd5c0d696ed8bd2b03e6e1a5e8cf356138fbdbf251f"
+          },
+          {
+            "name": "01-shipment/ship.mp4",
+            "source": "SHIP_VIDEO",
+            "mime": "video/mp4",
+            "bytes": 18134,
+            "sha256": "fa252d080a40f1216278c0176e63d1621733695b66a1b502cf270f65c1b42d23"
+          },
+          {
+            "name": "02-return/return.mp4",
+            "source": "RETURN_VIDEO",
+            "mime": "video/mp4",
+            "bytes": 19473,
+            "sha256": "9bb763ad53cec2da2b75c5fe89b274b751230351f130309a52ab99e8fdfaca20"
+          }
+        ],
+        "sha256": "2be5110e0fdf0798f79368c85a2956f49c03f511bc7bcf6bedebe08ade420035",
+        "bytes": 638871,
+        "manifest_sha256": "0cef311d91ea4884d00950efb947acdf55e189cca6b3cc324182db66b651c34e",
+        "fingerprint": "0b4597a061e6cfaaa39be3ce39f47c6225862eaabf8af90c1d7dbeb49be0faa3",
+        "rule_sha256": "3793ed42e78f378adfe5c4d37dd43081b750cbe2dc7e66a7844e3b6f8c80d091",
+        "deliver": [
+          {
+            "name": "submission.zip",
+            "bytes": 638871,
+            "sha256": "2be5110e0fdf0798f79368c85a2956f49c03f511bc7bcf6bedebe08ade420035"
+          }
+        ]
+      },
+      "requester": null,
+      "approver": null,
+      "expires_at": null,
+      "receipt": null,
+      "previous": null,
+      "zip_sha256": "2be5110e0fdf0798f79368c85a2956f49c03f511bc7bcf6bedebe08ade420035",
+      "message": "已生成内部预览。请核对遮罩、取帧位置和材料清单。",
+      "preview": true,
+      "reading": {
+        "answered": 10,
+        "correct": 9,
+        "gross": 1,
+        "used": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    },
+    "events": [
+      {
+        "seq": 1,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:26.947Z",
+        "action": "BUILD",
+        "info": {
+          "reference": "6AB7C977",
+          "files": [
+            {
+              "name": "ship.png",
+              "bytes": 15497,
+              "sha256": "329a2ab6568b735564ce3db913e7e761486c3810864adb1cbf0fd7155075a666"
+            },
+            {
+              "name": "seal.png",
+              "bytes": 2024,
+              "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+            },
+            {
+              "name": "ship.mp4",
+              "bytes": 18134,
+              "sha256": "fa252d080a40f1216278c0176e63d1621733695b66a1b502cf270f65c1b42d23"
+            },
+            {
+              "name": "return.png",
+              "bytes": 12525,
+              "sha256": "307ee97532b63966b0685bd5c0d696ed8bd2b03e6e1a5e8cf356138fbdbf251f"
+            },
+            {
+              "name": "return.mp4",
+              "bytes": 19473,
+              "sha256": "9bb763ad53cec2da2b75c5fe89b274b751230351f130309a52ab99e8fdfaca20"
+            },
+            {
+              "name": "summary.png",
+              "bytes": 267569,
+              "sha256": "2d1807b81501c37628e72622f762165f590a420f359004b058b81d5f261c3869"
+            },
+            {
+              "name": "summary.pdf",
+              "bytes": 301029,
+              "sha256": "2d770e87c8f70eb4bb3a5a019b819852599d05267da78e480f93830ece70e05d"
+            }
+          ],
+          "meta": {
+            "simulation": true,
+            "production_open": false,
+            "field_signed": false,
+            "reference": "6AB7C977",
+            "revision": 1,
+            "platform": "SIM",
+            "version": "SIM-1",
+            "expires_at": "2030-01-01T00:00:00.000Z",
+            "mode": "ZIP",
+            "files": [
+              {
+                "name": "00-summary.pdf",
+                "source": "SUMMARY",
+                "mime": "application/pdf",
+                "bytes": 301029,
+                "sha256": "2d770e87c8f70eb4bb3a5a019b819852599d05267da78e480f93830ece70e05d"
+              },
+              {
+                "name": "00-summary.png",
+                "source": "SUMMARY",
+                "mime": "image/png",
+                "bytes": 267569,
+                "sha256": "2d1807b81501c37628e72622f762165f590a420f359004b058b81d5f261c3869"
+              },
+              {
+                "name": "01-shipment/ship.png",
+                "source": "SHIP_WEIGHT",
+                "mime": "image/png",
+                "bytes": 15497,
+                "sha256": "329a2ab6568b735564ce3db913e7e761486c3810864adb1cbf0fd7155075a666"
+              },
+              {
+                "name": "01-shipment/seal.png",
+                "source": "SHIP_SEAL",
+                "mime": "image/png",
+                "bytes": 2024,
+                "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+              },
+              {
+                "name": "02-return/return.png",
+                "source": "RETURN_OPEN",
+                "mime": "image/png",
+                "bytes": 12525,
+                "sha256": "307ee97532b63966b0685bd5c0d696ed8bd2b03e6e1a5e8cf356138fbdbf251f"
+              },
+              {
+                "name": "01-shipment/ship.mp4",
+                "source": "SHIP_VIDEO",
+                "mime": "video/mp4",
+                "bytes": 18134,
+                "sha256": "fa252d080a40f1216278c0176e63d1621733695b66a1b502cf270f65c1b42d23"
+              },
+              {
+                "name": "02-return/return.mp4",
+                "source": "RETURN_VIDEO",
+                "mime": "video/mp4",
+                "bytes": 19473,
+                "sha256": "9bb763ad53cec2da2b75c5fe89b274b751230351f130309a52ab99e8fdfaca20"
+              }
+            ],
+            "sha256": "2be5110e0fdf0798f79368c85a2956f49c03f511bc7bcf6bedebe08ade420035",
+            "bytes": 638871,
+            "manifest_sha256": "0cef311d91ea4884d00950efb947acdf55e189cca6b3cc324182db66b651c34e",
+            "fingerprint": "0b4597a061e6cfaaa39be3ce39f47c6225862eaabf8af90c1d7dbeb49be0faa3",
+            "rule_sha256": "3793ed42e78f378adfe5c4d37dd43081b750cbe2dc7e66a7844e3b6f8c80d091",
+            "deliver": [
+              {
+                "name": "submission.zip",
+                "bytes": 638871,
+                "sha256": "2be5110e0fdf0798f79368c85a2956f49c03f511bc7bcf6bedebe08ade420035"
+              }
+            ]
+          },
+          "mapping": {
+            "ship": {
+              "sha256": "574fef506799502d0e6dec31859c001808fdd692cdec43f82f2e5fa4684dca04",
+              "sample": true
+            },
+            "return": {
+              "sha256": "878c8e9c7e9289fb44c4336020d1d0a99dde0b69fa9bf6ae3f37cf7d6dcae638",
+              "sample": true
+            }
+          },
+          "spec": {
+            "ship_g": 2000,
+            "return_g": 1650,
+            "refund_only": false,
+            "comparable": true,
+            "positions": [
+              25,
+              85,
+              55
+            ],
+            "mask": "STANDARD",
+            "mark": "NONE",
+            "x": 50,
+            "y": 50,
+            "note": "WEIGHT",
+            "compact": false,
+            "reference": "6AB7C977"
+          },
+          "issues": [],
+          "stamp": "878b18dc3c94724cf022151d67e08cbbec0afd830dd280df065deb12705e59a0",
+          "frames": [
+            {
+              "ms": 700,
+              "frame": 8
+            },
+            {
+              "ms": 2500,
+              "frame": 26
+            },
+            {
+              "ms": 1600,
+              "frame": 17
+            }
+          ]
+        },
+        "prev": null,
+        "state": "aec1b4fe6b228c608bc8157150a778d2a681944525d4ff5ea557e155b4ae1ab7"
+      },
+      {
+        "seq": 2,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:26.997Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 1
+        },
+        "prev": "a89bbaa1a82b1f4c17b0ef577c12295acca469a5be81926307fa7df80b30112f",
+        "state": "aec1b4fe6b228c608bc8157150a778d2a681944525d4ff5ea557e155b4ae1ab7"
+      },
+      {
+        "seq": 3,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.127Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 1,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5000
+        },
+        "prev": "d767c055109412e456237ec83bdfc04a52c82b1e4ebe483d0fddd05e10d05014",
+        "state": "76513e04d153d811aa92debe53593a7bd3e6bd6789582d84d60fae52b35c83f0"
+      },
+      {
+        "seq": 4,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.193Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 2
+        },
+        "prev": "58fbfc4a92390713ce4b22e67d38e986beeeca68c06f0f6951cb43eeaf927a58",
+        "state": "76513e04d153d811aa92debe53593a7bd3e6bd6789582d84d60fae52b35c83f0"
+      },
+      {
+        "seq": 5,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.232Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 2,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "37db91da756a7e4b7f4ee06966ee94237adabccae5bfc47679837e69a72355db",
+        "state": "2366fdad5c05716db49921a1f084085eab88c23a1153ae2dbf0b705c9d3c2b61"
+      },
+      {
+        "seq": 6,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.267Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 3
+        },
+        "prev": "8cf1b8122aea4ea952fd466f204526c6ec56d6b119d9452cf74d35ecf1b87605",
+        "state": "2366fdad5c05716db49921a1f084085eab88c23a1153ae2dbf0b705c9d3c2b61"
+      },
+      {
+        "seq": 7,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.300Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 3,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "74d4c2d87dcf9b26a43a1ed309e99e549b10906d61f2f88cc8e7df6f7a63a417",
+        "state": "7133027d55c97c661d80cec10033f154d2c31621416e8a050d96f33a22157ef2"
+      },
+      {
+        "seq": 8,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.335Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 4
+        },
+        "prev": "59001eaa42403d68ee4b9e6bf19f35af1fd7fa597427fee7b86e5479284ed92d",
+        "state": "7133027d55c97c661d80cec10033f154d2c31621416e8a050d96f33a22157ef2"
+      },
+      {
+        "seq": 9,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.369Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 4,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "fa34c77dd5e0a5bcee06fe98d20abaf711f989c85184a7f015be973af39e484f",
+        "state": "a002caca0fa57591ee7c034780f1052725268a53d36b51fcb9384fd0321f98f0"
+      },
+      {
+        "seq": 10,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.404Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 5
+        },
+        "prev": "38514a5db6e86aa11460329fb0aadac9859dfb6ff51e2682e6ba40886e66d978",
+        "state": "a002caca0fa57591ee7c034780f1052725268a53d36b51fcb9384fd0321f98f0"
+      },
+      {
+        "seq": 11,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.438Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 5,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "8a07706e27752356a1f1c7f02d470b85d5a8a2e50dbdbcbb184e1def56d4d30f",
+        "state": "2bff77d541c47a24451dbb72efd0f5fa068a8ac997863341345546999842b010"
+      },
+      {
+        "seq": 12,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.473Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 6
+        },
+        "prev": "fcc985dd0b79c57ca44d632941f1a83f552bfe66ddf8909b063e2d7f1afd11ad",
+        "state": "2bff77d541c47a24451dbb72efd0f5fa068a8ac997863341345546999842b010"
+      },
+      {
+        "seq": 13,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.508Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 6,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "05e66d9c708cd479f80b2759f85c60369190545cc0cbd7526e6d1fef17ea9f92",
+        "state": "2d8b2ec6879c43b81ad8e555ca54e85934624851f00c901038bb581ad26bf161"
+      },
+      {
+        "seq": 14,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.548Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 7
+        },
+        "prev": "e8fbf5a43f5c11eb8a0f937426019d112c368a55413f4ae52088bb3c45350d86",
+        "state": "2d8b2ec6879c43b81ad8e555ca54e85934624851f00c901038bb581ad26bf161"
+      },
+      {
+        "seq": 15,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.585Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 7,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "116cf49e79a98cc92adb2fbac58f84f2a35dd97599d135b794f303e7cb3dc48e",
+        "state": "51c5faaf1df6397a71f01cc5d81ce6eff4258f44536659c79a69aefbf10b6cf9"
+      },
+      {
+        "seq": 16,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.622Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 8
+        },
+        "prev": "cd0f903b6b773e190c070656852071e1bc5435638dfc2334842071b1d6eb5077",
+        "state": "51c5faaf1df6397a71f01cc5d81ce6eff4258f44536659c79a69aefbf10b6cf9"
+      },
+      {
+        "seq": 17,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.656Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 8,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "fc48b6651c29f2773867f6b9e3e64bb350b5472706115673a97db11f5d36d98f",
+        "state": "a1cb34bbdc94d6cafcda88f0a1693eb369359f8fef4b46bda95ce8c7d237ae9e"
+      },
+      {
+        "seq": 18,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.696Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 9
+        },
+        "prev": "4ad14268302f9f2cbc235b074c5592857d6610e2137814aff0645fa1c26f55d2",
+        "state": "a1cb34bbdc94d6cafcda88f0a1693eb369359f8fef4b46bda95ce8c7d237ae9e"
+      },
+      {
+        "seq": 19,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.736Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 9,
+          "correct": true,
+          "basis": "NET",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "51ed3572ee8f4c19db352a1fc911299aad6807435b3b3c81e51e2a140423809a",
+        "state": "558d568f34be8b181d3b794cbd414c2bbad607e3a72131399373d6c988e9c652"
+      },
+      {
+        "seq": 20,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.774Z",
+        "action": "START",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 10
+        },
+        "prev": "d2449151670b09a0a24173459e0291270463d47addf5af9270983651f093d719",
+        "state": "558d568f34be8b181d3b794cbd414c2bbad607e3a72131399373d6c988e9c652"
+      },
+      {
+        "seq": 21,
+        "revision": 1,
+        "actor": "lead",
+        "id": "DEMO-FULL",
+        "at": "2026-12-26T20:21:27.809Z",
+        "action": "ANSWER",
+        "info": {
+          "reference": "6AB7C977",
+          "participant": 10,
+          "correct": false,
+          "basis": "GROSS",
+          "delta": 350,
+          "topic": "WEIGHT",
+          "elapsed_ms": 5100
+        },
+        "prev": "e0b7c92f10ef4ddf9c21a54c89d02144ecf47e9e89549e445eb8f5a22ff92454",
+        "state": "6ca55686ab3f19385cf98edc77ccc507c255f6565a0bac50bb3097890b72abb8"
+      }
+    ],
+    "head": "3edd91f796a1936fcc51965c58fce93d3cecd04ba73dcfb8f0e6e4709f35e7a8",
+    "receiver": "c3f5d889ce880fb7c08606effa25ca416f0a1fa2f89e2b7aa85c9458806321b4",
+    "sender": "0b4597a061e6cfaaa39be3ce39f47c6225862eaabf8af90c1d7dbeb49be0faa3"
+  },
+  "sha256": "e8a97a3e7941f76a977f3e342e90affa592089f40208422047fa59291392b9e3",
+  "signature": "8b7d23b44755357ac128211e0c19a9d19b4e5320770a358dac5a9924bd54a92ff17678e5dd64562edf086f84a290a76e337834b342b118b530b4764834bb5909",
+  "public_key": "80603c90c30c9db7c364b8c1fbf24c97c98095bf1a43e41f86549e36e42753a5",
+  "fingerprint": "0b4597a061e6cfaaa39be3ce39f47c6225862eaabf8af90c1d7dbeb49be0faa3"
+}

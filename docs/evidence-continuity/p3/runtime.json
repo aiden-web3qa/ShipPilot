@@ -1,0 +1,59 @@
+{
+  "T18-01": {
+    "offline": "HASHED",
+    "custody_replay": true,
+    "reconnect": "UNBOUND",
+    "dual_review": "BOUND",
+    "objects": [
+      7,
+      11
+    ],
+    "receipts": [
+      "f10b9ddc-e55c-4bbc-acd0-b431779ddc61",
+      "8c275512-e197-4974-a270-1efc2ac47278"
+    ],
+    "review": "IN_REVIEW",
+    "eval_id": "b28b5c73-913f-4940-ba6c-012718adab64",
+    "anchored_events": 98,
+    "export": "INTERNAL",
+    "verified_files": 10,
+    "zip_sha256": "295c695bbcf37bc711f87a96440c6546426fb3a0123be8da4d81f2bbadc69570"
+  },
+  "T18-02": {
+    "graph": 503,
+    "received": true,
+    "retained_manual": true,
+    "queue": "PAUSED",
+    "model": "MANUAL",
+    "shadow_errors_injected": 1,
+    "stamp_before": "TSA_PENDING",
+    "stamp_after": "VERIFIED_SIMULATION",
+    "stamp_attempts": 2,
+    "first_phase_review": "NEED_INFO",
+    "review_writes": 1,
+    "review_events": 1,
+    "zip_reverified": true,
+    "retry_errors": [
+      0,
+      0
+    ]
+  },
+  "T18-02-clean": {
+    "stamp": "VERIFIED_SIMULATION",
+    "pair": true,
+    "shadow_errors": 0,
+    "stamp_errors": 0,
+    "assist_errors": 0,
+    "workers_stopped": true,
+    "after_stop": {
+      "mode": "RULE",
+      "prediction": {
+        "fallback": "DISABLED"
+      },
+      "review": "NEED_INFO",
+      "ocr": "READY",
+      "compare": "READY",
+      "graph": true
+    }
+  }
+}

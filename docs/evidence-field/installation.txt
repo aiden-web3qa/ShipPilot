@@ -1,0 +1,40 @@
+added 52 packages in 11s
+PASS offline preparation
+试点模拟临时环境启动通过 local
+PASS new environment
+试点模拟临时环境启动通过 local
+PASS second launch
+PASS field-packer-no-access
+PASS field-supervisor-access
+PASS field-site-warning
+PASS field-blank-locked
+PASS field-file-alone-locked
+PASS field-ok-verdict
+PASS field-measured-parcel
+PASS field-both-first-writes
+PASS field-receipt
+PASS field-ok-1360
+PASS field-ok-768
+PASS field-ok-360
+PASS field-ok-320
+PASS field-pin-edit-hides-result
+PASS field-substituted-pin
+PASS field-correct-pin-recovers
+PASS field-file-change-hides-result
+PASS field-failed-verdict
+PASS field-actionable-issues
+PASS field-failed-1360
+PASS field-failed-768
+PASS field-failed-360
+PASS field-failed-320
+PASS field-changed-file-original-pin
+PASS field-changed-file-replaced-pin
+PASS field-broken-json
+PASS field-clear
+PASS field-no-storage
+PASS field-no-upload
+PASS field-no-http-errors
+PASS field-no-script-errors
+PASS station browser 31 layouts 8
+PASS independent UI
+PASS optional serial driver import

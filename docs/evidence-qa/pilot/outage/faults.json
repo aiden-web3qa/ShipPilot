@@ -1,0 +1,934 @@
+{
+  "NO_RENEWAL": {
+    "station": "ST-03",
+    "scenario": "NO_RENEWAL",
+    "simulated": true,
+    "passed": false,
+    "summary": "模拟演练出现阻断项，请先处理再复测。",
+    "metrics": {
+      "h03_passed": false,
+      "h08_passed": true,
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "station": "ST-03",
+      "duration_s": 45,
+      "segment_count": 254,
+      "offline_seconds": 86400,
+      "network_verified": false,
+      "current_ticket_seconds": 7200,
+      "simulated_permits": 1,
+      "outage_count": 100,
+      "outage_bytes": 4500000000,
+      "initial_free_bytes": 160000000000,
+      "min_free_bytes": 154285000000,
+      "longest_bytes": 90000000,
+      "reserve_bytes": 67108864,
+      "planned_with_margin_bytes": 80200000000,
+      "alerts": {},
+      "shifts": [
+        {
+          "number": 1,
+          "opened": 100,
+          "rejected": 300,
+          "waiting": 100
+        },
+        {
+          "number": 2,
+          "opened": 0,
+          "rejected": 400,
+          "waiting": 100
+        },
+        {
+          "number": 3,
+          "opened": 0,
+          "rejected": 400,
+          "waiting": 100
+        }
+      ],
+      "manual": {
+        "shifts": [
+          {
+            "shift": 1,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 2,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 3,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          }
+        ],
+        "deadline_minutes": 60,
+        "per_hour": 60,
+        "deficit_per_hour": 0,
+        "pending": 0,
+        "ok": true
+      },
+      "blocked": {
+        "NO_TICKET": 1100
+      },
+      "opened": 127,
+      "verified": 127,
+      "recovery_new": 27,
+      "quarantined": [],
+      "awaiting": 0,
+      "pending_bytes": 0,
+      "uploaded_bytes": 5715000000,
+      "predicted_clear_s": 1895,
+      "first_empty_s": 1890,
+      "net_bytes_s": 2375000,
+      "recovery": [
+        {
+          "hour": 1,
+          "bytes_sent": 5715000000,
+          "added_bytes": 1215000000,
+          "pending_bytes": 0,
+          "net_drain": 4500000000
+        }
+      ],
+      "recommended_per_hour": 0,
+      "recommended_run": null,
+      "field_approved": false
+    },
+    "issues": [
+      "许可缺失、过期或时间不足，暂停新单并核对交班人员"
+    ]
+  },
+  "NO_HANDOVER": {
+    "station": "ST-03",
+    "scenario": "NO_HANDOVER",
+    "simulated": true,
+    "passed": false,
+    "summary": "模拟演练出现阻断项，请先处理再复测。",
+    "metrics": {
+      "h03_passed": false,
+      "h08_passed": true,
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "station": "ST-03",
+      "duration_s": 45,
+      "segment_count": 2022,
+      "offline_seconds": 86400,
+      "network_verified": false,
+      "current_ticket_seconds": 7200,
+      "simulated_permits": 8,
+      "outage_count": 800,
+      "outage_bytes": 36000000000,
+      "initial_free_bytes": 160000000000,
+      "min_free_bytes": 114505000000,
+      "longest_bytes": 90000000,
+      "reserve_bytes": 67108864,
+      "planned_with_margin_bytes": 80200000000,
+      "alerts": {},
+      "shifts": [
+        {
+          "number": 1,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 400
+        },
+        {
+          "number": 2,
+          "opened": 0,
+          "rejected": 400,
+          "waiting": 400
+        },
+        {
+          "number": 3,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 800
+        }
+      ],
+      "manual": {
+        "shifts": [
+          {
+            "shift": 1,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 2,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 3,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          }
+        ],
+        "deadline_minutes": 60,
+        "per_hour": 60,
+        "deficit_per_hour": 0,
+        "pending": 0,
+        "ok": true
+      },
+      "blocked": {
+        "NO_TICKET": 400
+      },
+      "opened": 1011,
+      "verified": 1011,
+      "recovery_new": 211,
+      "quarantined": [],
+      "awaiting": 0,
+      "pending_bytes": 0,
+      "uploaded_bytes": 45495000000,
+      "predicted_clear_s": 15158,
+      "first_empty_s": 15150,
+      "net_bytes_s": 2375000,
+      "recovery": [
+        {
+          "hour": 1,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 27450000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 2,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 18900000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 3,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 10350000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 4,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 1800000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 5,
+          "bytes_sent": 2295000000,
+          "added_bytes": 495000000,
+          "pending_bytes": 0,
+          "net_drain": 1800000000
+        }
+      ],
+      "recommended_per_hour": 0,
+      "recommended_run": null,
+      "field_approved": false
+    },
+    "issues": [
+      "许可缺失、过期或时间不足，暂停新单并核对交班人员"
+    ]
+  },
+  "LOW_DISK": {
+    "station": "ST-03",
+    "scenario": "LOW_DISK",
+    "simulated": true,
+    "passed": false,
+    "summary": "模拟演练出现阻断项，请先处理再复测。",
+    "metrics": {
+      "h03_passed": false,
+      "h08_passed": true,
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 2,
+        "review_per_hour": 60
+      },
+      "station": "ST-03",
+      "duration_s": 45,
+      "segment_count": 0,
+      "offline_seconds": 86400,
+      "network_verified": false,
+      "current_ticket_seconds": 7200,
+      "simulated_permits": 12,
+      "outage_count": 0,
+      "outage_bytes": 0,
+      "initial_free_bytes": 2000000000,
+      "min_free_bytes": 2000000000,
+      "longest_bytes": 90000000,
+      "reserve_bytes": 67108864,
+      "planned_with_margin_bytes": 80200000000,
+      "alerts": {
+        "STOP": 0
+      },
+      "shifts": [
+        {
+          "number": 1,
+          "opened": 0,
+          "rejected": 400,
+          "waiting": 0
+        },
+        {
+          "number": 2,
+          "opened": 0,
+          "rejected": 400,
+          "waiting": 0
+        },
+        {
+          "number": 3,
+          "opened": 0,
+          "rejected": 400,
+          "waiting": 0
+        }
+      ],
+      "manual": {
+        "shifts": [
+          {
+            "shift": 1,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 2,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 3,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          }
+        ],
+        "deadline_minutes": 60,
+        "per_hour": 60,
+        "deficit_per_hour": 0,
+        "pending": 0,
+        "ok": true
+      },
+      "blocked": {
+        "NO_SPACE": 1200
+      },
+      "opened": 0,
+      "verified": 0,
+      "recovery_new": 0,
+      "quarantined": [],
+      "awaiting": 0,
+      "pending_bytes": 0,
+      "uploaded_bytes": 0,
+      "predicted_clear_s": 0,
+      "first_empty_s": null,
+      "net_bytes_s": 2375000,
+      "recovery": [],
+      "recommended_per_hour": 0,
+      "recommended_run": null,
+      "field_approved": false
+    },
+    "issues": [
+      "空间不足，停止新单并保留原件，切换备用工位",
+      "可用空间未覆盖离线峰值与 30% 波动余量，需降低放单量"
+    ]
+  },
+  "SLOW_UPLINK": {
+    "station": "ST-03",
+    "scenario": "SLOW_UPLINK",
+    "simulated": true,
+    "passed": false,
+    "summary": "模拟演练出现阻断项，请先处理再复测。",
+    "metrics": {
+      "h03_passed": false,
+      "h08_passed": true,
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 1,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "station": "ST-03",
+      "duration_s": 45,
+      "segment_count": 3600,
+      "offline_seconds": 86400,
+      "network_verified": false,
+      "current_ticket_seconds": 7200,
+      "simulated_permits": 12,
+      "outage_count": 1200,
+      "outage_bytes": 54000000000,
+      "initial_free_bytes": 160000000000,
+      "min_free_bytes": 79000000000,
+      "longest_bytes": 90000000,
+      "reserve_bytes": 67108864,
+      "planned_with_margin_bytes": 80200000000,
+      "alerts": {},
+      "shifts": [
+        {
+          "number": 1,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 400
+        },
+        {
+          "number": 2,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 800
+        },
+        {
+          "number": 3,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 1200
+        }
+      ],
+      "manual": {
+        "shifts": [
+          {
+            "shift": 1,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 2,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 3,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          }
+        ],
+        "deadline_minutes": 60,
+        "per_hour": 60,
+        "deficit_per_hour": 0,
+        "pending": 0,
+        "ok": true
+      },
+      "blocked": {},
+      "opened": 1800,
+      "verified": 120,
+      "recovery_new": 600,
+      "quarantined": [],
+      "awaiting": 1680,
+      "pending_bytes": 75600000000,
+      "uploaded_bytes": 5400000000,
+      "predicted_clear_s": null,
+      "first_empty_s": null,
+      "net_bytes_s": -500000,
+      "recovery": [
+        {
+          "hour": 1,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 55800000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 2,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 57600000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 3,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 59400000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 4,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 61200000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 5,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 63000000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 6,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 64800000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 7,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 66600000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 8,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 68400000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 9,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 70200000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 10,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 72000000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 11,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 73800000000,
+          "net_drain": -1800000000
+        },
+        {
+          "hour": 12,
+          "bytes_sent": 450000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 75600000000,
+          "net_drain": -1800000000
+        }
+      ],
+      "recommended_per_hour": 3,
+      "recommended_run": {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "options": {
+          "orders_per_hour": 3,
+          "uplink_mbps": 1,
+          "free_gb": 160,
+          "review_per_hour": 60
+        }
+      },
+      "field_approved": false
+    },
+    "issues": [
+      "补传速度不及新增写入，需限流或提高有效上行",
+      "复网观察期结束仍有待传，不能判定追赶完成"
+    ]
+  },
+  "UNDERSTAFFED": {
+    "station": "ST-03",
+    "scenario": "UNDERSTAFFED",
+    "simulated": true,
+    "passed": false,
+    "summary": "模拟演练出现阻断项，请先处理再复测。",
+    "metrics": {
+      "h03_passed": true,
+      "h08_passed": false,
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 30
+      },
+      "station": "ST-03",
+      "duration_s": 45,
+      "segment_count": 3032,
+      "offline_seconds": 86400,
+      "network_verified": false,
+      "current_ticket_seconds": 7200,
+      "simulated_permits": 12,
+      "outage_count": 1200,
+      "outage_bytes": 54000000000,
+      "initial_free_bytes": 160000000000,
+      "min_free_bytes": 91780000000,
+      "longest_bytes": 90000000,
+      "reserve_bytes": 67108864,
+      "planned_with_margin_bytes": 80200000000,
+      "alerts": {},
+      "shifts": [
+        {
+          "number": 1,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 400
+        },
+        {
+          "number": 2,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 800
+        },
+        {
+          "number": 3,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 1200
+        }
+      ],
+      "manual": {
+        "shifts": [
+          {
+            "shift": 1,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 240,
+            "pending": 160,
+            "oldest_s": 11520,
+            "max_age_s": 11592,
+            "due_15m": 12,
+            "overdue": 111
+          },
+          {
+            "shift": 2,
+            "carried": 160,
+            "arrivals": 400,
+            "completed": 240,
+            "pending": 320,
+            "oldest_s": 23040,
+            "max_age_s": 23112,
+            "due_15m": 12,
+            "overdue": 271
+          },
+          {
+            "shift": 3,
+            "carried": 320,
+            "arrivals": 400,
+            "completed": 240,
+            "pending": 480,
+            "oldest_s": 34560,
+            "max_age_s": 34632,
+            "due_15m": 12,
+            "overdue": 431
+          }
+        ],
+        "deadline_minutes": 60,
+        "per_hour": 30,
+        "deficit_per_hour": 20,
+        "pending": 480,
+        "ok": false
+      },
+      "blocked": {},
+      "opened": 1516,
+      "verified": 1516,
+      "recovery_new": 316,
+      "quarantined": [],
+      "awaiting": 0,
+      "pending_bytes": 0,
+      "uploaded_bytes": 68220000000,
+      "predicted_clear_s": 22737,
+      "first_empty_s": 22725,
+      "net_bytes_s": 2375000,
+      "recovery": [
+        {
+          "hour": 1,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 45450000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 2,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 36900000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 3,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 28350000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 4,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 19800000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 5,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 11250000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 6,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 2700000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 7,
+          "bytes_sent": 3420000000,
+          "added_bytes": 720000000,
+          "pending_bytes": 0,
+          "net_drain": 2700000000
+        }
+      ],
+      "recommended_per_hour": 30,
+      "recommended_run": {
+        "station": "ST-03",
+        "scenario": "NORMAL",
+        "options": {
+          "orders_per_hour": 30,
+          "uplink_mbps": 24,
+          "free_gb": 160,
+          "review_per_hour": 30
+        }
+      },
+      "field_approved": false
+    },
+    "issues": [
+      "人工复核能力不足，减少放单并增派复核人员"
+    ]
+  },
+  "WRONG_RECEIPT": {
+    "station": "ST-03",
+    "scenario": "WRONG_RECEIPT",
+    "simulated": true,
+    "passed": false,
+    "summary": "模拟演练出现阻断项，请先处理再复测。",
+    "metrics": {
+      "h03_passed": false,
+      "h08_passed": true,
+      "plan": {
+        "orders_per_hour": 50,
+        "uplink_mbps": 24,
+        "free_gb": 160,
+        "review_per_hour": 60
+      },
+      "station": "ST-03",
+      "duration_s": 45,
+      "segment_count": 3032,
+      "offline_seconds": 86400,
+      "network_verified": false,
+      "current_ticket_seconds": 7200,
+      "simulated_permits": 12,
+      "outage_count": 1200,
+      "outage_bytes": 54000000000,
+      "initial_free_bytes": 160000000000,
+      "min_free_bytes": 91780000000,
+      "longest_bytes": 90000000,
+      "reserve_bytes": 67108864,
+      "planned_with_margin_bytes": 80200000000,
+      "alerts": {},
+      "shifts": [
+        {
+          "number": 1,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 400
+        },
+        {
+          "number": 2,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 800
+        },
+        {
+          "number": 3,
+          "opened": 400,
+          "rejected": 0,
+          "waiting": 1200
+        }
+      ],
+      "manual": {
+        "shifts": [
+          {
+            "shift": 1,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 2,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          },
+          {
+            "shift": 3,
+            "carried": 0,
+            "arrivals": 400,
+            "completed": 400,
+            "pending": 0,
+            "oldest_s": 0,
+            "max_age_s": 60,
+            "due_15m": 0,
+            "overdue": 0
+          }
+        ],
+        "deadline_minutes": 60,
+        "per_hour": 60,
+        "deficit_per_hour": 0,
+        "pending": 0,
+        "ok": true
+      },
+      "blocked": {},
+      "opened": 1516,
+      "verified": 1514,
+      "recovery_new": 316,
+      "quarantined": [
+        "ST-03-00001",
+        "ST-03-00002"
+      ],
+      "awaiting": 0,
+      "pending_bytes": 90000000,
+      "uploaded_bytes": 68220000000,
+      "predicted_clear_s": 22737,
+      "first_empty_s": null,
+      "net_bytes_s": 2375000,
+      "recovery": [
+        {
+          "hour": 1,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 45540000000,
+          "net_drain": 8460000000
+        },
+        {
+          "hour": 2,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 36990000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 3,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 28440000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 4,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 19890000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 5,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 11340000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 6,
+          "bytes_sent": 10800000000,
+          "added_bytes": 2250000000,
+          "pending_bytes": 2790000000,
+          "net_drain": 8550000000
+        },
+        {
+          "hour": 7,
+          "bytes_sent": 3420000000,
+          "added_bytes": 720000000,
+          "pending_bytes": 90000000,
+          "net_drain": 2700000000
+        }
+      ],
+      "recommended_per_hour": 0,
+      "recommended_run": null,
+      "field_approved": false
+    },
+    "issues": [
+      "两份模拟回执与本地清单不符，已隔离并保留原件"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "split_post": {
+    "delays_ms": [
+      0.1,
+      0.3,
+      0.5,
+      1,
+      2
+    ],
+    "before": {
+      "complete_404": 195,
+      "truncated_404": 55
+    },
+    "after": {
+      "complete_404": 250,
+      "truncated_404": 0
+    }
+  },
+  "before": {
+    "errors": {
+      "directory_check": 180,
+      "file_missing": 125
+    },
+    "successful": 19042
+  },
+  "after": {
+    "errors": 0,
+    "successful": 22787
+  },
+  "scope": "One SQLite writer, three concurrent path checkers. Different run durations, not a throughput comparison."
+}

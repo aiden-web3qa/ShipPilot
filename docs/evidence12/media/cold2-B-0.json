@@ -1,0 +1,54 @@
+{
+  "frames": [
+    {
+      "key_frame": 1,
+      "pts_time": "0.000000",
+      "pict_type": "I",
+      "side_data_list": [
+        {}
+      ]
+    },
+    {
+      "key_frame": 0,
+      "pts_time": "0.100000",
+      "pict_type": "P"
+    },
+    {
+      "key_frame": 0,
+      "pts_time": "0.200000",
+      "pict_type": "P"
+    },
+    {
+      "key_frame": 0,
+      "pts_time": "0.300000",
+      "pict_type": "P"
+    },
+    {
+      "key_frame": 0,
+      "pts_time": "0.400000",
+      "pict_type": "P"
+    }
+  ],
+  "programs": [
+    {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 320,
+          "height": 180,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "10/1"
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 320,
+      "height": 180,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "10/1"
+    }
+  ]
+}

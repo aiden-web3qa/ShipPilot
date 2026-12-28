@@ -1,0 +1,88 @@
+[
+  {
+    "ice_g": 300,
+    "server": {
+      "net_g": 1800.0,
+      "disposition": "OK"
+    },
+    "version": 2,
+    "facts": {
+      "packaging_g": {
+        "mg": 180000,
+        "first": 2,
+        "last": 11,
+        "actor": "picker",
+        "at": "2026-12-25T19:43:44.433Z",
+        "session_id": "2036c5d9-92d4-4cc3-9f3e-529149313bb5",
+        "source": "MEASURED"
+      },
+      "ice_g": {
+        "mg": 300000,
+        "first": 13,
+        "last": 22,
+        "actor": "picker",
+        "at": "2026-12-25T19:43:44.433Z",
+        "session_id": "2036c5d9-92d4-4cc3-9f3e-529149313bb5",
+        "source": "MEASURED"
+      },
+      "other_tare_g": {
+        "mg": 0,
+        "source": "NOT_PLACED"
+      }
+    }
+  },
+  {
+    "ice_g": null,
+    "server": {
+      "net_g": null,
+      "disposition": "MANUAL_REVIEW"
+    },
+    "version": 3,
+    "facts": {
+      "packaging_g": {
+        "mg": 180000,
+        "first": 2,
+        "last": 11,
+        "actor": "picker",
+        "at": "2026-12-25T19:43:44.433Z",
+        "session_id": "2036c5d9-92d4-4cc3-9f3e-529149313bb5",
+        "source": "MEASURED"
+      },
+      "ice_g": {
+        "mg": null,
+        "source": "UNKNOWN"
+      },
+      "other_tare_g": {
+        "mg": 0,
+        "source": "NOT_PLACED"
+      }
+    }
+  },
+  {
+    "ice_g": 0,
+    "server": {
+      "net_g": 2100.0,
+      "disposition": "OK"
+    },
+    "version": 4,
+    "facts": {
+      "packaging_g": {
+        "mg": 180000,
+        "first": 2,
+        "last": 11,
+        "actor": "picker",
+        "at": "2026-12-25T19:43:44.433Z",
+        "session_id": "2036c5d9-92d4-4cc3-9f3e-529149313bb5",
+        "source": "MEASURED"
+      },
+      "ice_g": {
+        "mg": 0,
+        "source": "NOT_PLACED"
+      },
+      "other_tare_g": {
+        "mg": 0,
+        "source": "NOT_PLACED"
+      }
+    }
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "evidence_id": "One",
+    "asset_id": "A",
+    "reason": "CONTENT_MISMATCH"
+  },
+  {
+    "evidence_id": "Two",
+    "asset_id": "B",
+    "reason": "CONTENT_MISMATCH"
+  }
+]

@@ -1,0 +1,108 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "suites": {
+    "一期常规": 184,
+    "一期扩展": 4,
+    "二期": 56,
+    "三期": 36,
+    "试点准备": 47,
+    "首班值守与跨岗联调": 49,
+    "设备联调": 103,
+    "连续运行与断网恢复": 133,
+    "申诉材料与交付": 149,
+    "五岗位工作台": 65,
+    "独立登录与岗位权限": 130
+  },
+  "passed": 956,
+  "regression": 826,
+  "regression_runs": 2,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "appeal_steps": 16,
+  "engineering_pages": 23,
+  "engineering_layouts": 92,
+  "identity_browser_steps": 129,
+  "identity_layouts": 35,
+  "workbench_steps": {
+    "floor": 11,
+    "cases": 16,
+    "manage": 12,
+    "handoff": 27,
+    "layout": 25
+  },
+  "workbench_panels": 16,
+  "workbench_layouts": 80,
+  "appeal_layouts": 16,
+  "signed_reports": {
+    "flow/case.json": {
+      "fingerprint": "0b4597a061e6cfaaa39be3ce39f47c6225862eaabf8af90c1d7dbeb49be0faa3",
+      "sha256": "4fc504931265f8089d2dd7569b0a41216ca19954d9b48ebce4d51d9216e4efa4"
+    },
+    "flow/dual.json": {
+      "fingerprint": "95aba85753b0ecbc198802d1182818a58f9680e7fc3ea28d9256b24c500064ae",
+      "sha256": "2f8cafd1a841d06ebe26d74f209b0922ed93b142e6afdc25ab140bddcee6e88f"
+    },
+    "flow/reassigned.json": {
+      "fingerprint": "95aba85753b0ecbc198802d1182818a58f9680e7fc3ea28d9256b24c500064ae",
+      "sha256": "1753a529bcc046f5a2f19fea9b4d1f8eabc4bb8d88ceceb5a13dc2263ebd043e"
+    },
+    "flow/report.json": {
+      "fingerprint": "0b4597a061e6cfaaa39be3ce39f47c6225862eaabf8af90c1d7dbeb49be0faa3",
+      "sha256": "2411c2916e5bb0c2cb561ea7e4d5e54b44a214b5fda58cf39547164952570161"
+    },
+    "flow/simulated-readers.json": {
+      "fingerprint": "0b4597a061e6cfaaa39be3ce39f47c6225862eaabf8af90c1d7dbeb49be0faa3",
+      "sha256": "e8a97a3e7941f76a977f3e342e90affa592089f40208422047fa59291392b9e3"
+    },
+    "browser/export.json": {
+      "fingerprint": "899dc7669357bc21ad0b3098ff416914bd8e0601ad41fa9b665322b7f8080012",
+      "sha256": "2ac7cd4f0082d9d139bdfcee3386bd6a8446249711d5774c3118a6c464322110"
+    },
+    "pilot/gate.json": {
+      "fingerprint": "09c548b68aa537143e2375d4d2645556ec33da4808f24e7de2c400f2825f9c98",
+      "sha256": "cd38c11f5f57b85ba27f80f10b941792b356fe7ccca16f83ed235a7219b5dbce"
+    },
+    "pilot/browser/export.json": {
+      "fingerprint": "95e9550c63ffb72dad8b3fb7f98b855b15ab1e46960ec3ab75cf8efea0d8448a",
+      "sha256": "9602d311186cd070e10835bdaa5892ba9847b7f6a3147ed6dec55aaef49bb698"
+    },
+    "pilot/station/batch.json": {
+      "fingerprint": "4cfd4b6c5cd0a48838bb433c6b685376bc7f5512c5ee7ffe06411d06ffef30ae",
+      "sha256": "a3cca78a411899400a40dd3c1b8f6189898c7af575f5a277314359329fc37868"
+    },
+    "shift/watch.json": {
+      "fingerprint": "fef9f920bc3ca7f5d9e719de7c295773836a88fc51bfc0f662738c09f5a289e7",
+      "sha256": "3c13f1c6f42a3a24dcf9ec2c8ef7add798d444e07d84fd2dd4290817ac6e27ba"
+    },
+    "shift/browser/export.json": {
+      "fingerprint": "c424fcc99f3d7d63e809da790dafe67ee1ef630c1f3b38a4ff73418876f18291",
+      "sha256": "e2424d970931f10d0a8c6cc3b8bda4f18fc6ace04c96dbbe3c04291ad548d0cf"
+    },
+    "rig/station.json": {
+      "fingerprint": "54f9a063022257a82e34fe94c68a7d7395fac62a563daa88c3b39edfe915566f",
+      "sha256": "b7e84b9d4bff71f58063b9239665e03dee365c300abd254bb0f97bced9788395"
+    },
+    "rig/browser/export.json": {
+      "fingerprint": "4b4cecf20b2440bf478d6bda54204107c675a1a968f09dab2ccacfeecf82510e",
+      "sha256": "35e321b05a4a9440bcb31cef9953f913891de64de165c925462238e25dff1238"
+    },
+    "endurance/station.json": {
+      "fingerprint": "0e786cd93e3df9d96919fecaea86518a5bf3b6be30aa4249204dcdf900ab1553",
+      "sha256": "184d0941b39cbee1bcb440015f2477f3415a6ff703afed0b6a02f09d6112f99e"
+    },
+    "endurance/browser/export.json": {
+      "fingerprint": "aae9f6c779687668ada1ee2f85548e222312800867b41f798fdcd45f4666e8f4",
+      "sha256": "bd54cf6099beb170166837e8c7fba1788ee838813afc1d0801671d902cf5f59b"
+    }
+  },
+  "installation": {
+    "existing_environment_smoke": true,
+    "fresh_install_from_local_cache": true,
+    "clean_identity": true,
+    "persistent_restart": true,
+    "inputs": 424
+  }
+}

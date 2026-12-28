@@ -1,0 +1,13 @@
+{
+  "transport": "Celery Redis over loopback TCP",
+  "redis_server": "fakeredis.TcpFakeServer",
+  "queues": [
+    "OCR",
+    "COMPARE"
+  ],
+  "ocr_ms": 62.0,
+  "blocked_compare": true,
+  "wire_arguments": "one UUID per task",
+  "consumed": 2,
+  "failures": 0
+}

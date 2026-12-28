@@ -1,0 +1,548 @@
+{
+  "zero_chance": {
+    "status": "HOLD",
+    "reasons": [
+      "BLIND_COVERAGE",
+      "IMMATURE",
+      "NOT_APPROVED"
+    ],
+    "generalizable": false,
+    "candidate": {
+      "tp": 16,
+      "fn": 4,
+      "fp": 9,
+      "tn": 170,
+      "n": 199,
+      "precision": 0.64,
+      "recall": 0.8,
+      "fpr": 0.05027932960893855,
+      "rate": 0.12562814070351758,
+      "review_per_100": 20.603015075376884,
+      "logistics_n": 28,
+      "logistics_fp": 9,
+      "logistics_fpr": 0.32142857142857145,
+      "brier": 0.054761306532662896,
+      "actions": {
+        "auto": 158,
+        "inspect": 0,
+        "manual": 41
+      }
+    },
+    "production": {
+      "tp": 15,
+      "fn": 5,
+      "fp": 10,
+      "tn": 169,
+      "n": 199,
+      "precision": 0.6,
+      "recall": 0.75,
+      "fpr": 0.055865921787709494,
+      "rate": 0.12562814070351758,
+      "review_per_100": 20.603015075376884,
+      "logistics_n": 28,
+      "logistics_fp": 10,
+      "logistics_fpr": 0.35714285714285715,
+      "brier": null,
+      "actions": {
+        "auto": 158,
+        "inspect": 0,
+        "manual": 41
+      }
+    },
+    "weighted": {
+      "tp": 16.0,
+      "fn": 4.0,
+      "fp": 9.0,
+      "tn": 170.0,
+      "n": 199.0,
+      "precision": 0.64,
+      "recall": 0.8,
+      "fpr": 0.05027932960893855,
+      "rate": 0.12562814070351758,
+      "review_per_100": 20.603015075376884,
+      "logistics_n": 28.0,
+      "logistics_fp": 9.0,
+      "logistics_fpr": 0.32142857142857145,
+      "brier": 0.054761306532662896,
+      "actions": {
+        "auto": 158.0,
+        "inspect": 0.0,
+        "manual": 41.0
+      }
+    },
+    "baseline_weighted": {
+      "tp": 15.0,
+      "fn": 5.0,
+      "fp": 10.0,
+      "tn": 169.0,
+      "n": 199.0,
+      "precision": 0.6,
+      "recall": 0.75,
+      "fpr": 0.055865921787709494,
+      "rate": 0.12562814070351758,
+      "review_per_100": 20.603015075376884,
+      "logistics_n": 28.0,
+      "logistics_fp": 10.0,
+      "logistics_fpr": 0.35714285714285715,
+      "brier": null,
+      "actions": {
+        "auto": 158.0,
+        "inspect": 0.0,
+        "manual": 41.0
+      }
+    },
+    "delta_ci95": {
+      "groups": 100,
+      "iterations": 400,
+      "fpr": [
+        -0.01724137931034482,
+        0.0
+      ],
+      "recall": [
+        0.0,
+        0.15384615384615385
+      ]
+    },
+    "plan": {
+      "id": "SIM-16-A",
+      "max_fpr_delta": 0.005,
+      "min_recall_delta": -0.02,
+      "max_reviews": 45,
+      "min_positive": 20,
+      "min_negative": 50,
+      "min_logistics": 15,
+      "min_groups": 25,
+      "min_stratum": 10,
+      "min_stage_n": 100,
+      "min_stage_days": 14,
+      "max_wait_minutes": 60,
+      "max_complaints_per100": 1.0,
+      "bootstrap": 400,
+      "seed": 821,
+      "stages": [
+        5,
+        20,
+        50
+      ],
+      "fixed_control": 10,
+      "signed": false,
+      "synthetic": true
+    },
+    "plan_sha": "baa72a2287a0f808f14c5394119e399d139550277da5f57edee769a903681ca2",
+    "coverage": {
+      "total": 200,
+      "matched": 200,
+      "unmatched": 0,
+      "reviewed": 199,
+      "unknown": {
+        "UNSAMPLED": 1
+      },
+      "strata": [
+        {
+          "name": "BERRY/APPLICATION/REFUND_ONLY/HIGH",
+          "total": 25,
+          "reviewed": 25
+        },
+        {
+          "name": "BERRY/APPLICATION/REFUND_ONLY/LOW",
+          "total": 175,
+          "reviewed": 174
+        }
+      ]
+    },
+    "groups": {
+      "BERRY/APPLICATION/REFUND_ONLY": {
+        "candidate": {
+          "tp": 16,
+          "fn": 4,
+          "fp": 9,
+          "tn": 170,
+          "n": 199,
+          "precision": 0.64,
+          "recall": 0.8,
+          "fpr": 0.05027932960893855,
+          "rate": 0.12562814070351758,
+          "review_per_100": 20.603015075376884,
+          "logistics_n": 28,
+          "logistics_fp": 9,
+          "logistics_fpr": 0.32142857142857145,
+          "brier": 0.054761306532662896,
+          "actions": {
+            "auto": 158,
+            "inspect": 0,
+            "manual": 41
+          }
+        },
+        "production": {
+          "tp": 15,
+          "fn": 5,
+          "fp": 10,
+          "tn": 169,
+          "n": 199,
+          "precision": 0.6,
+          "recall": 0.75,
+          "fpr": 0.055865921787709494,
+          "rate": 0.12562814070351758,
+          "review_per_100": 20.603015075376884,
+          "logistics_n": 28,
+          "logistics_fp": 10,
+          "logistics_fpr": 0.35714285714285715,
+          "brier": null,
+          "actions": {
+            "auto": 158,
+            "inspect": 0,
+            "manual": 41
+          }
+        }
+      }
+    }
+  },
+  "no_labels": {
+    "status": "HOLD",
+    "reasons": [
+      "BLIND_COVERAGE",
+      "CAPACITY",
+      "FPR_BOUND",
+      "IMMATURE",
+      "NOT_APPROVED",
+      "NO_DENOMINATOR",
+      "NO_GAIN",
+      "RECALL_BOUND",
+      "SMALL_GROUP",
+      "SMALL_STRATUM"
+    ],
+    "generalizable": false,
+    "candidate": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "fpr": null,
+      "rate": null,
+      "review_per_100": null,
+      "logistics_n": 0,
+      "logistics_fp": 0,
+      "logistics_fpr": null,
+      "brier": null,
+      "actions": {
+        "auto": 0,
+        "inspect": 0,
+        "manual": 0
+      }
+    },
+    "production": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "fpr": null,
+      "rate": null,
+      "review_per_100": null,
+      "logistics_n": 0,
+      "logistics_fp": 0,
+      "logistics_fpr": null,
+      "brier": null,
+      "actions": {
+        "auto": 0,
+        "inspect": 0,
+        "manual": 0
+      }
+    },
+    "weighted": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "fpr": null,
+      "rate": null,
+      "review_per_100": null,
+      "logistics_n": 0,
+      "logistics_fp": 0,
+      "logistics_fpr": null,
+      "brier": null,
+      "actions": {
+        "auto": 0,
+        "inspect": 0,
+        "manual": 0
+      }
+    },
+    "baseline_weighted": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "fpr": null,
+      "rate": null,
+      "review_per_100": null,
+      "logistics_n": 0,
+      "logistics_fp": 0,
+      "logistics_fpr": null,
+      "brier": null,
+      "actions": {
+        "auto": 0,
+        "inspect": 0,
+        "manual": 0
+      }
+    },
+    "delta_ci95": {
+      "groups": 0,
+      "iterations": 400,
+      "fpr": null,
+      "recall": null
+    },
+    "plan": {
+      "id": "SIM-16-A",
+      "max_fpr_delta": 0.005,
+      "min_recall_delta": -0.02,
+      "max_reviews": 45,
+      "min_positive": 20,
+      "min_negative": 50,
+      "min_logistics": 15,
+      "min_groups": 25,
+      "min_stratum": 10,
+      "min_stage_n": 100,
+      "min_stage_days": 14,
+      "max_wait_minutes": 60,
+      "max_complaints_per100": 1.0,
+      "bootstrap": 400,
+      "seed": 821,
+      "stages": [
+        5,
+        20,
+        50
+      ],
+      "fixed_control": 10,
+      "signed": false,
+      "synthetic": true
+    },
+    "plan_sha": "baa72a2287a0f808f14c5394119e399d139550277da5f57edee769a903681ca2",
+    "coverage": {
+      "total": 200,
+      "matched": 200,
+      "unmatched": 0,
+      "reviewed": 0,
+      "unknown": {
+        "APPEAL_OPEN": 200
+      },
+      "strata": [
+        {
+          "name": "BERRY/APPLICATION/REFUND_ONLY/HIGH",
+          "total": 25,
+          "reviewed": 0
+        },
+        {
+          "name": "BERRY/APPLICATION/REFUND_ONLY/LOW",
+          "total": 175,
+          "reviewed": 0
+        }
+      ]
+    },
+    "groups": {}
+  },
+  "no_denominator": {
+    "status": "HOLD",
+    "reasons": [
+      "NOT_APPROVED",
+      "NO_DENOMINATOR",
+      "RECALL_BOUND",
+      "SMALL_GROUP"
+    ],
+    "generalizable": false,
+    "candidate": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 200,
+      "n": 200,
+      "precision": null,
+      "recall": null,
+      "fpr": 0.0,
+      "rate": 0.0,
+      "review_per_100": 9.5,
+      "logistics_n": 0,
+      "logistics_fp": 0,
+      "logistics_fpr": null,
+      "brier": 0.0,
+      "actions": {
+        "auto": 181,
+        "inspect": 0,
+        "manual": 19
+      }
+    },
+    "production": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 25,
+      "tn": 175,
+      "n": 200,
+      "precision": 0.0,
+      "recall": null,
+      "fpr": 0.125,
+      "rate": 0.125,
+      "review_per_100": 20.5,
+      "logistics_n": 0,
+      "logistics_fp": 0,
+      "logistics_fpr": null,
+      "brier": null,
+      "actions": {
+        "auto": 159,
+        "inspect": 0,
+        "manual": 41
+      }
+    },
+    "weighted": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 0,
+      "tn": 200.0,
+      "n": 200.0,
+      "precision": null,
+      "recall": null,
+      "fpr": 0.0,
+      "rate": 0.0,
+      "review_per_100": 9.5,
+      "logistics_n": 0.0,
+      "logistics_fp": 0.0,
+      "logistics_fpr": null,
+      "brier": 0.0,
+      "actions": {
+        "auto": 181.0,
+        "inspect": 0.0,
+        "manual": 19.0
+      }
+    },
+    "baseline_weighted": {
+      "tp": 0,
+      "fn": 0,
+      "fp": 25.0,
+      "tn": 175.0,
+      "n": 200.0,
+      "precision": 0.0,
+      "recall": null,
+      "fpr": 0.125,
+      "rate": 0.125,
+      "review_per_100": 20.5,
+      "logistics_n": 0.0,
+      "logistics_fp": 0.0,
+      "logistics_fpr": null,
+      "brier": null,
+      "actions": {
+        "auto": 159.0,
+        "inspect": 0.0,
+        "manual": 41.0
+      }
+    },
+    "delta_ci95": {
+      "groups": 100,
+      "iterations": 400,
+      "fpr": [
+        -0.185,
+        -0.065
+      ],
+      "recall": null
+    },
+    "plan": {
+      "id": "SIM-16-A",
+      "max_fpr_delta": 0.005,
+      "min_recall_delta": -0.02,
+      "max_reviews": 45,
+      "min_positive": 20,
+      "min_negative": 50,
+      "min_logistics": 15,
+      "min_groups": 25,
+      "min_stratum": 10,
+      "min_stage_n": 100,
+      "min_stage_days": 14,
+      "max_wait_minutes": 60,
+      "max_complaints_per100": 1.0,
+      "bootstrap": 400,
+      "seed": 821,
+      "stages": [
+        5,
+        20,
+        50
+      ],
+      "fixed_control": 10,
+      "signed": false,
+      "synthetic": true
+    },
+    "plan_sha": "baa72a2287a0f808f14c5394119e399d139550277da5f57edee769a903681ca2",
+    "coverage": {
+      "total": 200,
+      "matched": 200,
+      "unmatched": 0,
+      "reviewed": 200,
+      "unknown": {},
+      "strata": [
+        {
+          "name": "BERRY/APPLICATION/REFUND_ONLY/HIGH",
+          "total": 25,
+          "reviewed": 25
+        },
+        {
+          "name": "BERRY/APPLICATION/REFUND_ONLY/LOW",
+          "total": 175,
+          "reviewed": 175
+        }
+      ]
+    },
+    "groups": {
+      "BERRY/APPLICATION/REFUND_ONLY": {
+        "candidate": {
+          "tp": 0,
+          "fn": 0,
+          "fp": 0,
+          "tn": 200,
+          "n": 200,
+          "precision": null,
+          "recall": null,
+          "fpr": 0.0,
+          "rate": 0.0,
+          "review_per_100": 9.5,
+          "logistics_n": 0,
+          "logistics_fp": 0,
+          "logistics_fpr": null,
+          "brier": 0.0,
+          "actions": {
+            "auto": 181,
+            "inspect": 0,
+            "manual": 19
+          }
+        },
+        "production": {
+          "tp": 0,
+          "fn": 0,
+          "fp": 25,
+          "tn": 175,
+          "n": 200,
+          "precision": 0.0,
+          "recall": null,
+          "fpr": 0.125,
+          "rate": 0.125,
+          "review_per_100": 20.5,
+          "logistics_n": 0,
+          "logistics_fp": 0,
+          "logistics_fpr": null,
+          "brier": null,
+          "actions": {
+            "auto": 159,
+            "inspect": 0,
+            "manual": 41
+          }
+        }
+      }
+    }
+  }
+}

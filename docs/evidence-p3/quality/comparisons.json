@@ -1,0 +1,1667 @@
+{
+  "test": [
+    {
+      "seed": 301,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          472,
+          409,
+          557,
+          482
+        ],
+        "class_id": 0
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              473,
+              411,
+              557,
+              480
+            ],
+            "class_id": 0,
+            "confidence": 0.954667
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              473,
+              411,
+              557,
+              480
+            ],
+            "class_id": 0,
+            "confidence": 0.996176
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              472,
+              409,
+              557,
+              482
+            ],
+            "class_id": 0
+          }
+        ]
+      },
+      "preprocess_ms": 12.1588,
+      "image_sha": "734bdf1d614779cafaa047feeb81c3737312b5b7d77c9ca12f1ab6ab67e1f093"
+    },
+    {
+      "seed": 302,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          510,
+          398,
+          599,
+          469
+        ],
+        "class_id": 1
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              512,
+              399,
+              599,
+              468
+            ],
+            "class_id": 1,
+            "confidence": 0.959306
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              512,
+              399,
+              599,
+              468
+            ],
+            "class_id": 1,
+            "confidence": 0.999198
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 13.9646,
+      "image_sha": "7b88c316864bad99390ffa8e006eac9bb27ad037535020901c8803f6968f94a3"
+    },
+    {
+      "seed": 303,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          387,
+          371,
+          454,
+          420
+        ],
+        "class_id": 2
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              389,
+              372,
+              452,
+              417
+            ],
+            "class_id": 2,
+            "confidence": 0.999527
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              389,
+              372,
+              452,
+              417
+            ],
+            "class_id": 2,
+            "confidence": 0.999387
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              387,
+              371,
+              454,
+              420
+            ],
+            "class_id": 2
+          }
+        ]
+      },
+      "preprocess_ms": 11.908,
+      "image_sha": "3c69e011440babcee5fb374dba056ef7646392505ab70719d70a3ad6866c4ece"
+    },
+    {
+      "seed": 304,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          406,
+          353,
+          487,
+          430
+        ],
+        "class_id": 3
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              407,
+              354,
+              488,
+              429
+            ],
+            "class_id": 3,
+            "confidence": 0.999395
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              407,
+              354,
+              488,
+              429
+            ],
+            "class_id": 3,
+            "confidence": 0.99877
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 13.0645,
+      "image_sha": "3358b7ce75ba51cd04c60dcc12cb729458405d8d1f93d8c4be9e62a6b79d9614"
+    },
+    {
+      "seed": 305,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          413,
+          404,
+          504,
+          473
+        ],
+        "class_id": 4
+      },
+      "proposals": {
+        "baseline": [],
+        "tuned": [
+          {
+            "bbox": [
+              413,
+              405,
+              503,
+              471
+            ],
+            "class_id": 4,
+            "confidence": 0.988084
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 16.7375,
+      "image_sha": "c8165c41d7c32c3c7cddd940aad26569fb5c5f6ff3fd7d53acee169ff5596efa"
+    },
+    {
+      "seed": 306,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": null,
+      "proposals": {
+        "baseline": [],
+        "tuned": [],
+        "simulated_review": []
+      },
+      "preprocess_ms": 8.7016,
+      "image_sha": "b9a57a8119d91c97d343574d840113f11cc2f28759fabf90549fae3b6d674400"
+    },
+    {
+      "seed": 307,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          539,
+          399,
+          612,
+          462
+        ],
+        "class_id": 0
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              539,
+              399,
+              611,
+              462
+            ],
+            "class_id": 0,
+            "confidence": 0.985787
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              539,
+              399,
+              611,
+              462
+            ],
+            "class_id": 0,
+            "confidence": 0.994402
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 11.1119,
+      "image_sha": "2bdca7a81c22a532e42e240d363e9892b186a3053e1a64fed34f3006dc1e82dc"
+    },
+    {
+      "seed": 308,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          420,
+          350,
+          499,
+          417
+        ],
+        "class_id": 1
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              422,
+              351,
+              497,
+              417
+            ],
+            "class_id": 1,
+            "confidence": 0.870964
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              422,
+              351,
+              497,
+              417
+            ],
+            "class_id": 1,
+            "confidence": 0.906131
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              420,
+              350,
+              499,
+              417
+            ],
+            "class_id": 1
+          }
+        ]
+      },
+      "preprocess_ms": 11.6672,
+      "image_sha": "f737d5fa0d22d1df1b69db317d3699579a4e55480eacaefe7c9343590f6e81b1"
+    },
+    {
+      "seed": 309,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          401,
+          377,
+          456,
+          430
+        ],
+        "class_id": 2
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              404,
+              381,
+              452,
+              429
+            ],
+            "class_id": 2,
+            "confidence": 0.999136
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              404,
+              381,
+              452,
+              429
+            ],
+            "class_id": 2,
+            "confidence": 0.999206
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 11.8007,
+      "image_sha": "902864bfb43f13d1da03dde3fcfe7e7b3b2131410ab2269de75da792029d0abe"
+    },
+    {
+      "seed": 310,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          520,
+          343,
+          587,
+          404
+        ],
+        "class_id": 3
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              521,
+              354,
+              587,
+              402
+            ],
+            "class_id": 3,
+            "confidence": 0.999792
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              521,
+              354,
+              587,
+              402
+            ],
+            "class_id": 3,
+            "confidence": 0.999893
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 13.278,
+      "image_sha": "9800067cee6f277d31620ab7d82d2cf98d67c0bfa1939e63d00f92e3516b7f03"
+    },
+    {
+      "seed": 311,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          450,
+          362,
+          509,
+          433
+        ],
+        "class_id": 4
+      },
+      "proposals": {
+        "baseline": [],
+        "tuned": [
+          {
+            "bbox": [
+              452,
+              363,
+              509,
+              432
+            ],
+            "class_id": 4,
+            "confidence": 0.972489
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              450,
+              362,
+              509,
+              433
+            ],
+            "class_id": 4
+          }
+        ]
+      },
+      "preprocess_ms": 13.5001,
+      "image_sha": "a4e654c2d35c34f8a1318fa1b79c4b5f777807ea03c7adfb31819dd1156fa543"
+    },
+    {
+      "seed": 312,
+      "batch": "holdout-1",
+      "station": "NEW",
+      "reference": null,
+      "proposals": {
+        "baseline": [],
+        "tuned": [],
+        "simulated_review": []
+      },
+      "preprocess_ms": 11.3902,
+      "image_sha": "74e89a789dc120de3d945b63c8e75f0a4a6265492d199ea96f4dbee3e7ff9033"
+    },
+    {
+      "seed": 313,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          516,
+          348,
+          597,
+          423
+        ],
+        "class_id": 0
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              518,
+              354,
+              596,
+              423
+            ],
+            "class_id": 0,
+            "confidence": 0.98879
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              518,
+              354,
+              596,
+              423
+            ],
+            "class_id": 0,
+            "confidence": 0.999865
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              516,
+              348,
+              597,
+              423
+            ],
+            "class_id": 0
+          }
+        ]
+      },
+      "preprocess_ms": 13.0344,
+      "image_sha": "fb640b51a434e1b76c2995846970450fda6736d8b433ad9e62937de785b1de27"
+    },
+    {
+      "seed": 314,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          432,
+          396,
+          493,
+          451
+        ],
+        "class_id": 1
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              434,
+              396,
+              491,
+              450
+            ],
+            "class_id": 1,
+            "confidence": 0.762806
+          }
+        ],
+        "tuned": [],
+        "simulated_review": []
+      },
+      "preprocess_ms": 10.1631,
+      "image_sha": "c75af0111a8472fbf21d76e5384f332623079361887eecee3fc592cf46afac45"
+    },
+    {
+      "seed": 315,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          476,
+          421,
+          557,
+          486
+        ],
+        "class_id": 2
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              479,
+              423,
+              554,
+              483
+            ],
+            "class_id": 2,
+            "confidence": 0.999329
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              479,
+              423,
+              554,
+              483
+            ],
+            "class_id": 2,
+            "confidence": 0.999205
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 10.6197,
+      "image_sha": "ba28e93cc2d5bebedeab29a1354a8e228d68ab2bd6f1857b0b1b47a8bf383c93"
+    },
+    {
+      "seed": 316,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          381,
+          344,
+          456,
+          389
+        ],
+        "class_id": 3
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              383,
+              345,
+              455,
+              390
+            ],
+            "class_id": 3,
+            "confidence": 0.999738
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              383,
+              345,
+              455,
+              390
+            ],
+            "class_id": 3,
+            "confidence": 0.999874
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              381,
+              344,
+              456,
+              389
+            ],
+            "class_id": 3
+          }
+        ]
+      },
+      "preprocess_ms": 13.1914,
+      "image_sha": "b4bea533dfde82849498de891633d931115869cbcb760276cb5f22981d887a73"
+    },
+    {
+      "seed": 317,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          491,
+          345,
+          570,
+          390
+        ],
+        "class_id": 4
+      },
+      "proposals": {
+        "baseline": [],
+        "tuned": [
+          {
+            "bbox": [
+              491,
+              354,
+              569,
+              390
+            ],
+            "class_id": 4,
+            "confidence": 0.971787
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 12.4499,
+      "image_sha": "469bbdd91c1876825290040039129b54383929689bb234621e92dd077a27d452"
+    },
+    {
+      "seed": 318,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": null,
+      "proposals": {
+        "baseline": [],
+        "tuned": [],
+        "simulated_review": []
+      },
+      "preprocess_ms": 12.2378,
+      "image_sha": "f0aafc4ba87174f0fbd19ddbab3338eb1e7e33228a1670ba5a08752243a9e8b9"
+    },
+    {
+      "seed": 319,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          413,
+          336,
+          502,
+          405
+        ],
+        "class_id": 0
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              413,
+              336,
+              500,
+              405
+            ],
+            "class_id": 0,
+            "confidence": 0.960742
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              413,
+              336,
+              500,
+              405
+            ],
+            "class_id": 0,
+            "confidence": 0.996208
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 9.9154,
+      "image_sha": "eda0e50cd9c7719378b8918263d29f19ae84169113f749bb743c54f1509d7f01"
+    },
+    {
+      "seed": 320,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          497,
+          394,
+          556,
+          467
+        ],
+        "class_id": 1
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              497,
+              396,
+              554,
+              465
+            ],
+            "class_id": 1,
+            "confidence": 0.976378
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              497,
+              396,
+              554,
+              465
+            ],
+            "class_id": 1,
+            "confidence": 0.998257
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 10.1876,
+      "image_sha": "8684eb076c55ac5e69f3884cd97d7c68af2d65db0da677378be7b54df734ef5b"
+    },
+    {
+      "seed": 321,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          451,
+          382,
+          514,
+          449
+        ],
+        "class_id": 2
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              455,
+              384,
+              512,
+              447
+            ],
+            "class_id": 2,
+            "confidence": 0.999529
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              455,
+              384,
+              512,
+              447
+            ],
+            "class_id": 2,
+            "confidence": 0.999507
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              451,
+              382,
+              514,
+              449
+            ],
+            "class_id": 2
+          }
+        ]
+      },
+      "preprocess_ms": 10.5746,
+      "image_sha": "a9abbf3d49a55a5cb6019c89ca976a84bc39f929f118e4b990e91d40b547be30"
+    },
+    {
+      "seed": 322,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          490,
+          355,
+          549,
+          414
+        ],
+        "class_id": 3
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              491,
+              357,
+              548,
+              414
+            ],
+            "class_id": 3,
+            "confidence": 0.999754
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              491,
+              357,
+              548,
+              414
+            ],
+            "class_id": 3,
+            "confidence": 0.999856
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 11.9499,
+      "image_sha": "885630a44b904e71e31c725f5af61cd39e27c41d1264454c5eede98b72a17496"
+    },
+    {
+      "seed": 323,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          404,
+          359,
+          477,
+          406
+        ],
+        "class_id": 4
+      },
+      "proposals": {
+        "baseline": [],
+        "tuned": [
+          {
+            "bbox": [
+              404,
+              360,
+              476,
+              405
+            ],
+            "class_id": 4,
+            "confidence": 0.99828
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              404,
+              359,
+              477,
+              406
+            ],
+            "class_id": 4
+          }
+        ]
+      },
+      "preprocess_ms": 13.2626,
+      "image_sha": "82a06fda2f3ad2f2eed8432b208f80dc240d5f171ac6904bf5bcceaa09debf2b"
+    },
+    {
+      "seed": 324,
+      "batch": "holdout-2",
+      "station": "NEW",
+      "reference": null,
+      "proposals": {
+        "baseline": [],
+        "tuned": [],
+        "simulated_review": []
+      },
+      "preprocess_ms": 13.1703,
+      "image_sha": "c7265148ff93651cb26011240019ede2f1dff5957c626f7d27e079940a9180bc"
+    },
+    {
+      "seed": 325,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          507,
+          356,
+          598,
+          407
+        ],
+        "class_id": 0
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              509,
+              357,
+              596,
+              405
+            ],
+            "class_id": 0,
+            "confidence": 0.983256
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              509,
+              357,
+              596,
+              405
+            ],
+            "class_id": 0,
+            "confidence": 0.999731
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 11.6912,
+      "image_sha": "03ef75a91b771792694c5d8057f114ea34066a987410f4a4f93763f043c9c660"
+    },
+    {
+      "seed": 326,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          402,
+          402,
+          475,
+          449
+        ],
+        "class_id": 1
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              404,
+              402,
+              473,
+              447
+            ],
+            "class_id": 1,
+            "confidence": 0.939977
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              404,
+              402,
+              473,
+              447
+            ],
+            "class_id": 1,
+            "confidence": 0.972129
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              402,
+              402,
+              475,
+              449
+            ],
+            "class_id": 1
+          }
+        ]
+      },
+      "preprocess_ms": 10.2478,
+      "image_sha": "9d5c86b647c4026223753658bf4b335439b5c31378f694fc87cdda7258018582"
+    },
+    {
+      "seed": 327,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          386,
+          399,
+          469,
+          464
+        ],
+        "class_id": 2
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              389,
+              402,
+              467,
+              462
+            ],
+            "class_id": 2,
+            "confidence": 0.999164
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              389,
+              402,
+              467,
+              462
+            ],
+            "class_id": 2,
+            "confidence": 0.998753
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 11.5107,
+      "image_sha": "e65edda2040b0aa64fda5400eeddb3f842a0035d6175e3d0ff7c78d5fda86649"
+    },
+    {
+      "seed": 328,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          539,
+          393,
+          614,
+          466
+        ],
+        "class_id": 3
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              539,
+              393,
+              614,
+              465
+            ],
+            "class_id": 3,
+            "confidence": 0.999623
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              539,
+              393,
+              614,
+              465
+            ],
+            "class_id": 3,
+            "confidence": 0.999446
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              539,
+              393,
+              614,
+              466
+            ],
+            "class_id": 3
+          }
+        ]
+      },
+      "preprocess_ms": 14.0787,
+      "image_sha": "01a6a871abfa7083e1a2924848fae3044f9d8cfe4a4a76f0d7de29d458d85bdb"
+    },
+    {
+      "seed": 329,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          490,
+          372,
+          577,
+          437
+        ],
+        "class_id": 4
+      },
+      "proposals": {
+        "baseline": [],
+        "tuned": [
+          {
+            "bbox": [
+              491,
+              372,
+              575,
+              435
+            ],
+            "class_id": 4,
+            "confidence": 0.974211
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 13.8393,
+      "image_sha": "e411cc10aed9169510e8c25d712c3b7d59359d05e38f2e9bfe6b3d5d11e4b073"
+    },
+    {
+      "seed": 330,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": null,
+      "proposals": {
+        "baseline": [],
+        "tuned": [],
+        "simulated_review": []
+      },
+      "preprocess_ms": 11.0385,
+      "image_sha": "75040ff012bf102e2711e9563e538c4569c8017803dff44c8dae598ad5fe5bd0"
+    },
+    {
+      "seed": 331,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          460,
+          361,
+          529,
+          412
+        ],
+        "class_id": 0
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              461,
+              363,
+              527,
+              411
+            ],
+            "class_id": 0,
+            "confidence": 0.967265
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              461,
+              363,
+              527,
+              411
+            ],
+            "class_id": 0,
+            "confidence": 0.960559
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              460,
+              361,
+              529,
+              412
+            ],
+            "class_id": 0
+          }
+        ]
+      },
+      "preprocess_ms": 11.7862,
+      "image_sha": "da8d146b03ebcca76a953d46759f017df132c58b3dc009fe85ff8d85d21ffb3c"
+    },
+    {
+      "seed": 332,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          432,
+          396,
+          519,
+          467
+        ],
+        "class_id": 1
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              434,
+              396,
+              518,
+              465
+            ],
+            "class_id": 1,
+            "confidence": 0.956012
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              434,
+              396,
+              518,
+              465
+            ],
+            "class_id": 1,
+            "confidence": 0.996335
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 13.7463,
+      "image_sha": "bc47c0fa003f19d75b2fad5cd7596cd9c2b3e75e0dc669fa3e0256326e7b69c0"
+    },
+    {
+      "seed": 333,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          516,
+          381,
+          593,
+          438
+        ],
+        "class_id": 2
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              521,
+              384,
+              590,
+              435
+            ],
+            "class_id": 2,
+            "confidence": 0.999037
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              521,
+              384,
+              590,
+              435
+            ],
+            "class_id": 2,
+            "confidence": 0.999092
+          }
+        ],
+        "simulated_review": [
+          {
+            "bbox": [
+              516,
+              381,
+              593,
+              438
+            ],
+            "class_id": 2
+          }
+        ]
+      },
+      "preprocess_ms": 15.0853,
+      "image_sha": "d924b1d2cfc4fef494701eea54b048894363d25d08f30d5d1f72739e0e369179"
+    },
+    {
+      "seed": 334,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          436,
+          401,
+          515,
+          472
+        ],
+        "class_id": 3
+      },
+      "proposals": {
+        "baseline": [
+          {
+            "bbox": [
+              437,
+              402,
+              515,
+              471
+            ],
+            "class_id": 3,
+            "confidence": 0.999358
+          }
+        ],
+        "tuned": [
+          {
+            "bbox": [
+              437,
+              402,
+              515,
+              471
+            ],
+            "class_id": 3,
+            "confidence": 0.998716
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 15.9411,
+      "image_sha": "61ec57169c73949e7f82c9af83a070edddd3e604b8e3f840fc4357879604bcf1"
+    },
+    {
+      "seed": 335,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": {
+        "bbox": [
+          408,
+          330,
+          491,
+          401
+        ],
+        "class_id": 4
+      },
+      "proposals": {
+        "baseline": [],
+        "tuned": [
+          {
+            "bbox": [
+              410,
+              330,
+              491,
+              399
+            ],
+            "class_id": 4,
+            "confidence": 0.972965
+          }
+        ],
+        "simulated_review": []
+      },
+      "preprocess_ms": 12.0531,
+      "image_sha": "584a2702cae594b38fab314563b5d03965372d777fa100ff708921d32d858172"
+    },
+    {
+      "seed": 336,
+      "batch": "holdout-3",
+      "station": "NEW",
+      "reference": null,
+      "proposals": {
+        "baseline": [],
+        "tuned": [],
+        "simulated_review": []
+      },
+      "preprocess_ms": 10.9705,
+      "image_sha": "92f95353957a526017ad3f018465d86617b746cf708da378bc6780aa12c7db38"
+    }
+  ],
+  "validation": [
+    {
+      "seed": 201,
+      "truth": {
+        "bbox": [
+          392,
+          421,
+          467,
+          492
+        ],
+        "class_id": 2
+      },
+      "tuned": [
+        {
+          "bbox": [
+            395,
+            423,
+            464,
+            489
+          ],
+          "class_id": 2,
+          "confidence": 0.998668
+        }
+      ]
+    },
+    {
+      "seed": 202,
+      "truth": {
+        "bbox": [
+          468,
+          412,
+          553,
+          483
+        ],
+        "class_id": 3
+      },
+      "tuned": [
+        {
+          "bbox": [
+            470,
+            414,
+            551,
+            483
+          ],
+          "class_id": 3,
+          "confidence": 0.999171
+        }
+      ]
+    },
+    {
+      "seed": 203,
+      "truth": {
+        "bbox": [
+          393,
+          342,
+          478,
+          399
+        ],
+        "class_id": 4
+      },
+      "tuned": [
+        {
+          "bbox": [
+            395,
+            342,
+            476,
+            399
+          ],
+          "class_id": 4,
+          "confidence": 0.970439
+        }
+      ]
+    },
+    {
+      "seed": 204,
+      "truth": null,
+      "tuned": []
+    },
+    {
+      "seed": 205,
+      "truth": {
+        "bbox": [
+          493,
+          389,
+          554,
+          464
+        ],
+        "class_id": 0
+      },
+      "tuned": [
+        {
+          "bbox": [
+            494,
+            390,
+            554,
+            462
+          ],
+          "class_id": 0,
+          "confidence": 0.998076
+        }
+      ]
+    },
+    {
+      "seed": 206,
+      "truth": {
+        "bbox": [
+          378,
+          346,
+          451,
+          405
+        ],
+        "class_id": 1
+      },
+      "tuned": [
+        {
+          "bbox": [
+            380,
+            348,
+            449,
+            405
+          ],
+          "class_id": 1,
+          "confidence": 0.99669
+        }
+      ]
+    },
+    {
+      "seed": 207,
+      "truth": {
+        "bbox": [
+          507,
+          422,
+          576,
+          477
+        ],
+        "class_id": 2
+      },
+      "tuned": [
+        {
+          "bbox": [
+            509,
+            423,
+            572,
+            477
+          ],
+          "class_id": 2,
+          "confidence": 0.998969
+        }
+      ]
+    },
+    {
+      "seed": 208,
+      "truth": {
+        "bbox": [
+          450,
+          409,
+          517,
+          456
+        ],
+        "class_id": 3
+      },
+      "tuned": [
+        {
+          "bbox": [
+            452,
+            408,
+            515,
+            456
+          ],
+          "class_id": 3,
+          "confidence": 0.99736
+        }
+      ]
+    },
+    {
+      "seed": 209,
+      "truth": {
+        "bbox": [
+          527,
+          422,
+          582,
+          477
+        ],
+        "class_id": 4
+      },
+      "tuned": [
+        {
+          "bbox": [
+            527,
+            423,
+            581,
+            477
+          ],
+          "class_id": 4,
+          "confidence": 0.996239
+        }
+      ]
+    },
+    {
+      "seed": 210,
+      "truth": null,
+      "tuned": []
+    },
+    {
+      "seed": 211,
+      "truth": {
+        "bbox": [
+          522,
+          388,
+          591,
+          433
+        ],
+        "class_id": 0
+      },
+      "tuned": [
+        {
+          "bbox": [
+            524,
+            390,
+            590,
+            432
+          ],
+          "class_id": 0,
+          "confidence": 0.996855
+        }
+      ]
+    },
+    {
+      "seed": 212,
+      "truth": {
+        "bbox": [
+          485,
+          419,
+          542,
+          466
+        ],
+        "class_id": 1
+      },
+      "tuned": [
+        {
+          "bbox": [
+            485,
+            420,
+            542,
+            465
+          ],
+          "class_id": 1,
+          "confidence": 0.697438
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "deleted": {
+    "asset_id": "A01",
+    "revision": 1,
+    "state": "OPEN"
+  },
+  "second": {
+    "asset_id": "A01",
+    "revision": 2,
+    "state": "SECOND"
+  },
+  "approved": {
+    "asset_id": "A01",
+    "revision": 3,
+    "state": "APPROVED"
+  },
+  "trial": {
+    "exposed": 1,
+    "corrected": 1,
+    "audited_empty": 0,
+    "missed": 0,
+    "withdrawn": 0,
+    "timed_edits": 1,
+    "mean_ms": 1450
+  }
+}

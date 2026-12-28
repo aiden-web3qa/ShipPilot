@@ -1,0 +1,62 @@
+{
+  "checked": 14,
+  "next_ids": {
+    "audit_log.log_id": "72",
+    "p3_shadow_event.seq": "1"
+  },
+  "stopped": {
+    "manual_tasks": 0,
+    "stopped_deliveries": 0,
+    "withdrawn_vectors": 0,
+    "invalidated": 0,
+    "stopped_projections": 0,
+    "revoked_graphs": 0,
+    "restricted_frames": 0,
+    "stopped_shadow": 1,
+    "stopped_tsa": 0
+  },
+  "timeproofs": 0,
+  "packages": 1,
+  "blocked_evidence": [
+    "76837d44-cefe-4b56-9fa9-d00d37946611",
+    "d8e6ab37-5da8-4c83-b7ab-59a363ddde25"
+  ],
+  "unrecoverable_receipts": [
+    "d2f342f2-befe-449e-a206-49704ed394dd",
+    "2b6e7f31-f361-430e-9c36-eb4a66a4ac1b"
+  ],
+  "wrong_objects": 2,
+  "receipts": 2,
+  "isolated": true,
+  "differences": [
+    {
+      "evidence_id": "76837d44-cefe-4b56-9fa9-d00d37946611",
+      "asset_id": "c28993ff-e847-4554-9172-5e56a27224f8",
+      "reason": "CONTENT_MISMATCH"
+    },
+    {
+      "evidence_id": "d8e6ab37-5da8-4c83-b7ab-59a363ddde25",
+      "asset_id": "5eadc9de-bc47-428c-b1d4-8c1cf6206b8d",
+      "reason": "CONTENT_MISMATCH"
+    },
+    {
+      "evidence_id": "76837d44-cefe-4b56-9fa9-d00d37946611",
+      "asset_id": "c28993ff-e847-4554-9172-5e56a27224f8",
+      "reason": "WRONG_OBJECT"
+    },
+    {
+      "evidence_id": "d8e6ab37-5da8-4c83-b7ab-59a363ddde25",
+      "asset_id": "5eadc9de-bc47-428c-b1d4-8c1cf6206b8d",
+      "reason": "WRONG_OBJECT"
+    }
+  ],
+  "unresolved": [],
+  "ledger_time": "2026-12-26T15:20:10.682Z",
+  "head_agrees": true,
+  "anchored": 71,
+  "old_grants_enabled": false,
+  "revoked_scopes": 0,
+  "restored_holds": 0,
+  "revocations": 0,
+  "tables": 78
+}

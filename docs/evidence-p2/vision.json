@@ -1,0 +1,77 @@
+{
+  "concurrency": 2,
+  "python_peak_bytes": 1027473,
+  "samples": [
+    {
+      "elapsed_ms": 349.295,
+      "scan_ms": 13.881,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 198.03,
+      "scan_ms": 13.797,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 295.57,
+      "scan_ms": 14.217,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 292.216,
+      "scan_ms": 13.394,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 295.057,
+      "scan_ms": 13.903,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 302.153,
+      "scan_ms": 14.125,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 299.988,
+      "scan_ms": 14.119,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 297.901,
+      "scan_ms": 15.231,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 300.419,
+      "scan_ms": 14.414,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    },
+    {
+      "elapsed_ms": 302.802,
+      "scan_ms": 15.435,
+      "backend": "postgres-real-array",
+      "score": 0.9926968,
+      "candidates": 6
+    }
+  ],
+  "p95_ms": 349.295
+}

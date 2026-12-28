@@ -1,0 +1,238 @@
+{
+  "report": {
+    "format": "trial/1",
+    "at": "2026-12-27T10:46:03.209Z",
+    "scope": [
+      "DEMO",
+      "SHOP-A",
+      "WH1"
+    ],
+    "simulated": true,
+    "production_open": false,
+    "field_signed": false,
+    "batch": {
+      "actor": "manager8",
+      "approval": "对照工位排班及限量试点记录",
+      "approved": "2026-12-27T10:45:38.675Z",
+      "at_approval": {
+        "blockers": [],
+        "busy": false,
+        "capacity": 23,
+        "metrics": {
+          "arrived": 1,
+          "completed": 0,
+          "due_soon": 0,
+          "oldest_minutes": 0,
+          "overdue": 1,
+          "pending": 1
+        },
+        "remaining": 2,
+        "required": 3,
+        "used": 0
+      },
+      "backup": "backup8",
+      "before_hand": "ACTIVE",
+      "closed": "2026-12-27T10:46:03.030Z",
+      "created": "2026-12-27T10:45:38.423Z",
+      "end": "2026-12-27T13:44:38.407Z",
+      "head": "34f40a657b09e648959f9a2b2d908ac8826bb3a25a6c63277b283fda8bb7ffae",
+      "id": "711c85865aed4f57a9cc78aeb85926de",
+      "limit": 2,
+      "minutes": 6,
+      "operator": "backup8",
+      "paused_by": "",
+      "primary": "sender1",
+      "reason": "对照工位排班及限量试点记录",
+      "reserve": 20,
+      "reviewer": "approver8",
+      "reviewers": [
+        "service1"
+      ],
+      "signed_in": "2026-12-27T10:46:01.632Z",
+      "start": "2026-12-27T10:44:38.407Z",
+      "station": "ST-03",
+      "status": "CLOSED",
+      "remaining": 0,
+      "used": 2,
+      "capacity": 23,
+      "required": 1,
+      "metrics": {
+        "arrived": 1,
+        "completed": 0,
+        "pending": 1,
+        "oldest_minutes": 0,
+        "due_soon": 0,
+        "overdue": 1
+      },
+      "busy": false,
+      "blockers": [
+        "TRIAL_LIMIT"
+      ],
+      "order_count": 2,
+      "expired": false,
+      "early": false,
+      "orders_sha256": "735fe5c0fd095b28df1eccf15d3c620152670f8ccead13dae14da12c5a28614e"
+    },
+    "events": [
+      {
+        "action": "create",
+        "actor": "manager8",
+        "at": "2026-12-27T10:45:38.423Z",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "previous": "",
+        "reason": "对照工位排班及限量试点记录",
+        "revision": 3,
+        "state": "adb455ab03c706e89d3bcfd7eb304b7f2010285c347e0109dfe05f6308857fce",
+        "status": "PENDING"
+      },
+      {
+        "action": "approve",
+        "actor": "approver8",
+        "at": "2026-12-27T10:45:38.675Z",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "previous": "f9537491b86039f7a6f879fa570f3f2d200481876d6e824e564ad5d7b3dee210",
+        "reason": "对照工位排班及限量试点记录",
+        "revision": 4,
+        "state": "d170322a7dfb5836d0c450e0fbedb8d715ee4e8cf52ac92675480a055222cd2a",
+        "status": "APPROVED"
+      },
+      {
+        "action": "checkin",
+        "actor": "sender1",
+        "at": "2026-12-27T10:45:38.964Z",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "previous": "cbc085b0000b69493e13ea78621843156d052e247e75dba4c642c2982c650939",
+        "reason": "对照工位排班及限量试点记录",
+        "revision": 5,
+        "state": "ba81c04e4fc07cffba0dd4b64c866ca15b898b19900c6e364a5416acfcbb7c5c",
+        "status": "ACTIVE"
+      },
+      {
+        "action": "pause",
+        "actor": "manager8",
+        "at": "2026-12-27T10:45:40.522Z",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "previous": "9449ca89f890866284a1d062194e566d66c3a79b96b05fe19717a9b2c89b66e7",
+        "reason": "对照工位排班及限量试点记录",
+        "revision": 6,
+        "state": "a17d1684977acab7225037d58be7ccb0ae415284a6dc15ea1ab748d7efbd0d00",
+        "status": "PAUSED"
+      },
+      {
+        "action": "resume",
+        "actor": "approver8",
+        "at": "2026-12-27T10:45:44.215Z",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "previous": "c04a03b3699e578af922a9d3159d097b9fd807dcfb9ba5fe6ec7bd17d6f5b133",
+        "reason": "对照工位排班及限量试点记录",
+        "revision": 7,
+        "state": "ba81c04e4fc07cffba0dd4b64c866ca15b898b19900c6e364a5416acfcbb7c5c",
+        "status": "ACTIVE"
+      },
+      {
+        "action": "handover",
+        "actor": "manager8",
+        "at": "2026-12-27T10:45:44.710Z",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "previous": "5a9ce1af7fcc771a8b47f78631c4039655b0adde6831527d0543b9490e3563d8",
+        "reason": "对照工位排班及限量试点记录",
+        "revision": 8,
+        "state": "cb79767a1de28b5797264c8101129eccf698a0454f8895a8e4ee71c42e0b6038",
+        "status": "HANDOVER"
+      },
+      {
+        "action": "pause",
+        "actor": "manager8",
+        "at": "2026-12-27T10:45:44.906Z",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "previous": "8d8e6f88dc4f6eb8e6314de61ef7f4800996606e18851973d5a6359b7d29a26e",
+        "reason": "对照工位排班及限量试点记录",
+        "revision": 9,
+        "state": "ca84a66b026d923b27390771b7d93ecc17e10679393bbf3ce7a0debf0ee3f5ec",
+        "status": "PAUSED"
+      },
+      {
+        "action": "restart",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "actor": "system",
+        "reason": "重启后需本人重新签到",
+        "at": "2026-12-27T10:45:53.365Z",
+        "revision": 10,
+        "status": "PAUSED",
+        "previous": "73ac06c8b81a00a5de0a148e8dce3afa0b52876b9645f5eced619eebbcefd858",
+        "state": "66c3c542aa8be8b51f3207b20d42520a03e519fb72970c7eceb33b9907f01e8c"
+      },
+      {
+        "action": "resume",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "actor": "approver8",
+        "reason": "对照工位排班及限量试点记录",
+        "at": "2026-12-27T10:46:00.483Z",
+        "revision": 11,
+        "status": "HANDOVER",
+        "previous": "f7614769d958f446abf49c6d79aff65bbdda8275475f9341f2e42b27a12f1a7f",
+        "state": "fdf7081bfe7103538d2847b3e4fff7c7832d2ded8fb964866eb40f6d4a93c77a"
+      },
+      {
+        "action": "withdraw",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "actor": "manager8",
+        "reason": "对照工位排班及限量试点记录",
+        "at": "2026-12-27T10:46:00.789Z",
+        "revision": 12,
+        "status": "APPROVED",
+        "previous": "99d19683caaa72f4a39f12b9318ae27ac5456e739fba0c9c78e2c41b052525e6",
+        "state": "5426cff3bb972fd650c8828e725e2a118f5103403be380475bb11a14e522da8d"
+      },
+      {
+        "action": "checkin",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "actor": "sender1",
+        "reason": "对照工位排班及限量试点记录",
+        "at": "2026-12-27T10:46:01.120Z",
+        "revision": 13,
+        "status": "ACTIVE",
+        "previous": "46ac7e869f4bda17ee8d6dc633499d52bb5606bb8aed4d08cc8799be2bbf79f9",
+        "state": "f2a6e32369c9fcd0572980f14ba90a843816ca8330aa7fe4afc41f5d967a51df"
+      },
+      {
+        "action": "handover",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "actor": "manager8",
+        "reason": "对照工位排班及限量试点记录",
+        "at": "2026-12-27T10:46:01.371Z",
+        "revision": 14,
+        "status": "HANDOVER",
+        "previous": "e087b3704bf781fe3022ebf125a5709be5d0c7dc39573a3887918a0a9fbb8173",
+        "state": "61ca7cab32d2195093e41ba5421d285c2232b3b6f17c9a48c3dbea6c24fb2432"
+      },
+      {
+        "action": "takeover",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "actor": "backup8",
+        "reason": "对照工位排班及限量试点记录",
+        "at": "2026-12-27T10:46:01.632Z",
+        "revision": 15,
+        "status": "ACTIVE",
+        "previous": "7e427cdc91baa641c68e113a214a8551af3cdf499852f654c2885f43f4e4b4ec",
+        "state": "a695573bcfdc36a5a35f6712ffc7e763a46a3d89cde814148a5fea2596b2610c"
+      },
+      {
+        "action": "close",
+        "id": "711c85865aed4f57a9cc78aeb85926de",
+        "actor": "manager8",
+        "reason": "对照工位排班及限量试点记录",
+        "at": "2026-12-27T10:46:03.030Z",
+        "revision": 16,
+        "status": "CLOSED",
+        "previous": "da0fd4c2ca5213bd1e09728d4f5eac1df6eff459f1fe6a55e263ab2974a4b66d",
+        "state": "5cad821f8131b103bf411e9bbbef140197bc06dd1b59282d38322ea561c20741"
+      }
+    ],
+    "revision": 16
+  },
+  "sha256": "45b23fea6968f229893d450fccfd247f4af3da14dbab22f6a617934a9b273c38",
+  "signature": "1bf2e708bcca34c65b333f2c2b5a977db1d2863073ab4b1d6d9b9561b5d3cae7198070c6f2e11b2edfadf9579823fc681219e4da0db8abef79c7cfd405912009",
+  "public_key": "695943daad4eec6a755481911faa88bf5a57285cc5f3ffdaf1d82a490871a710",
+  "fingerprint": "df00de7a7ce883d21c2ac08f670a45e629b46a0681a55529c9d3aabd8835bf02"
+}

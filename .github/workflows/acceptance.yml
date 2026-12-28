@@ -1,0 +1,43 @@
+name: Warehouse acceptance through WH1 service and disaster recovery
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: python -m pip install -r requirements.lock
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm install --prefix .local --ignore-scripts --no-audit --no-fund playwright@1.62.1
+      - shell: pwsh
+        run: |
+          $env:NODE_PATH=(Resolve-Path '.local/node_modules').Path
+          python -m tools.verify_fault --ui
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m tools.verify_readiness --suite readiness --ui
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m tools.verify_field --suite field --ui
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m tools.verify_live --suite live --ui
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m tools.verify_fleet --suite fleet --ui
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m tools.verify_network --suite network
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m tools.verify_dr --suite dr --ui
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m tools.dr_soak --seconds 90 --interval 20 --period 8 --out artifacts/dr-soak
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: artifacts

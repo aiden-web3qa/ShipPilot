@@ -1,0 +1,30 @@
+No broken requirements found.
+All checks passed!
+Success: no issues found in 45 source files
+✓ built in 2.35s
+47 passed in 120.35s (0:02:00)
+PASS inventory acceptance-pilot.json 47
+PASS wrong device prevents approval
+PASS damaged acknowledgment requires reconciliation
+PASS pending edits prevent approval
+PASS timed reading 4941 ms, separate scores
+PASS dual confirmation, limited mode and stop
+PASS export, station isolation and resume
+PASS navigation, desktop and mobile layouts
+PASS blocked-at-preflight { enabled: false, saysReady: 0 }
+PASS recording-survives-reload-and-stop
+PASS blocked-after-stop { enabled: false, saysReady: 0 }
+PASS sealed-delivery
+PASS other-station-not-blocked
+PASS blocked-on-return { enabled: false, saysReady: 0 }
+PASS one-start-and-no-production
+PASS shop-paused-on-other-window { enabled: false, saysReady: 0 }
+PASS training-restored
+PASS old-batch-not-restored { enabled: false, saysReady: 0 }
+PASS all-pages
+PASS no-client-errors []
+PASS no-unexpected-http-errors 6
+PASS signed export gate.json 17eda86de8e3aa748b80dcadcdc2b5d237837ea35b34a950a76709025ad8c84a
+PASS signed export browser/export.json 2c0b428c69ed10840d82dd13141c204a8ad1705a9d8b7277b0a67a5406fde3d5
+PASS signed export station/batch.json 2aa3bfe1d60d7d37c1eb1882fd4eade94f55033022f0bde81c1098b849ed1e6a
+PASS pilot with browser

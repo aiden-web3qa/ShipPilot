@@ -1,0 +1,53 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "suites": {
+    "一期常规": 184,
+    "一期扩展": 4,
+    "二期": 56,
+    "三期": 36,
+    "试点准备": 47,
+    "首班值守与跨岗联调": 49
+  },
+  "passed": 376,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "browser_steps": 13,
+  "pages": 20,
+  "layout_combinations": 80,
+  "simulation_runs": [
+    "5bfd4c1cc2b84a5a114cbb2ec1386d0987c112cd462acfdb2932195c241f34bb",
+    "c932613ea0b79c165f3333cf5fa1e0366c64eee59ed16378b3bbc78205f27254"
+  ],
+  "signed_reports": {
+    "pilot/gate.json": {
+      "fingerprint": "fe12dfd887e38086cf8c433d690872a8a586b7408c1edd1357001c17eb7a8265",
+      "sha256": "3a6e3bbb4d341728c45265f14028b80b1aca0ca15caf66090ee6136ac5a3a90c"
+    },
+    "pilot/browser/export.json": {
+      "fingerprint": "c60c7f413c84f98c9d90c536501d7bfac2d9bdc35260ef323f20311ed36cc347",
+      "sha256": "6c839a2f42543f6a777e18ad8014a2b3067d83741511e01495d7d2c7be8b1f56"
+    },
+    "pilot/station/batch.json": {
+      "fingerprint": "1ce2ad0bf13d524db327838dc32ffd3dc630bd73e8775bcfde323ca9ef71e7c1",
+      "sha256": "ad172743af2b78eabb43ca689280b6b11e0ea22dd706525afde5a2e750c8e8b3"
+    },
+    "fresh/watch.json": {
+      "fingerprint": "58c19a551b3de5644e6e65d7ff0a65dca5f7402ff03712d6d021824534319850",
+      "sha256": "9a3bcf844c5bc42e4f23cd53c79a99cea974dbd5d18ef16c1d5b750f39a6f61a"
+    },
+    "fresh/browser/export.json": {
+      "fingerprint": "920cd240fc7377a24499608fbffbbadd04004b0745485b4ec876a1146170afeb",
+      "sha256": "c3dfe423f097b053091f288c4677d2e5f0258a9f88918f4680756abf07a21973"
+    }
+  },
+  "installation": {
+    "cached_wheels": true,
+    "npm_offline": true,
+    "cold_smoke": true,
+    "warm_smoke": true,
+    "inputs": 310
+  }
+}

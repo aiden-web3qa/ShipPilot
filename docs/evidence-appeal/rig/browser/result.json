@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    {
+      "event": "equipment-hold-on-one-station-only",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "scale-drift-and-frame-gap-prevent-review",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "valid-fragment-reassembly-cannot-replace-normal-test",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "normal-checks-and-unsaved-scenario-guard",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "expanded-evidence-four-widths",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "independent-approval-and-live-station-release",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "two-channel-return-trial-keeps-outbound-approval",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "stop-revokes-old-station-access",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "three-channel-retest-does-not-reuse-prior-results",
+      "ok": true,
+      "info": {}
+    },
+    {
+      "event": "signed-export-keeps-failed-trials",
+      "ok": true,
+      "info": {
+        "revision": 18
+      }
+    },
+    {
+      "event": "no-client-or-http-errors",
+      "ok": true,
+      "info": {}
+    }
+  ],
+  "events": [
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    },
+    {
+      "endpoint": "/rig/actions",
+      "status": 200
+    }
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "overflow": 0,
+      "outside": [],
+      "open": 2
+    },
+    {
+      "width": 360,
+      "overflow": 0,
+      "outside": [],
+      "open": 2
+    },
+    {
+      "width": 768,
+      "overflow": 0,
+      "outside": [],
+      "open": 2
+    },
+    {
+      "width": 1360,
+      "overflow": 0,
+      "outside": [],
+      "open": 2
+    }
+  ],
+  "errors": [],
+  "fingerprint": "5256019a7f239a796e75b3383eebcdbfb588be37ca59da0cbee67405efb6bc5d"
+}

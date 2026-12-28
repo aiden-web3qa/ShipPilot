@@ -1,0 +1,22 @@
+{
+  "source": {
+    "schema_version": "1.1",
+    "manifest_version": 1,
+    "manifest_sha256": "11f5dd114d27371dcae9211f5257f3beacccd2833be27342aa63433368348ef0",
+    "evidence_id": "2c1dfe82-2bf1-436b-b5eb-b3e525788f75",
+    "captured_at": "2026-12-26T11:43:20.163Z",
+    "clock_status": "UNKNOWN",
+    "received_at": "2026-12-26T11:43:23.632Z",
+    "receipt_id": "6a1b5fbe-c197-467f-ab3e-e89fe80bc36f",
+    "key_id": "lab-receipt-1",
+    "receipt_type": "SERVER_SIGNED",
+    "receipt_verified": true,
+    "projection_version": "1.1",
+    "monotonic_known": true,
+    "gap_count": 0,
+    "station_id": "ST-03",
+    "purpose": "SHIPMENT"
+  },
+  "attempts": 2,
+  "state": "VERIFIED_SIMULATION"
+}

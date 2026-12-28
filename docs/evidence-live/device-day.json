@@ -1,0 +1,679 @@
+{
+  "virtual_clock": true,
+  "simulated": true,
+  "physical_usb": false,
+  "station": "ST-03",
+  "seconds": 86400,
+  "interval_ms": 1000,
+  "polls": 86400,
+  "states": {
+    "VERIFYING": 37,
+    "READY": 86109,
+    "OFFLINE": 254
+  },
+  "events": [
+    {
+      "second": 0,
+      "state": "VERIFYING",
+      "epoch": 0,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 1,
+      "state": "READY",
+      "epoch": 0,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 3600,
+      "state": "OFFLINE",
+      "epoch": 2,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 3664,
+      "state": "VERIFYING",
+      "epoch": 13,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 3665,
+      "state": "READY",
+      "epoch": 13,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 7200,
+      "state": "VERIFYING",
+      "epoch": 14,
+      "scenario": "PORT_SWAP"
+    },
+    {
+      "second": 7201,
+      "state": "READY",
+      "epoch": 14,
+      "scenario": "PORT_SWAP"
+    },
+    {
+      "second": 10800,
+      "state": "VERIFYING",
+      "epoch": 15,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 10801,
+      "state": "READY",
+      "epoch": 15,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 20000,
+      "state": "OFFLINE",
+      "epoch": 17,
+      "scenario": "WRONG_DEVICE"
+    },
+    {
+      "second": 20120,
+      "state": "VERIFYING",
+      "epoch": 35,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 20121,
+      "state": "READY",
+      "epoch": 35,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 40000,
+      "state": "OFFLINE",
+      "epoch": 37,
+      "scenario": "CAMERA_DISCONNECT"
+    },
+    {
+      "second": 40024,
+      "state": "VERIFYING",
+      "epoch": 43,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 40025,
+      "state": "READY",
+      "epoch": 43,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 50000,
+      "state": "OFFLINE",
+      "epoch": 45,
+      "scenario": "DUPLICATE"
+    },
+    {
+      "second": 50016,
+      "state": "VERIFYING",
+      "epoch": 50,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 50017,
+      "state": "READY",
+      "epoch": 50,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60000,
+      "state": "OFFLINE",
+      "epoch": 52,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60001,
+      "state": "VERIFYING",
+      "epoch": 53,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60002,
+      "state": "READY",
+      "epoch": 53,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60003,
+      "state": "OFFLINE",
+      "epoch": 55,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60004,
+      "state": "VERIFYING",
+      "epoch": 56,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60005,
+      "state": "READY",
+      "epoch": 56,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60006,
+      "state": "OFFLINE",
+      "epoch": 58,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60007,
+      "state": "VERIFYING",
+      "epoch": 59,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60008,
+      "state": "READY",
+      "epoch": 59,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60009,
+      "state": "OFFLINE",
+      "epoch": 61,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60010,
+      "state": "VERIFYING",
+      "epoch": 62,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60011,
+      "state": "READY",
+      "epoch": 62,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60012,
+      "state": "OFFLINE",
+      "epoch": 64,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60013,
+      "state": "VERIFYING",
+      "epoch": 65,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60014,
+      "state": "READY",
+      "epoch": 65,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60015,
+      "state": "OFFLINE",
+      "epoch": 67,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60016,
+      "state": "VERIFYING",
+      "epoch": 68,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60017,
+      "state": "READY",
+      "epoch": 68,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60018,
+      "state": "OFFLINE",
+      "epoch": 70,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60019,
+      "state": "VERIFYING",
+      "epoch": 71,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60020,
+      "state": "READY",
+      "epoch": 71,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60021,
+      "state": "OFFLINE",
+      "epoch": 73,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60022,
+      "state": "VERIFYING",
+      "epoch": 74,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60023,
+      "state": "READY",
+      "epoch": 74,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60024,
+      "state": "OFFLINE",
+      "epoch": 76,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60025,
+      "state": "VERIFYING",
+      "epoch": 77,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60026,
+      "state": "READY",
+      "epoch": 77,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60027,
+      "state": "OFFLINE",
+      "epoch": 79,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60028,
+      "state": "VERIFYING",
+      "epoch": 80,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60029,
+      "state": "READY",
+      "epoch": 80,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60030,
+      "state": "OFFLINE",
+      "epoch": 82,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60031,
+      "state": "VERIFYING",
+      "epoch": 83,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60032,
+      "state": "READY",
+      "epoch": 83,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60033,
+      "state": "OFFLINE",
+      "epoch": 85,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60034,
+      "state": "VERIFYING",
+      "epoch": 86,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60035,
+      "state": "READY",
+      "epoch": 86,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60036,
+      "state": "OFFLINE",
+      "epoch": 88,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60037,
+      "state": "VERIFYING",
+      "epoch": 89,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60038,
+      "state": "READY",
+      "epoch": 89,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60039,
+      "state": "OFFLINE",
+      "epoch": 91,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60040,
+      "state": "VERIFYING",
+      "epoch": 92,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60041,
+      "state": "READY",
+      "epoch": 92,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60042,
+      "state": "OFFLINE",
+      "epoch": 94,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60043,
+      "state": "VERIFYING",
+      "epoch": 95,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60044,
+      "state": "READY",
+      "epoch": 95,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60045,
+      "state": "OFFLINE",
+      "epoch": 97,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60046,
+      "state": "VERIFYING",
+      "epoch": 98,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60047,
+      "state": "READY",
+      "epoch": 98,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60048,
+      "state": "OFFLINE",
+      "epoch": 100,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60049,
+      "state": "VERIFYING",
+      "epoch": 101,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60050,
+      "state": "READY",
+      "epoch": 101,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60051,
+      "state": "OFFLINE",
+      "epoch": 103,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60052,
+      "state": "VERIFYING",
+      "epoch": 104,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60053,
+      "state": "READY",
+      "epoch": 104,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60054,
+      "state": "OFFLINE",
+      "epoch": 106,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60055,
+      "state": "VERIFYING",
+      "epoch": 107,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60056,
+      "state": "READY",
+      "epoch": 107,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60057,
+      "state": "OFFLINE",
+      "epoch": 109,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60058,
+      "state": "VERIFYING",
+      "epoch": 110,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60059,
+      "state": "READY",
+      "epoch": 110,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60060,
+      "state": "OFFLINE",
+      "epoch": 112,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60061,
+      "state": "VERIFYING",
+      "epoch": 113,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60062,
+      "state": "READY",
+      "epoch": 113,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60063,
+      "state": "OFFLINE",
+      "epoch": 115,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60064,
+      "state": "VERIFYING",
+      "epoch": 116,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60065,
+      "state": "READY",
+      "epoch": 116,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60066,
+      "state": "OFFLINE",
+      "epoch": 118,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60067,
+      "state": "VERIFYING",
+      "epoch": 119,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60068,
+      "state": "READY",
+      "epoch": 119,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60069,
+      "state": "OFFLINE",
+      "epoch": 121,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60070,
+      "state": "VERIFYING",
+      "epoch": 122,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60071,
+      "state": "READY",
+      "epoch": 122,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60072,
+      "state": "OFFLINE",
+      "epoch": 124,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60073,
+      "state": "VERIFYING",
+      "epoch": 125,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60074,
+      "state": "READY",
+      "epoch": 125,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60075,
+      "state": "OFFLINE",
+      "epoch": 127,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60076,
+      "state": "VERIFYING",
+      "epoch": 128,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60077,
+      "state": "READY",
+      "epoch": 128,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60078,
+      "state": "OFFLINE",
+      "epoch": 130,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60079,
+      "state": "VERIFYING",
+      "epoch": 131,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60080,
+      "state": "READY",
+      "epoch": 131,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60081,
+      "state": "OFFLINE",
+      "epoch": 133,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60082,
+      "state": "VERIFYING",
+      "epoch": 134,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60083,
+      "state": "READY",
+      "epoch": 134,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60084,
+      "state": "OFFLINE",
+      "epoch": 136,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60085,
+      "state": "VERIFYING",
+      "epoch": 137,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60086,
+      "state": "READY",
+      "epoch": 137,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60087,
+      "state": "OFFLINE",
+      "epoch": 139,
+      "scenario": "DISCONNECT"
+    },
+    {
+      "second": 60088,
+      "state": "VERIFYING",
+      "epoch": 140,
+      "scenario": "NORMAL"
+    },
+    {
+      "second": 60089,
+      "state": "READY",
+      "epoch": 140,
+      "scenario": "NORMAL"
+    }
+  ],
+  "max_retry_ms": 8000,
+  "final": {
+    "state": "READY",
+    "ready": true,
+    "epoch": 140,
+    "probing": false,
+    "paused": false,
+    "retry_ms": 0,
+    "failures": 0,
+    "rebinds": 2,
+    "issues": [],
+    "serial_simulated": true,
+    "camera_simulated": true,
+    "scenario": "NORMAL"
+  }
+}

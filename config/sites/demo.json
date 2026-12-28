@@ -1,0 +1,73 @@
+{
+  "environment": "simulation",
+  "warehouse": "WH1",
+  "time_zone": "Asia/Shanghai",
+  "weight_unit": "g",
+  "max_offline_seconds": 7200,
+  "allow_submission": false,
+  "policy": {
+    "owner_signoff": null,
+    "retention_days": null,
+    "platform_deadline": null,
+    "weight_band": null,
+    "approver": null
+  },
+  "stations": {
+    "ST-03": {
+      "purpose": "SHIPMENT",
+      "role": "PACKER",
+      "slots": [
+        "OUT-1"
+      ],
+      "views": [
+        "top",
+        "side"
+      ],
+      "fallback": "BACKUP-OUT"
+    },
+    "RC-02": {
+      "purpose": "RETURN",
+      "role": "RECEIVER",
+      "slots": [
+        "HOLD-1",
+        "IN-1"
+      ],
+      "views": [
+        "top",
+        "side"
+      ],
+      "fallback": "BACKUP-IN"
+    }
+  },
+  "materials": {
+    "SHIPMENT": [
+      "PACK",
+      "LOCK_WEIGHT",
+      "SEAL"
+    ],
+    "RETURN": [
+      "SEALED_BOX",
+      "SEAL",
+      "OPEN",
+      "TARE"
+    ],
+    "REFUND_ONLY": []
+  },
+  "stages": {
+    "SHIPMENT": [
+      "PICK",
+      "SCAN",
+      "WEIGH",
+      "SEAL",
+      "LEAVE"
+    ],
+    "RETURN": [
+      "SCAN",
+      "SEALED_BOX",
+      "SEAL",
+      "OPEN",
+      "TARE",
+      "LEAVE"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+PASS outbound | 7 objects, 112028 bytes | manifest SHA256 a2cb828bb3e377b9b6387cc3d9ca065a412062db35c9ed86b22d827506461e50
+PASS receipt 32f3323d-3273-4af9-8d69-9dca222649b9
+PASS return | 10 objects, 118108 bytes | manifest SHA256 7cb2529d47000f329c23cf121b4853a165c707deb26bfca848bf715a3c2b2a1a
+PASS receipt 0405078a-30cc-42cd-9994-74cdd4c5c69d
+PASS 18 version-pinned readbacks, including the separate multipart case.

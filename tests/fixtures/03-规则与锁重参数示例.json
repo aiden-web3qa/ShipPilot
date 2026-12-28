@@ -1,0 +1,68 @@
+{
+  "name": "DEMO-OFF-1",
+  "environment": "TEST_ONLY",
+  "production_enabled": false,
+  "auto_execute": false,
+  "graph_enabled": false,
+  "model_enabled": false,
+  "allowed_actions": [
+    "MANUAL_REVIEW"
+  ],
+  "all_numbers_are_test_only": true,
+  "weight_rule": {
+    "category": "BERRY",
+    "hours_lower_incl": 48,
+    "hours_upper_excl": 96,
+    "temp_band": "DEMO_COOL",
+    "outbound_ice": true,
+    "share": 0.04,
+    "combined_uncertainty_g": 10,
+    "approved": false,
+    "compare": "D > T",
+    "when_unknown": "MANUAL_REVIEW"
+  },
+  "score_by_code": {
+    "W01": 25,
+    "T01": 40,
+    "S01": 30,
+    "C01": 35,
+    "G01": 10
+  },
+  "bands": [
+    {
+      "min": 0,
+      "max": 24,
+      "suggestion": "AUTO_APPROVE"
+    },
+    {
+      "min": 25,
+      "max": 59,
+      "suggestion": "MANUAL_REVIEW"
+    },
+    {
+      "min": 60,
+      "max": 100,
+      "suggestion": "INSPECT_FIRST"
+    }
+  ],
+  "manual_first": [
+    "IDENTITY_CONFLICT",
+    "REQUIRED_DATA_MISSING",
+    "UNAPPROVED_WEIGHT_WHEN_REQUIRED",
+    "POLICY_UNAVAILABLE",
+    "WAIT_NOT_ALLOWED_FOR_HIGH_SCORE"
+  ],
+  "lock_demo": {
+    "samples": 10,
+    "scale_resolution_g": 1,
+    "min_load_g": 20,
+    "frequency_hz": 10,
+    "min_span_ms": 900,
+    "max_gap_ms": 200,
+    "max_abs_deviation_g": 2,
+    "max_median_drift_g": 1,
+    "revoke_over_g": 5,
+    "revoke_count": 3
+  },
+  "note": "配置只作字段说明和静态演算，绝不能直接用于生产。示例分组未获准。区间表示建议，自动执行始终关闭。"
+}

@@ -1,0 +1,346 @@
+[
+  {
+    "seq": 1,
+    "kind": "START",
+    "tick_ms": 19736484,
+    "body": {
+      "scan_id": "7ea67ece-cbb1-411c-af92-3904cdae0d6f",
+      "wait_ms": 0,
+      "controller_epoch": 1,
+      "ticket": "A-1",
+      "config": "fbe6d5d3285b00e32a6b468779a07500ca7cc256304079f43a75d4d797508455",
+      "operator": "picker"
+    }
+  },
+  {
+    "seq": 2,
+    "kind": "LOOKUP",
+    "tick_ms": 19736562,
+    "body": {
+      "count": 1
+    }
+  },
+  {
+    "seq": 3,
+    "kind": "FIRST_FRAME",
+    "tick_ms": 19736750,
+    "body": {
+      "t0": 19736484,
+      "t1": 19736750,
+      "bytes": 6016,
+      "delay_ms": 266
+    }
+  },
+  {
+    "seq": 4,
+    "kind": "READING",
+    "tick_ms": 19736796,
+    "body": {
+      "g": 2251
+    }
+  },
+  {
+    "seq": 5,
+    "kind": "READING",
+    "tick_ms": 19736921,
+    "body": {
+      "g": 2306
+    }
+  },
+  {
+    "seq": 6,
+    "kind": "READING",
+    "tick_ms": 19737031,
+    "body": {
+      "g": 2268
+    }
+  },
+  {
+    "seq": 7,
+    "kind": "TARE_SAMPLE",
+    "tick_ms": 19737156,
+    "body": {
+      "part": "packaging_g",
+      "mg": 180000,
+      "first": 2,
+      "last": 11,
+      "actor": "picker",
+      "at": "2026-12-25T20:27:24.362Z",
+      "session_id": "2ac3621e-f80d-478a-8a35-ed7d412a8172"
+    }
+  },
+  {
+    "seq": 8,
+    "kind": "TARE_SAMPLE",
+    "tick_ms": 19737156,
+    "body": {
+      "part": "ice_g",
+      "mg": 300000,
+      "first": 13,
+      "last": 22,
+      "actor": "picker",
+      "at": "2026-12-25T20:27:24.363Z",
+      "session_id": "2ac3621e-f80d-478a-8a35-ed7d412a8172"
+    }
+  },
+  {
+    "seq": 9,
+    "kind": "WEIGHT",
+    "tick_ms": 19737156,
+    "body": {
+      "version": 1,
+      "start_seq": 27,
+      "lock_seq": 36,
+      "sources": {
+        "packaging_g": {
+          "mg": null,
+          "source": "UNKNOWN"
+        },
+        "ice_g": {
+          "mg": null,
+          "source": "UNKNOWN"
+        },
+        "other_tare_g": {
+          "mg": null,
+          "source": "UNKNOWN"
+        }
+      },
+      "gross_mg": 2280000,
+      "net_mg": null,
+      "actor": "picker",
+      "tare_ref": null
+    }
+  },
+  {
+    "seq": 10,
+    "kind": "INVALIDATED",
+    "tick_ms": 19737265,
+    "body": {
+      "reason": "SET_TARE / T1",
+      "version": 1
+    }
+  },
+  {
+    "seq": 11,
+    "kind": "WEIGHT",
+    "tick_ms": 19737265,
+    "body": {
+      "version": 2,
+      "start_seq": 27,
+      "lock_seq": 36,
+      "sources": {
+        "packaging_g": {
+          "mg": 180000,
+          "first": 2,
+          "last": 11,
+          "actor": "picker",
+          "at": "2026-12-25T20:27:24.362Z",
+          "session_id": "2ac3621e-f80d-478a-8a35-ed7d412a8172",
+          "source": "MEASURED"
+        },
+        "ice_g": {
+          "mg": 300000,
+          "first": 13,
+          "last": 22,
+          "actor": "picker",
+          "at": "2026-12-25T20:27:24.363Z",
+          "session_id": "2ac3621e-f80d-478a-8a35-ed7d412a8172",
+          "source": "MEASURED"
+        },
+        "other_tare_g": {
+          "mg": 0,
+          "source": "NOT_PLACED"
+        }
+      },
+      "gross_mg": 2280000,
+      "net_mg": 1800000,
+      "actor": "picker",
+      "tare_ref": "T1"
+    }
+  },
+  {
+    "seq": 12,
+    "kind": "SET_TARE",
+    "tick_ms": 19737281,
+    "body": {
+      "command_id": "9ea44b30-a414-4a70-b775-6de7871f5303",
+      "session_version": 3,
+      "controller_epoch": 1,
+      "shift_ticket_id": "3cb4f95d-9988-4796-b9e1-af4ef937fd20",
+      "action": "SET_TARE",
+      "packaging_g": 180,
+      "ice_g": 300,
+      "other_tare_g": 0,
+      "tare_record_id": "T1"
+    }
+  },
+  {
+    "seq": 13,
+    "kind": "INVALIDATED",
+    "tick_ms": 19737390,
+    "body": {
+      "reason": "SET_TARE / T2",
+      "version": 2
+    }
+  },
+  {
+    "seq": 14,
+    "kind": "WEIGHT",
+    "tick_ms": 19737390,
+    "body": {
+      "version": 3,
+      "start_seq": 27,
+      "lock_seq": 36,
+      "sources": {
+        "packaging_g": {
+          "mg": 180000,
+          "first": 2,
+          "last": 11,
+          "actor": "picker",
+          "at": "2026-12-25T20:27:24.362Z",
+          "session_id": "2ac3621e-f80d-478a-8a35-ed7d412a8172",
+          "source": "MEASURED"
+        },
+        "ice_g": {
+          "mg": null,
+          "source": "UNKNOWN"
+        },
+        "other_tare_g": {
+          "mg": 0,
+          "source": "NOT_PLACED"
+        }
+      },
+      "gross_mg": 2280000,
+      "net_mg": null,
+      "actor": "picker",
+      "tare_ref": "T2"
+    }
+  },
+  {
+    "seq": 15,
+    "kind": "SET_TARE",
+    "tick_ms": 19737390,
+    "body": {
+      "command_id": "cd7683ae-f35d-48f4-8bcd-6fd1c08a3a81",
+      "session_version": 4,
+      "controller_epoch": 1,
+      "shift_ticket_id": "3cb4f95d-9988-4796-b9e1-af4ef937fd20",
+      "action": "SET_TARE",
+      "packaging_g": 180,
+      "ice_g": null,
+      "other_tare_g": 0,
+      "tare_record_id": "T2"
+    }
+  },
+  {
+    "seq": 16,
+    "kind": "INVALIDATED",
+    "tick_ms": 19737484,
+    "body": {
+      "reason": "SET_TARE / T3",
+      "version": 3
+    }
+  },
+  {
+    "seq": 17,
+    "kind": "WEIGHT",
+    "tick_ms": 19737484,
+    "body": {
+      "version": 4,
+      "start_seq": 27,
+      "lock_seq": 36,
+      "sources": {
+        "packaging_g": {
+          "mg": 180000,
+          "first": 2,
+          "last": 11,
+          "actor": "picker",
+          "at": "2026-12-25T20:27:24.362Z",
+          "session_id": "2ac3621e-f80d-478a-8a35-ed7d412a8172",
+          "source": "MEASURED"
+        },
+        "ice_g": {
+          "mg": 0,
+          "source": "NOT_PLACED"
+        },
+        "other_tare_g": {
+          "mg": 0,
+          "source": "NOT_PLACED"
+        }
+      },
+      "gross_mg": 2280000,
+      "net_mg": 2100000,
+      "actor": "picker",
+      "tare_ref": "T3"
+    }
+  },
+  {
+    "seq": 18,
+    "kind": "SET_TARE",
+    "tick_ms": 19737484,
+    "body": {
+      "command_id": "905e59b0-536a-42a0-b9bf-e39a2b9ff758",
+      "session_version": 5,
+      "controller_epoch": 1,
+      "shift_ticket_id": "3cb4f95d-9988-4796-b9e1-af4ef937fd20",
+      "action": "SET_TARE",
+      "packaging_g": 180,
+      "ice_g": 0,
+      "other_tare_g": 0,
+      "tare_record_id": "T3"
+    }
+  },
+  {
+    "seq": 19,
+    "kind": "SEAL",
+    "tick_ms": 19737593,
+    "body": {
+      "command_id": "e2403587-afe8-4b46-983b-c308496a3b58",
+      "session_version": 6,
+      "controller_epoch": 1,
+      "shift_ticket_id": "3cb4f95d-9988-4796-b9e1-af4ef937fd20",
+      "action": "SEAL",
+      "weight_version": 4,
+      "seal_ref": "S-001"
+    }
+  },
+  {
+    "seq": 20,
+    "kind": "CLIPS_CHECKED",
+    "tick_ms": 19737968,
+    "body": {
+      "clips": [
+        {
+          "source": "1a1cfa51-917a-4616-87f8-ee326724c186",
+          "derivative": "61989607-21ae-4db5-b958-31ad982acb53",
+          "frames": 9,
+          "bytes": 14664
+        },
+        {
+          "source": "8f3bda0e-0d51-4bd8-9cd8-8e85f94a4323",
+          "derivative": "d28ba5bc-ec94-4abc-99ec-5b5e23c33a54",
+          "frames": 9,
+          "bytes": 14100
+        }
+      ]
+    }
+  },
+  {
+    "seq": 21,
+    "kind": "SEALED",
+    "tick_ms": 19738281,
+    "body": {
+      "sha256": "c68e7be722a08050ced486907dec1d733099f6640042f26314ab5c4f03d62351",
+      "assets": 7,
+      "seal_ms": 688
+    }
+  },
+  {
+    "seq": 22,
+    "kind": "REMOVED",
+    "tick_ms": 19738296,
+    "body": {
+      "raw": "242d2c532c302c672a39444331463138430d0a"
+    }
+  }
+]

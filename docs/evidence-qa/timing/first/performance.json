@@ -1,0 +1,29 @@
+{
+  "simulated": true,
+  "results": [
+    {
+      "threads": 1,
+      "count": 100,
+      "distinct": 100,
+      "status_201": 100,
+      "p50_ms": 41.271,
+      "p95_ms": 114.266,
+      "max_ms": 321.258,
+      "over_2s": 0,
+      "idempotent_retries": 10
+    },
+    {
+      "threads": 4,
+      "count": 100,
+      "distinct": 100,
+      "status_201": 100,
+      "p50_ms": 68.032,
+      "p95_ms": 131.322,
+      "max_ms": 177.413,
+      "over_2s": 0,
+      "idempotent_retries": 10
+    }
+  ],
+  "distinct": 200,
+  "scope": "POST /v1/returns, loopback, generated cases, order preparation and retries excluded"
+}

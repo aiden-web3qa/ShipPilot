@@ -1,0 +1,5 @@
+{
+  "lab": {"factory":"lab.runtime.Laboratory","loopback_only":true,"site":"config/sites/demo.json","allow_submission":false},
+  "integration":{"factory":"core.app.create_app","local":false,"required":["dsn","identity","signer","device_tenants"]},
+  "production":{"factory":"core.app.create_app","local":false,"required":["dsn","identity","signer","device_tenants"]}
+}

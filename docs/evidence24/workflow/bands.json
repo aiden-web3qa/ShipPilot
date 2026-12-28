@@ -1,0 +1,107 @@
+[
+  {
+    "raw": 0,
+    "eligible": [
+      0,
+      "AUTO_APPROVE"
+    ],
+    "missing": [
+      0,
+      "MANUAL_REVIEW"
+    ],
+    "after_arrival": [
+      0,
+      "AUTO_APPROVE"
+    ]
+  },
+  {
+    "raw": 24,
+    "eligible": [
+      24,
+      "AUTO_APPROVE"
+    ],
+    "missing": [
+      24,
+      "MANUAL_REVIEW"
+    ],
+    "after_arrival": [
+      24,
+      "AUTO_APPROVE"
+    ]
+  },
+  {
+    "raw": 25,
+    "eligible": [
+      25,
+      "MANUAL_REVIEW"
+    ],
+    "missing": [
+      25,
+      "MANUAL_REVIEW"
+    ],
+    "after_arrival": [
+      25,
+      "MANUAL_REVIEW"
+    ]
+  },
+  {
+    "raw": 59,
+    "eligible": [
+      59,
+      "MANUAL_REVIEW"
+    ],
+    "missing": [
+      59,
+      "MANUAL_REVIEW"
+    ],
+    "after_arrival": [
+      59,
+      "MANUAL_REVIEW"
+    ]
+  },
+  {
+    "raw": 60,
+    "eligible": [
+      60,
+      "INSPECT_FIRST"
+    ],
+    "missing": [
+      60,
+      "MANUAL_REVIEW"
+    ],
+    "after_arrival": [
+      60,
+      "MANUAL_REVIEW"
+    ]
+  },
+  {
+    "raw": 100,
+    "eligible": [
+      100,
+      "INSPECT_FIRST"
+    ],
+    "missing": [
+      100,
+      "MANUAL_REVIEW"
+    ],
+    "after_arrival": [
+      100,
+      "MANUAL_REVIEW"
+    ]
+  },
+  {
+    "raw": 120,
+    "eligible": [
+      100,
+      "INSPECT_FIRST"
+    ],
+    "missing": [
+      100,
+      "MANUAL_REVIEW"
+    ],
+    "after_arrival": [
+      100,
+      "MANUAL_REVIEW"
+    ]
+  }
+]

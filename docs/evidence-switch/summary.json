@@ -1,0 +1,178 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "suites": {
+    "一期常规": 184,
+    "一期扩展": 4,
+    "二期": 56,
+    "三期": 36,
+    "试点准备": 47,
+    "首班值守与跨岗联调": 49,
+    "设备联调": 103,
+    "连续运行与断网恢复": 133,
+    "申诉材料与交付": 149,
+    "五岗位工作台": 65,
+    "独立登录与岗位权限": 130,
+    "业务持久化与恢复": 152,
+    "H06逐件对账与隔离恢复": 149,
+    "H07服务停用与安全回滚": 152
+  },
+  "passed": 1409,
+  "regression": 1257,
+  "switch_tests": 152,
+  "switch_browser_steps": 96,
+  "switch_layouts": 15,
+  "continuity_tests": 149,
+  "continuity_browser_steps": 68,
+  "continuity_layouts": 15,
+  "storage_tests": 152,
+  "storage_browser_steps": 50,
+  "storage_layouts": 10,
+  "simulated_recovery": {
+    "simulated": true,
+    "fixture": "inactive-cluster-marker",
+    "prior_orders": 1,
+    "prior_cases": 1,
+    "prior_receipts": 0,
+    "unrecovered_receipts": [],
+    "new_verified": 1,
+    "failure_at": "2026-12-27T09:30:09.306290+00:00",
+    "snapshot_at": "2026-12-27T09:30:03.968Z",
+    "rpo_seconds": 5.338,
+    "rto_seconds": 65.485,
+    "automated_approval": true
+  },
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "appeal_steps": 16,
+  "engineering_pages": 23,
+  "engineering_layouts": 92,
+  "identity_browser_steps": 129,
+  "identity_layouts": 35,
+  "workbench_steps": {
+    "floor": 11,
+    "cases": 16,
+    "manage": 12,
+    "handoff": 27,
+    "layout": 25
+  },
+  "workbench_panels": 16,
+  "workbench_layouts": 80,
+  "appeal_layouts": 16,
+  "signed_reports": {
+    "flow/case.json": {
+      "fingerprint": "b8668f239bb196b253d07becfdd5c68718ff9cb84c0179b425832d87d5f3ee6e",
+      "sha256": "e52286ccd66140b5fcda71d44c30b2e76ce6f0fd7fd066546ebbf0d1500ba87a"
+    },
+    "flow/dual.json": {
+      "fingerprint": "f16a083439ab1a6c96c59b5a05b3c37e3ae23afd88c55bad49d04b544676fb7b",
+      "sha256": "6a49aa8595ac017333ea646d5fdaff117c7a35927daec03e7d6e9cfaac6f225c"
+    },
+    "flow/reassigned.json": {
+      "fingerprint": "f16a083439ab1a6c96c59b5a05b3c37e3ae23afd88c55bad49d04b544676fb7b",
+      "sha256": "fce9e553afb6c69f0d18ae0d0068f464790bb6064370cd0afac2bbbaa731ac72"
+    },
+    "flow/report.json": {
+      "fingerprint": "b8668f239bb196b253d07becfdd5c68718ff9cb84c0179b425832d87d5f3ee6e",
+      "sha256": "f11954737f203f7d7beb0df1da594ab0f2722c1f30b677657f18a8101761a623"
+    },
+    "flow/simulated-readers.json": {
+      "fingerprint": "b8668f239bb196b253d07becfdd5c68718ff9cb84c0179b425832d87d5f3ee6e",
+      "sha256": "37daf4d2b58400be75fc537b7c6942bc048bea15703e8f050bd192fe0fe3c005"
+    },
+    "browser/export.json": {
+      "fingerprint": "deea7f234ec71c8a06083f84ac4b9bbb4fe399f8af8f2b025c0dfe5993039c5a",
+      "sha256": "44f8558d5905f3238aafef045be546f0370a3ad782b84d1893a36807603c6ced"
+    },
+    "pilot/gate.json": {
+      "fingerprint": "d2f772639a785bcb397d532e55c2e998c50e01ac0f225893cee5fe168566078a",
+      "sha256": "552235d0d8a80e1250cfb1d3ff738d1bf56481f606fefece56005352a2ed9d78"
+    },
+    "pilot/browser/export.json": {
+      "fingerprint": "253a5de60294b3b01fba77470c7a279d1409d368feb1586aa4a12139b198882f",
+      "sha256": "0d07792d5c630509e1e33fe4ad83418770dc1026ebc2c091017bfcee32c630f4"
+    },
+    "pilot/station/batch.json": {
+      "fingerprint": "40356db7ffe5fe042b9fed0ffa1b61ba8bf318d1a66cab001334ea7a58c1a590",
+      "sha256": "1ea0a661a40e63b4382f6042ab11d8c810a76e4d03b3832d553b90bfc759e174"
+    },
+    "shift/watch.json": {
+      "fingerprint": "a92a3d78a19d2ae7b78854d210ff66ee88822db7f58860fbc3c307c00e69eefc",
+      "sha256": "8f13091ad64da30b8d6130bb416dd7663cda26cf229d4f5e9006ad7e18058751"
+    },
+    "shift/browser/export.json": {
+      "fingerprint": "3bd9198054f1a5d0769a33ac4f63965c08ba105245bb8024075cd76e38df707c",
+      "sha256": "7ce1baf7241ec95caf301b8adc2e893a5dbb4adb4d5a091b3807040971dca9de"
+    },
+    "rig/station.json": {
+      "fingerprint": "34847147e1a69ce3a3b85e51abac9ca65a9913afe8bd77bc25cf5f663894c33d",
+      "sha256": "3791678a442a7b0694368c91f3139999abc10a4f744931133cf21251b5e4fbb4"
+    },
+    "rig/browser/export.json": {
+      "fingerprint": "d9250dba7386015746e623310c93626e1686e054989923b8710699200c2c026b",
+      "sha256": "9f6a51ab4e5a0ed32f2a4c3eecb5d1ef9634b352d9359ff952c02374028b1365"
+    },
+    "endurance/station.json": {
+      "fingerprint": "1fca125f9d2330c35587dd10d93b21d0960738d55b8eb0d83b685d86b93c6e4d",
+      "sha256": "97c70f7a36c480a6b943bcdc5b2c15b81c7018e6aa96eedbf85c3ee5cd2f76bd"
+    },
+    "endurance/browser/export.json": {
+      "fingerprint": "1a1af789098d643753f7ed35573f34ae25dc6d9e4821fbdd07791404bbf8399d",
+      "sha256": "c92a6f7667db802c0ec33dd414bf10021ab1ad9f2bb9cf9a3e9e785394df79be"
+    },
+    "continuity/flow/matched.json": {
+      "fingerprint": "ca0243535c3239343793d9706ab8f4792eadf2958fb5fea7ae5956c93b9e1234",
+      "sha256": "c34c281b7826704aae0324afde0b5dbf39dc252681d82cd45995bfa029cc0c9a"
+    },
+    "continuity/flow/missing.json": {
+      "fingerprint": "ca0243535c3239343793d9706ab8f4792eadf2958fb5fea7ae5956c93b9e1234",
+      "sha256": "59721d4a42156451ba67c7a40d3004b495fc95554a34c9376520d3867b64c4c2"
+    },
+    "continuity/flow/restricted.json": {
+      "fingerprint": "ca0243535c3239343793d9706ab8f4792eadf2958fb5fea7ae5956c93b9e1234",
+      "sha256": "3e64531ffd2780f504d5acce5fe9ae8251d671b9a12f3b7e5f1565b5b871b18d"
+    },
+    "continuity/flow/scenarios.json": {
+      "fingerprint": "703a02d13af0e2bd80a0d2a344df52151994e807c8724a3b912c399dfe74c5a9",
+      "sha256": "f2d3b2af181d1fc2e8eed61980ba04a11fb075ec25e73c7f14d6472cd53c8751"
+    },
+    "continuity/browser/continuity/export.json": {
+      "fingerprint": "213701b1d7523f51761bbedf12447159ff6e4cba173764b7f59b134a7e7e37c4",
+      "sha256": "48f118eea9ef334e74396f1b02d66a242743ce2dbf5bc6d87f854cc4e0b997f2"
+    },
+    "switch/flow/upgrade.json": {
+      "fingerprint": "aa1e57c9abe5cd17c248c2662eb12c0403e74e2a6e5790e203c25407487707e8",
+      "sha256": "63ee32b4fe4f52f0b55ed7ad72ae9bc1a3aeccc36605ef773147c01ff244d899"
+    },
+    "switch/flow/rollback.json": {
+      "fingerprint": "aa1e57c9abe5cd17c248c2662eb12c0403e74e2a6e5790e203c25407487707e8",
+      "sha256": "7f6ca5ed2697033bcf8bd5b327aa752eb89e369e7fd49b6343f4c7be35639525"
+    },
+    "switch/flow/fault.json": {
+      "fingerprint": "91619916122e890a965b654751b88d1b9bd75405ba955ff6e8d4369cd7f04dc4",
+      "sha256": "37fc93908ca07624c98f48d05bf447b4eed0bd1083c1449447bebbb1dc75ec8d"
+    },
+    "switch/flow/watchdog.json": {
+      "fingerprint": "94b65fd3208826e59e057c80191bdfb57f1afb059e4a584f903bfb18a07132b1",
+      "sha256": "8ba6f4f7e118a0eeb38b95b1a9fef10c02e5b02596c5c9a5b62ba17ca0ce0a20"
+    },
+    "switch/flow/interrupted.json": {
+      "fingerprint": "a6a5f69c0e52db48f932e8deb8a37726ab38068e26a0cbd49c5990ebf7d2be4a",
+      "sha256": "916320537d16b9e6dae822fa29d463b48faebf5e6432950277343bcfb063ac97"
+    },
+    "switch/browser/switch/export.json": {
+      "fingerprint": "f00b67fb6004e33c34ef8bb06f90f295abbce86004ebe09d516abee0ba2ce208",
+      "sha256": "76dc98b410a96f29bd5eee633ed269e5ac19dfde4f7987c77cd093596c67d4ad"
+    }
+  },
+  "installation": {
+    "existing_environment_smoke": true,
+    "fresh_install_from_local_cache": true,
+    "clean_switch": true,
+    "persistent_restart": true,
+    "prior_h06_profile": true,
+    "inputs": 492
+  }
+}

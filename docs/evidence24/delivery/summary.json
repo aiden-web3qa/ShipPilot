@@ -1,0 +1,46 @@
+{
+  "timeline": {
+    "frames": 20,
+    "delay_injected_ms": 25,
+    "pts_mismatch": 0,
+    "visual_mismatch": 0,
+    "lock_event_ms": 1245,
+    "loss_event_ms": 1560,
+    "max_event_to_visible_ms": 80,
+    "gap_ms": [
+      1500,
+      1540
+    ]
+  },
+  "outbound": {
+    "id": "27710825-4afb-48a9-8e5c-1ce21a39f72e",
+    "seal_ms": 500,
+    "frames": 18,
+    "items": 7,
+    "binding": "BOUND",
+    "completeness": "COMPLETE",
+    "missing": [],
+    "integrity": "VERIFIED",
+    "version": 2,
+    "time_proof": "SERVER_SIGNED",
+    "gaps": []
+  },
+  "return": {
+    "id": "8353197e-7e85-4244-a57d-021e7ef4f666",
+    "seal_ms": 625,
+    "frames": 12,
+    "items": 10,
+    "binding": "BOUND",
+    "completeness": "PARTIAL",
+    "missing": [
+      "RETURN_OPEN",
+      "GAPS"
+    ],
+    "integrity": "VERIFIED",
+    "version": 2,
+    "time_proof": "SERVER_SIGNED",
+    "gaps": [
+      "side:24222468-24222921:RECONNECT"
+    ]
+  }
+}

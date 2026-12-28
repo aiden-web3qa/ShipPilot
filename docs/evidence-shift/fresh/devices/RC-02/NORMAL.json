@@ -1,0 +1,137 @@
+{
+  "station": "RC-02",
+  "scenario": "NORMAL",
+  "passed": true,
+  "simulated": true,
+  "issues": [],
+  "metrics": {
+    "orders": [
+      {
+        "binding_version": 2,
+        "first_ms": 12,
+        "issues": [],
+        "lock_at_ms": 1002,
+        "locked_g": 1910,
+        "reference_g": 1910,
+        "samples": 10,
+        "scan_ok": true,
+        "station": "RC-02",
+        "streams": {
+          "side": {
+            "bytes": 20680,
+            "frames": 13,
+            "sha256": "6939de340a8b23b697ca8bd928c7a1782676f0edb188f9a0234475ac8017424a",
+            "verified": true
+          },
+          "top": {
+            "bytes": 19928,
+            "frames": 13,
+            "sha256": "7b9c3c0dc62ee8a925c0ee73dc2633b54abf210ba5b51a2bcf0982a169950bee",
+            "verified": true
+          }
+        },
+        "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c",
+        "label": "前单",
+        "passed": true,
+        "binding_ok": true,
+        "boundary_ok": true,
+        "manifest_sha256": "a19eaf89c603a00442c671e1e18073e10e60cd3c7d33d5cddea7e40fec4593c9",
+        "seal": {
+          "binding_version": 2,
+          "first_ms": 12,
+          "identity": "b451892dfb82ae191c6d03e69d01bfe787f736c37738f83368a6f22755821207",
+          "issues": [],
+          "lock_at_ms": 1002,
+          "locked_g": 1910,
+          "reference_g": 1910,
+          "samples": 10,
+          "scan_ok": true,
+          "station": "RC-02",
+          "streams": {
+            "side": {
+              "bytes": 20680,
+              "frames": 13,
+              "sha256": "6939de340a8b23b697ca8bd928c7a1782676f0edb188f9a0234475ac8017424a"
+            },
+            "top": {
+              "bytes": 19928,
+              "frames": 13,
+              "sha256": "7b9c3c0dc62ee8a925c0ee73dc2633b54abf210ba5b51a2bcf0982a169950bee"
+            }
+          },
+          "trace_sha256": "47674f2696d539beb42257a0f093e7e6a91dd5dbe002e98cab51d5abda23283c"
+        },
+        "lock_error_ms": 2,
+        "verified_files": 2
+      },
+      {
+        "binding_version": 2,
+        "first_ms": 13,
+        "issues": [],
+        "lock_at_ms": 1002,
+        "locked_g": 2280,
+        "reference_g": 2280,
+        "samples": 10,
+        "scan_ok": true,
+        "station": "RC-02",
+        "streams": {
+          "side": {
+            "bytes": 20868,
+            "frames": 13,
+            "sha256": "9ebdb41dceb5cbdcfc1beb30f76e0e0a9acd3f46227a54636108e120b05c03eb",
+            "verified": true
+          },
+          "top": {
+            "bytes": 20868,
+            "frames": 13,
+            "sha256": "882c5b15902f33f735f487709ccc5708e4a2f87ba3e609996dedd7246716951f",
+            "verified": true
+          }
+        },
+        "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029",
+        "label": "后单",
+        "passed": true,
+        "binding_ok": true,
+        "boundary_ok": true,
+        "manifest_sha256": "62601ac2bfa5ff0959e8278736b23cbe37906e95749a609510c0dd625380c4e7",
+        "seal": {
+          "binding_version": 2,
+          "first_ms": 13,
+          "identity": "46b47f4a1e112a9022b330c40ad1a784b69f529be844ad36c44286540599506f",
+          "issues": [],
+          "lock_at_ms": 1002,
+          "locked_g": 2280,
+          "reference_g": 2280,
+          "samples": 10,
+          "scan_ok": true,
+          "station": "RC-02",
+          "streams": {
+            "side": {
+              "bytes": 20868,
+              "frames": 13,
+              "sha256": "9ebdb41dceb5cbdcfc1beb30f76e0e0a9acd3f46227a54636108e120b05c03eb"
+            },
+            "top": {
+              "bytes": 20868,
+              "frames": 13,
+              "sha256": "882c5b15902f33f735f487709ccc5708e4a2f87ba3e609996dedd7246716951f"
+            }
+          },
+          "trace_sha256": "a321ce377ca1ba9c93599c158c9e4d72f8136ef8d34f9f9315db8becf0150029"
+        },
+        "lock_error_ms": 2,
+        "verified_files": 2
+      }
+    ],
+    "quarantined": [],
+    "boundary_ok": true,
+    "binding_ok": true,
+    "binding_version": 2,
+    "files_ok": true,
+    "verified_files": 4,
+    "expected_files": 4,
+    "worst_first_ms": 13,
+    "clock_limit_ms": 200
+  },
+  "summary": "前后两单试录、锁重、归属和封存核对通过，等待主管复核。"
+}

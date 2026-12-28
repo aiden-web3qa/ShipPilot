@@ -1,0 +1,15 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_____________________ test_D19_freeze_after_confirmation ______________________
+tests\test_workflow24.py:513: in test_D19_freeze_after_confirmation
+    with pytest.raises(Problem):
+         ^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE Problem
+__________________________ test_D23_facts_two_people __________________________
+tests\test_workflow24.py:854: in test_D23_facts_two_people
+    assert after["final_risk_score"]==0 and not after["fact_ids"] and "IDENTITY_CONFLICT" not in after["reason_codes"]
+E   assert (40 == 0)
+=========================== short test summary info ===========================
+FAILED tests/test_workflow24.py::test_D19_freeze_after_confirmation - Failed:...
+FAILED tests/test_workflow24.py::test_D23_facts_two_people - assert (40 == 0)
+2 failed, 15 deselected in 47.08s

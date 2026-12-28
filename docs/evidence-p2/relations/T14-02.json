@@ -1,0 +1,6 @@
+{
+  "ambiguous_rejected": true,
+  "masked_rejected": true,
+  "tenant_domains_separate": true,
+  "default_device_and_ip": false
+}

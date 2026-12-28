@@ -1,0 +1,648 @@
+{
+  "status": "HOLD",
+  "reasons": [
+    "CAPACITY",
+    "FPR_BOUND",
+    "NOT_APPROVED",
+    "NO_DENOMINATOR"
+  ],
+  "generalizable": false,
+  "candidate": {
+    "tp": 32,
+    "fn": 40,
+    "fp": 7,
+    "tn": 153,
+    "n": 232,
+    "precision": 0.8205128205128205,
+    "recall": 0.4444444444444444,
+    "fpr": 0.04375,
+    "rate": 0.16810344827586207,
+    "review_per_100": 67.24137931034483,
+    "logistics_n": 41,
+    "logistics_fp": 0,
+    "logistics_fpr": 0.0,
+    "brier": 0.10320442002491986,
+    "actions": {
+      "auto": 76,
+      "inspect": 0,
+      "manual": 156
+    }
+  },
+  "production": {
+    "tp": 0,
+    "fn": 72,
+    "fp": 0,
+    "tn": 160,
+    "n": 232,
+    "precision": null,
+    "recall": 0.0,
+    "fpr": 0.0,
+    "rate": 0.0,
+    "review_per_100": 52.1551724137931,
+    "logistics_n": 41,
+    "logistics_fp": 0,
+    "logistics_fpr": 0.0,
+    "brier": null,
+    "actions": {
+      "auto": 111,
+      "inspect": 0,
+      "manual": 121
+    }
+  },
+  "weighted": {
+    "tp": 90.10989010989012,
+    "fn": 83.95604395604391,
+    "fp": 16.043956043956044,
+    "tn": 434.50549450549323,
+    "n": 624.6153846153833,
+    "precision": 0.8488612836438924,
+    "recall": 0.5176767676767678,
+    "fpr": 0.03560975609756108,
+    "rate": 0.16995073891625653,
+    "review_per_100": 65.2357494722027,
+    "logistics_n": 115.82417582417587,
+    "logistics_fp": 0.0,
+    "logistics_fpr": 0.0,
+    "brier": 0.09783439573472726,
+    "actions": {
+      "auto": 217.1428571428573,
+      "inspect": 0.0,
+      "manual": 407.47252747252674
+    }
+  },
+  "baseline_weighted": {
+    "tp": 0,
+    "fn": 174.0659340659342,
+    "fp": 0,
+    "tn": 450.54945054944915,
+    "n": 624.6153846153834,
+    "precision": null,
+    "recall": 0.0,
+    "fpr": 0.0,
+    "rate": 0.0,
+    "review_per_100": 49.225897255454,
+    "logistics_n": 115.82417582417587,
+    "logistics_fp": 0.0,
+    "logistics_fpr": 0.0,
+    "brier": null,
+    "actions": {
+      "auto": 317.1428571428568,
+      "inspect": 0.0,
+      "manual": 307.4725274725275
+    }
+  },
+  "delta_ci95": {
+    "groups": 155,
+    "iterations": 400,
+    "fpr": [
+      0.012695312500000017,
+      0.06318812829104842
+    ],
+    "recall": [
+      0.4050445103857566,
+      0.6179039301310044
+    ]
+  },
+  "plan": {
+    "id": "SIM-16-A",
+    "max_fpr_delta": 0.005,
+    "min_recall_delta": -0.02,
+    "max_reviews": 45,
+    "min_positive": 20,
+    "min_negative": 50,
+    "min_logistics": 15,
+    "min_groups": 25,
+    "min_stratum": 10,
+    "min_stage_n": 100,
+    "min_stage_days": 14,
+    "max_wait_minutes": 60,
+    "max_complaints_per100": 1.0,
+    "bootstrap": 400,
+    "seed": 821,
+    "stages": [
+      5,
+      20,
+      50
+    ],
+    "fixed_control": 10,
+    "signed": false,
+    "synthetic": true
+  },
+  "plan_sha": "baa72a2287a0f808f14c5394119e399d139550277da5f57edee769a903681ca2",
+  "coverage": {
+    "total": 600,
+    "matched": 600,
+    "unmatched": 0,
+    "reviewed": 232,
+    "unknown": {
+      "NOT_SELECTED": 368
+    },
+    "strata": [
+      {
+        "name": "BERRY/AFTER_INSPECTION/RETURN_REFUND/LOW",
+        "total": 61,
+        "reviewed": 25
+      },
+      {
+        "name": "BERRY/AFTER_INSPECTION/RETURN_REFUND/MID",
+        "total": 27,
+        "reviewed": 17
+      },
+      {
+        "name": "BERRY/APPLICATION/REFUND_ONLY/LOW",
+        "total": 106,
+        "reviewed": 33
+      },
+      {
+        "name": "BERRY/APPLICATION/RETURN_REFUND/LOW",
+        "total": 103,
+        "reviewed": 40
+      },
+      {
+        "name": "CITRUS/AFTER_INSPECTION/RETURN_REFUND/LOW",
+        "total": 64,
+        "reviewed": 29
+      },
+      {
+        "name": "CITRUS/AFTER_INSPECTION/RETURN_REFUND/MID",
+        "total": 22,
+        "reviewed": 12
+      },
+      {
+        "name": "CITRUS/APPLICATION/REFUND_ONLY/LOW",
+        "total": 123,
+        "reviewed": 43
+      },
+      {
+        "name": "CITRUS/APPLICATION/RETURN_REFUND/LOW",
+        "total": 94,
+        "reviewed": 33
+      }
+    ]
+  },
+  "groups": {
+    "BERRY/AFTER_INSPECTION/RETURN_REFUND": {
+      "candidate": {
+        "tp": 0,
+        "fn": 13,
+        "fp": 3,
+        "tn": 26,
+        "n": 42,
+        "precision": 0.0,
+        "recall": 0.0,
+        "fpr": 0.10344827586206896,
+        "rate": 0.07142857142857142,
+        "review_per_100": 57.142857142857146,
+        "logistics_n": 10,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": 0.09704180662977907,
+        "actions": {
+          "auto": 18,
+          "inspect": 0,
+          "manual": 24
+        }
+      },
+      "production": {
+        "tp": 0,
+        "fn": 13,
+        "fp": 0,
+        "tn": 29,
+        "n": 42,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "rate": 0.0,
+        "review_per_100": 57.142857142857146,
+        "logistics_n": 10,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": null,
+        "actions": {
+          "auto": 18,
+          "inspect": 0,
+          "manual": 24
+        }
+      }
+    },
+    "BERRY/APPLICATION/REFUND_ONLY": {
+      "candidate": {
+        "tp": 14,
+        "fn": 6,
+        "fp": 3,
+        "tn": 10,
+        "n": 33,
+        "precision": 0.8235294117647058,
+        "recall": 0.7,
+        "fpr": 0.23076923076923078,
+        "rate": 0.5151515151515151,
+        "review_per_100": 54.54545454545455,
+        "logistics_n": 4,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": 0.2157257163456044,
+        "actions": {
+          "auto": 15,
+          "inspect": 0,
+          "manual": 18
+        }
+      },
+      "production": {
+        "tp": 0,
+        "fn": 20,
+        "fp": 0,
+        "tn": 13,
+        "n": 33,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "rate": 0.0,
+        "review_per_100": 3.0303030303030303,
+        "logistics_n": 4,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": null,
+        "actions": {
+          "auto": 32,
+          "inspect": 0,
+          "manual": 1
+        }
+      }
+    },
+    "BERRY/APPLICATION/RETURN_REFUND": {
+      "candidate": {
+        "tp": 0,
+        "fn": 4,
+        "fp": 0,
+        "tn": 36,
+        "n": 40,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "rate": 0.0,
+        "review_per_100": 100.0,
+        "logistics_n": 8,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": 0.09388077109796829,
+        "actions": {
+          "auto": 0,
+          "inspect": 0,
+          "manual": 40
+        }
+      },
+      "production": {
+        "tp": 0,
+        "fn": 4,
+        "fp": 0,
+        "tn": 36,
+        "n": 40,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "rate": 0.0,
+        "review_per_100": 100.0,
+        "logistics_n": 8,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": null,
+        "actions": {
+          "auto": 0,
+          "inspect": 0,
+          "manual": 40
+        }
+      }
+    },
+    "CITRUS/AFTER_INSPECTION/RETURN_REFUND": {
+      "candidate": {
+        "tp": 1,
+        "fn": 13,
+        "fp": 0,
+        "tn": 27,
+        "n": 41,
+        "precision": 1.0,
+        "recall": 0.07142857142857142,
+        "fpr": 0.0,
+        "rate": 0.024390243902439025,
+        "review_per_100": 56.09756097560975,
+        "logistics_n": 9,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": 0.10504339946857075,
+        "actions": {
+          "auto": 18,
+          "inspect": 0,
+          "manual": 23
+        }
+      },
+      "production": {
+        "tp": 0,
+        "fn": 14,
+        "fp": 0,
+        "tn": 27,
+        "n": 41,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "rate": 0.0,
+        "review_per_100": 56.09756097560975,
+        "logistics_n": 9,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": null,
+        "actions": {
+          "auto": 18,
+          "inspect": 0,
+          "manual": 23
+        }
+      }
+    },
+    "CITRUS/APPLICATION/REFUND_ONLY": {
+      "candidate": {
+        "tp": 17,
+        "fn": 4,
+        "fp": 1,
+        "tn": 21,
+        "n": 43,
+        "precision": 0.9444444444444444,
+        "recall": 0.8095238095238095,
+        "fpr": 0.045454545454545456,
+        "rate": 0.4186046511627907,
+        "review_per_100": 41.86046511627907,
+        "logistics_n": 2,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": 0.1069896796639321,
+        "actions": {
+          "auto": 25,
+          "inspect": 0,
+          "manual": 18
+        }
+      },
+      "production": {
+        "tp": 0,
+        "fn": 21,
+        "fp": 0,
+        "tn": 22,
+        "n": 43,
+        "precision": null,
+        "recall": 0.0,
+        "fpr": 0.0,
+        "rate": 0.0,
+        "review_per_100": 0.0,
+        "logistics_n": 2,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": null,
+        "actions": {
+          "auto": 43,
+          "inspect": 0,
+          "manual": 0
+        }
+      }
+    },
+    "CITRUS/APPLICATION/RETURN_REFUND": {
+      "candidate": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 33,
+        "n": 33,
+        "precision": null,
+        "recall": null,
+        "fpr": 0.0,
+        "rate": 0.0,
+        "review_per_100": 100.0,
+        "logistics_n": 8,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": 0.0026107418256524012,
+        "actions": {
+          "auto": 0,
+          "inspect": 0,
+          "manual": 33
+        }
+      },
+      "production": {
+        "tp": 0,
+        "fn": 0,
+        "fp": 0,
+        "tn": 33,
+        "n": 33,
+        "precision": null,
+        "recall": null,
+        "fpr": 0.0,
+        "rate": 0.0,
+        "review_per_100": 100.0,
+        "logistics_n": 8,
+        "logistics_fp": 0,
+        "logistics_fpr": 0.0,
+        "brier": null,
+        "actions": {
+          "auto": 0,
+          "inspect": 0,
+          "manual": 33
+        }
+      }
+    }
+  },
+  "sample_digest": "9add01d33f4c32d0101f20f940cb1b113e8b7cb71076abbeb6718322f96934ad",
+  "model": {
+    "features": "SIM-16-F1",
+    "seed": 1605,
+    "columns": [
+      "refund",
+      "fraction",
+      "units",
+      "lines",
+      "berry",
+      "post",
+      "known_delta",
+      "missing_delta",
+      "facts"
+    ],
+    "split": {
+      "train": {
+        "n": 1800,
+        "start": "2025-01-01",
+        "end": "2025-05-30",
+        "groups": 600,
+        "cases_sha": "6841b2eefd6a8c6ab478d19a4e59b53071c515498cfaa6cc78d48d6976e4cf39"
+      },
+      "valid": {
+        "n": 600,
+        "start": "2025-05-31",
+        "end": "2025-07-19",
+        "groups": 200,
+        "cases_sha": "2ad1384513e4285f0445b6a4a0f75f92eba27233fcf2af2b08a745f6c6367636"
+      },
+      "test": {
+        "n": 600,
+        "start": "2025-07-20",
+        "end": "2025-09-07",
+        "groups": 200,
+        "cases_sha": "cd142f963f6ad4123e161ff452256ed5bbf7c716fe2478f4e11df79c9d0bd745"
+      },
+      "excluded": {
+        "n": 0,
+        "start": null,
+        "end": null,
+        "groups": 0,
+        "cases_sha": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "booster": {
+      "objective": "binary",
+      "seed": 1605,
+      "num_threads": 1,
+      "num_leaves": 10,
+      "min_data_in_leaf": 30,
+      "deterministic": true,
+      "force_col_wise": true,
+      "verbosity": -1,
+      "learning_rate": 0.1
+    },
+    "trees": 36,
+    "lightgbm": "4.7.0",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "threshold": 80,
+    "weights": "febdcde804eef92200e065da7ff6d27aad405b1630f895745eff676de44d9caa",
+    "calibration": {
+      "kind": "Platt",
+      "slope": 0.9627343160694476,
+      "intercept": 0.10220032288959616,
+      "n": 300
+    },
+    "anomaly": {
+      "name": "IsolationForest",
+      "n_estimators": 40,
+      "max_samples": 256,
+      "direction": "lower_more_unusual"
+    },
+    "training_sha": "e60c44e7dcef3bfc83942e9d9e26449ed7a6ab664ba29799fc3b57e30a7225a5",
+    "plan_sha": "baa72a2287a0f808f14c5394119e399d139550277da5f57edee769a903681ca2",
+    "id": "b08488b4efbb33bccd4483beb443ea19ab19706612dc0bd4ba83b076a1083821"
+  },
+  "simulation": true,
+  "example": {
+    "tp": 16,
+    "fp": 9,
+    "tn": 171,
+    "fn": 4,
+    "precision": 0.64,
+    "recall": 0.8,
+    "fpr": 0.05,
+    "rate": 0.125,
+    "n": 200
+  },
+  "drill": {
+    "status": "RULE",
+    "reason": "FALSE_POSITIVES",
+    "stages": [
+      5,
+      20,
+      50,
+      0
+    ],
+    "history": [
+      {
+        "stage": 5,
+        "reason": "MONITOR",
+        "observations": {
+          "fpr_delta": -0.01,
+          "recall_delta": 0.01,
+          "manual": 36,
+          "n": 120,
+          "wait_minutes": 16,
+          "complaints": 0,
+          "days": 14,
+          "mature": true,
+          "authorized": true,
+          "explainable": true
+        },
+        "sticky": true,
+        "new_group_count": 16
+      },
+      {
+        "stage": 20,
+        "reason": "MONITOR",
+        "observations": {
+          "fpr_delta": -0.01,
+          "recall_delta": 0.01,
+          "manual": 36,
+          "n": 120,
+          "wait_minutes": 16,
+          "complaints": 0,
+          "days": 14,
+          "mature": true,
+          "authorized": true,
+          "explainable": true
+        },
+        "sticky": true,
+        "new_group_count": 63
+      },
+      {
+        "stage": 50,
+        "reason": "MONITOR",
+        "observations": {
+          "fpr_delta": -0.01,
+          "recall_delta": 0.01,
+          "manual": 36,
+          "n": 120,
+          "wait_minutes": 16,
+          "complaints": 0,
+          "days": 14,
+          "mature": true,
+          "authorized": true,
+          "explainable": true
+        },
+        "sticky": true,
+        "new_group_count": 155
+      },
+      {
+        "stage": 0,
+        "reason": "FALSE_POSITIVES",
+        "observations": {
+          "fpr_delta": 0.04,
+          "recall_delta": 0.01,
+          "manual": 36,
+          "n": 120,
+          "wait_minutes": 16,
+          "complaints": 0,
+          "days": 14,
+          "mature": true,
+          "authorized": true,
+          "explainable": true
+        },
+        "sticky": true,
+        "new_group_count": 0
+      }
+    ],
+    "holdout": true,
+    "sticky": true,
+    "simulated": true
+  },
+  "anomalies": {
+    "minimum": -0.7190417698383417,
+    "maximum": -0.4382163118871953,
+    "for_sampling_only": true
+  },
+  "labels": {
+    "positive": [
+      "REFUND_ONLY_ABUSE",
+      "SWAP_FRAUD"
+    ],
+    "negative": [
+      "LOGISTICS_DAMAGE",
+      "NORMAL"
+    ],
+    "unknown": [
+      "CONFLICT",
+      "IMMATURE",
+      "REVOKED",
+      "APPEAL_OPEN",
+      "INCONCLUSIVE"
+    ]
+  }
+}

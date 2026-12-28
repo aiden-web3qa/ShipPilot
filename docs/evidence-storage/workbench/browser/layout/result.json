@@ -1,0 +1,516 @@
+{
+  "group": "layout",
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    "content-shipping-capture",
+    "content-shipping-archive",
+    "content-returns-capture",
+    "content-returns-archive",
+    "content-returns-inspect",
+    "content-service-intake",
+    "content-service-docket",
+    "content-service-appeal",
+    "content-risk-triage",
+    "content-risk-assist",
+    "content-risk-binding",
+    "content-manage-overview",
+    "content-manage-stations",
+    "content-manage-access",
+    "content-manage-control",
+    "content-manage-audit",
+    "responsive-layouts",
+    "refresh-route-without-token",
+    "history-back",
+    "history-forward",
+    "lab-intact-mobile",
+    "lab-intact-desktop",
+    "return-to-product",
+    "layout-no-uncaught-errors",
+    "layout-no-http-errors"
+  ],
+  "layouts": [
+    {
+      "d": "shipping",
+      "p": "capture",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "capture",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "capture",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "capture",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "capture",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "archive",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "archive",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "archive",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "archive",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "shipping",
+      "p": "archive",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "capture",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "capture",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "capture",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "capture",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "capture",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "archive",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "archive",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "archive",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "archive",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "archive",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "inspect",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "inspect",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "inspect",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "inspect",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "returns",
+      "p": "inspect",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "intake",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "intake",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "intake",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "intake",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "intake",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "docket",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "docket",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "docket",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "docket",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "docket",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "appeal",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "appeal",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "appeal",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "appeal",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "service",
+      "p": "appeal",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "triage",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "triage",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "triage",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "triage",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "triage",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "assist",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "assist",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "assist",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "assist",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "assist",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "binding",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "binding",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "binding",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "binding",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "risk",
+      "p": "binding",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "overview",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "overview",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "overview",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "overview",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "overview",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "stations",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "stations",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "stations",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "stations",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "stations",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "access",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "access",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "access",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "access",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "access",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "control",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "control",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "control",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "control",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "control",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "audit",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "audit",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "audit",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "audit",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "d": "manage",
+      "p": "audit",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "http": []
+}

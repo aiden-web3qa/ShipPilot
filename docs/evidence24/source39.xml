@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="39" time="98.881" timestamp="2026-12-25T13:42:15.845409-08:00">
+    <testcase classname="tests.test_policy24" name="test_D23_exact_weight[1718-82-0]" time="0.023" />
+    <testcase classname="tests.test_policy24" name="test_D23_exact_weight[1717-83-25]" time="0.006" />
+    <testcase classname="tests.test_policy24" name="test_D23_exact_weight[1820-0-0]" time="0.006" />
+    <testcase classname="tests.test_policy24" name="test_D23_exact_weight[1750-50-0]" time="0.005" />
+    <testcase classname="tests.test_policy24" name="test_D23_stop_conditions[None-changes0]" time="0.004" />
+    <testcase classname="tests.test_policy24" name="test_D23_stop_conditions[0-changes1]" time="0.004" />
+    <testcase classname="tests.test_policy24" name="test_D23_stop_conditions[940-changes2]" time="0.004" />
+    <testcase classname="tests.test_policy24" name="test_D23_stop_conditions[1750-changes3]" time="0.003" />
+    <testcase classname="tests.test_policy24" name="test_D23_stop_conditions[1717-changes4]" time="0.004" />
+    <testcase classname="tests.test_policy24" name="test_D23_stop_conditions[1717-changes5]" time="0.004" />
+    <testcase classname="tests.test_policy24" name="test_D23_stop_conditions[1717-changes6]" time="0.004" />
+    <testcase classname="tests.test_policy24" name="test_D23_stop_conditions[1717-changes7]" time="0.004" />
+    <testcase classname="tests.test_policy24" name="test_D23_score_boundaries[0-AUTO_APPROVE]" time="0.030" />
+    <testcase classname="tests.test_policy24" name="test_D23_score_boundaries[24-AUTO_APPROVE]" time="0.002" />
+    <testcase classname="tests.test_policy24" name="test_D23_score_boundaries[25-MANUAL_REVIEW]" time="0.001" />
+    <testcase classname="tests.test_policy24" name="test_D23_score_boundaries[59-MANUAL_REVIEW]" time="0.001" />
+    <testcase classname="tests.test_policy24" name="test_D23_score_boundaries[60-INSPECT_FIRST]" time="0.001" />
+    <testcase classname="tests.test_policy24" name="test_D23_score_boundaries[100-INSPECT_FIRST]" time="0.001" />
+    <testcase classname="tests.test_policy24" name="test_D23_score_boundaries[120-INSPECT_FIRST]" time="0.001" />
+    <testcase classname="tests.test_policy24" name="test_D23_groups" time="0.008" />
+    <testcase classname="tests.test_policy24" name="test_D23_ten_rows" time="0.029" />
+    <testcase classname="tests.test_workflow24" name="test_D21_custody_split" time="16.735" />
+    <testcase classname="tests.test_workflow24" name="test_D22_sample_15_to_19" time="16.773" />
+    <testcase classname="tests.test_workflow24" name="test_D24_stale_review_and_work" time="0.548" />
+    <testcase classname="tests.test_workflow24" name="test_D24_allocations_and_reopen" time="0.961" />
+    <testcase classname="tests.test_workflow24" name="test_D19_hold_offline_restore" time="20.779" />
+    <testcase classname="tests.test_workflow24" name="test_D20_signed_rebind" time="4.514" />
+    <testcase classname="tests.test_workflow24" name="test_D19_crash_and_partial_cleanup" time="7.167" />
+    <testcase classname="tests.test_workflow24" name="test_D19_expiry_and_read_lease" time="4.709" />
+    <testcase classname="tests.test_workflow24" name="test_D19_freeze_after_confirmation" time="4.619" />
+    <testcase classname="tests.test_workflow24" name="test_D20_unbound_and_stale" time="0.444" />
+    <testcase classname="tests.test_workflow24" name="test_D21_cancelled_and_refund_only" time="0.340" />
+    <testcase classname="tests.test_workflow24" name="test_D21_offline_queue" time="0.147" />
+    <testcase classname="tests.test_workflow24" name="test_D24_race_same_version" time="0.138" />
+    <testcase classname="tests.test_workflow24" name="test_D24_approved_sandbox_decision" time="4.688" />
+    <testcase classname="tests.test_workflow24" name="test_D23_facts_two_people" time="0.624" />
+    <testcase classname="tests.test_workflow24" name="test_D20_reassignment_invalidates_intake" time="1.824" />
+    <testcase classname="tests.test_workflow24" name="test_D24_reject_wrong_scope" time="0.430" />
+    <testcase classname="tests.test_workflow24" name="test_D19_station_recycles_selected_only" time="10.126" />
+  </testsuite>
+</testsuites>

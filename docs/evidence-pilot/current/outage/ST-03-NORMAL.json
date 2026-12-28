@@ -1,0 +1,159 @@
+{
+  "station": "ST-03",
+  "scenario": "NORMAL",
+  "simulated": true,
+  "passed": true,
+  "summary": "虚拟断网、跨班补传和人工容量检查通过。",
+  "metrics": {
+    "h03_passed": true,
+    "h08_passed": true,
+    "plan": {
+      "orders_per_hour": 50,
+      "uplink_mbps": 24,
+      "free_gb": 160,
+      "review_per_hour": 60
+    },
+    "station": "ST-03",
+    "duration_s": 45,
+    "segment_count": 3032,
+    "offline_seconds": 86400,
+    "network_verified": false,
+    "current_ticket_seconds": 7200,
+    "simulated_permits": 12,
+    "outage_count": 1200,
+    "outage_bytes": 54000000000,
+    "initial_free_bytes": 160000000000,
+    "min_free_bytes": 91780000000,
+    "longest_bytes": 90000000,
+    "reserve_bytes": 67108864,
+    "planned_with_margin_bytes": 70357108864,
+    "alerts": {},
+    "shifts": [
+      {
+        "number": 1,
+        "opened": 400,
+        "rejected": 0,
+        "waiting": 400
+      },
+      {
+        "number": 2,
+        "opened": 400,
+        "rejected": 0,
+        "waiting": 800
+      },
+      {
+        "number": 3,
+        "opened": 400,
+        "rejected": 0,
+        "waiting": 1200
+      }
+    ],
+    "manual": {
+      "shifts": [
+        {
+          "shift": 1,
+          "carried": 0,
+          "arrivals": 400,
+          "completed": 400,
+          "pending": 0,
+          "oldest_s": 0,
+          "max_age_s": 60,
+          "due_15m": 0,
+          "overdue": 0
+        },
+        {
+          "shift": 2,
+          "carried": 0,
+          "arrivals": 400,
+          "completed": 400,
+          "pending": 0,
+          "oldest_s": 0,
+          "max_age_s": 60,
+          "due_15m": 0,
+          "overdue": 0
+        },
+        {
+          "shift": 3,
+          "carried": 0,
+          "arrivals": 400,
+          "completed": 400,
+          "pending": 0,
+          "oldest_s": 0,
+          "max_age_s": 60,
+          "due_15m": 0,
+          "overdue": 0
+        }
+      ],
+      "deadline_minutes": 60,
+      "per_hour": 60,
+      "deficit_per_hour": 0,
+      "pending": 0,
+      "ok": true
+    },
+    "blocked": {},
+    "opened": 1516,
+    "verified": 1516,
+    "recovery_new": 316,
+    "quarantined": [],
+    "awaiting": 0,
+    "pending_bytes": 0,
+    "uploaded_bytes": 68220000000,
+    "predicted_clear_s": 22737,
+    "first_empty_s": 22725,
+    "net_bytes_s": 2375000,
+    "recovery": [
+      {
+        "hour": 1,
+        "bytes_sent": 10800000000,
+        "added_bytes": 2250000000,
+        "pending_bytes": 45450000000,
+        "net_drain": 8550000000
+      },
+      {
+        "hour": 2,
+        "bytes_sent": 10800000000,
+        "added_bytes": 2250000000,
+        "pending_bytes": 36900000000,
+        "net_drain": 8550000000
+      },
+      {
+        "hour": 3,
+        "bytes_sent": 10800000000,
+        "added_bytes": 2250000000,
+        "pending_bytes": 28350000000,
+        "net_drain": 8550000000
+      },
+      {
+        "hour": 4,
+        "bytes_sent": 10800000000,
+        "added_bytes": 2250000000,
+        "pending_bytes": 19800000000,
+        "net_drain": 8550000000
+      },
+      {
+        "hour": 5,
+        "bytes_sent": 10800000000,
+        "added_bytes": 2250000000,
+        "pending_bytes": 11250000000,
+        "net_drain": 8550000000
+      },
+      {
+        "hour": 6,
+        "bytes_sent": 10800000000,
+        "added_bytes": 2250000000,
+        "pending_bytes": 2700000000,
+        "net_drain": 8550000000
+      },
+      {
+        "hour": 7,
+        "bytes_sent": 3420000000,
+        "added_bytes": 720000000,
+        "pending_bytes": 0,
+        "net_drain": 2700000000
+      }
+    ],
+    "recommended_per_hour": 60,
+    "field_approved": false
+  },
+  "issues": []
+}

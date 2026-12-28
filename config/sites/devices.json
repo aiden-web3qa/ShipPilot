@@ -1,0 +1,10 @@
+{
+  "profile": "simulation",
+  "serial": {"protocol":"SIM-SCALE-1","baud":9600,"data_bits":8,"parity":"N","stop_bits":1,"end":"CRLF","zero_required":true,"software_only":false},
+  "scanner":{"mode":"serial","end":"CRLF","max_chars":128},
+  "minimum_free_bytes": 67108864,
+  "stations": {
+    "ST-03":{"top":"SIM-01","side":"SIM-02","scale":"SIM-03","scanner":"SIM-04"},
+    "RC-02":{"top":"SIM-05","side":"SIM-06","scale":"SIM-07","scanner":"SIM-08"}
+  }
+}

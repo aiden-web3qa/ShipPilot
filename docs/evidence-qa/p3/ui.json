@@ -1,0 +1,122 @@
+{
+  "passed": true,
+  "checks": [
+    "创建模拟退件，复核页显示实时推送与同址比例 2 / 3",
+    "手动画框、删框、采纳模型候选并提交初审",
+    "独立复核不显示前一人的输入，分歧由品控主管裁定",
+    "标注快照冻结，浏览器下载包含清单、图片和 YOLO 标签的 ZIP",
+    "离线对照展示三组指标、分类召回、复现条件与未发布提示",
+    "影子配对、登记待定标签、正式分值保持不变，模拟报告暂不放行",
+    "停用影子仍保留旧结果，退出评估岗清空页面",
+    "旧版清单签时超时，原签收有效，重试后模拟凭证核验通过",
+    "复验同一凭证，拒绝错误摘要，原清单未变，可下载模拟验证包",
+    "试用读取器、主动回退、新版启动失败回退，待传数量保持不变",
+    "关系同窗核对、单案投影试读与旧读回退",
+    "五个三期页签在 1360 和 390 像素宽度均无整页横向溢出，无浏览器错误或警告"
+  ],
+  "layouts": [
+    {
+      "name": "labels",
+      "width": 1360,
+      "scrollWidth": 1360,
+      "scrollHeight": 1440,
+      "offenders": []
+    },
+    {
+      "name": "labels",
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 1984,
+      "offenders": []
+    },
+    {
+      "name": "quality",
+      "width": 1360,
+      "scrollWidth": 1360,
+      "scrollHeight": 1142,
+      "offenders": []
+    },
+    {
+      "name": "quality",
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 1824,
+      "offenders": []
+    },
+    {
+      "name": "shadow",
+      "width": 1360,
+      "scrollWidth": 1360,
+      "scrollHeight": 1785,
+      "offenders": []
+    },
+    {
+      "name": "shadow",
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 2662,
+      "offenders": []
+    },
+    {
+      "name": "timeproof",
+      "width": 1360,
+      "scrollWidth": 1360,
+      "scrollHeight": 947,
+      "offenders": []
+    },
+    {
+      "name": "timeproof",
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 1515,
+      "offenders": []
+    },
+    {
+      "name": "migration",
+      "width": 1360,
+      "scrollWidth": 1360,
+      "scrollHeight": 1195,
+      "offenders": []
+    },
+    {
+      "name": "migration",
+      "width": 390,
+      "scrollWidth": 390,
+      "scrollHeight": 1619,
+      "offenders": []
+    }
+  ],
+  "shots": [
+    "labels.png",
+    "labels-mobile.png",
+    "quality.png",
+    "quality-mobile.png",
+    "shadow.png",
+    "shadow-mobile.png",
+    "timeproof.png",
+    "timeproof-mobile.png",
+    "migration.png",
+    "migration-mobile.png"
+  ],
+  "downloads": [
+    {
+      "name": "sim-labels-9ae45fd7-78e5-437f-b90c-8ee61dad8864.zip",
+      "bytes": 53673,
+      "required": [
+        "manifest.json",
+        "images/train/A01.jpg",
+        "labels/train/A01.txt"
+      ]
+    },
+    {
+      "name": "simulated-timestamp.zip",
+      "bytes": 5889,
+      "required": [
+        "request.tsq",
+        "response.tsr"
+      ]
+    }
+  ],
+  "issues": [],
+  "totalMs": 15313
+}

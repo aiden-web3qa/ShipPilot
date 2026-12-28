@@ -1,0 +1,106 @@
+{
+  "group": "readiness",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "intake-first-demo",
+    "intake-new-order-tracking",
+    "intake-no-tracking-carryover",
+    "intake-post-committed",
+    "intake-uncertain-locked",
+    "intake-pending-restored",
+    "intake-original-fields",
+    "intake-pending-1360",
+    "intake-pending-768",
+    "intake-pending-360",
+    "intake-pending-320",
+    "intake-ack-lost-no-second-post",
+    "intake-accepted-blocks-duplicate",
+    "intake-accepted-1360",
+    "intake-accepted-768",
+    "intake-accepted-360",
+    "intake-accepted-320",
+    "intake-explicit-new",
+    "intake-dropped-before-commit",
+    "intake-retry-same-key",
+    "intake-retry-same-body",
+    "intake-only-two-cases",
+    "intake-exact-reservation",
+    "intake-open-matching-case",
+    "intake-revisit-guard",
+    "intake-private-pending",
+    "intake-old-session-ignored",
+    "intake-distinct-login",
+    "intake-no-prior-fields",
+    "review-original-case",
+    "review-pending-holds-quota",
+    "review-assigned",
+    "review-original-reference",
+    "review-cancel-hidden",
+    "review-record-allocation",
+    "review-await-second-actor",
+    "review-custody-ticket",
+    "review-pending-task-guard",
+    "review-overdue-transfer",
+    "review-no-deadline-change",
+    "review-dual-confirm",
+    "review-confirm-still-pending",
+    "review-no-substitute",
+    "review-exact-receipt",
+    "review-no-pending-after-close",
+    "review-applied-once",
+    "review-sibling-reservation",
+    "intake-no-http-errors",
+    "intake-no-script-errors"
+  ],
+  "layouts": [
+    {
+      "p": "pending",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "pending",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "pending",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "pending",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "accepted",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "accepted",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "accepted",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "accepted",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "errors": [],
+  "expected": [
+    [
+      401,
+      "/identity/me"
+    ]
+  ]
+}

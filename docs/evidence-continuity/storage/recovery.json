@@ -1,0 +1,14 @@
+{
+  "simulated": true,
+  "fixture": "inactive-cluster-marker",
+  "prior_orders": 1,
+  "prior_cases": 1,
+  "prior_receipts": 0,
+  "unrecovered_receipts": [],
+  "new_verified": 1,
+  "failure_at": "2026-12-26T23:49:32.120258+00:00",
+  "snapshot_at": "2026-12-26T23:49:27.720Z",
+  "rpo_seconds": 4.4,
+  "rto_seconds": 48.422,
+  "automated_approval": true
+}

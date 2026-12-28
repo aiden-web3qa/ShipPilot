@@ -1,0 +1,111 @@
+{
+  "group": "storage",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "storage-admin-entry",
+    "storage-second-entry",
+    "storage-service-no-entry",
+    "storage-state-private",
+    "storage-actions-private",
+    "storage-workbench-retained",
+    "storage-profile-no-entry",
+    "storage-case-created",
+    "storage-profile-retained",
+    "storage-schedule",
+    "storage-manual-selected",
+    "storage-drill-required",
+    "storage-confirm-verification",
+    "storage-independent-trial",
+    "storage-report-rendered",
+    "storage-audit-anchored",
+    "storage-request-ready",
+    "storage-drill-1360",
+    "storage-drill-1024",
+    "storage-drill-768",
+    "storage-drill-360",
+    "storage-drill-320",
+    "storage-abandon-intent",
+    "storage-reason-required-request",
+    "storage-reason-format-request",
+    "storage-confirm-required-request",
+    "storage-submit-intent",
+    "storage-self-cannot-approve",
+    "storage-recheck-pending",
+    "storage-reason-required-approve",
+    "storage-reason-format-approve",
+    "storage-confirm-required-approve",
+    "storage-approve-1360",
+    "storage-approve-1024",
+    "storage-approve-768",
+    "storage-approve-360",
+    "storage-approve-320",
+    "storage-distinct-approval",
+    "storage-restart-instruction",
+    "storage-approver-visible",
+    "storage-shared-decision",
+    "storage-reason-required-cancel",
+    "storage-reason-format-cancel",
+    "storage-confirm-required-cancel",
+    "storage-revoke-approved",
+    "storage-audit-retained",
+    "storage-old-point-stale",
+    "storage-block-regression",
+    "storage-no-browser-errors",
+    "storage-no-http-errors"
+  ],
+  "layouts": [
+    {
+      "p": "drill",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "drill",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "p": "drill",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "drill",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "drill",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "approve",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "approve",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "p": "approve",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "approve",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "approve",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "errors": []
+}

@@ -1,0 +1,929 @@
+{
+  "passed": true,
+  "simulated": true,
+  "station": "RC-02",
+  "issues": [],
+  "metrics": {
+    "h01_passed": true,
+    "h02_passed": true,
+    "devices": {
+      "top": {
+        "serial": "SIM-05",
+        "port": "SIM-P0"
+      },
+      "side": {
+        "serial": "SIM-06",
+        "port": "SIM-P1"
+      },
+      "scale": {
+        "serial": "SIM-07",
+        "port": "SIM-P3"
+      },
+      "scanner": {
+        "serial": "SIM-08",
+        "port": "SIM-P2"
+      }
+    },
+    "configuration": "609af9a190d76a3129af0e76010860ad3a1635bffae0929a9d051487e4461298",
+    "protocol": {
+      "protocol": "SIM-SCALE-1",
+      "baud": 9600,
+      "data_bits": 8,
+      "parity": "N",
+      "stop_bits": 1,
+      "end": "CRLF",
+      "zero_required": true,
+      "software_only": false
+    },
+    "firmware": "SIM-1",
+    "camera": "320×180 · H.264 · 10 fps",
+    "scanner_ok": true,
+    "limits": {
+      "first_ms": 1000,
+      "weight_g": 2
+    },
+    "trials": [
+      {
+        "package": "普通箱",
+        "light": "早间",
+        "first_ms": 11.678,
+        "flush_ms": 123.792,
+        "streams": {
+          "top": {
+            "sha256": "7b9c3c0dc62ee8a925c0ee73dc2633b54abf210ba5b51a2bcf0982a169950bee",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "top",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 19928,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          },
+          "side": {
+            "sha256": "6939de340a8b23b697ca8bd928c7a1782676f0edb188f9a0234475ac8017424a",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "side",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 20680,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          }
+        },
+        "issues": [],
+        "retake_required": false
+      },
+      {
+        "package": "普通箱",
+        "light": "晚间",
+        "first_ms": 12.86,
+        "flush_ms": 138.829,
+        "streams": {
+          "top": {
+            "sha256": "882c5b15902f33f735f487709ccc5708e4a2f87ba3e609996dedd7246716951f",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "top",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 20868,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          },
+          "side": {
+            "sha256": "9ebdb41dceb5cbdcfc1beb30f76e0e0a9acd3f46227a54636108e120b05c03eb",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "side",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 20868,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          }
+        },
+        "issues": [],
+        "retake_required": false
+      },
+      {
+        "package": "冰袋箱",
+        "light": "早间",
+        "first_ms": 11.371,
+        "flush_ms": 134.821,
+        "streams": {
+          "top": {
+            "sha256": "af8c59baae1a1087d6faca783129d0f2c9452d6c1c6ffe9ea4ed4bff1e4bd6cf",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "top",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 17860,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          },
+          "side": {
+            "sha256": "189a18b8f70011c6e8e2247548356036f86ea971c0c13baf2da6aa6acc468a01",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "side",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 18612,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          }
+        },
+        "issues": [],
+        "retake_required": false
+      },
+      {
+        "package": "冰袋箱",
+        "light": "晚间",
+        "first_ms": 13.15,
+        "flush_ms": 139.643,
+        "streams": {
+          "top": {
+            "sha256": "38dd0f7fd553255827b479e5f14b5ade2e6c65e5e352d47835356e4269155ae1",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "top",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 19552,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          },
+          "side": {
+            "sha256": "16003d99e3a4c02e7a6a063eba7b365bb7b7c479ec1de4014893356df59fc771",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "side",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 19740,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          }
+        },
+        "issues": [],
+        "retake_required": false
+      },
+      {
+        "package": "改包装",
+        "light": "早间",
+        "first_ms": 12.792,
+        "flush_ms": 147.555,
+        "streams": {
+          "top": {
+            "sha256": "dad37a9bcfbfc406f82b01f6546a1499a22b771d9801351bcfb94239c57710c4",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "top",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 19928,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          },
+          "side": {
+            "sha256": "13f030033d094b96c1a3b708d82b9c4e08666a2e81db324bba7bb86ae34a787e",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "side",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 20868,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          }
+        },
+        "issues": [],
+        "retake_required": false
+      },
+      {
+        "package": "改包装",
+        "light": "晚间",
+        "first_ms": 13.02,
+        "flush_ms": 148.007,
+        "streams": {
+          "top": {
+            "sha256": "d699d2b565c1af964d431bf9045ba5c1eeee015a5fab6aa4e8714b4e86064c46",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "top",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 20492,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          },
+          "side": {
+            "sha256": "1591c58128c1db59ce1b053c624c2fa36f1c86ca6028308d3d9422023cd99dad",
+            "first_pts": 0,
+            "last_pts": 108000,
+            "clock": {
+              "camera_id": "side",
+              "first_pts": 0,
+              "time_base_num": 1,
+              "time_base_den": 90000,
+              "first_mono_ms": 0,
+              "uncertainty_ms": 100
+            },
+            "frames": 13,
+            "first_decoded": true,
+            "bytes": 20868,
+            "max_gap_ms": 100,
+            "gaps": [],
+            "issues": []
+          }
+        },
+        "issues": [],
+        "retake_required": false
+      }
+    ],
+    "calibration": [
+      {
+        "reference_g": 500,
+        "position": "居中",
+        "locked_g": 500.0,
+        "bias_g": 0.0,
+        "lock_ms": 900,
+        "zero_before": true,
+        "zero_after": true,
+        "samples": 10,
+        "epochs": 1,
+        "issues": [],
+        "trace": [
+          {
+            "t": 2,
+            "mg": 0,
+            "state": "ZERO",
+            "seq": 0,
+            "raw": "24302c532c302c672a39424338304338320d0a"
+          },
+          {
+            "t": 102,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 1,
+            "raw": "24312c532c302e3530302c6b672a33323235373246300d0a"
+          },
+          {
+            "t": 202,
+            "mg": 501000,
+            "state": "SAMPLE",
+            "seq": 2,
+            "raw": "24322c532c3530312c672a33464435424435330d0a"
+          },
+          {
+            "t": 302,
+            "mg": 499000,
+            "state": "SAMPLE",
+            "seq": 3,
+            "raw": "24332c532c302e3439392c6b672a36353541313233310d0a"
+          },
+          {
+            "t": 402,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 4,
+            "raw": "24342c532c3530302c672a34443044414545450d0a"
+          },
+          {
+            "t": 502,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 5,
+            "raw": "24352c532c302e3530302c6b672a33313233343938460d0a"
+          },
+          {
+            "t": 602,
+            "mg": 501000,
+            "state": "SAMPLE",
+            "seq": 6,
+            "raw": "24362c532c3530312c672a36323339454335460d0a"
+          },
+          {
+            "t": 702,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 7,
+            "raw": "24372c532c302e3530302c6b672a44443138443731300d0a"
+          },
+          {
+            "t": 802,
+            "mg": 499000,
+            "state": "SAMPLE",
+            "seq": 8,
+            "raw": "24382c532c3439392c672a45343830303034460d0a"
+          },
+          {
+            "t": 902,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 9,
+            "raw": "24392c532c302e3530302c6b672a33343239303430450d0a"
+          },
+          {
+            "t": 1002,
+            "mg": 500000,
+            "state": "LOCK",
+            "seq": 10,
+            "raw": "2431302c532c3530302c672a36463245393038310d0a"
+          },
+          {
+            "t": 1102,
+            "mg": 0,
+            "state": "SAMPLE",
+            "seq": 11,
+            "raw": "2431312c532c302e3030302c6b672a43314337334530430d0a"
+          }
+        ]
+      },
+      {
+        "reference_g": 500,
+        "position": "偏载",
+        "locked_g": 500.0,
+        "bias_g": 0.0,
+        "lock_ms": 900,
+        "zero_before": true,
+        "zero_after": true,
+        "samples": 10,
+        "epochs": 1,
+        "issues": [],
+        "trace": [
+          {
+            "t": 2,
+            "mg": 0,
+            "state": "ZERO",
+            "seq": 0,
+            "raw": "24302c532c302c672a39424338304338320d0a"
+          },
+          {
+            "t": 102,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 1,
+            "raw": "24312c532c302e3530302c6b672a33323235373246300d0a"
+          },
+          {
+            "t": 202,
+            "mg": 501000,
+            "state": "SAMPLE",
+            "seq": 2,
+            "raw": "24322c532c3530312c672a33464435424435330d0a"
+          },
+          {
+            "t": 302,
+            "mg": 499000,
+            "state": "SAMPLE",
+            "seq": 3,
+            "raw": "24332c532c302e3439392c6b672a36353541313233310d0a"
+          },
+          {
+            "t": 402,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 4,
+            "raw": "24342c532c3530302c672a34443044414545450d0a"
+          },
+          {
+            "t": 502,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 5,
+            "raw": "24352c532c302e3530302c6b672a33313233343938460d0a"
+          },
+          {
+            "t": 602,
+            "mg": 501000,
+            "state": "SAMPLE",
+            "seq": 6,
+            "raw": "24362c532c3530312c672a36323339454335460d0a"
+          },
+          {
+            "t": 702,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 7,
+            "raw": "24372c532c302e3530302c6b672a44443138443731300d0a"
+          },
+          {
+            "t": 802,
+            "mg": 499000,
+            "state": "SAMPLE",
+            "seq": 8,
+            "raw": "24382c532c3439392c672a45343830303034460d0a"
+          },
+          {
+            "t": 902,
+            "mg": 500000,
+            "state": "SAMPLE",
+            "seq": 9,
+            "raw": "24392c532c302e3530302c6b672a33343239303430450d0a"
+          },
+          {
+            "t": 1002,
+            "mg": 500000,
+            "state": "LOCK",
+            "seq": 10,
+            "raw": "2431302c532c3530302c672a36463245393038310d0a"
+          },
+          {
+            "t": 1102,
+            "mg": 0,
+            "state": "SAMPLE",
+            "seq": 11,
+            "raw": "2431312c532c302e3030302c6b672a43314337334530430d0a"
+          }
+        ]
+      },
+      {
+        "reference_g": 2280,
+        "position": "居中",
+        "locked_g": 2280.0,
+        "bias_g": 0.0,
+        "lock_ms": 900,
+        "zero_before": true,
+        "zero_after": true,
+        "samples": 10,
+        "epochs": 1,
+        "issues": [],
+        "trace": [
+          {
+            "t": 2,
+            "mg": 0,
+            "state": "ZERO",
+            "seq": 0,
+            "raw": "24302c532c302c672a39424338304338320d0a"
+          },
+          {
+            "t": 102,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 1,
+            "raw": "24312c532c322e3238302c6b672a35443735304546340d0a"
+          },
+          {
+            "t": 202,
+            "mg": 2281000,
+            "state": "SAMPLE",
+            "seq": 2,
+            "raw": "24322c532c323238312c672a45453337343433410d0a"
+          },
+          {
+            "t": 302,
+            "mg": 2279000,
+            "state": "SAMPLE",
+            "seq": 3,
+            "raw": "24332c532c322e3237392c6b672a34453136343833300d0a"
+          },
+          {
+            "t": 402,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 4,
+            "raw": "24342c532c323238302c672a45324542354534410d0a"
+          },
+          {
+            "t": 502,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 5,
+            "raw": "24352c532c322e3238302c6b672a35453733333538420d0a"
+          },
+          {
+            "t": 602,
+            "mg": 2281000,
+            "state": "SAMPLE",
+            "seq": 6,
+            "raw": "24362c532c323238312c672a45374443453434300d0a"
+          },
+          {
+            "t": 702,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 7,
+            "raw": "24372c532c322e3238302c6b672a42323438414231340d0a"
+          },
+          {
+            "t": 802,
+            "mg": 2279000,
+            "state": "SAMPLE",
+            "seq": 8,
+            "raw": "24382c532c323237392c672a41463635393531440d0a"
+          },
+          {
+            "t": 902,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 9,
+            "raw": "24392c532c322e3238302c6b672a35423739373830410d0a"
+          },
+          {
+            "t": 1002,
+            "mg": 2280000,
+            "state": "LOCK",
+            "seq": 10,
+            "raw": "2431302c532c323238302c672a33464334303142440d0a"
+          },
+          {
+            "t": 1102,
+            "mg": 0,
+            "state": "SAMPLE",
+            "seq": 11,
+            "raw": "2431312c532c302e3030302c6b672a43314337334530430d0a"
+          }
+        ]
+      },
+      {
+        "reference_g": 2280,
+        "position": "偏载",
+        "locked_g": 2280.0,
+        "bias_g": 0.0,
+        "lock_ms": 900,
+        "zero_before": true,
+        "zero_after": true,
+        "samples": 10,
+        "epochs": 1,
+        "issues": [],
+        "trace": [
+          {
+            "t": 2,
+            "mg": 0,
+            "state": "ZERO",
+            "seq": 0,
+            "raw": "24302c532c302c672a39424338304338320d0a"
+          },
+          {
+            "t": 102,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 1,
+            "raw": "24312c532c322e3238302c6b672a35443735304546340d0a"
+          },
+          {
+            "t": 202,
+            "mg": 2281000,
+            "state": "SAMPLE",
+            "seq": 2,
+            "raw": "24322c532c323238312c672a45453337343433410d0a"
+          },
+          {
+            "t": 302,
+            "mg": 2279000,
+            "state": "SAMPLE",
+            "seq": 3,
+            "raw": "24332c532c322e3237392c6b672a34453136343833300d0a"
+          },
+          {
+            "t": 402,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 4,
+            "raw": "24342c532c323238302c672a45324542354534410d0a"
+          },
+          {
+            "t": 502,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 5,
+            "raw": "24352c532c322e3238302c6b672a35453733333538420d0a"
+          },
+          {
+            "t": 602,
+            "mg": 2281000,
+            "state": "SAMPLE",
+            "seq": 6,
+            "raw": "24362c532c323238312c672a45374443453434300d0a"
+          },
+          {
+            "t": 702,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 7,
+            "raw": "24372c532c322e3238302c6b672a42323438414231340d0a"
+          },
+          {
+            "t": 802,
+            "mg": 2279000,
+            "state": "SAMPLE",
+            "seq": 8,
+            "raw": "24382c532c323237392c672a41463635393531440d0a"
+          },
+          {
+            "t": 902,
+            "mg": 2280000,
+            "state": "SAMPLE",
+            "seq": 9,
+            "raw": "24392c532c322e3238302c6b672a35423739373830410d0a"
+          },
+          {
+            "t": 1002,
+            "mg": 2280000,
+            "state": "LOCK",
+            "seq": 10,
+            "raw": "2431302c532c323238302c672a33464334303142440d0a"
+          },
+          {
+            "t": 1102,
+            "mg": 0,
+            "state": "SAMPLE",
+            "seq": 11,
+            "raw": "2431312c532c302e3030302c6b672a43314337334530430d0a"
+          }
+        ]
+      },
+      {
+        "reference_g": 4800,
+        "position": "居中",
+        "locked_g": 4800.0,
+        "bias_g": 0.0,
+        "lock_ms": 900,
+        "zero_before": true,
+        "zero_after": true,
+        "samples": 10,
+        "epochs": 1,
+        "issues": [],
+        "trace": [
+          {
+            "t": 2,
+            "mg": 0,
+            "state": "ZERO",
+            "seq": 0,
+            "raw": "24302c532c302c672a39424338304338320d0a"
+          },
+          {
+            "t": 102,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 1,
+            "raw": "24312c532c342e3830302c6b672a30414631364644340d0a"
+          },
+          {
+            "t": 202,
+            "mg": 4801000,
+            "state": "SAMPLE",
+            "seq": 2,
+            "raw": "24322c532c343830312c672a42373641393736390d0a"
+          },
+          {
+            "t": 302,
+            "mg": 4799000,
+            "state": "SAMPLE",
+            "seq": 3,
+            "raw": "24332c532c342e3739392c6b672a36373834364536350d0a"
+          },
+          {
+            "t": 402,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 4,
+            "raw": "24342c532c343830302c672a42424236384431390d0a"
+          },
+          {
+            "t": 502,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 5,
+            "raw": "24352c532c342e3830302c6b672a30394637353441420d0a"
+          },
+          {
+            "t": 602,
+            "mg": 4801000,
+            "state": "SAMPLE",
+            "seq": 6,
+            "raw": "24362c532c343830312c672a42453831333731330d0a"
+          },
+          {
+            "t": 702,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 7,
+            "raw": "24372c532c342e3830302c6b672a45354343434133340d0a"
+          },
+          {
+            "t": 802,
+            "mg": 4799000,
+            "state": "SAMPLE",
+            "seq": 8,
+            "raw": "24382c532c343739392c672a35313033384534330d0a"
+          },
+          {
+            "t": 902,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 9,
+            "raw": "24392c532c342e3830302c6b672a30434644313932410d0a"
+          },
+          {
+            "t": 1002,
+            "mg": 4800000,
+            "state": "LOCK",
+            "seq": 10,
+            "raw": "2431302c532c343830302c672a36363939443245450d0a"
+          },
+          {
+            "t": 1102,
+            "mg": 0,
+            "state": "SAMPLE",
+            "seq": 11,
+            "raw": "2431312c532c302e3030302c6b672a43314337334530430d0a"
+          }
+        ]
+      },
+      {
+        "reference_g": 4800,
+        "position": "偏载",
+        "locked_g": 4800.0,
+        "bias_g": 0.0,
+        "lock_ms": 900,
+        "zero_before": true,
+        "zero_after": true,
+        "samples": 10,
+        "epochs": 1,
+        "issues": [],
+        "trace": [
+          {
+            "t": 2,
+            "mg": 0,
+            "state": "ZERO",
+            "seq": 0,
+            "raw": "24302c532c302c672a39424338304338320d0a"
+          },
+          {
+            "t": 102,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 1,
+            "raw": "24312c532c342e3830302c6b672a30414631364644340d0a"
+          },
+          {
+            "t": 202,
+            "mg": 4801000,
+            "state": "SAMPLE",
+            "seq": 2,
+            "raw": "24322c532c343830312c672a42373641393736390d0a"
+          },
+          {
+            "t": 302,
+            "mg": 4799000,
+            "state": "SAMPLE",
+            "seq": 3,
+            "raw": "24332c532c342e3739392c6b672a36373834364536350d0a"
+          },
+          {
+            "t": 402,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 4,
+            "raw": "24342c532c343830302c672a42424236384431390d0a"
+          },
+          {
+            "t": 502,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 5,
+            "raw": "24352c532c342e3830302c6b672a30394637353441420d0a"
+          },
+          {
+            "t": 602,
+            "mg": 4801000,
+            "state": "SAMPLE",
+            "seq": 6,
+            "raw": "24362c532c343830312c672a42453831333731330d0a"
+          },
+          {
+            "t": 702,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 7,
+            "raw": "24372c532c342e3830302c6b672a45354343434133340d0a"
+          },
+          {
+            "t": 802,
+            "mg": 4799000,
+            "state": "SAMPLE",
+            "seq": 8,
+            "raw": "24382c532c343739392c672a35313033384534330d0a"
+          },
+          {
+            "t": 902,
+            "mg": 4800000,
+            "state": "SAMPLE",
+            "seq": 9,
+            "raw": "24392c532c342e3830302c6b672a30434644313932410d0a"
+          },
+          {
+            "t": 1002,
+            "mg": 4800000,
+            "state": "LOCK",
+            "seq": 10,
+            "raw": "2431302c532c343830302c672a36363939443245450d0a"
+          },
+          {
+            "t": 1102,
+            "mg": 0,
+            "state": "SAMPLE",
+            "seq": 11,
+            "raw": "2431312c532c302e3030302c6b672a43314337334530430d0a"
+          }
+        ]
+      }
+    ],
+    "worst_first_ms": 13.15
+  },
+  "summary": "双路试录、扫码和三组参考件检查通过。",
+  "scenario": "NORMAL"
+}

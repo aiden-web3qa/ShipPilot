@@ -1,0 +1,260 @@
+{
+  "version": "shift-v1",
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "passed": true,
+  "run_id": "24ca70cb-a772-49db-b7b4-8c662f78e7e2",
+  "at": "2026-12-26T17:28:53.719Z",
+  "summary": "七个岗位已完成同一笔模拟发货与退件联调，旧授权失效，正式外发保持关闭。",
+  "steps": [
+    {
+      "id": "S01",
+      "role": "订单对接人",
+      "title": "导入与重放",
+      "passed": true,
+      "summary": "样例签名有效，缺双路影像。另建模拟订单，重复投递后仍只有一个有效包裹。",
+      "metrics": {
+        "source_version": 1,
+        "replay": "DUPLICATE",
+        "active_parcels": 1,
+        "fixture_gaps": [
+          [
+            "FRAME",
+            "SEAL",
+            "VIDEO_TOP",
+            "VIDEO_SIDE",
+            "WEIGHT_REVIEW",
+            "GAPS"
+          ],
+          [
+            "FRAME",
+            "SEAL",
+            "VIDEO_TOP",
+            "VIDEO_SIDE",
+            "RETURN_OPEN",
+            "WEIGHT_REVIEW",
+            "GAPS"
+          ]
+        ],
+        "source_sha256": "4bdce7dc0e2859aae64667eff7d6302ff41685db756345a4a2b64b8fae09a7af"
+      }
+    },
+    {
+      "id": "S02",
+      "role": "打包员",
+      "title": "离线录制与封存",
+      "passed": true,
+      "summary": "发货台离线封存，毛重 2,280 克，扣除箱重 180 克和冰袋 300 克，净重 1,800 克。材料留在本机待传。",
+      "metrics": {
+        "station": "ST-03",
+        "pending": "HASHED",
+        "gross_g": 2280,
+        "net_g": 1800,
+        "assets": 7,
+        "session_id": "e3defbff-bf7c-427f-aefb-2624717bf1b5"
+      }
+    },
+    {
+      "id": "S03",
+      "role": "运维人员",
+      "title": "复网补传与认领",
+      "passed": true,
+      "summary": "一次合并回包丢失，查询原会话后恢复。7 件材料均只合并一次，双人确认了离线包裹归属。",
+      "metrics": {
+        "read_after_merge": 1,
+        "objects": 7,
+        "mapping_version": 1,
+        "receipt_verified": true
+      }
+    },
+    {
+      "id": "S04",
+      "role": "收货员",
+      "title": "退件交接与开箱",
+      "passed": true,
+      "summary": "退件号与申请相符。毛重 1,910 克，包材 160 克，无冰袋，净重 1,750 克。交接与拆箱记录已复核。",
+      "metrics": {
+        "station": "RC-02",
+        "session_id": "583c604c-3407-4361-b611-1991ccec19a7",
+        "gross_g": 1910,
+        "net_g": 1750,
+        "case_version": 3,
+        "replayed": true
+      }
+    },
+    {
+      "id": "S05",
+      "role": "审核员",
+      "title": "净重与三次演算",
+      "passed": true,
+      "summary": "净重差 50 克。未核准规则不判断。按模拟温区和 72 小时演算，差额在 82 克阈值内。包材未知时无法计算。原案保留人工复核。",
+      "metrics": {
+        "delta_g": 50,
+        "threshold_g": 82,
+        "sandbox": [
+          {
+            "input": {
+              "outbound": 1800,
+              "returned": 1750,
+              "hours": 72,
+              "category": "BERRY",
+              "band": "DEMO_COOL",
+              "ice": true,
+              "scope": "FULL",
+              "clock": true,
+              "complete": true,
+              "input_version": 1,
+              "packaging_g": 160
+            },
+            "rule_sha256": "a9bf2b1178b1dbdb6f4c8a041e98bc4cdb61fce1062b49e7817c57d4444e9d5c",
+            "approved": false,
+            "result": {
+              "delta": 50.0,
+              "signed": 50.0,
+              "threshold": null,
+              "points": 0,
+              "outcome": "UNAPPROVED",
+              "reason": "没有唯一获准的分组"
+            }
+          },
+          {
+            "input": {
+              "outbound": 1800,
+              "returned": 1750,
+              "hours": 72,
+              "category": "BERRY",
+              "band": "DEMO_COOL",
+              "ice": true,
+              "scope": "FULL",
+              "clock": true,
+              "complete": true,
+              "input_version": 2,
+              "packaging_g": 160
+            },
+            "rule_sha256": "f7fd78aca36aa96ef5ad0c2e5ae0b3fbe01ac7892f4ec4049989886d23445f35",
+            "approved": true,
+            "result": {
+              "delta": 50.0,
+              "signed": 50.0,
+              "threshold": 82.0,
+              "points": 0,
+              "outcome": "CHECKED",
+              "reason": "未超过阈值"
+            }
+          },
+          {
+            "input": {
+              "outbound": 1800,
+              "returned": null,
+              "hours": 72,
+              "category": "BERRY",
+              "band": "DEMO_COOL",
+              "ice": true,
+              "scope": "FULL",
+              "clock": true,
+              "complete": true,
+              "input_version": 3,
+              "packaging_g": null
+            },
+            "rule_sha256": "f7fd78aca36aa96ef5ad0c2e5ae0b3fbe01ac7892f4ec4049989886d23445f35",
+            "approved": true,
+            "result": {
+              "delta": null,
+              "signed": null,
+              "threshold": null,
+              "points": 0,
+              "outcome": "MISSING",
+              "reason": "缺少可复核净重"
+            }
+          }
+        ],
+        "original_evaluation_unchanged": true,
+        "review": "IN_REVIEW"
+      }
+    },
+    {
+      "id": "S06",
+      "role": "申诉专员",
+      "title": "内部验包与改绑",
+      "passed": true,
+      "summary": "已核验 PDF 预览和内部材料包。模拟改绑后旧授权返回 404，原案重建快照仅可预览，缺发货影像时禁止外发。",
+      "metrics": {
+        "verified_files": 10,
+        "mapping_version": 2,
+        "revoked_status": 404,
+        "revised_status": "PREVIEW_ONLY",
+        "submission": "BLOCKED",
+        "blockers": [
+          "CLOCK",
+          "MISSING_MEDIA",
+          "PLATFORM_NOT_VERIFIED",
+          "SCOPE",
+          "UNAPPROVED"
+        ]
+      }
+    },
+    {
+      "id": "S07",
+      "role": "审计员",
+      "title": "核查访问与锚点",
+      "passed": true,
+      "summary": "118 条审计记录已与独立文件中的签名锚点比对，未核验尾部为零。两份清单均完整，使用本机服务端签时。",
+      "metrics": {
+        "export_actions": [
+          "EXPORT_READY",
+          "VIEW_getExport",
+          "PREVIEW",
+          "READ_BEGIN",
+          "VIEW_getExport"
+        ],
+        "anchored": 118,
+        "unchecked_tail": 0,
+        "head": "45f8e849de7a9234e5a3f33169cea5d0f89786c88bbeeba53839df2da95d8d65"
+      }
+    }
+  ],
+  "trace": {
+    "config_sha256": "fbe6d5d3285b00e32a6b468779a07500ca7cc256304079f43a75d4d797508455",
+    "boot_id": "381e4160-5af6-419a-aead-fe885322f25e",
+    "order_id": "O-2601",
+    "package_id": "P-01",
+    "shipment": {
+      "evidence_id": "bddedfd3-ceeb-4e1a-8895-ca5cfab0648f",
+      "manifest_sha256": "063df01d3b10700a02a4232814a5323ab2af5c835d989019e1aec5794f833046",
+      "receipt_id": "bfe6805b-b903-440c-8587-e4f5ca811563",
+      "time_proof": "SERVER_SIGNED",
+      "integrity": "VERIFIED",
+      "completeness": "COMPLETE",
+      "assets": 7
+    },
+    "return": {
+      "evidence_id": "8191d9d3-5d65-490d-a398-ac285d2aa6e3",
+      "manifest_sha256": "43d10e60859c403516ce5fce8d4b6680201f2ea3f0e4b9726dd3d81b4bb8ba76",
+      "receipt_id": "c0d6b025-1203-4b5e-9b4f-8b800f7db92e",
+      "time_proof": "SERVER_SIGNED",
+      "integrity": "VERIFIED",
+      "completeness": "COMPLETE",
+      "assets": 11
+    },
+    "return_id": "R-01",
+    "inspect_id": "4d149c33-be92-4913-9da1-24f2353689cf",
+    "eval_id": "3957e8e1-ec98-43e3-8325-56d73e187d4f",
+    "evaluation_sha256": "34c661e9644accf6e8803b7920b0f48f53ee60979d7eeeecc40c9dbcc87ac049",
+    "export_id": "18355ad1-bea9-43ae-9eab-146097158f25",
+    "zip_sha256": "97d3c08ff338ca42db6c13feb2b9394f662e79c4297f09695df7a14151421b24",
+    "snapshot_id": "e8d4383b-bd41-457c-b463-5019bad957eb",
+    "revised_snapshot_id": "eace70c4-e97b-4c24-bce3-643753c10ac2",
+    "source_requests": [
+      "ebe85c38-da19-42cd-883c-9f55739dd8ae",
+      "24ca371d-e08b-4bfd-85dc-f0fa2e9a945e"
+    ],
+    "audit_head": "45f8e849de7a9234e5a3f33169cea5d0f89786c88bbeeba53839df2da95d8d65"
+  },
+  "limitations": [
+    "本机双工位合成影像与称重，离线只模拟工位断连。未验证真实相机、秤或公网。",
+    "温区、72 小时暴露时长和阈值只用于独立演算，未修改生效策略。",
+    "改绑是故障注入。锚点在同机独立目录，未接入外部授时或正式平台。"
+  ],
+  "sha256": "5bfd4c1cc2b84a5a114cbb2ec1386d0987c112cd462acfdb2932195c241f34bb"
+}

@@ -1,0 +1,24 @@
+All checks passed!
+Success: no issues found in 118 source files
+No broken requirements found.
+✓ built in 3.72s
+133 passed in 57.53s
+PASS inventory acceptance-endurance.json 133
+PASS model and sample replay
+PASS empty-station-is-not-verified-or-escalated
+PASS model-expanded-at-four-widths
+PASS parameter-validation-and-24h-recovery-with-new-orders
+PASS simulation-and-cancel-never-hold-station
+PASS samples-expanded-at-four-widths
+PASS independent-samples-do-not-overwrite-model-failure
+PASS manual-hold-only-affects-one-station
+PASS independent-supervisor-releases-without-replaying-alarm
+PASS supervisor-cannot-resume-without-reconciling-uploaded-order
+PASS ledger-expanded-at-four-widths
+PASS shared-ledger-rechecks-same-order-after-upload
+PASS supervisor-releases-after-reconciliation
+PASS station-scoped-signed-export-includes-failures
+PASS no-client-or-unexpected-http-errors
+PASS signed endurance report station.json 2eeb7c5b68cbbcf570b362f4f8a1b3a254fe23adc83e02abb549f1fd7ce91c1a
+PASS signed endurance report browser/export.json a4e42b7a278d7a5252c32355f5030f2733f3a730aa9eebaf4be47d7f94f46aac
+PASS endurance 133 with browser

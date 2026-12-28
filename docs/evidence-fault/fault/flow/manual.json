@@ -1,0 +1,12 @@
+{
+  "simulated": true,
+  "old_package_sha256": "4f403fe158fbded936eda17b530c76991dd711aee2296232e610f3354d09e16d",
+  "verified": true,
+  "superseded_grant": 409,
+  "version_before": 3,
+  "version_after": 4,
+  "review_writes": 1,
+  "review_events": 1,
+  "manual": "MANUAL",
+  "result": "NEED_INFO"
+}

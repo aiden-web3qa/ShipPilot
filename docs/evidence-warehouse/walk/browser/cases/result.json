@@ -1,0 +1,28 @@
+{
+  "group": "cases",
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    "quota-refresh-keeps-zero",
+    "intake-duplicate-explained",
+    "intake-shows-accepted-amount",
+    "cancel-requires-fresh-consent",
+    "review-lost-reply-reconciled",
+    "review-check-record-before-retry",
+    "review-no-auto-resubmit",
+    "no-stale-case-while-loading",
+    "second-case-clean-form",
+    "external-receipt-same-version",
+    "risk-stops-stale-cancellation",
+    "reference-bound-to-active-receipt",
+    "wrong-receipt-blocked",
+    "risk-mobile-no-overflow",
+    "void-needs-explicit-target",
+    "void-abort-retains-fact",
+    "cases-no-uncaught-errors",
+    "cases-no-http-errors"
+  ],
+  "layouts": [],
+  "errors": [],
+  "http": []
+}

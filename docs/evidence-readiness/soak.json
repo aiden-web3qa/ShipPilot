@@ -1,0 +1,43 @@
+{
+  "simulated": true,
+  "passed": true,
+  "cycles": 3,
+  "worker_errors": 0,
+  "elapsed_seconds": 148.547,
+  "backup_interval_minutes": 1,
+  "automatic_backup_observed": true,
+  "same_receipt": true,
+  "same_stamp_request": true,
+  "sessions": [
+    {
+      "cycle": 1,
+      "isolated_and_restored": "queue",
+      "poll_rounds": 17,
+      "receipt_count": 1,
+      "timestamp_attempts": 1,
+      "backups_retained": 2,
+      "seconds": 94.343,
+      "running_workers": []
+    },
+    {
+      "cycle": 2,
+      "isolated_and_restored": "model",
+      "poll_rounds": 10,
+      "receipt_count": 1,
+      "timestamp_attempts": 1,
+      "backups_retained": 2,
+      "seconds": 27.25,
+      "running_workers": []
+    },
+    {
+      "cycle": 3,
+      "isolated_and_restored": "stamp",
+      "poll_rounds": 10,
+      "receipt_count": 1,
+      "timestamp_attempts": 1,
+      "backups_retained": 2,
+      "seconds": 26.938,
+      "running_workers": []
+    }
+  ]
+}

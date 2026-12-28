@@ -1,0 +1,78 @@
+{
+  "archive_pin": "9a51aae8a066116f7670795baaa393ace68c25f5338b6aa793c95ed9544a46c9",
+  "receiver_pin": "c386c9e4e6a71a617705bf00ed90e45eabf7f9ea6e7d9c036a6457f462db3574",
+  "meta": {
+    "simulation": true,
+    "production_open": false,
+    "field_signed": false,
+    "reference": "AB12C3D4",
+    "revision": 3,
+    "platform": "SIM",
+    "version": "SIM-1",
+    "expires_at": "2030-01-01T00:00:00.000Z",
+    "mode": "ZIP",
+    "files": [
+      {
+        "name": "00-summary.pdf",
+        "source": "SUMMARY",
+        "mime": "application/pdf",
+        "bytes": 300556,
+        "sha256": "a319d20ea0088e0bdf08703d02b933f8a2227266d53b1e5318bd85040b57a94a"
+      },
+      {
+        "name": "00-summary.png",
+        "source": "SUMMARY",
+        "mime": "image/png",
+        "bytes": 281187,
+        "sha256": "2d4a616f5731ed15e3e7f2d109ba1bf883670e8de47b91737316cea4405ab10c"
+      },
+      {
+        "name": "01-shipment/ship.png",
+        "source": "SHIP_WEIGHT",
+        "mime": "image/png",
+        "bytes": 15428,
+        "sha256": "8fc523b5636ae3bb5e486dd671223b44a9e6d0762488b744dfb1f10615579aa5"
+      },
+      {
+        "name": "01-shipment/seal.png",
+        "source": "SHIP_SEAL",
+        "mime": "image/png",
+        "bytes": 2024,
+        "sha256": "c4124539c3e322fc91b9be6875c9501a955be2d8b2db38fc0e990208cf3fc137"
+      },
+      {
+        "name": "02-return/return.png",
+        "source": "RETURN_OPEN",
+        "mime": "image/png",
+        "bytes": 10630,
+        "sha256": "a33f7cb1e382417d5d648c23fd6384c6613e922b1f07172e0371e14f8618c61c"
+      },
+      {
+        "name": "01-shipment/ship.mp4",
+        "source": "SHIP_VIDEO",
+        "mime": "video/mp4",
+        "bytes": 18134,
+        "sha256": "fa252d080a40f1216278c0176e63d1621733695b66a1b502cf270f65c1b42d23"
+      },
+      {
+        "name": "02-return/return.mp4",
+        "source": "RETURN_VIDEO",
+        "mime": "video/mp4",
+        "bytes": 19473,
+        "sha256": "9bb763ad53cec2da2b75c5fe89b274b751230351f130309a52ab99e8fdfaca20"
+      }
+    ],
+    "sha256": "f2da3cb7885469e1a881a579872d1017b1c508d5e591d1bd37c6f09418453c18",
+    "bytes": 650052,
+    "manifest_sha256": "dbdd14a828f6b6bde64b0d59215a44495265fda23af47240b0fb000dbb86dd91",
+    "fingerprint": "9a51aae8a066116f7670795baaa393ace68c25f5338b6aa793c95ed9544a46c9",
+    "rule_sha256": "3793ed42e78f378adfe5c4d37dd43081b750cbe2dc7e66a7844e3b6f8c80d091",
+    "deliver": [
+      {
+        "name": "submission.zip",
+        "bytes": 650052,
+        "sha256": "f2da3cb7885469e1a881a579872d1017b1c508d5e591d1bd37c6f09418453c18"
+      }
+    ]
+  }
+}

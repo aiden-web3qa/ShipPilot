@@ -1,0 +1,12 @@
+{
+  "D24": {
+    "name": "发货留证-一期D01-D24-源码与验收.zip",
+    "sha256": "4aa2f989c3a98b3380dde4e0c360fd480d6b5ea6424da19a034c284f29e9dbc1",
+    "matching_core_files": 28
+  },
+  "P3": {
+    "name": "发货留证-三期-源码与验收.zip",
+    "sha256": "e2668677ade09a67ecfc44c15cfd7c4694a1ee99fac7ea6662af65a8f7dc78c7",
+    "matching_core_files": 30
+  }
+}

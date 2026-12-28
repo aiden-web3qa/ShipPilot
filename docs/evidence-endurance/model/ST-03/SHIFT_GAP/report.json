@@ -1,0 +1,117 @@
+{
+  "station": "ST-03",
+  "scenario": "SHIFT_GAP",
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "passed": false,
+  "issues": [
+    "NO_TICKET"
+  ],
+  "summary": "24 小时模拟断网演练未通过。离线封存 800 单，复网新增 230 单，已核验 1030 单，待核验 0 单，拒绝开单 400 次。",
+  "metrics": {
+    "plan": {
+      "orders_per_hour": 50,
+      "uplink_mbps": 24,
+      "free_gb": 160
+    },
+    "offline_seconds": 86400,
+    "network_verified": false,
+    "outage_count": 800,
+    "outage_bytes": 36000000000,
+    "opened": 1030,
+    "recovery_new": 230,
+    "verified": 1030,
+    "rejected": 400,
+    "blocked": {
+      "NO_TICKET": 400
+    },
+    "quarantined": [],
+    "awaiting": 0,
+    "pending_bytes": 0,
+    "uploaded_bytes": 46350000000,
+    "min_free_bytes": 113650000000,
+    "required_bytes": 80200000000,
+    "first_empty_s": 16515,
+    "recovery_seconds": 16560,
+    "disconnects": 0,
+    "reconnects": 0,
+    "resumes": 0,
+    "sample_count": 1717,
+    "shifts": [
+      {
+        "number": 1,
+        "opened": 400,
+        "rejected": 0,
+        "waiting": 400
+      },
+      {
+        "number": 2,
+        "opened": 0,
+        "rejected": 400,
+        "waiting": 400
+      },
+      {
+        "number": 3,
+        "opened": 400,
+        "rejected": 0,
+        "waiting": 800
+      }
+    ],
+    "windows": [
+      {
+        "hour": 1,
+        "elapsed_s": 3600,
+        "link_down_s": 0,
+        "added_bytes": 2250000000,
+        "verified_bytes": 10125000000,
+        "net_bytes": 7875000000,
+        "pending_bytes": 28125000000,
+        "oldest_s": 73755
+      },
+      {
+        "hour": 2,
+        "elapsed_s": 3600,
+        "link_down_s": 0,
+        "added_bytes": 2250000000,
+        "verified_bytes": 10125000000,
+        "net_bytes": 7875000000,
+        "pending_bytes": 20250000000,
+        "oldest_s": 32355
+      },
+      {
+        "hour": 3,
+        "elapsed_s": 3600,
+        "link_down_s": 0,
+        "added_bytes": 2250000000,
+        "verified_bytes": 10125000000,
+        "net_bytes": 7875000000,
+        "pending_bytes": 12375000000,
+        "oldest_s": 19755
+      },
+      {
+        "hour": 4,
+        "elapsed_s": 3600,
+        "link_down_s": 0,
+        "added_bytes": 2250000000,
+        "verified_bytes": 10125000000,
+        "net_bytes": 7875000000,
+        "pending_bytes": 4500000000,
+        "oldest_s": 7155
+      },
+      {
+        "hour": 5,
+        "elapsed_s": 2160,
+        "link_down_s": 0,
+        "added_bytes": 1350000000,
+        "verified_bytes": 5850000000,
+        "net_bytes": 4500000000,
+        "pending_bytes": 0,
+        "oldest_s": 0
+      }
+    ],
+    "orders_sha256": "0031d52ee8ca3e34aec715ca0a5d1fe672c5363b7dc95b003c0e0de25beb3f5e",
+    "samples_sha256": "28fd465217915ce8d61850f72c3b063bea3e634cfc9e1b95004d5e66b8571152",
+    "windows_sha256": "1b1cfae88f645fe262734d26b5433f48c54699999ce1f53a7759c9e6145e264e"
+  }
+}

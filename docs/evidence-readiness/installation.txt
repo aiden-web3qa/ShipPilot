@@ -1,0 +1,57 @@
+added 52 packages in 13s
+PASS offline preparation
+试点模拟临时环境启动通过 local
+PASS new environment
+试点模拟临时环境启动通过 local
+PASS second launch
+PASS intake-first-demo
+PASS intake-new-order-tracking
+PASS intake-no-tracking-carryover
+PASS intake-post-committed
+PASS intake-uncertain-locked
+PASS intake-pending-restored
+PASS intake-original-fields
+PASS intake-pending-1360
+PASS intake-pending-768
+PASS intake-pending-360
+PASS intake-pending-320
+PASS intake-ack-lost-no-second-post
+PASS intake-accepted-blocks-duplicate
+PASS intake-accepted-1360
+PASS intake-accepted-768
+PASS intake-accepted-360
+PASS intake-accepted-320
+PASS intake-explicit-new
+PASS intake-dropped-before-commit
+PASS intake-retry-same-key
+PASS intake-retry-same-body
+PASS intake-only-two-cases
+PASS intake-exact-reservation
+PASS intake-open-matching-case
+PASS intake-revisit-guard
+PASS intake-private-pending
+PASS intake-old-session-ignored
+PASS intake-distinct-login
+PASS intake-no-prior-fields
+PASS review-original-case
+PASS review-pending-holds-quota
+PASS review-assigned
+PASS review-original-reference
+PASS review-cancel-hidden
+PASS review-record-allocation
+PASS review-await-second-actor
+PASS review-custody-ticket
+PASS review-pending-task-guard
+PASS review-overdue-transfer
+PASS review-no-deadline-change
+PASS review-dual-confirm
+PASS review-confirm-still-pending
+PASS review-no-substitute
+PASS review-exact-receipt
+PASS review-no-pending-after-close
+PASS review-applied-once
+PASS review-sibling-reservation
+PASS intake-no-http-errors
+PASS intake-no-script-errors
+PASS readiness browser 49 layouts 8
+PASS independent UI

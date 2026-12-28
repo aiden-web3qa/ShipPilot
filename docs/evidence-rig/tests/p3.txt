@@ -1,0 +1,19 @@
+No broken requirements found.
+All checks passed!
+Success: no issues found in 38 source files
+✓ built in 2.16s
+36 passed in 219.48s (0:03:39)
+PASS inventory acceptance-p3.json 36
+PASS 创建模拟退件，复核页显示实时推送与同址比例 2 / 3
+PASS 手动画框、删框、采纳模型候选并提交初审
+PASS 独立复核不显示前一人的输入，分歧由品控主管裁定
+PASS 标注快照冻结，浏览器下载包含清单、图片和 YOLO 标签的 ZIP
+PASS 离线对照展示三组指标、分类召回、复现条件与未发布提示
+PASS 影子配对、登记待定标签、正式分值保持不变，模拟报告暂不放行
+PASS 停用影子仍保留旧结果，退出评估岗清空页面
+PASS 旧版清单签时超时，原签收有效，重试后模拟凭证核验通过
+PASS 复验同一凭证，拒绝错误摘要，原清单未变，可下载模拟验证包
+PASS 试用读取器、主动回退、新版启动失败回退，待传数量保持不变
+PASS 关系同窗核对、单案投影试读与旧读回退
+PASS 五个三期页签在 1360 和 390 像素宽度均无整页横向溢出，无浏览器错误或警告
+PASS phase 3 with browser

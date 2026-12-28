@@ -1,0 +1,35 @@
+{
+  "checked": 14,
+  "receipts": 2,
+  "isolated": true,
+  "differences": [],
+  "unresolved": [],
+  "ledger_time": "2026-12-26T10:47:47.769Z",
+  "head_agrees": true,
+  "anchored": 74,
+  "old_grants_enabled": false,
+  "revoked_scopes": 0,
+  "restored_holds": 0,
+  "revocations": 0,
+  "tables": 47,
+  "normal": [
+    "VERIFIED",
+    1
+  ],
+  "kind": "REFUND_ONLY",
+  "mapping": [
+    [
+      1,
+      false
+    ],
+    [
+      2,
+      true
+    ]
+  ],
+  "same_receipt": true,
+  "order_history": [
+    1,
+    2
+  ]
+}

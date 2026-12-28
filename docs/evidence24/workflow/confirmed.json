@@ -1,0 +1,76 @@
+{
+  "stage": "AFTER_INSPECTION",
+  "checks": [
+    {
+      "code": "W01",
+      "reason": "缺少可复核净重",
+      "outcome": "MISSING"
+    },
+    {
+      "code": "T01",
+      "reason": "经双人核实退件号不符",
+      "outcome": "CHECKED"
+    },
+    {
+      "code": "S01",
+      "reason": "没有有效双人确认事实",
+      "outcome": "NOT_APPLICABLE"
+    },
+    {
+      "code": "C01",
+      "reason": "没有有效双人确认事实",
+      "outcome": "NOT_APPLICABLE"
+    },
+    {
+      "code": "G01",
+      "reason": "一期未启用关联分析",
+      "outcome": "NOT_APPLICABLE"
+    }
+  ],
+  "eval_id": "68da53b4-62d2-45c5-a1d1-ff1d382bae92",
+  "decision": "MANUAL_REVIEW",
+  "fact_ids": [
+    "f8fa5ca4-cc86-4b6e-bd94-ced60f9de530"
+  ],
+  "order_id": "Orfact24",
+  "cutoff_at": "2026-12-25T21:39:42.226Z",
+  "return_id": "Rfact24",
+  "rule_hits": [
+    {
+      "reason": "退件号不符",
+      "rule_code": "T01",
+      "score_delta": 40
+    }
+  ],
+  "human_label": null,
+  "input_sha256": "e50e1534c2d57d62bc11d4019c68d3ba47d5176074cd1e7fa3b08b786c87536f",
+  "reason_codes": [
+    "FRAME",
+    "GAPS",
+    "MISSING_MEDIA",
+    "POLICY_UNAPPROVED",
+    "RETURN_OPEN",
+    "SEAL",
+    "SHIPMENT",
+    "TRACKING_REVIEW",
+    "UNVERIFIED",
+    "VIDEO_SIDE",
+    "VIDEO_TOP",
+    "WEIGHT_REVIEW",
+    "WEIGHT_UNAVAILABLE",
+    "IDENTITY_CONFLICT"
+  ],
+  "graph_metrics": {
+    "truncated": false,
+    "snapshot_at": "2026-12-25T21:39:42.226Z",
+    "cluster_size": null,
+    "shared_device_accounts": null,
+    "shared_addr_accounts_7d": null
+  },
+  "iforest_score": null,
+  "model_version": null,
+  "is_shadow_mode": false,
+  "policy_version": "DEMO-OFF-1",
+  "lgbm_fraud_prob": null,
+  "final_risk_score": 40
+}

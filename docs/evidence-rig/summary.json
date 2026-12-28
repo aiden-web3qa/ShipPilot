@@ -1,0 +1,64 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "suites": {
+    "一期常规": 184,
+    "一期扩展": 4,
+    "二期": 56,
+    "三期": 36,
+    "试点准备": 47,
+    "首班值守与跨岗联调": 49,
+    "设备联调": 103
+  },
+  "passed": 479,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "browser_steps": 11,
+  "pages": 21,
+  "layout_combinations": 84,
+  "profiles": {
+    "rounds": 2,
+    "seconds": 5,
+    "attempts": 12,
+    "frames": 1800,
+    "upload_bytes": 180000000,
+    "calibration_trials": 72
+  },
+  "signed_reports": {
+    "pilot/gate.json": {
+      "fingerprint": "a40fa88e17796a0e5e6a959061ea6a2e622c8e4712b107038f42530da1c26a1d",
+      "sha256": "1fb683967f88703765e0ff8f03622da66bde9fbc07f1a37c7d374bbca0ceb15f"
+    },
+    "pilot/browser/export.json": {
+      "fingerprint": "812f5cbfcaf337fd6ee0975968ef50e4e6d8509b886f99c2a3b0d5d1c934437e",
+      "sha256": "3e90bccf76d8b4da3d5098b7adacb4e04e76460cc73244ac88c7a358cbeb9708"
+    },
+    "pilot/station/batch.json": {
+      "fingerprint": "fadee6df530ea1dfa90825d153bb53e167fbced05b29aa4eef349d19fd1710b4",
+      "sha256": "8f1de4327fdc290df3c61ebd4f23864e91be6043b9cf2530fc19c812885c0d3a"
+    },
+    "shift/watch.json": {
+      "fingerprint": "d594a13d9150081cc89eb067fb22aa3e9ad9224e0cb4543cf7746ed9599237c4",
+      "sha256": "226df03b67830a3e690cce219f9871e8917724eaac653a80c1e00c41e259a132"
+    },
+    "shift/browser/export.json": {
+      "fingerprint": "44b3e2ca72993907303626468c9e33d89125f4dbf21f7efb484ddff45eacdef0",
+      "sha256": "4ed214a7c6d25cf19c24390dbba51a4b32e8375259ef2f6e74fd9e45230e960f"
+    },
+    "station.json": {
+      "fingerprint": "8482f278ff968169980f1dd768fee88ab6c29e340ec567f25873740ec37e7511",
+      "sha256": "dd32f993097c985ea56e232bc9e6f0162dfefe2e3cf31ec5d71a596e9e12dbd1"
+    },
+    "browser/export.json": {
+      "fingerprint": "0136ce14faff6e02269aa9796c1f1455c8e47adcb57e46ca3c16260d543704b5",
+      "sha256": "61bedd474a040680a0f4c515863741d86d445ecf30766cc13ed7c24b8ad94899"
+    }
+  },
+  "installation": {
+    "existing_environment_smoke": true,
+    "fresh_install_verified": false,
+    "inputs": 327
+  }
+}

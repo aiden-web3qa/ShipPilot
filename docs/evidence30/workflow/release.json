@@ -1,0 +1,16 @@
+{
+  "batch": "f77a0447-8200-49c5-b751-6f7338e6e78f",
+  "evidence_id": "3a6abd0a-5d95-4115-91f3-9fc9a8cba77f",
+  "selected": [
+    "bbce9d75-64b2-4579-ae1d-6c9da2263eae",
+    "5d593d25-268c-484d-88de-14c5462bf670"
+  ],
+  "kept": [
+    "83217f4c-f8a9-40f6-9a65-e32268017a8c",
+    "c75aadf2-bd52-4070-b5dc-f2eb0e558ab2",
+    "38c96804-b919-480a-80fa-ac5e20ea868a",
+    "b26b7612-0df2-4faf-82ac-d20b75bf5fd4",
+    "e94195e1-3fa5-49d0-addd-f06142b3e999"
+  ],
+  "remote": 7
+}

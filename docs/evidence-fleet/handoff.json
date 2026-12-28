@@ -1,0 +1,221 @@
+{
+  "revision": 13,
+  "stations": [
+    {
+      "station": "ST-03",
+      "kind": "SHIP",
+      "primary": true,
+      "heartbeat": "2026-12-27T17:13:35.207Z",
+      "scenario": "NORMAL",
+      "online": true,
+      "owner": "approver8",
+      "busy": false,
+      "pending": 0,
+      "free_mb": 4000,
+      "devices": {
+        "top": true,
+        "side": true,
+        "scanner": true,
+        "scale": true
+      },
+      "issues": [],
+      "job": "",
+      "ready": true,
+      "standby": "ST-04"
+    },
+    {
+      "station": "ST-04",
+      "kind": "SHIP",
+      "primary": false,
+      "heartbeat": "2026-12-27T17:13:35.207Z",
+      "scenario": "NORMAL",
+      "online": true,
+      "owner": "approver8",
+      "busy": false,
+      "pending": 0,
+      "free_mb": 8192,
+      "devices": {
+        "top": true,
+        "side": true,
+        "scanner": true,
+        "scale": true
+      },
+      "issues": [],
+      "job": "",
+      "ready": true,
+      "standby": "ST-03"
+    },
+    {
+      "station": "RC-02",
+      "kind": "RETURN",
+      "primary": true,
+      "heartbeat": "2026-12-27T17:13:35.207Z",
+      "scenario": "NORMAL",
+      "online": true,
+      "owner": "approver8",
+      "busy": false,
+      "pending": 0,
+      "free_mb": 4000,
+      "devices": {
+        "top": true,
+        "side": true,
+        "scanner": true,
+        "scale": true
+      },
+      "issues": [],
+      "job": "",
+      "ready": true,
+      "standby": "RC-03"
+    },
+    {
+      "station": "RC-03",
+      "kind": "RETURN",
+      "primary": false,
+      "heartbeat": "2026-12-27T17:13:35.207Z",
+      "scenario": "NORMAL",
+      "online": true,
+      "owner": "approver8",
+      "busy": false,
+      "pending": 0,
+      "free_mb": 8192,
+      "devices": {
+        "top": true,
+        "side": true,
+        "scanner": true,
+        "scale": true
+      },
+      "issues": [],
+      "job": "",
+      "ready": true,
+      "standby": "RC-02"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "675be751c02b47deba99543901da83db",
+      "parcel": "SIM-CASE-001",
+      "kind": "SHIP",
+      "station": "ST-04",
+      "stage": "DONE",
+      "at": "2026-12-27T17:13:35.207Z",
+      "actor": "manager8"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "d754bbd02a054a8a972ede361deeb027",
+      "station": "ST-03",
+      "code": "CAMERA",
+      "level": "STOP",
+      "first": "2026-12-27T17:13:34.778Z",
+      "last": "2026-12-27T17:13:34.778Z",
+      "count": 1,
+      "owner": "approver8",
+      "claimed": "approver8",
+      "cleared": true,
+      "closed": true
+    }
+  ],
+  "events": [
+    {
+      "at": "2026-12-27T17:13:35.207Z",
+      "actor": "manager8",
+      "action": "finish",
+      "station": "ST-04",
+      "detail": "SIM-CASE-001"
+    },
+    {
+      "at": "2026-12-27T17:13:35.164Z",
+      "actor": "manager8",
+      "action": "start",
+      "station": "ST-04",
+      "detail": "SIM-CASE-001"
+    },
+    {
+      "at": "2026-12-27T17:13:35.126Z",
+      "actor": "approver8",
+      "action": "close",
+      "station": "ST-03",
+      "detail": "CAMERA · 已逐件核对演练现场与试验编号"
+    },
+    {
+      "at": "2026-12-27T17:13:35.049Z",
+      "actor": "system",
+      "action": "clear",
+      "station": "ST-03",
+      "detail": "CAMERA"
+    },
+    {
+      "at": "2026-12-27T17:13:35.049Z",
+      "actor": "manager8",
+      "action": "scenario",
+      "station": "ST-03",
+      "detail": "NORMAL"
+    },
+    {
+      "at": "2026-12-27T17:13:35.004Z",
+      "actor": "manager8",
+      "action": "transfer",
+      "station": "ST-04",
+      "detail": "SIM-CASE-001 · ST-03 → ST-04 · 已逐件核对演练现场与试验编号"
+    },
+    {
+      "at": "2026-12-27T17:13:34.964Z",
+      "actor": "manager8",
+      "action": "review",
+      "station": "ST-03",
+      "detail": "SIM-CASE-001 · 已逐件核对演练现场与试验编号"
+    },
+    {
+      "at": "2026-12-27T17:13:34.850Z",
+      "actor": "approver8",
+      "action": "claim",
+      "station": "ST-03",
+      "detail": "CAMERA"
+    },
+    {
+      "at": "2026-12-27T17:13:34.778Z",
+      "actor": "system",
+      "action": "hold",
+      "station": "ST-03",
+      "detail": "SIM-CASE-001 · CAMERA"
+    },
+    {
+      "at": "2026-12-27T17:13:34.778Z",
+      "actor": "system",
+      "action": "detect",
+      "station": "ST-03",
+      "detail": "CAMERA"
+    },
+    {
+      "at": "2026-12-27T17:13:34.778Z",
+      "actor": "approver8",
+      "action": "scenario",
+      "station": "ST-03",
+      "detail": "CAMERA"
+    },
+    {
+      "at": "2026-12-27T17:13:34.739Z",
+      "actor": "manager8",
+      "action": "start",
+      "station": "ST-03",
+      "detail": "SIM-CASE-001"
+    },
+    {
+      "at": "2026-12-27T17:13:34.561Z",
+      "actor": "manager8",
+      "action": "assign",
+      "station": "ST-03",
+      "detail": "SIM-CASE-001"
+    }
+  ],
+  "warehouse": "WH1",
+  "version": "fleet/1",
+  "at": "2026-12-27T17:13:35.207Z",
+  "writable": true,
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "replayed": false,
+  "feed": null
+}

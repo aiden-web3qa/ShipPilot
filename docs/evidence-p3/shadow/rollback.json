@@ -1,0 +1,87 @@
+{
+  "status": "RULE",
+  "reason": "FALSE_POSITIVES",
+  "stages": [
+    5,
+    20,
+    50,
+    0
+  ],
+  "history": [
+    {
+      "stage": 5,
+      "reason": "MONITOR",
+      "observations": {
+        "fpr_delta": -0.01,
+        "recall_delta": 0.01,
+        "manual": 36,
+        "n": 120,
+        "wait_minutes": 16,
+        "complaints": 0,
+        "days": 14,
+        "mature": true,
+        "authorized": true,
+        "explainable": true
+      },
+      "sticky": true,
+      "new_group_count": 16
+    },
+    {
+      "stage": 20,
+      "reason": "MONITOR",
+      "observations": {
+        "fpr_delta": -0.01,
+        "recall_delta": 0.01,
+        "manual": 36,
+        "n": 120,
+        "wait_minutes": 16,
+        "complaints": 0,
+        "days": 14,
+        "mature": true,
+        "authorized": true,
+        "explainable": true
+      },
+      "sticky": true,
+      "new_group_count": 63
+    },
+    {
+      "stage": 50,
+      "reason": "MONITOR",
+      "observations": {
+        "fpr_delta": -0.01,
+        "recall_delta": 0.01,
+        "manual": 36,
+        "n": 120,
+        "wait_minutes": 16,
+        "complaints": 0,
+        "days": 14,
+        "mature": true,
+        "authorized": true,
+        "explainable": true
+      },
+      "sticky": true,
+      "new_group_count": 155
+    },
+    {
+      "stage": 0,
+      "reason": "FALSE_POSITIVES",
+      "observations": {
+        "fpr_delta": 0.04,
+        "recall_delta": 0.01,
+        "manual": 36,
+        "n": 120,
+        "wait_minutes": 16,
+        "complaints": 0,
+        "days": 14,
+        "mature": true,
+        "authorized": true,
+        "explainable": true
+      },
+      "sticky": true,
+      "new_group_count": 0
+    }
+  ],
+  "holdout": true,
+  "sticky": true,
+  "simulated": true
+}

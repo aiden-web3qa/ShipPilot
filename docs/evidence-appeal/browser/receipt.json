@@ -1,0 +1,27 @@
+{
+  "format": "appeal-receipt/1",
+  "simulation": true,
+  "production_open": false,
+  "field_signed": false,
+  "id": "SIM-a51aea23b8884a87b4b9e435b8c45cd9",
+  "received_at": "2026-12-26T19:07:42.101Z",
+  "previous": null,
+  "platform": "SIM",
+  "recipient": "SIM-ZIP",
+  "reference": "55EFEDBD",
+  "revision": 2,
+  "version": "SIM-1",
+  "manifest_sha256": "c4f8578c29482b56b346a0c969ca57fc4dd9415a4ce611e1ed71790d523301a3",
+  "status": "RECEIVED",
+  "items": [
+    {
+      "name": "submission.zip",
+      "bytes": 410634,
+      "sha256": "12b57f9b7ee7de895b5ab5d341907a48f996ffd30b2679cf06d35c609bb9723e",
+      "status": "RECEIVED"
+    }
+  ],
+  "public_key": "08176b6e140f52f1db86e8085e316076b405c837f5dc8857608984aead2b3fdb",
+  "fingerprint": "5825db51aea7b0d7c5982ac6a7f55e0cbf0567a69730ba62202b7fd40412a28e",
+  "signature": "51db139352cda629b59311e6ae10fe558831240b7ccc9da44ca06675cbb84c656963655565c051b48857cef532c42440b5ff46b6adf8820c8d2854a71a86ec0b"
+}

@@ -1,0 +1,21 @@
+[
+  "RUNNING",
+  "RUNNING-dates",
+  "RUNNING-1360",
+  "RUNNING-768",
+  "RUNNING-360",
+  "RUNNING-320",
+  "STARTING",
+  "STALE",
+  "STOPPED",
+  "FAILED",
+  "UNKNOWN",
+  "DEGRADED",
+  "DEGRADED-dates",
+  "DEGRADED-1360",
+  "DEGRADED-768",
+  "DEGRADED-360",
+  "DEGRADED-320",
+  "invalid",
+  "original"
+]

@@ -1,0 +1,53 @@
+{
+  "simulated": true,
+  "station": "ST-03",
+  "case_index": 0,
+  "trial": {
+    "package": "普通箱",
+    "light": "早间",
+    "first_ms": 11.638,
+    "flush_ms": 112.791,
+    "streams": {
+      "top": {
+        "sha256": "4bab05775251c5acd873fc5f192e304f6ac75d1e70805a3dad5ec9862c3b6f05",
+        "first_pts": 0,
+        "last_pts": 108000,
+        "clock": {
+          "camera_id": "top",
+          "first_pts": 0,
+          "time_base_num": 1,
+          "time_base_den": 90000,
+          "first_mono_ms": 0,
+          "uncertainty_ms": 100
+        },
+        "frames": 13,
+        "first_decoded": true,
+        "bytes": 19552,
+        "max_gap_ms": 100,
+        "gaps": [],
+        "issues": []
+      },
+      "side": {
+        "sha256": "4de491b9bebbf3733f13eb79946921694263f07c0112eab5537acfc845477224",
+        "first_pts": 0,
+        "last_pts": 108000,
+        "clock": {
+          "camera_id": "side",
+          "first_pts": 0,
+          "time_base_num": 1,
+          "time_base_den": 90000,
+          "first_mono_ms": 0,
+          "uncertainty_ms": 100
+        },
+        "frames": 13,
+        "first_decoded": true,
+        "bytes": 20116,
+        "max_gap_ms": 100,
+        "gaps": [],
+        "issues": []
+      }
+    },
+    "issues": [],
+    "retake_required": false
+  }
+}

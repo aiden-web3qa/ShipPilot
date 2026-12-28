@@ -1,0 +1,69 @@
+{
+  "version": "1.1.0",
+  "sha256": "7272949dabc88d1635d6279815d6449ba69bb76f8c7381cde835b14bc05b2f45",
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "steps": [
+    {
+      "case": "clean-install",
+      "code": 0,
+      "seconds": 68.844
+    },
+    {
+      "case": "wizard",
+      "code": 0,
+      "seconds": 15.407
+    },
+    {
+      "case": "environment",
+      "code": 0,
+      "seconds": 3.922
+    },
+    {
+      "case": "desk",
+      "code": 0,
+      "seconds": 3.781
+    },
+    {
+      "case": "startup",
+      "code": 0,
+      "seconds": 20.391
+    },
+    {
+      "case": "persistent-profile",
+      "code": 0,
+      "seconds": 3.625
+    },
+    {
+      "case": "repeat-install",
+      "code": 0,
+      "seconds": 11.531
+    },
+    {
+      "case": "still-configured",
+      "code": 0,
+      "seconds": 4.797
+    },
+    {
+      "case": "no-rollback",
+      "code": 2,
+      "seconds": 9.781
+    },
+    {
+      "case": "changed-program",
+      "code": 2,
+      "seconds": 1.063
+    },
+    {
+      "case": "changed-signature",
+      "code": 2,
+      "seconds": 0.187
+    },
+    {
+      "case": "verified-again",
+      "code": 0,
+      "seconds": 4.578
+    }
+  ]
+}

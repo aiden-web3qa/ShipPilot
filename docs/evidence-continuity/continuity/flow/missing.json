@@ -1,0 +1,302 @@
+{
+  "report": {
+    "format": "continuity/1",
+    "id": "b6fc383f6fa1481791ed878a151fe237",
+    "run_id": "3f2b980b3c9f4866b9040d806ef99722",
+    "actor": "rootadmin",
+    "at": "2026-12-27T09:05:08.253Z",
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false,
+    "isolated": true,
+    "review": {
+      "actor": "secondadmin",
+      "reason": "验证订单及录像签收凭证",
+      "at": "2026-12-27T09:05:10.317Z",
+      "revision": 2
+    },
+    "current": false,
+    "consistent": true,
+    "audit": 0,
+    "anchored": false,
+    "head": "0000000000000000000000000000000000000000000000000000000000000000",
+    "counts": {
+      "orders": 0,
+      "cases": 0,
+      "evidence": 0,
+      "receipts": 0,
+      "assets": 0,
+      "holds": 0,
+      "exports": 0,
+      "edge": 0
+    },
+    "differences": [
+      {
+        "kind": "orders",
+        "id": "O-2601",
+        "issue": "MISSING",
+        "evidence_id": "",
+        "station": ""
+      },
+      {
+        "kind": "cases",
+        "id": "R-01",
+        "issue": "MISSING",
+        "evidence_id": "",
+        "station": ""
+      },
+      {
+        "kind": "evidence",
+        "id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "evidence",
+        "id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "receipts",
+        "id": "6331e7d8-d903-45f9-a7ad-7e29237190d9",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "receipts",
+        "id": "973ec2af-2920-4e3b-8d89-6ce73c338117",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "assets",
+        "id": "0f73382d-dcdb-4249-bfa9-d1940195bf3b",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "167df387-27b0-4f82-85e8-074638d3106a",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "assets",
+        "id": "1cce4f79-6974-4238-bb14-360a0a03be37",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "assets",
+        "id": "1cec81ed-7956-410c-af13-58588f5f25d4",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "22ebd82e-f81f-40e6-a531-b7980d47631b",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "476ef2a1-b1fb-41d2-a95f-60d2e9b810f4",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "assets",
+        "id": "4cd3c98e-2941-4560-b439-e9b9d25beeef",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "5fcb41e3-e8e5-4be3-9180-aab1c49b7f58",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "61bf8b15-effb-4293-b08a-75e574fa634a",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "7896b1aa-33fd-4bed-9503-2731584d56db",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "aa564ce6-89b2-4c86-9ed5-23a353c21b80",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "af6cb10a-019b-420a-b94d-ea0f23737cc0",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "assets",
+        "id": "b3bfce5d-d7c3-4979-8802-36d67dc949ad",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "assets",
+        "id": "b4d76604-bc48-49a8-8895-046a5705232c",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "assets",
+        "id": "b5c800ea-897b-442f-97b6-fc19a1d7c32b",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "b9420a4a-799b-4100-be5f-e900e0546f93",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      },
+      {
+        "kind": "assets",
+        "id": "ca8f7158-9cdc-49b2-ade7-0a76d2ed5df3",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "assets",
+        "id": "e4154998-b5ce-4fc7-85d3-698a8dbb0401",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "edge",
+        "id": "d66c8703-2562-4340-a841-ece7640b5428",
+        "issue": "MISSING",
+        "evidence_id": "cfdd7b8e-506a-403d-aca2-f32da34189cb",
+        "station": "RC-02"
+      },
+      {
+        "kind": "edge",
+        "id": "f0c4f789-9429-4633-9cbf-23ebf7738c3d",
+        "issue": "MISSING",
+        "evidence_id": "b2c6436b-5953-49f6-b99e-1846b9dff8b6",
+        "station": "ST-03"
+      }
+    ],
+    "lost_receipts": [
+      "6331e7d8-d903-45f9-a7ad-7e29237190d9",
+      "973ec2af-2920-4e3b-8d89-6ce73c338117"
+    ],
+    "blocked_stations": [
+      "RC-02",
+      "ST-03"
+    ],
+    "replay": {
+      "holds": 0,
+      "revocations": 0,
+      "restricted": 0,
+      "unresolved": 0
+    },
+    "samples": [
+      {
+        "kind": "order",
+        "total": 0,
+        "checked": 0
+      },
+      {
+        "kind": "return",
+        "total": 0,
+        "checked": 0
+      },
+      {
+        "kind": "shipment",
+        "total": 0,
+        "checked": 0
+      },
+      {
+        "kind": "receiving",
+        "total": 0,
+        "checked": 0
+      }
+    ],
+    "scenarios": [
+      {
+        "kind": "normal",
+        "status": "EMPTY",
+        "candidates": 0,
+        "export_id": "",
+        "snapshot_sha256": ""
+      },
+      {
+        "kind": "refund",
+        "status": "EMPTY",
+        "candidates": 0,
+        "export_id": "",
+        "snapshot_sha256": ""
+      },
+      {
+        "kind": "corrected",
+        "status": "EMPTY",
+        "candidates": 0,
+        "export_id": "",
+        "snapshot_sha256": ""
+      },
+      {
+        "kind": "history",
+        "status": "EMPTY",
+        "candidates": 0,
+        "export_id": "",
+        "snapshot_sha256": ""
+      }
+    ],
+    "baseline_sha256": "f0b6e419c9feb7d1a4e4b72b6e18e817d05fcd734f07c32de7a2f0fceaeab064",
+    "observed_sha256": "3295df43dea920925c03cbd61eaeea8695f1f563d11368f442a48001897bd90d",
+    "restricted_sha256": "56d87e9e3a0ae49972d2e5965d6050b49f4d4004d3ef33c618b3bb02c1bf9025",
+    "recovered_sha256": "244f034f0b07699e3c0d6504b7c7192738b6899234c14b263fd87b7d784468f8",
+    "generation": "523e04bb5b0c44bb856274a1f5d22b0d",
+    "epoch": 18,
+    "snapshot_at": "2026-12-27T09:04:08.357Z",
+    "snapshot_age_s": 59.897,
+    "seconds": 17.453,
+    "actor_revision": 1,
+    "incident_id": null,
+    "stale": false
+  },
+  "sha256": "7aa8247c407ab29ceb284d7ad91afab78d66c8f7414e5d85fbca03a93565458b",
+  "signature": "54feaf8d3d2bbad7e1e6d407a63fdc0821500954afa7f8327dc6e0820d53c28ae605afa7f0b2d78a642f264555ce3e902acd41254b21fdf8a3862c9da6580600",
+  "public_key": "d6172584ddd2987335e2ceafec44e5b7713b5b4a55be22a2e8d660451575f197",
+  "fingerprint": "65e6be5bb9ca3968f46e3d6158f494590b82c9e2b7a1422f9cdef23bac290a4d",
+  "public_key_b64": "1hclhN3SmHM14s6v7ETlt3E7W0pVviKi6NZgRRV18Zc=",
+  "signature_b64": "VP6vjT0rutfh5tQHpj/cCCFQCVSvp/gyfcbggg1TwormBa+n8LLXimQvJkVVzj6QKs1BJUsh/fijhiydplgGAA=="
+}

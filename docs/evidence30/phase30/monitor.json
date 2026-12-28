@@ -1,0 +1,40 @@
+{
+  "jobs": 49,
+  "oldest": "2026-12-26T09:01:52.502Z",
+  "failed": 0,
+  "waiting_sign": 0,
+  "due": 0,
+  "unpublished": 20,
+  "gates": [
+    {
+      "tenant_id": "DEMO",
+      "shop_id": "SHOP-A",
+      "write_enabled": true,
+      "recycle_enabled": false,
+      "submission_enabled": false,
+      "read_enabled": true,
+      "workers_enabled": true,
+      "revision": 3,
+      "reason": "检查通过，恢复演示"
+    },
+    {
+      "tenant_id": "DEMO",
+      "shop_id": "SHOP-B",
+      "write_enabled": true,
+      "recycle_enabled": true,
+      "submission_enabled": false,
+      "read_enabled": true,
+      "workers_enabled": true,
+      "revision": 1,
+      "reason": "isolated simulation"
+    }
+  ],
+  "notices": [],
+  "pending": 0,
+  "free": 121124470784,
+  "stations": {
+    "ST-03": [],
+    "RC-02": []
+  },
+  "audit": "一致，外部锚点另验"
+}

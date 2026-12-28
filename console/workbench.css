@@ -1,0 +1,64 @@
+/* Station rail and waybill-style header. Keep the lab's global styles out of navigation. */
+.work-shell{--teal:#076b62;--edge:#dbe4e6;min-height:100vh;display:grid;grid-template-columns:194px minmax(0,1fr);background:#f2f5f6;color:#162f40;font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+.rail{position:sticky;top:0;height:100vh;height:100dvh;background:#122f3b;color:white;display:flex;flex-direction:column;padding:0 14px;overflow:auto}
+.mark{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:700;letter-spacing:.04em;padding:25px 8px 32px}
+.rail-title{color:#9db8bf;font-size:12px;padding:5px 14px 10px;letter-spacing:.08em}
+.roles,.rail-end{display:flex;gap:5px;flex-direction:column;border:0}
+.rail button,.strip button{display:flex;align-items:center;gap:13px;background:transparent;color:#d0e1e5;border:0;font-weight:500;padding:13px 14px;border-radius:7px;letter-spacing:.02em}
+.rail button:hover{background:#234654}
+.roles button[aria-current]{background:#12665f;color:white;font-weight:650;box-shadow:inset 3px 0 #77e0c4}
+.roles button[aria-current] svg{color:#8cf0d7}
+.rail svg:not(.mark svg),.strip svg{stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;height:20px;width:20px;flex:none}
+.rail-end{margin-top:auto;padding:17px 0 23px;border-top:1px solid #33505b}
+.rail-end button{font-size:14px;padding-block:10px;color:#bdd2d7}
+.strip{display:flex;align-items:center;gap:18px;padding:0 clamp(18px,2.6vw,44px);height:62px;background:white;border-bottom:1px solid var(--edge);font-size:14px}
+.place,.person{display:flex;align-items:center;gap:9px}
+.place svg{color:var(--teal)}
+.store{color:#627784;padding-left:13px;border-left:1px solid var(--edge);margin-left:4px;font-family:Consolas,monospace}
+.badge{color:#945315;border:1px solid #f1dbb8;background:#fff6e5;padding:2px 8px;font-weight:600;border-radius:4px;font-size:12px;margin-right:auto;white-space:nowrap}
+.time{font-size:13px;color:#5b707a;font-variant-numeric:tabular-nums}
+.strip button{font-size:14px;gap:7px;padding:7px 9px;color:#204154;font-weight:600}
+.strip button:hover,.inbox:has(b){background:#eef7f5;color:var(--teal)}
+.inbox b{font-size:12px;color:white;background:#076b62;min-width:20px;border-radius:14px}
+.work-main{max-width:1460px;padding:22px clamp(18px,2.6vw,44px) 24px}
+.mast{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;margin:0;font-weight:700;letter-spacing:.015em}
+.person{font-size:13px;color:#516875;border-left:1px solid #c6d4d7;padding-left:14px}
+.person i{height:7px;width:7px;background:#17816f;border-radius:50%}
+.person code{font-weight:600}
+.panels{margin:7px 0 21px;display:flex;gap:4px 24px;align-items:center;border-color:#d3dfe0}
+.panels button{padding:11px 1px 9px;letter-spacing:0;font-size:15px}
+.panels button[aria-current]{color:#036459;border-color:var(--teal)}
+.panels button:hover{background:transparent;color:var(--teal)}
+.work-body,.stage,.work-main{min-width:0}
+.work-body{overflow-wrap:anywhere}
+.work-body :deep(section){min-width:0}
+.work-shell :deep(button:focus-visible),.work-shell :deep(select:focus-visible){outline:3px solid #dc9229;outline-offset:2px}
+.bind{display:grid;gap:14px}
+footer{color:#596f7a;font-size:12px;padding-top:24px}
+.drawer{position:fixed;inset:0 0 0 auto;max-width:100%;width:450px;height:100%;max-height:100%;border:0;background:#fff;color:#162f40;margin:0;padding:0 23px 26px;overflow-wrap:anywhere}
+.drawer::backdrop{background:#0a23396b}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:white;z-index:1;padding:17px 0 13px;border-bottom:1px solid var(--edge);margin-bottom:15px}
+.drawer-head button{border:0;font-size:24px;padding:0 13px}
+.guide{padding-left:20px}
+.guide li{margin-bottom:14px;padding-left:5px;font-size:14px;line-height:1.85}
+.guide button{display:block;padding:0;color:var(--teal);background:none;border:0;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.narrow,.strip button.narrow{display:none}
+@media(max-width:1100px){
+.work-shell{grid-template-columns:157px minmax(0,1fr)}
+.rail{padding:0 8px}.mark{font-size:18px;gap:8px}.rail button{font-size:14px;gap:10px;padding-inline:10px}
+}
+@media(max-width:940px){
+.work-shell{display:block}.rail{position:static;height:auto;padding:0 10px}.mark,.rail-title,.rail-end,.wide,.time{display:none}
+.roles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;padding:6px 0}
+.rail button{flex-direction:column;align-items:center;padding:7px 0 5px;gap:3px;font-size:13px}
+.roles button[aria-current]{box-shadow:inset 0 -2px #77e0c4}
+.narrow,.strip button.narrow{display:flex}.strip{height:48px;gap:10px}.work-main{padding-top:17px}
+}
+@media(max-width:560px){
+.strip{padding-inline:12px;gap:6px;font-size:13px}.store{display:none}.place{gap:5px}.strip button{padding:6px 3px;font-size:13px;gap:4px}
+.work-main{padding-inline:12px}.mast{gap:10px}.person{gap:6px;padding-left:9px;font-size:12px}
+.person code{font-size:12px}.panels{gap:0 14px;margin:5px 0 14px}.panels button{font-size:14px;padding-block:8px}
+h1{font-size:21px}.drawer{padding-inline:16px}
+}
+@media(prefers-reduced-motion: reduce){.work-shell :deep(*){transition:none!important;animation:none!important}}

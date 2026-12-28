@@ -1,0 +1,17 @@
+{
+  "g01": {
+    "eligible": false,
+    "points": 0,
+    "reason": "缺少两种独立来源，关联仅供复核"
+  },
+  "rotated": {
+    "eligible": false,
+    "points": 0,
+    "reason": "缺少两种独立来源，关联仅供复核"
+  },
+  "independent_preview_only": {
+    "eligible": true,
+    "points": 0,
+    "reason": "独立依据已齐，仍须人工复核"
+  }
+}

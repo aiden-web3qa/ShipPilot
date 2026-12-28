@@ -1,0 +1,16 @@
+{
+  "simulation": true,
+  "external_contact": false,
+  "purpose": "SUBMISSION",
+  "range_before": 206,
+  "range_after": 404,
+  "new_grant_http": 409,
+  "receipt_valid": true,
+  "revoked_exports": 3,
+  "correction": {
+    "owner_id": "reviewer",
+    "due_at": "2026-12-26 04:00:59.271494-08:00",
+    "recipient_ref": "mock-platform",
+    "correction_due": true
+  }
+}

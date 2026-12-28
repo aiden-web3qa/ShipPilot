@@ -1,0 +1,155 @@
+{
+  "group": "continuity",
+  "fingerprint": "7663f027da72140987310373a291ab298e7e624af5cc44f4db8d3d987494b37f",
+  "simulated": true,
+  "passed": true,
+  "notes": [
+    "continuity-admin-entry",
+    "continuity-second-entry",
+    "continuity-service-no-entry",
+    "continuity-state-denied",
+    "continuity-inspect-denied",
+    "continuity-review-denied",
+    "continuity-report-denied",
+    "continuity-case-prepared",
+    "continuity-first-witness",
+    "continuity-initial-state",
+    "continuity-empty-result",
+    "continuity-not-authorized-for-live",
+    "continuity-manual-witness",
+    "continuity-point-selected",
+    "continuity-isolated",
+    "continuity-current-verified",
+    "continuity-orders-and-returns",
+    "continuity-replay",
+    "continuity-all-sample-categories",
+    "continuity-missing-samples-visible",
+    "continuity-replay-scenarios",
+    "continuity-verified-caption",
+    "continuity-self-no-review",
+    "continuity-export-disabled",
+    "continuity-self-rejected",
+    "continuity-unsigned-not-exported",
+    "continuity-inspection-1360",
+    "continuity-inspection-1024",
+    "continuity-inspection-768",
+    "continuity-inspection-360",
+    "continuity-inspection-320",
+    "continuity-second-can-review",
+    "continuity-clear-draft",
+    "continuity-selection-locked",
+    "continuity-short-reason",
+    "continuity-printable-reason",
+    "continuity-confirm-required",
+    "continuity-reviewed-button",
+    "continuity-review-1360",
+    "continuity-review-1024",
+    "continuity-review-768",
+    "continuity-review-360",
+    "continuity-review-320",
+    "continuity-different-reviewer",
+    "continuity-reviewed-no-switch",
+    "continuity-opinion-rendered",
+    "continuity-reviewed-no-repeat",
+    "continuity-signed-json",
+    "continuity-report-bound",
+    "continuity-report-no-secret",
+    "continuity-shared-review",
+    "continuity-older-point",
+    "continuity-differences-listed",
+    "continuity-impact-highlighted",
+    "continuity-blocked-no-switch",
+    "continuity-differences-1360",
+    "continuity-differences-1024",
+    "continuity-differences-768",
+    "continuity-differences-360",
+    "continuity-differences-320",
+    "continuity-difference-can-review",
+    "continuity-stale-result",
+    "continuity-stale-recheck-required",
+    "continuity-stale-review-rejected",
+    "continuity-signed-history-available",
+    "continuity-event-trail",
+    "continuity-no-browser-errors",
+    "continuity-no-http-errors"
+  ],
+  "layouts": [
+    {
+      "p": "inspection",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "inspection",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "p": "inspection",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "inspection",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "inspection",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "review",
+      "width": 320,
+      "overflow": 0
+    },
+    {
+      "p": "differences",
+      "width": 1360,
+      "overflow": 0
+    },
+    {
+      "p": "differences",
+      "width": 1024,
+      "overflow": 0
+    },
+    {
+      "p": "differences",
+      "width": 768,
+      "overflow": 0
+    },
+    {
+      "p": "differences",
+      "width": 360,
+      "overflow": 0
+    },
+    {
+      "p": "differences",
+      "width": 320,
+      "overflow": 0
+    }
+  ],
+  "http": [],
+  "errors": []
+}

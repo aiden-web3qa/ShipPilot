@@ -1,0 +1,186 @@
+{
+  "mode": "lab",
+  "walkthrough": [
+    {
+      "station": "ST-03",
+      "kind": "ice",
+      "lighting": "morning",
+      "simulated": true,
+      "readable": true,
+      "foreign_label": false,
+      "elapsed_ms": 42500,
+      "timeline": {
+        "PICK": 0,
+        "SCAN": 1200,
+        "WEIGH": 9400,
+        "SEAL": 36900,
+        "LEAVE": 42500
+      },
+      "next_scan_ms": 44700,
+      "scan_interval_ms": 43500
+    },
+    {
+      "station": "ST-03",
+      "kind": "plain",
+      "lighting": "morning",
+      "simulated": true,
+      "readable": true,
+      "foreign_label": false,
+      "elapsed_ms": 38700,
+      "timeline": {
+        "PICK": 0,
+        "SCAN": 1000,
+        "WEIGH": 7600,
+        "SEAL": 29200,
+        "LEAVE": 38700
+      },
+      "next_scan_ms": 40500,
+      "scan_interval_ms": 39500
+    },
+    {
+      "station": "RC-02",
+      "kind": "reboxed",
+      "lighting": "morning",
+      "simulated": true,
+      "readable": true,
+      "foreign_label": false,
+      "elapsed_ms": 66500,
+      "timeline": {
+        "SCAN": 0,
+        "SEALED_BOX": 3100,
+        "SEAL": 5100,
+        "OPEN": 13500,
+        "TARE": 53300,
+        "LEAVE": 66500
+      },
+      "next_scan_ms": 69900,
+      "scan_interval_ms": 69900
+    },
+    {
+      "station": "ST-03",
+      "kind": "ice",
+      "lighting": "evening",
+      "simulated": true,
+      "readable": true,
+      "foreign_label": false,
+      "elapsed_ms": 42500,
+      "timeline": {
+        "PICK": 0,
+        "SCAN": 1200,
+        "WEIGH": 9400,
+        "SEAL": 36900,
+        "LEAVE": 42500
+      },
+      "next_scan_ms": 44700,
+      "scan_interval_ms": 43500
+    },
+    {
+      "station": "ST-03",
+      "kind": "plain",
+      "lighting": "evening",
+      "simulated": true,
+      "readable": true,
+      "foreign_label": false,
+      "elapsed_ms": 38700,
+      "timeline": {
+        "PICK": 0,
+        "SCAN": 1000,
+        "WEIGH": 7600,
+        "SEAL": 29200,
+        "LEAVE": 38700
+      },
+      "next_scan_ms": 40500,
+      "scan_interval_ms": 39500
+    },
+    {
+      "station": "RC-02",
+      "kind": "reboxed",
+      "lighting": "evening",
+      "simulated": true,
+      "readable": true,
+      "foreign_label": false,
+      "elapsed_ms": 66500,
+      "timeline": {
+        "SCAN": 0,
+        "SEALED_BOX": 3100,
+        "SEAL": 5100,
+        "OPEN": 13500,
+        "TARE": 53300,
+        "LEAVE": 66500
+      },
+      "next_scan_ms": 69900,
+      "scan_interval_ms": 69900
+    }
+  ],
+  "negative_cases": {
+    "modified_bytes": "第 7 步收件凭证无效",
+    "other_key": "第 7 步收件凭证无效",
+    "lost_tail": "truncated tail",
+    "modified_actor": "field actor_id at 2"
+  },
+  "database": {
+    "version": "19.0",
+    "sqlite": "3.53.1",
+    "rls_tables": 40
+  },
+  "signed_ticket_body": {
+    "tenant_id": "DEMO",
+    "warehouse_id": "WH1",
+    "station_id": "ST-03",
+    "actor_id": "picker",
+    "shift_ticket_id": "8ea04e23-73ce-43c9-8d92-72a359aa4820",
+    "not_before": "2026-12-25T18:53:36.366Z",
+    "expires_at": "2026-12-25T20:53:36.366Z",
+    "config_sha256": "393e0efe04cf33949515d3cd7d6e57e3d456e694086a1f64407b798b8b82d123",
+    "allowed_actions": [
+      "CAPTURE",
+      "REWEIGH",
+      "SEAL",
+      "VIEW_SHIFT",
+      "ABORT"
+    ],
+    "key_id": "shift-1"
+  },
+  "orders": {
+    "attempts": [
+      "APPLIED",
+      "APPLIED",
+      "DUPLICATE"
+    ],
+    "rows": [
+      [
+        "O-2601",
+        "P-01",
+        "L-01",
+        1,
+        0,
+        0
+      ]
+    ]
+  },
+  "lookup": {
+    "truncated": false,
+    "candidates": [
+      {
+        "order_id": "O-2601",
+        "package_id": "P-01",
+        "return_id": null,
+        "source_version": 1,
+        "scan_tail": "0081"
+      }
+    ]
+  },
+  "before_second_anchor": {
+    "anchored": 3,
+    "unchecked_tail": 1,
+    "head": "3b787b71a22f9595dafe522c1c556d276c1f3df5561063f15f99ee78e1d7a2b7"
+  },
+  "final_anchor": {
+    "tenant": "DEMO",
+    "chain": "main",
+    "count": 4,
+    "hash": "3b787b71a22f9595dafe522c1c556d276c1f3df5561063f15f99ee78e1d7a2b7",
+    "key_id": "bc5eed02c1784206cb17b06646e26daa7a56f3180cdba77088545518f9a100b8",
+    "signed_at": "2026-12-25T18:53:38.464Z"
+  }
+}

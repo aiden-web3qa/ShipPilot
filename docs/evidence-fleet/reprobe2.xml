@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="3" time="38.250" timestamp="2026-12-27T09:28:51.177955-08:00"><testcase classname="tests.p2_runtime" name="test_T18_02_manual_when_disabled" time="14.518" /><testcase classname="tests.p3_migration" name="test_T17_03_graph_parity_with_retractions" time="11.300" /><testcase classname="tests.fault_runtime" name="test_h09_local_probe_is_nonpublishing[graph]" time="10.073" /></testsuite></testsuites>

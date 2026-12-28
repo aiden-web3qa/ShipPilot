@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="2" time="23.661" timestamp="2026-12-26T02:00:45.309396-08:00">
+    <testcase classname="tests.trace_matrix" name="test_parallel_exports_and_delivery_rebind" time="12.826" />
+    <testcase classname="tests.trace_matrix" name="test_cancelled_inspection" time="9.569" />
+  </testsuite>
+</testsuites>

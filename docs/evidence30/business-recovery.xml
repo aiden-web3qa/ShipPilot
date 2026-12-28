@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="27.238" timestamp="2026-12-26T01:03:40.708332-08:00">
+    <testcase classname="tests.recovery_matrix" name="test_recovery_business_records" time="25.929" />
+  </testsuite>
+</testsuites>

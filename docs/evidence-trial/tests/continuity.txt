@@ -1,0 +1,76 @@
+All checks passed!
+Success: no issues found in 129 source files
+No broken requirements found.
+✓ built in 4.49s
+149 passed in 471.98s (0:07:51)
+PASS inventory acceptance-continuity.json 149
+PASS continuity-admin-entry
+PASS continuity-second-entry
+PASS continuity-service-no-entry
+PASS continuity-state-denied
+PASS continuity-inspect-denied
+PASS continuity-review-denied
+PASS continuity-report-denied
+PASS continuity-case-prepared
+PASS continuity-first-witness
+PASS continuity-initial-state
+PASS continuity-empty-result
+PASS continuity-not-authorized-for-live
+PASS continuity-manual-witness
+PASS continuity-point-selected
+PASS continuity-isolated
+PASS continuity-current-verified
+PASS continuity-orders-and-returns
+PASS continuity-replay
+PASS continuity-all-sample-categories
+PASS continuity-missing-samples-visible
+PASS continuity-replay-scenarios
+PASS continuity-verified-caption
+PASS continuity-self-no-review
+PASS continuity-export-disabled
+PASS continuity-self-rejected
+PASS continuity-unsigned-not-exported
+PASS continuity-inspection-1360
+PASS continuity-inspection-1024
+PASS continuity-inspection-768
+PASS continuity-inspection-360
+PASS continuity-inspection-320
+PASS continuity-second-can-review
+PASS continuity-clear-draft
+PASS continuity-selection-locked
+PASS continuity-short-reason
+PASS continuity-printable-reason
+PASS continuity-confirm-required
+PASS continuity-reviewed-button
+PASS continuity-review-1360
+PASS continuity-review-1024
+PASS continuity-review-768
+PASS continuity-review-360
+PASS continuity-review-320
+PASS continuity-different-reviewer
+PASS continuity-reviewed-no-switch
+PASS continuity-opinion-rendered
+PASS continuity-reviewed-no-repeat
+PASS continuity-signed-json
+PASS continuity-report-bound
+PASS continuity-report-no-secret
+PASS continuity-shared-review
+PASS continuity-older-point
+PASS continuity-differences-listed
+PASS continuity-impact-highlighted
+PASS continuity-blocked-no-switch
+PASS continuity-differences-1360
+PASS continuity-differences-1024
+PASS continuity-differences-768
+PASS continuity-differences-360
+PASS continuity-differences-320
+PASS continuity-difference-can-review
+PASS continuity-stale-result
+PASS continuity-stale-recheck-required
+PASS continuity-stale-review-rejected
+PASS continuity-signed-history-available
+PASS continuity-event-trail
+PASS continuity-no-browser-errors
+PASS continuity-no-http-errors
+PASS continuity browser checks 68
+PASS continuity 149 with browser

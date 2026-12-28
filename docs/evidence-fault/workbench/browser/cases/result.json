@@ -1,0 +1,26 @@
+{
+  "group": "cases",
+  "passed": true,
+  "simulated": true,
+  "notes": [
+    "duplicate-tracking-blocked",
+    "no-return-fields",
+    "service-selected",
+    "filter-hides-form",
+    "request-information",
+    "risk-todo",
+    "reassigned-work",
+    "assist-links-case",
+    "binding-queue-visible",
+    "appeal-no-substitution",
+    "restore-appeal-on-refresh",
+    "cancel-needs-confirmation",
+    "cancelled",
+    "released-reservation",
+    "cases-no-uncaught-errors",
+    "cases-no-http-errors"
+  ],
+  "layouts": [],
+  "errors": [],
+  "http": []
+}

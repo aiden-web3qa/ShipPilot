@@ -1,0 +1,113 @@
+{
+  "report": {
+    "format": "continuity/1",
+    "id": "e291e92e3a1c40aca3f7ebaa52ebbb18",
+    "run_id": "9d02d63ea5524846af635ac9d76ec16f",
+    "actor": "continuity_admin",
+    "at": "2026-12-27T09:57:13.718Z",
+    "simulated": true,
+    "field_signed": false,
+    "production_open": false,
+    "isolated": true,
+    "review": {
+      "actor": "continuity_second",
+      "reason": "核对订单和退件记录，未发现差异。未采集录像的类别留待现场复验。",
+      "at": "2026-12-27T09:57:20.829Z",
+      "revision": 2
+    },
+    "current": true,
+    "consistent": true,
+    "audit": 2,
+    "anchored": true,
+    "head": "1f6eb8ee35939e8966d0ec1bb77a0fa7e2048f88c826c3a3d265561c870df72c",
+    "counts": {
+      "orders": 1,
+      "cases": 1,
+      "evidence": 0,
+      "receipts": 0,
+      "assets": 0,
+      "holds": 0,
+      "exports": 0,
+      "edge": 0
+    },
+    "differences": [],
+    "lost_receipts": [],
+    "blocked_stations": [],
+    "replay": {
+      "holds": 0,
+      "revocations": 0,
+      "restricted": 0,
+      "unresolved": 0
+    },
+    "samples": [
+      {
+        "kind": "order",
+        "total": 1,
+        "checked": 1
+      },
+      {
+        "kind": "return",
+        "total": 1,
+        "checked": 1
+      },
+      {
+        "kind": "shipment",
+        "total": 0,
+        "checked": 0
+      },
+      {
+        "kind": "receiving",
+        "total": 0,
+        "checked": 0
+      }
+    ],
+    "scenarios": [
+      {
+        "kind": "normal",
+        "status": "NO_EXPORT",
+        "candidates": 1,
+        "export_id": "",
+        "snapshot_sha256": ""
+      },
+      {
+        "kind": "refund",
+        "status": "EMPTY",
+        "candidates": 0,
+        "export_id": "",
+        "snapshot_sha256": ""
+      },
+      {
+        "kind": "corrected",
+        "status": "EMPTY",
+        "candidates": 0,
+        "export_id": "",
+        "snapshot_sha256": ""
+      },
+      {
+        "kind": "history",
+        "status": "EMPTY",
+        "candidates": 0,
+        "export_id": "",
+        "snapshot_sha256": ""
+      }
+    ],
+    "baseline_sha256": "b2c08b8b121c64b42236daf9152e239f482030f6badd8c0a9ab532a020bbbc31",
+    "observed_sha256": "25ddc43e67ecb7ffc1b3e1ae1147adeba69a1d8cabd7238f498c591afa86082b",
+    "restricted_sha256": "788b3a41a9e2a8143cf9584526cdd6d84601d69605fb27b5e97ebc0c12589c90",
+    "recovered_sha256": "25ddc43e67ecb7ffc1b3e1ae1147adeba69a1d8cabd7238f498c591afa86082b",
+    "generation": "244f09d36c904edfbd88ea1a33d6ef6d",
+    "epoch": 3,
+    "snapshot_at": "2026-12-27T09:56:46.676Z",
+    "snapshot_age_s": 27.043,
+    "seconds": 20.766,
+    "actor_revision": 1,
+    "incident_id": null,
+    "stale": false
+  },
+  "sha256": "48f118eea9ef334e74396f1b02d66a242743ce2dbf5bc6d87f854cc4e0b997f2",
+  "signature": "0647bb95ba0ff0b3b89c82a6b03a1f7cb623038293622b8cc78fc40429f2f0d168a8aa5341b70f9088a4171965f9da8bd5608b121e7d3ce58abce3f54fbb3307",
+  "public_key": "10250e1275787793084e706e793ea37d6bf41e3d2fd71de4dd99375e49fa8b33",
+  "fingerprint": "213701b1d7523f51761bbedf12447159ff6e4cba173764b7f59b134a7e7e37c4",
+  "public_key_b64": "ECUOEnV4d5MITnBueT6jfWv0Hj0v1x3k3Zk3Xkn6izM=",
+  "signature_b64": "Bke7lboP8LO4nIKmsDoffLYjA4KTYiuMx4/EBCny8NFoqKpTQbcPkIikFxll+dqL1WCLEh59POWKvOP1T7szBw=="
+}

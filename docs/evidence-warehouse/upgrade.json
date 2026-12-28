@@ -1,0 +1,64 @@
+{
+  "version": "1.1.1",
+  "sha256": "5cd6e6276087f6701a0e03b61933cb68111821d725cbc68f9e7ba88c71a47169",
+  "simulated": true,
+  "production_open": false,
+  "field_signed": false,
+  "steps": [
+    {
+      "case": "base",
+      "code": 0,
+      "seconds": 78.922
+    },
+    {
+      "case": "enroll",
+      "code": 0,
+      "seconds": 4.5
+    },
+    {
+      "case": "sealed-offline",
+      "pending": 2
+    },
+    {
+      "case": "upgrade",
+      "code": 0,
+      "seconds": 57.078
+    },
+    {
+      "case": "snapshot",
+      "files": 3,
+      "pending": 2
+    },
+    {
+      "case": "new-profile",
+      "code": 0,
+      "seconds": 3.906
+    },
+    {
+      "case": "new-client-sync",
+      "code": 0,
+      "seconds": 4.375
+    },
+    {
+      "case": "offline-reviewed",
+      "cleared": true
+    },
+    {
+      "case": "rollback",
+      "code": 0,
+      "seconds": 75.546
+    },
+    {
+      "case": "old-client-sync",
+      "code": 0,
+      "seconds": 3.438
+    },
+    {
+      "case": "resumed",
+      "pending": 0,
+      "receipts": 2,
+      "retained_new": true,
+      "previous": "1.1.0"
+    }
+  ]
+}

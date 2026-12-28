@@ -1,0 +1,840 @@
+{
+  "components": [
+    {
+      "license": "PSF-2.0 and bundled terms",
+      "name": "CPython",
+      "notices": [
+        "runtime/LICENSE.txt",
+        "runtime/tcl/tk8.6/license.terms"
+      ],
+      "source": "https://www.python.org/downloads/",
+      "version": "3.12.14"
+    },
+    {
+      "license": "BSD",
+      "name": "amqp",
+      "notices": [
+        "runtime/Lib/site-packages/amqp-5.4.2.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/amqp/5.4.2/",
+      "version": "5.4.2"
+    },
+    {
+      "license": "MIT",
+      "name": "annotated-doc",
+      "notices": [
+        "runtime/Lib/site-packages/annotated_doc-0.0.7.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/annotated-doc/0.0.7/",
+      "version": "0.0.7"
+    },
+    {
+      "license": "MIT",
+      "name": "annotated-types",
+      "notices": [
+        "runtime/Lib/site-packages/annotated_types-0.8.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/annotated-types/0.8.0/",
+      "version": "0.8.0"
+    },
+    {
+      "license": "MIT",
+      "name": "anyio",
+      "notices": [
+        "runtime/Lib/site-packages/anyio-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/anyio/4.16.0/",
+      "version": "4.16.0"
+    },
+    {
+      "license": "MIT",
+      "name": "asn1crypto",
+      "notices": [
+        "runtime/Lib/site-packages/asn1crypto-1.5.1.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/asn1crypto/1.5.1/",
+      "version": "1.5.1"
+    },
+    {
+      "license": "MIT",
+      "name": "attrs",
+      "notices": [
+        "runtime/Lib/site-packages/attrs-26.1.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/attrs/26.1.0/",
+      "version": "26.1.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "av",
+      "notices": [
+        "runtime/Lib/site-packages/av-19.1.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/av/19.1.0/",
+      "version": "19.1.0"
+    },
+    {
+      "license": "BSD",
+      "name": "billiard",
+      "notices": [
+        "runtime/Lib/site-packages/billiard-4.3.2.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/billiard/4.3.2/",
+      "version": "4.3.2"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "celery",
+      "notices": [
+        "runtime/Lib/site-packages/celery-5.7.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/celery/5.7.0/",
+      "version": "5.7.0"
+    },
+    {
+      "license": "MPL-2.0",
+      "name": "certifi",
+      "notices": [
+        "runtime/Lib/site-packages/certifi-2026.11.20.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/certifi/2026.11.20/",
+      "version": "2026.11.20"
+    },
+    {
+      "license": "MIT-0",
+      "name": "cffi",
+      "notices": [
+        "runtime/Lib/site-packages/cffi-2.1.1.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/cffi/2.1.1/",
+      "version": "2.1.1"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "click",
+      "notices": [
+        "runtime/Lib/site-packages/click-8.5.1.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/click/8.5.1/",
+      "version": "8.5.1"
+    },
+    {
+      "license": "MIT",
+      "name": "click-didyoumean",
+      "notices": [
+        "runtime/Lib/site-packages/click_didyoumean-0.3.1.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/click-didyoumean/0.3.1/",
+      "version": "0.3.1"
+    },
+    {
+      "license": "New BSD",
+      "name": "click-plugins",
+      "notices": [
+        "runtime/Lib/site-packages/click_plugins-1.1.1.2.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/click-plugins/1.1.1.2/",
+      "version": "1.1.1.2"
+    },
+    {
+      "license": "MIT",
+      "name": "click-repl",
+      "notices": [
+        "runtime/Lib/site-packages/click_repl-0.4.1.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/click-repl/0.4.1/",
+      "version": "0.4.1"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "cloudpickle",
+      "notices": [
+        "runtime/Lib/site-packages/cloudpickle-3.1.3.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/cloudpickle/3.1.3/",
+      "version": "3.1.3"
+    },
+    {
+      "license": "See notices",
+      "name": "colorama",
+      "notices": [
+        "runtime/Lib/site-packages/colorama-0.4.6.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/colorama/0.4.6/",
+      "version": "0.4.6"
+    },
+    {
+      "license": "Apache-2.0 OR BSD-3-Clause",
+      "name": "cryptography",
+      "notices": [
+        "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.APACHE",
+        "runtime/Lib/site-packages/cryptography-50.0.2.dist-info/licenses/LICENSE.BSD"
+      ],
+      "source": "https://pypi.org/project/cryptography/50.0.2/",
+      "version": "50.0.2"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "fakeredis",
+      "notices": [
+        "runtime/Lib/site-packages/fakeredis-2.42.0.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/fakeredis/LICENSE"
+      ],
+      "source": "https://pypi.org/project/fakeredis/2.42.0/",
+      "version": "2.42.0"
+    },
+    {
+      "license": "MIT",
+      "name": "fastapi",
+      "notices": [
+        "runtime/Lib/site-packages/fastapi-0.168.4.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/fastapi/0.168.4/",
+      "version": "0.168.4"
+    },
+    {
+      "license": "Apache 2.0",
+      "name": "flatbuffers",
+      "notices": [
+        "runtime/Lib/site-packages/flatbuffers-26.12.11.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/flatbuffers/26.12.11/",
+      "version": "26.12.11"
+    },
+    {
+      "license": "MIT",
+      "name": "h11",
+      "notices": [
+        "runtime/Lib/site-packages/h11-0.16.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/h11/0.16.0/",
+      "version": "0.16.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "httpcore",
+      "notices": [
+        "runtime/Lib/site-packages/httpcore-1.0.9.dist-info/licenses/LICENSE.md"
+      ],
+      "source": "https://pypi.org/project/httpcore/1.0.9/",
+      "version": "1.0.9"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "httpx",
+      "notices": [
+        "runtime/Lib/site-packages/httpx-0.29.0.dist-info/licenses/LICENSE.md"
+      ],
+      "source": "https://pypi.org/project/httpx/0.29.0/",
+      "version": "0.29.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "idna",
+      "notices": [
+        "runtime/Lib/site-packages/idna-3.22.dist-info/licenses/LICENSE.md"
+      ],
+      "source": "https://pypi.org/project/idna/3.22/",
+      "version": "3.22"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "joblib",
+      "notices": [
+        "runtime/Lib/site-packages/joblib-1.6.0.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/joblib/1.6.0/",
+      "version": "1.6.0"
+    },
+    {
+      "license": "MIT",
+      "name": "jsonschema",
+      "notices": [
+        "runtime/Lib/site-packages/jsonschema-4.26.0.dist-info/licenses/COPYING"
+      ],
+      "source": "https://pypi.org/project/jsonschema/4.26.0/",
+      "version": "4.26.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "jsonschema-path",
+      "notices": [
+        "runtime/Lib/site-packages/jsonschema_path-0.5.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/jsonschema-path/0.5.0/",
+      "version": "0.5.0"
+    },
+    {
+      "license": "MIT",
+      "name": "jsonschema-specifications",
+      "notices": [
+        "runtime/Lib/site-packages/jsonschema_specifications-2025.9.1.dist-info/licenses/COPYING"
+      ],
+      "source": "https://pypi.org/project/jsonschema-specifications/2025.9.1/",
+      "version": "2025.9.1"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "kombu",
+      "notices": [
+        "runtime/Lib/site-packages/kombu-5.7.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/kombu/5.7.0/",
+      "version": "5.7.0"
+    },
+    {
+      "license": "BSD-2-Clause",
+      "name": "lazy-object-proxy",
+      "notices": [
+        "runtime/Lib/site-packages/lazy_object_proxy-1.13.1.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/lazy-object-proxy/1.13.1/",
+      "version": "1.13.1"
+    },
+    {
+      "license": "MIT",
+      "name": "lightgbm",
+      "notices": [
+        "runtime/Lib/site-packages/lightgbm-4.7.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/lightgbm/4.7.0/",
+      "version": "4.7.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "ml_dtypes",
+      "notices": [
+        "runtime/Lib/site-packages/ml_dtypes-0.7.0.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/ml_dtypes-0.7.0.dist-info/licenses/LICENSE.eigen"
+      ],
+      "source": "https://pypi.org/project/ml-dtypes/0.7.0/",
+      "version": "0.7.0"
+    },
+    {
+      "license": "MIT",
+      "name": "narwhals",
+      "notices": [
+        "runtime/Lib/site-packages/narwhals-2.31.0.dist-info/licenses/LICENSE.md"
+      ],
+      "source": "https://pypi.org/project/narwhals/2.31.0/",
+      "version": "2.31.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "networkx",
+      "notices": [
+        "runtime/Lib/site-packages/networkx-3.7.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/networkx/3.7/",
+      "version": "3.7"
+    },
+    {
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "name": "numpy",
+      "notices": [
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/LICENSE.txt",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/include/numpy/libdivide/LICENSE.txt",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/common/pythoncapi-compat/COPYING",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/highway/LICENSE",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/multiarray/dragon4_LICENSE.txt",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/npysort/x86-simd-sort/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/_core/src/umath/svml/LICENSE",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/linalg/lapack_lite/LICENSE.txt",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/ma/LICENSE",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/distributions/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/mt19937/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/pcg64/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/philox/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/sfc64/LICENSE.md",
+        "runtime/Lib/site-packages/numpy-2.5.5.dist-info/licenses/numpy/random/src/splitmix64/LICENSE.md",
+        "runtime/Lib/site-packages/numpy/_core/include/numpy/random/LICENSE.txt",
+        "runtime/Lib/site-packages/numpy/ma/LICENSE",
+        "runtime/Lib/site-packages/numpy/random/LICENSE.md"
+      ],
+      "source": "https://pypi.org/project/numpy/2.5.5/",
+      "version": "2.5.5"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "onnx",
+      "notices": [
+        "runtime/Lib/site-packages/onnx-1.24.0.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/onnx-1.24.0.dist-info/licenses/NOTICE",
+        "runtime/Lib/site-packages/onnx/reference/ops/GGML_LICENSE"
+      ],
+      "source": "https://pypi.org/project/onnx/1.24.0/",
+      "version": "1.24.0"
+    },
+    {
+      "license": "MIT License",
+      "name": "onnxruntime",
+      "notices": [
+        "runtime/Lib/site-packages/onnxruntime/LICENSE",
+        "runtime/Lib/site-packages/onnxruntime/ThirdPartyNotices.txt"
+      ],
+      "source": "https://pypi.org/project/onnxruntime/1.32.0/",
+      "version": "1.32.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "openapi-schema-validator",
+      "notices": [
+        "runtime/Lib/site-packages/openapi_schema_validator-0.9.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/openapi-schema-validator/0.9.0/",
+      "version": "0.9.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "openapi-spec-validator",
+      "notices": [
+        "runtime/Lib/site-packages/openapi_spec_validator-0.9.0.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/openapi_spec_validator-0.9.0.dist-info/licenses/NOTICE"
+      ],
+      "source": "https://pypi.org/project/openapi-spec-validator/0.9.0/",
+      "version": "0.9.0"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "opentelemetry-api",
+      "notices": [
+        "runtime/Lib/site-packages/opentelemetry_api-1.46.2.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/opentelemetry-api/1.46.2/",
+      "version": "1.46.2"
+    },
+    {
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "name": "packaging",
+      "notices": [
+        "runtime/Lib/site-packages/packaging-26.3.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/packaging-26.3.dist-info/licenses/LICENSE.APACHE",
+        "runtime/Lib/site-packages/packaging-26.3.dist-info/licenses/LICENSE.BSD"
+      ],
+      "source": "https://pypi.org/project/packaging/26.3/",
+      "version": "26.3"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "pathable",
+      "notices": [
+        "runtime/Lib/site-packages/pathable-0.6.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pathable/0.6.0/",
+      "version": "0.6.0"
+    },
+    {
+      "license": "MIT-CMU",
+      "name": "pillow",
+      "notices": [
+        "runtime/Lib/site-packages/pillow-13.0.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pillow/13.0.0/",
+      "version": "13.0.0"
+    },
+    {
+      "license": "See notices",
+      "name": "prompt_toolkit",
+      "notices": [
+        "runtime/Lib/site-packages/prompt_toolkit-3.0.53.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/prompt-toolkit/3.0.53/",
+      "version": "3.0.53"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "protobuf",
+      "notices": [
+        "runtime/Lib/site-packages/protobuf-7.37.1.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/protobuf/7.37.1/",
+      "version": "7.37.1"
+    },
+    {
+      "license": "LGPL-3.0-only",
+      "name": "psycopg",
+      "notices": [
+        "runtime/Lib/site-packages/psycopg-3.3.11.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/psycopg/3.3.11/",
+      "version": "3.3.11"
+    },
+    {
+      "license": "LGPL-3.0-only",
+      "name": "psycopg-binary",
+      "notices": [
+        "runtime/Lib/site-packages/psycopg_binary-3.3.11.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/psycopg-binary/3.3.11/",
+      "version": "3.3.11"
+    },
+    {
+      "license": "LGPL-3.0-only",
+      "name": "psycopg-pool",
+      "notices": [
+        "runtime/Lib/site-packages/psycopg_pool-3.3.4.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/psycopg-pool/3.3.4/",
+      "version": "3.3.4"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "pycparser",
+      "notices": [
+        "runtime/Lib/site-packages/pycparser-3.12.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pycparser/3.12/",
+      "version": "3.12"
+    },
+    {
+      "license": "MIT",
+      "name": "pydantic",
+      "notices": [
+        "runtime/Lib/site-packages/pydantic-2.14.4.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pydantic/2.14.4/",
+      "version": "2.14.4"
+    },
+    {
+      "license": "MIT",
+      "name": "pydantic_core",
+      "notices": [
+        "runtime/Lib/site-packages/pydantic_core-2.50.5.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pydantic-core/2.50.5/",
+      "version": "2.50.5"
+    },
+    {
+      "license": "MIT",
+      "name": "pydantic-settings",
+      "notices": [
+        "runtime/Lib/site-packages/pydantic_settings-2.16.4.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pydantic-settings/2.16.4/",
+      "version": "2.16.4"
+    },
+    {
+      "license": "BSD-2-Clause",
+      "name": "Pygments",
+      "notices": [
+        "runtime/Lib/site-packages/pygments-2.21.1.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pygments/2.21.1/",
+      "version": "2.21.1"
+    },
+    {
+      "license": "MIT",
+      "name": "PyJWT",
+      "notices": [
+        "runtime/Lib/site-packages/pyjwt-2.15.1.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pyjwt/2.15.1/",
+      "version": "2.15.1"
+    },
+    {
+      "license": "BSD",
+      "name": "pyserial",
+      "notices": [
+        "licenses/pyserial-BSD-3-Clause.txt"
+      ],
+      "source": "https://pypi.org/project/pyserial/3.5/",
+      "version": "3.5"
+    },
+    {
+      "license": "Dual License",
+      "name": "python-dateutil",
+      "notices": [
+        "runtime/Lib/site-packages/python_dateutil-2.9.0.post0.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/python-dateutil/2.9.0.post0/",
+      "version": "2.9.0.post0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "python-dotenv",
+      "notices": [
+        "runtime/Lib/site-packages/python_dotenv-1.2.4.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/python-dotenv/1.2.4/",
+      "version": "1.2.4"
+    },
+    {
+      "license": "MIT",
+      "name": "PyYAML",
+      "notices": [
+        "runtime/Lib/site-packages/pyyaml-6.0.5.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/pyyaml/6.0.5/",
+      "version": "6.0.5"
+    },
+    {
+      "license": "MIT",
+      "name": "redis",
+      "notices": [
+        "runtime/Lib/site-packages/redis-8.2.1.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/redis/8.2.1/",
+      "version": "8.2.1"
+    },
+    {
+      "license": "MIT",
+      "name": "referencing",
+      "notices": [
+        "runtime/Lib/site-packages/referencing-0.37.0.dist-info/licenses/COPYING"
+      ],
+      "source": "https://pypi.org/project/referencing/0.37.0/",
+      "version": "0.37.0"
+    },
+    {
+      "license": "MIT license",
+      "name": "rfc3339-validator",
+      "notices": [
+        "runtime/Lib/site-packages/rfc3339_validator-0.1.4.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/rfc3339-validator/0.1.4/",
+      "version": "0.1.4"
+    },
+    {
+      "license": "See notices",
+      "name": "rfc8785",
+      "notices": [
+        "runtime/Lib/site-packages/rfc8785-0.1.4.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/rfc8785/0.1.4/",
+      "version": "0.1.4"
+    },
+    {
+      "license": "MIT",
+      "name": "rpds-py",
+      "notices": [
+        "runtime/Lib/site-packages/rpds_py-2026.12.2.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/rpds-py/2026.12.2/",
+      "version": "2026.12.2"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "scikit-learn",
+      "notices": [
+        "runtime/Lib/site-packages/scikit_learn-1.10.0.dist-info/licenses/COPYING",
+        "runtime/Lib/site-packages/sklearn/externals/array_api_compat/LICENSE",
+        "runtime/Lib/site-packages/sklearn/externals/array_api_extra/LICENSE"
+      ],
+      "source": "https://pypi.org/project/scikit-learn/1.10.0/",
+      "version": "1.10.0"
+    },
+    {
+      "license": "See notices",
+      "name": "scipy",
+      "notices": [
+        "runtime/Lib/site-packages/scipy-1.18.1.dist-info/LICENSE.txt",
+        "runtime/Lib/site-packages/scipy/_lib/_uarray/LICENSE",
+        "runtime/Lib/site-packages/scipy/fft/_duccfft/LICENSE.md",
+        "runtime/Lib/site-packages/scipy/integrate/LICENSE_DOP",
+        "runtime/Lib/site-packages/scipy/spatial/qhull_src/COPYING_QHULL.txt"
+      ],
+      "source": "https://pypi.org/project/scipy/1.18.1/",
+      "version": "1.18.1"
+    },
+    {
+      "license": "MIT",
+      "name": "six",
+      "notices": [
+        "runtime/Lib/site-packages/six-1.17.0.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/six/1.17.0/",
+      "version": "1.17.0"
+    },
+    {
+      "license": "Apache 2.0",
+      "name": "sortedcontainers",
+      "notices": [
+        "runtime/Lib/site-packages/sortedcontainers-2.4.0.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/sortedcontainers/2.4.0/",
+      "version": "2.4.0"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "starlette",
+      "notices": [
+        "runtime/Lib/site-packages/starlette-1.11.2.dist-info/licenses/LICENSE.md"
+      ],
+      "source": "https://pypi.org/project/starlette/1.11.2/",
+      "version": "1.11.2"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "threadpoolctl",
+      "notices": [
+        "runtime/Lib/site-packages/threadpoolctl-3.8.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/threadpoolctl/3.8.0/",
+      "version": "3.8.0"
+    },
+    {
+      "license": "PSF-2.0",
+      "name": "typing_extensions",
+      "notices": [
+        "runtime/Lib/site-packages/typing_extensions-4.16.0.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/typing-extensions/4.16.0/",
+      "version": "4.16.0"
+    },
+    {
+      "license": "MIT",
+      "name": "typing-inspection",
+      "notices": [
+        "runtime/Lib/site-packages/typing_inspection-0.4.5.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/typing-inspection/0.4.5/",
+      "version": "0.4.5"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "tzdata",
+      "notices": [
+        "runtime/Lib/site-packages/tzdata-2026.6.dist-info/licenses/LICENSE",
+        "runtime/Lib/site-packages/tzdata-2026.6.dist-info/licenses/licenses/LICENSE_APACHE"
+      ],
+      "source": "https://pypi.org/project/tzdata/2026.6/",
+      "version": "2026.6"
+    },
+    {
+      "license": "MIT",
+      "name": "tzlocal",
+      "notices": [
+        "runtime/Lib/site-packages/tzlocal-5.4.5.dist-info/licenses/LICENSE.txt"
+      ],
+      "source": "https://pypi.org/project/tzlocal/5.4.5/",
+      "version": "5.4.5"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "uvicorn",
+      "notices": [
+        "runtime/Lib/site-packages/uvicorn-0.58.0.dist-info/licenses/LICENSE.md"
+      ],
+      "source": "https://pypi.org/project/uvicorn/0.58.0/",
+      "version": "0.58.0"
+    },
+    {
+      "license": "BSD",
+      "name": "vine",
+      "notices": [
+        "runtime/Lib/site-packages/vine-5.1.0.dist-info/LICENSE"
+      ],
+      "source": "https://pypi.org/project/vine/5.1.0/",
+      "version": "5.1.0"
+    },
+    {
+      "license": "See notices",
+      "name": "wcwidth",
+      "notices": [
+        "runtime/Lib/site-packages/wcwidth-0.9.6.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/wcwidth/0.9.6/",
+      "version": "0.9.6"
+    },
+    {
+      "license": "BSD-3-Clause",
+      "name": "websockets",
+      "notices": [
+        "runtime/Lib/site-packages/websockets-17.4.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/websockets/17.4/",
+      "version": "17.4"
+    },
+    {
+      "license": "Apache-2.0",
+      "name": "zxing-cpp",
+      "notices": [
+        "runtime/Lib/site-packages/zxing_cpp-3.2.2.dist-info/licenses/LICENSE"
+      ],
+      "source": "https://pypi.org/project/zxing-cpp/3.2.2/",
+      "version": "3.2.2"
+    },
+    {
+      "license": "MIT",
+      "name": "@embedded-postgres/windows-x64",
+      "notices": [
+        "node_modules/@embedded-postgres/windows-x64/LICENSE.md",
+        "licenses/PostgreSQL.txt"
+      ],
+      "npm_integrity": "sha512-s06KzQBUe9cqZuHlTUnqh2jKGJFsWu8Uy95Vi/CytBDx/kYVS7wRqVY7CyQBubkvSMdtzoNhew6cGEx0EZS3ZA==",
+      "source": "https://registry.npmjs.org/@embedded-postgres/windows-x64/-/windows-x64-19.0.0-beta.20.tgz",
+      "version": "19.0.0-beta.20"
+    },
+    {
+      "license": "GPL-3.0",
+      "name": "@ffprobe-installer/win32-x64",
+      "notices": [
+        "licenses/GPL-3.0.txt",
+        "licenses/ffprobe.txt"
+      ],
+      "npm_integrity": "sha512-jMGYeAgkrdn4e2vvYt/qakgHRE3CPju4bn5TmdPfoAm1BlX1mY9cyMd8gf5vSzI8gH8Zq5WQAyAkmekX/8TSTg==",
+      "source": "https://registry.npmjs.org/@ffprobe-installer/win32-x64/-/win32-x64-5.1.0.tgz",
+      "version": "5.1.0"
+    },
+    {
+      "license": "MIT",
+      "name": "vue",
+      "notices": [
+        "licenses/vue-LICENSE.txt"
+      ],
+      "npm_integrity": "sha512-gKZNTRN5XnjUZsCxzP8FmJPh2CjeyQhigwnmCFugna0DrXhPFm6MQJvq2VBaE5sFcargITTOkpExdhUXzn6SOQ==",
+      "source": "https://registry.npmjs.org/vue/-/vue-3.5.48.tgz",
+      "version": "3.5.48"
+    },
+    {
+      "license": "MIT",
+      "name": "@vue/runtime-dom",
+      "notices": [
+        "licenses/@vue-runtime-dom-LICENSE.txt"
+      ],
+      "npm_integrity": "sha512-vypjP3sRZAfzfIjLjeFp2u7qwtQpuQFaML1fuXt6lRuYl5L5ssuJESHLO/nO9i5L5vBr3brf0Cd+7gqImeYu+A==",
+      "source": "https://registry.npmjs.org/@vue/runtime-dom/-/runtime-dom-3.5.48.tgz",
+      "version": "3.5.48"
+    },
+    {
+      "license": "MIT",
+      "name": "@vue/runtime-core",
+      "notices": [
+        "licenses/@vue-runtime-core-LICENSE.txt"
+      ],
+      "npm_integrity": "sha512-aYR0CwrCpmObCzv/zAVmXTHGYmwANgobZohLw7AHP8Ixctcm3pIv62P8FgYgn0SiZfqFQeXURYQckf0sBbIyWg==",
+      "source": "https://registry.npmjs.org/@vue/runtime-core/-/runtime-core-3.5.48.tgz",
+      "version": "3.5.48"
+    },
+    {
+      "license": "MIT",
+      "name": "@vue/reactivity",
+      "notices": [
+        "licenses/@vue-reactivity-LICENSE.txt"
+      ],
+      "npm_integrity": "sha512-WRxdFLPq8nEx7/jMx69G36OE42K5eTqTYu/2j0Bq+CnaCnMWluWRrFTLCKzu5hVC/tTBwVvAElhR2weLnViY/g==",
+      "source": "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.48.tgz",
+      "version": "3.5.48"
+    },
+    {
+      "license": "MIT",
+      "name": "@vue/shared",
+      "notices": [
+        "licenses/@vue-shared-LICENSE.txt"
+      ],
+      "npm_integrity": "sha512-ikUHOOKXU+tw2kbPWqEh++rIOXac/ruO7RCEn+iQV0QrtwZUTdBrfmx+i54QyNXLMx5FKxtXcX8jJolwA1WVgw==",
+      "source": "https://registry.npmjs.org/@vue/shared/-/shared-3.5.48.tgz",
+      "version": "3.5.48"
+    }
+  ],
+  "excluded": "Build tools, test suites, headers, pip, npm, virtual environment wrappers",
+  "pending_review": [
+    "Corresponding sources and distribution terms for ffprobe, codecs, database and other native libraries",
+    "VC runtime redistribution and final signing"
+  ],
+  "profile": "windows-x64-local-pilot",
+  "redistribution_review_complete": false
+}

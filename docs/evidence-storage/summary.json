@@ -1,0 +1,126 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "suites": {
+    "一期常规": 184,
+    "一期扩展": 4,
+    "二期": 56,
+    "三期": 36,
+    "试点准备": 47,
+    "首班值守与跨岗联调": 49,
+    "设备联调": 103,
+    "连续运行与断网恢复": 133,
+    "申诉材料与交付": 149,
+    "五岗位工作台": 65,
+    "独立登录与岗位权限": 130,
+    "业务持久化与恢复": 152
+  },
+  "passed": 1108,
+  "regression": 956,
+  "regression_runs": 1,
+  "storage_tests": 152,
+  "storage_browser_steps": 50,
+  "storage_layouts": 10,
+  "simulated_recovery": {
+    "simulated": true,
+    "fixture": "inactive-cluster-marker",
+    "prior_orders": 1,
+    "prior_cases": 1,
+    "prior_receipts": 0,
+    "unrecovered_receipts": [],
+    "new_verified": 1,
+    "failure_at": "2026-12-26T23:06:36.424939+00:00",
+    "snapshot_at": "2026-12-26T23:06:33.027Z",
+    "rpo_seconds": 3.398,
+    "rto_seconds": 39.047,
+    "automated_approval": true
+  },
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "appeal_steps": 16,
+  "engineering_pages": 23,
+  "engineering_layouts": 92,
+  "identity_browser_steps": 129,
+  "identity_layouts": 35,
+  "workbench_steps": {
+    "floor": 11,
+    "cases": 16,
+    "manage": 12,
+    "handoff": 27,
+    "layout": 25
+  },
+  "workbench_panels": 16,
+  "workbench_layouts": 80,
+  "appeal_layouts": 16,
+  "signed_reports": {
+    "flow/case.json": {
+      "fingerprint": "457cd369cf638f36ad6a1c2e8b1b1bffe826a451bbb3edc7e35d5fcd2d438bc0",
+      "sha256": "f2dc3bfdd634de04345abf1ed8d3ba5dae4419019c274b5b9d97a988885ea704"
+    },
+    "flow/dual.json": {
+      "fingerprint": "5c415ca0a304e55d5240cce930a9c8e1942b54020a9d09db9295075aa4085fc4",
+      "sha256": "54a4fd417074a560c72cf6a65161d5be4b974609dd75e481c86d2b65c31184f4"
+    },
+    "flow/reassigned.json": {
+      "fingerprint": "5c415ca0a304e55d5240cce930a9c8e1942b54020a9d09db9295075aa4085fc4",
+      "sha256": "51914a61d8dde496cf3812fa13d380ef232db474c8c2a78eef0f322d74b042d9"
+    },
+    "flow/report.json": {
+      "fingerprint": "457cd369cf638f36ad6a1c2e8b1b1bffe826a451bbb3edc7e35d5fcd2d438bc0",
+      "sha256": "6b2aa5e78d901181d737c47a143dfef46ec70d18fc95c642cac65f49c46c1a7d"
+    },
+    "flow/simulated-readers.json": {
+      "fingerprint": "457cd369cf638f36ad6a1c2e8b1b1bffe826a451bbb3edc7e35d5fcd2d438bc0",
+      "sha256": "078cf0703cc91877914e7a19c9a15089ccebfa395068ebc4ba1d95c0d2411275"
+    },
+    "browser/export.json": {
+      "fingerprint": "72b9a320864941a29eb936c89486e2d64bd5bd5d2e2bb247635ce6dca3554ec3",
+      "sha256": "8748f53f703b1e8fa8d8e9f177701d5b268759073880b4720c1736d7f143b936"
+    },
+    "pilot/gate.json": {
+      "fingerprint": "7bb8e618ceabfddcea7965af2d36a62b5cd559b485aec7f6b4845d6c37ad68cc",
+      "sha256": "fc4499d5c0bb067bac2a37fd42e2d6a9c1344a977ab79fa9ed5b1b42d99cf56d"
+    },
+    "pilot/browser/export.json": {
+      "fingerprint": "81dd923207a30346e2cdf6e2d7a3d5ad9d2d3c1a6a5e88a597cc7e9d39dab374",
+      "sha256": "d6fc9b09b3388035f80ae908564818a4b5caa202de3ace065fbee8756cd2fd78"
+    },
+    "pilot/station/batch.json": {
+      "fingerprint": "a802d78de3a37cab6dac0f448bc5be395690513e207a0d60eb0c8d2d391c78c5",
+      "sha256": "37dd2b2a0039e048c5ad205039fbd4172ad78c9e2f368dbcb0ddd6e9ad1d27f6"
+    },
+    "shift/watch.json": {
+      "fingerprint": "07d7adc6381de8fe5d8056d5e7e3686bce574045cc9fc8840c3777692c219d69",
+      "sha256": "c3c98b963e1447763c7c3c9552c6162270cf55bfde5ffe8ac77454ef68744540"
+    },
+    "shift/browser/export.json": {
+      "fingerprint": "96bb85644deaeb2ee3df4bb6c0a2b1e6cdc9dda9c4de7f38ac857c96d1a597e5",
+      "sha256": "6cf0c672b9b8ca6bd16aee3c1fdb4e56f046f430a94fef9e8fda143e6ad4dcdf"
+    },
+    "rig/station.json": {
+      "fingerprint": "cf0cad02e800adf17b364661003cd2b7f8acec333b9ccb60a980432f6309a9a3",
+      "sha256": "f1061ecd770a8ffe6c6b4b0d007e04ae4b96a5cff8fb7b176b8c9e7287d00235"
+    },
+    "rig/browser/export.json": {
+      "fingerprint": "b571ce2e7d008de0368ab674fbd716f698868f069d9dac5cb7a80652da7257e7",
+      "sha256": "b90fd6e6417b2faf10711ba2ef4f24adfda67e1d93955de7b955d8298af1def7"
+    },
+    "endurance/station.json": {
+      "fingerprint": "148aa9cd7f08cb0b8785a2488f328cf64cef8d141e9e728578d9851770ac0abc",
+      "sha256": "57f27b4b5c99b93ca8657df764c3836314f5e171a306e773b4759fec8ddde80b"
+    },
+    "endurance/browser/export.json": {
+      "fingerprint": "5f394781458af0243d35929c395c9d497ccb4fa4b4ec1691283b5e7fe33ad5d6",
+      "sha256": "8f7cdd25a9e901da0b0bb2a3ceafadbe2192afcde0d3c0f734b4daf814193730"
+    }
+  },
+  "installation": {
+    "existing_environment_smoke": true,
+    "fresh_install_from_local_cache": true,
+    "clean_storage": true,
+    "persistent_restart": true,
+    "inputs": 448
+  }
+}

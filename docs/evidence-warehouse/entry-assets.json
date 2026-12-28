@@ -1,0 +1,22 @@
+{
+  "1.1.0": {
+    "assets/index-4l6tCLOO.js": {
+      "bytes": 493645,
+      "sha256": "47604255df1a4f73372619662b43fb3dc92ce6961818f67758044064344b167f"
+    },
+    "assets/index-BkrCQenx.css": {
+      "bytes": 121292,
+      "sha256": "dfb0e1646a55b3a1b95a309f9e2d4e03855e1c6262546bc325c9a7b4678295f5"
+    }
+  },
+  "1.1.1": {
+    "assets/index-E-TUdeCP.js": {
+      "bytes": 107184,
+      "sha256": "7c43896a7752340893de23b139ef60c983ba7138ccd71f3c615c7d5d0f6e941a"
+    },
+    "assets/index-CJGxXXFi.css": {
+      "bytes": 17868,
+      "sha256": "f3c8f59a321d558372477b98aa50bf0f6e57699a4fee50d12e1cec6c6a8bbc91"
+    }
+  }
+}

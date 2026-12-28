@@ -1,0 +1,68 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "suites": {
+    "一期常规": 184,
+    "一期扩展": 4,
+    "二期": 56,
+    "三期": 36,
+    "试点准备": 47,
+    "首班值守与跨岗联调": 49,
+    "设备联调": 103,
+    "连续运行与断网恢复": 133
+  },
+  "passed": 612,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "browser_steps": 14,
+  "pages": 22,
+  "layout_combinations": 88,
+  "endurance_layouts": 12,
+  "simulated_models": 12,
+  "simulated_samples": 16,
+  "signed_reports": {
+    "pilot/gate.json": {
+      "fingerprint": "7ba3831e4b233a258a196e8f9e4fea458186ae8dd0d4d4e2c7d16f52bb08f4c8",
+      "sha256": "17eda86de8e3aa748b80dcadcdc2b5d237837ea35b34a950a76709025ad8c84a"
+    },
+    "pilot/browser/export.json": {
+      "fingerprint": "9ff8800305d28ae8a02d80f5cd70ea600b6938e74a39297c329ce2e7a057122c",
+      "sha256": "2c0b428c69ed10840d82dd13141c204a8ad1705a9d8b7277b0a67a5406fde3d5"
+    },
+    "pilot/station/batch.json": {
+      "fingerprint": "a20fe93fe602f613e8930d34827b71ebcbb84f9679769f70f18e8ee9e7108df3",
+      "sha256": "2aa3bfe1d60d7d37c1eb1882fd4eade94f55033022f0bde81c1098b849ed1e6a"
+    },
+    "shift/watch.json": {
+      "fingerprint": "337ca49418c4dcffb6cd11e1e435131233a8ce0f6169563652a742a9df58fcc1",
+      "sha256": "2fb1a7d92daa2ccc34a2cf6a7af05566409d511361480280c87f31bd28a09527"
+    },
+    "shift/browser/export.json": {
+      "fingerprint": "35d3bb4c40b8d35afd9f06d84e4057576036753541c5ab63086171e50c14efa2",
+      "sha256": "f059d3007e0f602f8d5027319af9f8de37881d4bc73de83b88abeb8c650d7b0e"
+    },
+    "rig/station.json": {
+      "fingerprint": "a06c747d254e2dc88fb53f914634b04f1376ce1ef2b3b190cc10d55f99cd386b",
+      "sha256": "585209dc29eb81e737f65789c3a524446f0d83b34963f7d776e6a8d2958a0e56"
+    },
+    "rig/browser/export.json": {
+      "fingerprint": "5757aa2ddc43a7adf9785addd64e17f40f064c3f8446e89cf6a99ab6c421d775",
+      "sha256": "55075177a902a740697ad326779381bac6c26e8ad8ef4a8676ec09d8a54ae633"
+    },
+    "station.json": {
+      "fingerprint": "3a72fa91d4cafa75e8bcf9014f4623acc93d565b2fb02c0631436acdcef97a4c",
+      "sha256": "d0b43a68eb7252d7390adfcfaf97dfc740e16210279165e96e88b67738590fbc"
+    },
+    "browser/export.json": {
+      "fingerprint": "b85a7aa24630a0edd94dcece0a48244a03f6dd90033982a892c6f335b034c2a1",
+      "sha256": "868e6e3b01f0a04dbfbc10dbced9deaad7456a0662878c67fad50b6104ce2b64"
+    }
+  },
+  "installation": {
+    "existing_environment_smoke": true,
+    "fresh_install_from_local_cache": true,
+    "inputs": 344
+  }
+}

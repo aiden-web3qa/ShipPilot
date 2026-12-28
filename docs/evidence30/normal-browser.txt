@@ -1,0 +1,17 @@
+正在启动模拟环境。数据仅在本次会话有效。
+Desktop scan click to live indicator (ms): 343
+Desktop station: 首帧 204 ms
+Desktop shipment seal click to next scan enabled (ms): 555
+Narrow scan click to live indicator (ms): 310
+Narrow station: 首帧 188 ms
+Narrow return scan click to live indicator (ms): 314
+Narrow return station: 首帧 172 ms
+Narrow return seal click to next scan enabled (ms): 651
+PASS | RC-02 return receipt, BOUND, PARTIAL, RETURN_OPEN, verified, no horizontal overflow
+PASS | two browser contexts | receive v2, inspect v3, NEED_INFO v4, stale 409, hold
+Unclaimed scan click to live indicator (ms): 326
+Unclaimed station: 首帧 219 ms
+Unclaimed seal click to next scan enabled (ms): 994
+PASS | damage, custody, opening, reweigh, unbound, dual approval
+PASS | scoped feed, interrupted draft, review, preview PDF, revoke, switch shop, monitor
+PASS | Chrome 1360x900 / 375x812 | orders, lookup, two stations, offline/reconnect, walkthrough, replay 18/21, anchor, refresh, overflow, capture, tare, sealing, upload, receipt, refund and cancellation

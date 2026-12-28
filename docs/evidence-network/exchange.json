@@ -1,0 +1,116 @@
+{
+  "simulated": true,
+  "field_signed": false,
+  "production_open": false,
+  "tls": true,
+  "stations": [
+    "ST-03",
+    "ST-04",
+    "RC-02",
+    "RC-03"
+  ],
+  "verified": [
+    {
+      "verified": true,
+      "simulated": true,
+      "production_open": false,
+      "warehouse": "WH1",
+      "station": "ST-03",
+      "parcel": "SIM-NET-001",
+      "receipt": "b0f6ca3a10dd01a51dded6683964d075",
+      "sha256": "97a9c9fd5ca9313652a763f25b5543156844dcb6b8db6ccb1761073e03bebe8e",
+      "weight_g": 1800,
+      "frames": 60,
+      "at": 1798403008,
+      "received": 1798403018,
+      "media": {
+        "top": {
+          "sha256": "1728e4bff4e2e90fc868af5dc0c1e5d5b3d7c7de14024886b4a9ded391921615",
+          "bytes": 26304
+        },
+        "side": {
+          "sha256": "ba6ec43b04c1f0b4ed021ecc317ab80f6f8d98c82550ecad31f88293f4b77f47",
+          "bytes": 19247
+        }
+      }
+    },
+    {
+      "verified": true,
+      "simulated": true,
+      "production_open": false,
+      "warehouse": "WH1",
+      "station": "RC-02",
+      "parcel": "SIM-RETURN-002",
+      "receipt": "10219f2a4ad431967c82e049db78db4b",
+      "sha256": "4570bbbd5fd36715d60589723decf886793c1232f10077c3db44a37bfcc40c9b",
+      "weight_g": 1800,
+      "frames": 60,
+      "at": 1798403009,
+      "received": 1798403010,
+      "media": {
+        "top": {
+          "sha256": "134150cac771b984c4d7f5b705adeed4e4107004016bca3ea69ec4995d2bd765",
+          "bytes": 27542
+        },
+        "side": {
+          "sha256": "dede4bf5edd4aed1edebed6f3f4cb876bf448e119b8d22d910880dca126dab48",
+          "bytes": 19754
+        }
+      }
+    },
+    {
+      "verified": true,
+      "simulated": true,
+      "production_open": false,
+      "warehouse": "WH1",
+      "station": "ST-04",
+      "parcel": "SIM-TRANSFER-003",
+      "receipt": "e60e5a848be5d69f53eb8b34d3ff1257",
+      "sha256": "70d00eb2ab28cb5d0b7cfbc36b50e21a7bc520646e0137e6d54ff92ec0cabfc9",
+      "weight_g": 1800,
+      "frames": 60,
+      "at": 1798403022,
+      "received": 1798403027,
+      "media": {
+        "top": {
+          "sha256": "8a8dc27c97d6cea398f3cef40ab911c30f336c746b8b429a3c6dcf903e119f99",
+          "bytes": 26677
+        },
+        "side": {
+          "sha256": "9f13c994c8a10d9396cdb083a46e9dc19ef0b072f2cab1e80f5d6e699d5be23c",
+          "bytes": 19619
+        }
+      }
+    }
+  ],
+  "offline_buffered": 2,
+  "central_restart_pending": 1,
+  "alarm_closed": true,
+  "jobs": [
+    {
+      "id": "07ccac153e9e491d89700380f18d2d37",
+      "parcel": "SIM-TRANSFER-003",
+      "station": "ST-04",
+      "stage": "DONE",
+      "at": 1798403027,
+      "receipt": "e60e5a848be5d69f53eb8b34d3ff1257"
+    },
+    {
+      "id": "eb4c25594fb74639b99f1afa038b6676",
+      "parcel": "SIM-NET-001",
+      "station": "ST-03",
+      "stage": "DONE",
+      "at": 1798403018,
+      "receipt": "b0f6ca3a10dd01a51dded6683964d075"
+    },
+    {
+      "id": "1bc748947e5c4dd5b852b4884fd295a5",
+      "parcel": "SIM-RETURN-002",
+      "station": "RC-02",
+      "stage": "DONE",
+      "at": 1798403010,
+      "receipt": "10219f2a4ad431967c82e049db78db4b"
+    }
+  ],
+  "revoked": "RC-03"
+}

@@ -1,0 +1,22 @@
+{
+  "responses": [
+    [
+      200,
+      "reviewer"
+    ],
+    [
+      409,
+      "inspector"
+    ]
+  ],
+  "dispute": {
+    "asset_id": "A02",
+    "revision": 2,
+    "state": "DISPUTED"
+  },
+  "final": {
+    "asset_id": "A02",
+    "revision": 3,
+    "state": "APPROVED"
+  }
+}

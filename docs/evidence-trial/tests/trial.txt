@@ -1,0 +1,98 @@
+All checks passed!
+Success: no issues found in 129 source files
+No broken requirements found.
+✓ built in 3.95s
+106 passed in 220.20s (0:03:40)
+PASS inventory acceptance-trial.json 106
+PASS trial signed flow 1
+PASS trial-admin-separated
+PASS trial-service-intake
+PASS trial-service-no-entry
+PASS trial-service-no-roster
+PASS trial-worker-empty
+PASS trial-worker-no-plan
+PASS trial-standby-entry
+PASS trial-manager-entry
+PASS trial-local-only
+PASS trial-original-ungated
+PASS trial-roster-scope
+PASS trial-store-orders
+PASS trial-key-visible
+PASS trial-empty-invalid
+PASS trial-return-only
+PASS trial-backup-must-differ
+PASS trial-search-empty
+PASS trial-order-chosen
+PASS trial-limit-bounded
+PASS trial-reserve-bounded
+PASS trial-capacity-warning
+PASS trial-capacity-estimate
+PASS trial-duration-bounded
+PASS trial-plan-1360
+PASS trial-plan-1024
+PASS trial-plan-768
+PASS trial-plan-360
+PASS trial-plan-320
+PASS trial-short-reason
+PASS trial-locked-plan
+PASS trial-clear-reason
+PASS trial-consent-required
+PASS trial-prepared
+PASS trial-beijing-window
+PASS trial-capacity-real
+PASS trial-primary-backup
+PASS trial-independent-approval
+PASS trial-approval-visible
+PASS trial-approval-load
+PASS trial-approval-whitelist
+PASS trial-persistent-warning
+PASS trial-approval-1360
+PASS trial-approval-1024
+PASS trial-approval-768
+PASS trial-approval-360
+PASS trial-approval-320
+PASS trial-approved
+PASS trial-only-shipping
+PASS trial-stale-blocked
+PASS trial-stale-reload
+PASS trial-no-early-takeover
+PASS trial-worker-privacy
+PASS trial-worker-restricted
+PASS trial-before-signin
+PASS trial-checked-in
+PASS trial-stop
+PASS trial-no-self-resume
+PASS trial-floor-paused
+PASS trial-resume-same-shift
+PASS trial-requested-relief
+PASS trial-waiting-blocked
+PASS trial-shift-1360
+PASS trial-shift-1024
+PASS trial-shift-768
+PASS trial-shift-360
+PASS trial-shift-320
+PASS trial-relief-only
+PASS trial-prior-operator-blocked
+PASS trial-live-recording
+PASS trial-receipt-after-quota
+PASS trial-no-overflow
+PASS trial-slot-charged
+PASS trial-closed
+PASS trial-no-more-actions
+PASS trial-event-trace
+PASS trial-history-retained
+PASS trial-control-retained
+PASS trial-closed-1360
+PASS trial-closed-1024
+PASS trial-closed-768
+PASS trial-closed-360
+PASS trial-closed-320
+PASS trial-download-bound
+PASS trial-download-key
+PASS trial-download-audit
+PASS trial-download-redacted
+PASS trial-no-page-errors
+PASS trial-stale-only
+PASS trial-no-http-errors
+PASS trial browser checks 89
+PASS trial 106 with browser
