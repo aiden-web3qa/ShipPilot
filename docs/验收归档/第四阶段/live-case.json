@@ -1,0 +1,76 @@
+{
+  "input": "four synthetic fixtures only",
+  "prompt": "986787817e896ec5cdbc7bdf3cdcfb9b3b3b64bb65e5623bc092fc7b21a8bff4",
+  "version": "wh1-produce/2",
+  "phase": "DONE",
+  "accept_ms": 297,
+  "poll_finished_ms": 2437,
+  "supplier": "DeepSeek",
+  "result": {
+    "model": "deepseek-flash",
+    "frames": [
+      {
+        "code": "SIM-R00000007",
+        "mark": "UNKNOWN",
+        "slot": 1,
+        "zone": "UNKNOWN",
+        "count": null,
+        "defect": "UNKNOWN",
+        "package": "UNKNOWN",
+        "product": "UNKNOWN",
+        "quality": "CLEAR",
+        "confidence": "HIGH"
+      },
+      {
+        "code": null,
+        "mark": "BROWN_PATCH",
+        "slot": 2,
+        "zone": "MC",
+        "count": 1,
+        "defect": "UNKNOWN",
+        "package": "UNKNOWN",
+        "product": "ORANGE",
+        "quality": "CLEAR",
+        "confidence": "HIGH"
+      },
+      {
+        "code": null,
+        "mark": "NORMAL",
+        "slot": 3,
+        "zone": "UNKNOWN",
+        "count": 1,
+        "defect": "NONE",
+        "package": "UNKNOWN",
+        "product": "ORANGE",
+        "quality": "CLEAR",
+        "confidence": "HIGH"
+      },
+      {
+        "code": null,
+        "mark": "UNKNOWN",
+        "slot": 4,
+        "zone": "UNKNOWN",
+        "count": null,
+        "defect": "UNKNOWN",
+        "package": "UNKNOWN",
+        "product": "UNKNOWN",
+        "quality": "BLOCKED",
+        "confidence": "LOW"
+      }
+    ],
+    "tokens": 1886,
+    "findings": [
+      "图 1 与登记号不同，请人工逐位确认。",
+      "图 2 候选品类和订单描述不同，请核对分箱、批次和实物。",
+      "图 2 有疑似外观异常，请核实光影并比对发货画面。",
+      "图 3 候选品类和订单描述不同，请核对分箱、批次和实物。",
+      "图 4 画面或把握不足，请核对原图，必要时补拍。"
+    ]
+  },
+  "at": "2026-12-28T16:30:55.175Z",
+  "completed": "2026-12-28T16:30:57.146Z",
+  "one_request": true,
+  "stale_hidden": true,
+  "human_review": true,
+  "business_unchanged": true
+}

@@ -1,0 +1,170 @@
+{
+  "simulated_inputs": true,
+  "field_validated": false,
+  "prompt": "986787817e896ec5cdbc7bdf3cdcfb9b3b3b64bb65e5623bc092fc7b21a8bff4",
+  "model": "deepseek-flash",
+  "crop": [
+    20,
+    12,
+    60,
+    76
+  ],
+  "elapsed_ms": [
+    1703,
+    1781,
+    2625
+  ],
+  "tokens": [
+    1973,
+    1974,
+    1974
+  ],
+  "samples": 12,
+  "labels": {
+    "GREEN_PATCH": 3,
+    "EXPOSED_FLESH": 3,
+    "NORMAL": 3,
+    "BROWN_PATCH": 3
+  },
+  "exact": 11,
+  "undecided": 0,
+  "false_alarm": 0,
+  "missed": 0,
+  "rows": [
+    {
+      "seed": 409,
+      "expected": "GREEN_PATCH",
+      "expected_zone": "MC",
+      "mark": "GREEN_PATCH",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MC"
+    },
+    {
+      "seed": 411,
+      "expected": "EXPOSED_FLESH",
+      "expected_zone": "MC",
+      "mark": "FOREIGN",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MC"
+    },
+    {
+      "seed": 414,
+      "expected": "NORMAL",
+      "expected_zone": null,
+      "mark": "NORMAL",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "NONE",
+      "zone": "UNKNOWN"
+    },
+    {
+      "seed": 410,
+      "expected": "BROWN_PATCH",
+      "expected_zone": "MC",
+      "mark": "BROWN_PATCH",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MC"
+    },
+    {
+      "seed": 420,
+      "expected": "NORMAL",
+      "expected_zone": null,
+      "mark": "NORMAL",
+      "confidence": "HIGH",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "NONE",
+      "zone": "UNKNOWN"
+    },
+    {
+      "seed": 415,
+      "expected": "GREEN_PATCH",
+      "expected_zone": "MC",
+      "mark": "GREEN_PATCH",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MC"
+    },
+    {
+      "seed": 416,
+      "expected": "BROWN_PATCH",
+      "expected_zone": "MC",
+      "mark": "BROWN_PATCH",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MC"
+    },
+    {
+      "seed": 417,
+      "expected": "EXPOSED_FLESH",
+      "expected_zone": "MC",
+      "mark": "EXPOSED_FLESH",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MR"
+    },
+    {
+      "seed": 423,
+      "expected": "EXPOSED_FLESH",
+      "expected_zone": "MC",
+      "mark": "EXPOSED_FLESH",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MC"
+    },
+    {
+      "seed": 426,
+      "expected": "NORMAL",
+      "expected_zone": null,
+      "mark": "NORMAL",
+      "confidence": "HIGH",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "NONE",
+      "zone": "UNKNOWN"
+    },
+    {
+      "seed": 422,
+      "expected": "BROWN_PATCH",
+      "expected_zone": "MC",
+      "mark": "BROWN_PATCH",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MC"
+    },
+    {
+      "seed": 421,
+      "expected": "GREEN_PATCH",
+      "expected_zone": "MC",
+      "mark": "GREEN_PATCH",
+      "confidence": "MEDIUM",
+      "quality": "CLEAR",
+      "product": "ORANGE",
+      "defect": "UNKNOWN",
+      "zone": "MR"
+    }
+  ],
+  "cloud": true,
+  "located": 7,
+  "labelled_regions": 9
+}
