@@ -1,0 +1,30 @@
+{
+  "branch": "develop",
+  "commit": "a3c4a6b9678e623c266162773942cc628ad760da",
+  "run_id": 52299376844,
+  "attempt": 1,
+  "artifact_digest": "sha256:f56de64ef84dc0369d0d29a1fc8747e99e84314010b189599f26cad4c12faa14",
+  "fast_checks": 400,
+  "trade": [
+    63,
+    63
+  ],
+  "dossier": [
+    85,
+    81
+  ],
+  "advice": [
+    195,
+    67
+  ],
+  "hosting": [
+    144,
+    44
+  ],
+  "recognition": [
+    104,
+    53
+  ],
+  "linux": "success",
+  "regression": "success"
+}

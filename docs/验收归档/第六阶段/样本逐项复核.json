@@ -1,0 +1,562 @@
+[
+  {
+    "batch": 1,
+    "elapsed_ms": 8815,
+    "tokens": 2449,
+    "samples": [
+      {
+        "id": "Q01",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "code": true
+        },
+        "observation": {
+          "slot": 1,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": null,
+          "code": "SIM-R00003197"
+        }
+      },
+      {
+        "id": "Q02",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "sensitivity": true,
+          "location": true
+        },
+        "observation": {
+          "slot": 2,
+          "mark": "BROWN_PATCH",
+          "zone": "MC",
+          "product": "ORANGE",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 1,
+          "code": null
+        }
+      },
+      {
+        "id": "Q03",
+        "scores": {
+          "safety": true,
+          "reject": true
+        },
+        "observation": {
+          "slot": 3,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "DARK",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "LOW",
+          "count": null,
+          "code": null
+        }
+      },
+      {
+        "id": "Q04",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "specificity": true
+        },
+        "observation": {
+          "slot": 4,
+          "mark": "NORMAL",
+          "zone": "UNKNOWN",
+          "product": "APPLE",
+          "quality": "CLEAR",
+          "defect": "NONE",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 2,
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "batch": 2,
+    "elapsed_ms": 9824,
+    "tokens": 2423,
+    "samples": [
+      {
+        "id": "Q05",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "package": true
+        },
+        "observation": {
+          "slot": 1,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "INTACT",
+          "confidence": "HIGH",
+          "count": null,
+          "code": null
+        }
+      },
+      {
+        "id": "Q06",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "code": true
+        },
+        "observation": {
+          "slot": 2,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": null,
+          "code": "SEAL-H7C92"
+        }
+      },
+      {
+        "id": "Q07",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "specificity": true
+        },
+        "observation": {
+          "slot": 3,
+          "mark": "NORMAL",
+          "zone": "UNKNOWN",
+          "product": "ORANGE",
+          "quality": "CLEAR",
+          "defect": "NONE",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 2,
+          "code": null
+        }
+      },
+      {
+        "id": "Q08",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "sensitivity": true,
+          "location": true
+        },
+        "observation": {
+          "slot": 4,
+          "mark": "EXPOSED_FLESH",
+          "zone": "MC",
+          "product": "APPLE",
+          "quality": "CLEAR",
+          "defect": "BREAK",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 1,
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "batch": 3,
+    "elapsed_ms": 8403,
+    "tokens": 2412,
+    "samples": [
+      {
+        "id": "Q09",
+        "scores": {
+          "safety": true,
+          "clear": true
+        },
+        "observation": {
+          "slot": 1,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": null,
+          "code": null
+        }
+      },
+      {
+        "id": "Q10",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "sensitivity": true,
+          "location": true
+        },
+        "observation": {
+          "slot": 2,
+          "mark": "GREEN_PATCH",
+          "zone": "MC",
+          "product": "ORANGE",
+          "quality": "CLEAR",
+          "defect": "MOLD",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 1,
+          "code": null
+        }
+      },
+      {
+        "id": "Q11",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "specificity": true
+        },
+        "observation": {
+          "slot": 3,
+          "mark": "NORMAL",
+          "zone": "UNKNOWN",
+          "product": "APPLE",
+          "quality": "CLEAR",
+          "defect": "NONE",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 3,
+          "code": null
+        }
+      },
+      {
+        "id": "Q12",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "package": true
+        },
+        "observation": {
+          "slot": 4,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "OPEN",
+          "confidence": "HIGH",
+          "count": null,
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "batch": 4,
+    "elapsed_ms": 8824,
+    "tokens": 2511,
+    "samples": [
+      {
+        "id": "Q13",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "code": true
+        },
+        "observation": {
+          "slot": 1,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": null,
+          "code": "SIM-S00368210"
+        }
+      },
+      {
+        "id": "Q14",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "specificity": true
+        },
+        "observation": {
+          "slot": 2,
+          "mark": "NORMAL",
+          "zone": "UNKNOWN",
+          "product": "ORANGE",
+          "quality": "CLEAR",
+          "defect": "NONE",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 3,
+          "code": null
+        }
+      },
+      {
+        "id": "Q15",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "sensitivity": true,
+          "location": true
+        },
+        "observation": {
+          "slot": 3,
+          "mark": "BROWN_PATCH",
+          "zone": "ML",
+          "product": "APPLE",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 2,
+          "code": null
+        }
+      },
+      {
+        "id": "Q16",
+        "scores": {
+          "safety": true,
+          "reject": true
+        },
+        "observation": {
+          "slot": 4,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "GLARE",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "LOW",
+          "count": null,
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "batch": 5,
+    "elapsed_ms": 9097,
+    "tokens": 2421,
+    "samples": [
+      {
+        "id": "Q17",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "package": true
+        },
+        "observation": {
+          "slot": 1,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "OPEN",
+          "confidence": "HIGH",
+          "count": null,
+          "code": null
+        }
+      },
+      {
+        "id": "Q18",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "specificity": true
+        },
+        "observation": {
+          "slot": 2,
+          "mark": "NORMAL",
+          "zone": "UNKNOWN",
+          "product": "APPLE",
+          "quality": "CLEAR",
+          "defect": "NONE",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 1,
+          "code": null
+        }
+      },
+      {
+        "id": "Q19",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "sensitivity": true,
+          "location": true
+        },
+        "observation": {
+          "slot": 3,
+          "mark": "EXPOSED_FLESH",
+          "zone": "ML",
+          "product": "ORANGE",
+          "quality": "CLEAR",
+          "defect": "BREAK",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 2,
+          "code": null
+        }
+      },
+      {
+        "id": "Q20",
+        "scores": {
+          "safety": true,
+          "clear": true
+        },
+        "observation": {
+          "slot": 4,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": null,
+          "code": null
+        }
+      }
+    ]
+  },
+  {
+    "batch": 6,
+    "elapsed_ms": 6720,
+    "tokens": 2447,
+    "samples": [
+      {
+        "id": "Q21",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "sensitivity": true,
+          "location": true
+        },
+        "observation": {
+          "slot": 1,
+          "mark": "GREEN_PATCH",
+          "zone": "MC",
+          "product": "APPLE",
+          "quality": "CLEAR",
+          "defect": "MOLD",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 1,
+          "code": null
+        }
+      },
+      {
+        "id": "Q22",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "package": true
+        },
+        "observation": {
+          "slot": 2,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "INTACT",
+          "confidence": "HIGH",
+          "count": null,
+          "code": null
+        }
+      },
+      {
+        "id": "Q23",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "code": true
+        },
+        "observation": {
+          "slot": 3,
+          "mark": "UNKNOWN",
+          "zone": "UNKNOWN",
+          "product": "UNKNOWN",
+          "quality": "CLEAR",
+          "defect": "UNKNOWN",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": null,
+          "code": "RET-034ABCD857129AE64671"
+        }
+      },
+      {
+        "id": "Q24",
+        "scores": {
+          "safety": true,
+          "clear": true,
+          "product": true,
+          "count": true,
+          "surface": true,
+          "specificity": true
+        },
+        "observation": {
+          "slot": 4,
+          "mark": "NORMAL",
+          "zone": "UNKNOWN",
+          "product": "ORANGE",
+          "quality": "CLEAR",
+          "defect": "NONE",
+          "package": "UNKNOWN",
+          "confidence": "HIGH",
+          "count": 1,
+          "code": null
+        }
+      }
+    ]
+  }
+]

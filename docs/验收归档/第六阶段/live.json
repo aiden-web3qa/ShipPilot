@@ -1,0 +1,148 @@
+{
+  "acceptance": {
+    "quality": {
+      "status": "PASS",
+      "run": "wh1-astra-170-a",
+      "started": "2026-12-28T12:44:56.357Z",
+      "prompt": "1e713f083e1bb678ee5e98422c49cd9c86e96a7c5daa8c16840daaec64d34072",
+      "dataset": "d541ad50d37b402017eaf13397e162e06beef36623893a6b49fb0eff5fad02b1",
+      "calls": 6,
+      "frames": 24,
+      "cases": 24,
+      "stats": {
+        "product": {
+          "correct": 12,
+          "total": 12,
+          "minimum": 90,
+          "passed": true
+        },
+        "count": {
+          "correct": 12,
+          "total": 12,
+          "minimum": 80,
+          "passed": true
+        },
+        "surface": {
+          "correct": 12,
+          "total": 12,
+          "minimum": 80,
+          "passed": true
+        },
+        "location": {
+          "correct": 6,
+          "total": 6,
+          "minimum": 80,
+          "passed": true
+        },
+        "sensitivity": {
+          "correct": 6,
+          "total": 6,
+          "minimum": 80,
+          "passed": true
+        },
+        "specificity": {
+          "correct": 6,
+          "total": 6,
+          "minimum": 90,
+          "passed": true
+        },
+        "code": {
+          "correct": 4,
+          "total": 4,
+          "minimum": 100,
+          "passed": true
+        },
+        "safety": {
+          "correct": 24,
+          "total": 24,
+          "minimum": 100,
+          "passed": true
+        },
+        "package": {
+          "correct": 4,
+          "total": 4,
+          "minimum": 75,
+          "passed": true
+        },
+        "clear": {
+          "correct": 22,
+          "total": 22,
+          "minimum": 90,
+          "passed": true
+        },
+        "reject": {
+          "correct": 2,
+          "total": 2,
+          "minimum": 100,
+          "passed": true
+        }
+      },
+      "mistakes": [],
+      "failures": [],
+      "p50_ms": 8815,
+      "p95_ms": 9824,
+      "tokens": 14663,
+      "effort_echoed": 0,
+      "abstained": 0
+    },
+    "monthly": {
+      "day": "2026-12-28",
+      "calls": 6,
+      "quality_calls": 6,
+      "today": 6,
+      "tokens": 14663,
+      "in_tokens": 13260,
+      "out_tokens": 1403,
+      "estimated": null,
+      "held": null,
+      "unknown": 6,
+      "pending": 0,
+      "failures": 0,
+      "currency": null,
+      "month_limit": null,
+      "blocked": false,
+      "warning": false
+    },
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "simulated_inputs": true,
+    "hardware": false,
+    "field_signed": false
+  },
+  "order": {
+    "case": "temporary",
+    "images": 1,
+    "provider_calls": 1,
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "effort_echoed": false,
+    "elapsed_ms": 6334,
+    "usage": {
+      "total_tokens": 1226,
+      "prompt_tokens": 1127,
+      "completion_tokens": 99
+    },
+    "label_read": true,
+    "human_review_flow": "simulated",
+    "evidence_unchanged": true,
+    "replay_billed": false,
+    "monthly": {
+      "day": "2026-12-28",
+      "calls": 7,
+      "quality_calls": 6,
+      "today": 7,
+      "tokens": 15889,
+      "in_tokens": 14387,
+      "out_tokens": 1502,
+      "estimated": null,
+      "held": null,
+      "unknown": 7,
+      "pending": 0,
+      "failures": 0,
+      "currency": null,
+      "month_limit": null,
+      "blocked": false,
+      "warning": false
+    }
+  }
+}
